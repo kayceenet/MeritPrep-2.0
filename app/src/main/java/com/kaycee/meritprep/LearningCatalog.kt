@@ -1035,6 +1035,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                 }
 
                 LessonStage.LAB -> {
+                    if (topicId == "bio-cell") CellMicroscopyVirtualLab()
                     if (topicId == "bio-biomes") NigerianBiomeInvestigationLab()
                     if (topicId == "bio-interactions") EnergyTransferInvestigationLab()
                     LessonVirtualLabWorkspace(topicId, topic.subjectCode)
@@ -1060,6 +1061,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                             if (noteSaved) Text("Notes saved locally.", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodySmall)
                         }
                     }
+                    if (topicId == "bio-cell") BiologyTopicProjectBrief(topicId)
                     if (topicId == "bio-biomes") NigerianBiomesProjectBrief()
                     if (topicId == "bio-ecology-factors") EcologyFactorsFieldStudyProject()
                     if (topicId == "bio-interactions") EcologicalInteractionsProjectBrief()
