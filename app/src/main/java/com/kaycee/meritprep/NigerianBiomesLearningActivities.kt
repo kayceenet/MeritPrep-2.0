@@ -144,7 +144,6 @@ internal fun NigerianBiomesDataInterpretationAssessment() {
                 }
                 if (checked) {
                     val correct = selected == question.third
-                    if (correct) score++
                     Text(if (correct) "Correct" else "Not quite", color = if (correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
                     Text(explanations[index], style = MaterialTheme.typography.bodyMedium)
                     Button(onClick = {
@@ -158,7 +157,7 @@ internal fun NigerianBiomesDataInterpretationAssessment() {
                         Text(if (index == questions.lastIndex) "See result" else "Next question")
                     }
                 } else {
-                    Button(onClick = { checked = true }, enabled = selected >= 0, modifier = Modifier.fillMaxWidth()) {
+                    Button(onClick = { if (selected == question.third) score++; checked = true }, enabled = selected >= 0, modifier = Modifier.fillMaxWidth()) {
                         Text("Check answer")
                     }
                 }
