@@ -189,3 +189,29 @@ internal fun EcologyInstrumentSelectionLab() {
         }
     }
 }
+
+
+@Composable
+internal fun EcologyFactorsFieldStudyProject() {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("FIELD ECOLOGY PROJECT", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+            Text("Investigate why a plant species is more abundant in one part of a habitat", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Research question: Is the distribution of a selected small, rooted plant associated with a measurable environmental gradient such as soil moisture, light intensity or soil pH?")
+            Text("1. Plan a fair investigation", fontWeight = FontWeight.SemiBold)
+            Text("Choose one accessible habitat and one common, easily recognised plant. Select one main abiotic factor to investigate. State a prediction and explain the biological reason for it. Do not deliberately alter a natural habitat.")
+            Text("2. Collect repeatable field data", fontWeight = FontWeight.SemiBold)
+            Text("Lay a 20 m transect across the suspected gradient. Place a 1 m² quadrat at 2 m intervals, giving 11 sampling positions. At each position, record the plant count or percentage cover, the selected abiotic factor, the time and the position along the transect. Use the same quadrat size, measurement method and instrument throughout.")
+            Text("3. Control other influences", fontWeight = FontWeight.SemiBold)
+            Text("Record obvious differences in shade, slope, grazing, trampling and soil disturbance. If possible, repeat the transect or use a second transect nearby. Avoid choosing only places where the plant is already abundant.")
+            Text("4. Analyse the evidence", fontWeight = FontWeight.SemiBold)
+            Text("Prepare a table and a scatter graph of plant abundance or percentage cover against the measured factor. Calculate mean abundance for comparable sampling positions if you use repeats. Describe the pattern, identify anomalous points and state whether the data support your prediction. A relationship does not by itself prove that the measured factor caused the distribution.")
+            Text("5. Explain biological significance", fontWeight = FontWeight.SemiBold)
+            Text("Use the plant's requirements and tolerance limits to explain the pattern. Discuss at least one possible biotic influence, such as competition, grazing or pollinator availability, and explain how it could modify the distribution.")
+            Text("Submit: research question and prediction; labelled site sketch; method and equipment list; raw results table with units; graph; interpretation; limitations; safety and ethical considerations; conclusion with evidence.")
+            Text("Assessment guide • 20 marks", fontWeight = FontWeight.SemiBold)
+            Text("Question and testable prediction 2; sampling design and repeatability 4; accurate measurements and recording 4; graph and data interpretation 4; biological explanation including a biotic factor 3; limitations, safety and conclusion 3.")
+            Text("Safety: obtain permission, work with a partner, avoid roads, deep water, unstable ground and unknown plants or animals. Do not taste, uproot or collect organisms. Wash hands after soil sampling.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
