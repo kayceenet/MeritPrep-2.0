@@ -213,3 +213,40 @@ internal fun EcologicalInteractionsProjectBrief() {
         }
     }
 }
+
+
+@Composable
+internal fun EcologicalInteractionsWaecTheoryPractice() {
+    var showAnswers by remember { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            Text("WAEC-STYLE BIOLOGY THEORY", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+            Text("Feeding relationships in a pond ecosystem", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("The organisms recorded in a pond include green algae, zooplankton, insect larvae, small fish, large fish, herons, bacteria and fungi. This is an original structured practice question, not a reproduced WAEC past question.")
+            Text("Answer all parts", fontWeight = FontWeight.SemiBold)
+            Text("(a) Define a food web. (2 marks)")
+            Text("(b) Construct two different food chains using the organisms listed. Use arrows correctly. (2 marks)")
+            Text("(c) In one chain, identify the producer, primary consumer and secondary consumer. (3 marks)")
+            Text("(d) Explain why the energy available generally decreases at successive trophic levels. (2 marks)")
+            Text("(e) State two roles of bacteria and fungi in the pond ecosystem. (2 marks)")
+            Text("(f) Predict one likely effect if insect larvae are greatly reduced by pollution. (1 mark)")
+            Button(onClick = { showAnswers = !showAnswers }, modifier = Modifier.fillMaxWidth()) {
+                Text(if (showAnswers) "Hide model answer" else "Reveal model answer and marking points")
+            }
+            if (showAnswers) {
+                Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.medium) {
+                    Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("Model answer", fontWeight = FontWeight.Bold)
+                        Text("(a) A food web is a network of interconnected food chains showing the feeding relationships among organisms in a community.")
+                        Text("(b) Examples: green algae → zooplankton → small fish → large fish → heron; green algae → insect larvae → small fish → heron. Other chains may be accepted if each feeding link is biologically valid.")
+                        Text("(c) Producer: green algae. Primary consumer: zooplankton. Secondary consumer: small fish, when it feeds on zooplankton.")
+                        Text("(d) Organisms use energy for respiration, movement, growth and other life processes; energy is also lost as heat and in uneaten or undigested material. Less energy is therefore transferred to the next trophic level.")
+                        Text("(e) Bacteria and fungi decompose dead organisms and wastes, releasing mineral nutrients for reuse and helping prevent the accumulation of dead organic matter.")
+                        Text("(f) Small fish may lose one food source and decline or switch to other prey; algae may increase if grazing pressure falls. The exact response depends on alternative food sources and other links in the food web.")
+                        Text("Marking: food-web definition 2; two valid chains and arrow direction 2; trophic roles 3; energy-loss explanation 2; decomposer roles 2; reasoned prediction 1.", fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+        }
+    }
+}
