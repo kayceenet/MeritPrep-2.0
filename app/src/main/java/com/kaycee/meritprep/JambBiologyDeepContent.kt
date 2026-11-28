@@ -217,7 +217,7 @@ internal fun JambBiologyDeepLessonPanel(topicId:String) {
        }
        Text("Examination focus: ${point.examFocus}",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.primary)
        obj.checks.filter { it.pointIndex == pointIndex }.forEachIndexed { checkIndex,check ->
-        ObjectiveKnowledgeCheck(check,checkIndex+1)
+        ObjectiveKnowledgeCheck(check,obj.checks.indexOfFirst { it.id == check.id }+1)
        }
       }
      }
@@ -227,7 +227,7 @@ internal fun JambBiologyDeepLessonPanel(topicId:String) {
        obj.traps.forEach { Text("• $it",style=MaterialTheme.typography.bodyMedium) }
       }
      }
-     obj.checks.filter { it.pointIndex == null }.forEachIndexed { i,check -> ObjectiveKnowledgeCheck(check,i+1) }
+     obj.checks.filter { it.pointIndex == null }.forEachIndexed { i,check -> ObjectiveKnowledgeCheck(check,obj.checks.indexOfFirst { it.id == check.id }+1) }
      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp)) {
       OutlinedButton(onClick={selectedObjective=(safeObjective-1).coerceAtLeast(0)},enabled=safeObjective>0,modifier=Modifier.weight(1f).heightIn(min=48.dp)) { Text("Previous objective") }
       Button(onClick={selectedObjective=(safeObjective+1).coerceAtMost(objectives.lastIndex)},enabled=safeObjective<objectives.lastIndex,modifier=Modifier.weight(1f).heightIn(min=48.dp)) { Text("Next objective") }
