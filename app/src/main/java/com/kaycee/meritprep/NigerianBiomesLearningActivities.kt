@@ -79,3 +79,100 @@ internal fun NigerianBiomesProjectBrief() {
         }
     }
 }
+
+
+/**
+ * Original climate-data interpretation practice. Values are illustrative teaching data,
+ * not observations attributed to named Nigerian weather stations.
+ */
+@Composable
+internal fun NigerianBiomesDataInterpretationAssessment() {
+    val questions = listOf(
+        Triple(
+            "Using the monthly values, what is Station A's annual rainfall total?",
+            listOf("1,480 mm", "1,680 mm", "1,890 mm", "2,080 mm"),
+            1
+        ),
+        Triple(
+            "If a wet month is defined here as at least 50 mm of rainfall, how many wet months does Station B have?",
+            listOf("4 months", "5 months", "6 months", "8 months"),
+            2
+        ),
+        Triple(
+            "Which conclusion is best supported by the two rainfall records?",
+            listOf(
+                "Station B has a longer dry season than Station A",
+                "Both stations must have identical vegetation",
+                "Rainfall proves the exact plant species at each station",
+                "Station A must be a mangrove swamp"
+            ),
+            0
+        )
+    )
+    val explanations = listOf(
+        "Add the twelve monthly values for Station A: the total is 1,680 mm.",
+        "Station B reaches at least 50 mm from April through September: six months.",
+        "Station B has fewer wet months, so its dry season is longer. Climate data support a cautious comparison; they do not identify exact species or prove a specific ecosystem."
+    )
+    var index by remember { mutableIntStateOf(0) }
+    var selected by remember { mutableIntStateOf(-1) }
+    var checked by remember { mutableStateOf(false) }
+    var score by remember { mutableIntStateOf(0) }
+    var finished by remember { mutableStateOf(false) }
+
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Climate-data interpretation", style = MaterialTheme.typography.titleLarge)
+            Text("Illustrative monthly rainfall (mm). These are constructed practice data, not measured records from named stations.")
+            Text("Month: Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec", style = MaterialTheme.typography.bodySmall)
+            Text("Station A: 180 160 190 210 220 180 140 120 100 80 60 40", style = MaterialTheme.typography.bodySmall)
+            Text("Station B: 0 0 20 80 160 180 150 110 70 20 0 0", style = MaterialTheme.typography.bodySmall)
+            Divider()
+            if (!finished) {
+                val question = questions[index]
+                Text("Question ${index + 1} of ${questions.size}", style = MaterialTheme.typography.labelLarge)
+                Text(question.first, style = MaterialTheme.typography.titleMedium)
+                question.second.forEachIndexed { optionIndex, option ->
+                    OutlinedButton(
+                        onClick = { if (!checked) selected = optionIndex },
+                        enabled = !checked,
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = if (selected == optionIndex) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface
+                        )
+                    ) { Text(('A' + optionIndex) + ". " + option, modifier = Modifier.fillMaxWidth()) }
+                }
+                if (checked) {
+                    val correct = selected == question.third
+                    if (correct) score++
+                    Text(if (correct) "Correct" else "Not quite", color = if (correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
+                    Text(explanations[index], style = MaterialTheme.typography.bodyMedium)
+                    Button(onClick = {
+                        if (index == questions.lastIndex) finished = true
+                        else {
+                            index++
+                            selected = -1
+                            checked = false
+                        }
+                    }, modifier = Modifier.fillMaxWidth()) {
+                        Text(if (index == questions.lastIndex) "See result" else "Next question")
+                    }
+                } else {
+                    Button(onClick = { checked = true }, enabled = selected >= 0, modifier = Modifier.fillMaxWidth()) {
+                        Text("Check answer")
+                    }
+                }
+            } else {
+                Text("Result: $score / ${questions.size}", style = MaterialTheme.typography.headlineSmall)
+                Text(if (score == questions.size) "Excellent data interpretation. You used the table accurately and limited your ecological conclusion to the evidence." else "Review the worked explanations, especially annual totals, wet-month criteria and the limits of climate-only classification.")
+                OutlinedButton(onClick = {
+                    index = 0
+                    selected = -1
+                    checked = false
+                    score = 0
+                    finished = false
+                }, modifier = Modifier.fillMaxWidth()) { Text("Try again") }
+            }
+        }
+    }
+}
