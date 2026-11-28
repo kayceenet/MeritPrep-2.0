@@ -30,6 +30,22 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun cellTheoryAndProkaryoticOrganisationAreTaughtExplicitly() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-cell")
+        assertEquals(17, objectives.sumOf { it.points.size })
+        val cellPoints = objectives[1].points
+        val theory = cellPoints.first { it.heading.contains("Cell theory", ignoreCase = true) }
+        val prokaryote = cellPoints.first { it.heading.contains("Prokaryotic", ignoreCase = true) }
+        assertTrue(theory.teaching.contains("pre-existing cells", ignoreCase = true))
+        assertTrue(theory.teaching.contains("Viruses are acellular", ignoreCase = true))
+        assertTrue(theory.teaching.contains("DNA", ignoreCase = true))
+        assertTrue(prokaryote.teaching.contains("nucleoid", ignoreCase = true))
+        assertTrue(prokaryote.teaching.contains("70S", ignoreCase = true))
+        assertTrue(prokaryote.teaching.contains("peptidoglycan", ignoreCase = true))
+        assertTrue(prokaryote.teaching.contains("plasmids", ignoreCase = true))
+    }
+
+    @Test
     fun objectiveChecksHaveUniqueStableIds() {
         val ids = listOf("bio-cell", "bio-classification", "bio-adaptation", "bio-plant-anatomy", "bio-nutrition", "bio-transport", "bio-respiration", "bio-excretion", "bio-support", "bio-reproduction", "bio-growth", "bio-coordination", "bio-ecology-factors", "bio-interactions", "bio-habitats", "bio-biomes")
             .flatMap { JambBiologyDeepContent.forTopic(it) }
