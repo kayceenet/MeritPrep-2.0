@@ -187,3 +187,29 @@ internal fun EnergyTransferInvestigationLab() {
         }
     }
 }
+
+
+@Composable
+internal fun EcologicalInteractionsProjectBrief() {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            Text("ECOSYSTEM INVESTIGATION PROJECT", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+            Text("Construct and analyse a food web from a familiar ecosystem", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Research question: How are organisms in a selected local ecosystem connected through feeding relationships, and what could happen if one population changes?")
+            Text("1. Select and document an ecosystem", fontWeight = FontWeight.SemiBold)
+            Text("Choose a recognisable habitat such as a school garden, farm, grassland, pond edge or woodland. Describe its location, dominant vegetation and major physical conditions. Use organisms you can identify reliably; do not collect them.")
+            Text("2. Build a food web", fontWeight = FontWeight.SemiBold)
+            Text("Include at least eight organisms: one or more producers, primary consumers, secondary or higher consumers, and decomposers. Draw arrows from the food organism to the organism that consumes it. Identify at least four valid food chains within the web and label the trophic level of each organism. Show decomposers acting on dead material from different trophic levels.")
+            Text("3. Analyse energy transfer", fontWeight = FontWeight.SemiBold)
+            Text("Use this constructed model: producers store 8,000 kJ of energy and 10% is transferred at each feeding step. Calculate the energy available after one, two and three transfers. Explain why the values decrease and state why a single fixed percentage is a simplification of real ecosystems.")
+            Text("4. Predict a disturbance", fontWeight = FontWeight.SemiBold)
+            Text("Predict two direct and two indirect effects if a pesticide greatly reduces an insect population in your food web. Identify which organisms may increase, decrease or switch food sources. Explain why a food web can provide alternative feeding pathways but does not guarantee that every species will survive a disturbance.")
+            Text("5. Connect feeding relationships to nutrient cycling", fontWeight = FontWeight.SemiBold)
+            Text("Explain how decomposers return mineral nutrients to the environment. Include one link to the carbon or nitrogen cycle and distinguish the recycling of matter from the one-way flow of energy.")
+            Text("Submit: habitat description and labelled sketch; organism-role table; food web with correctly directed arrows; four food chains; trophic-level labels; energy calculations; disturbance analysis; nutrient-cycle explanation; references and limitations.")
+            Text("Assessment guide • 20 marks", fontWeight = FontWeight.SemiBold)
+            Text("Ecosystem description and organism selection 2; accurate food web and arrows 5; food chains and trophic levels 3; energy calculations and explanation 3; disturbance analysis 3; nutrient cycling and distinction between energy and matter 2; presentation and sources 2.")
+            Text("Use observations and credible identification references. Avoid disturbing nests, handling unknown organisms or entering unsafe habitats.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}

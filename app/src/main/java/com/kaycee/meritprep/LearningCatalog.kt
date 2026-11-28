@@ -1062,6 +1062,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     }
                     if (topicId == "bio-biomes") NigerianBiomesProjectBrief()
                     if (topicId == "bio-ecology-factors") EcologyFactorsFieldStudyProject()
+                    if (topicId == "bio-interactions") EcologicalInteractionsProjectBrief()
                     TopicMasteryProjectVerification(topicId, onVerified = { projectChecksPassed = it })
                 }
 
