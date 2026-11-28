@@ -20,7 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
-private data class TopicScenario(
+internal data class TopicScenario(
     val setting: String,
     val question: String,
     val options: List<String>,
@@ -28,8 +28,15 @@ private data class TopicScenario(
     val explanation: String
 )
 
-private object TopicScenarioLibrary {
+internal object TopicScenarioLibrary {
     fun find(id: String): TopicScenario? = when (id) {
+        "bio-cell" -> TopicScenario(
+            "During a microscope practical, a learner counts 36 similar cells across the field under a 10× objective. Without changing the specimen or eyepiece, the learner switches to a 40× objective. Assume field diameter is inversely proportional to objective magnification.",
+            "Approximately how many of the same-sized cells should fit across the new field?",
+            listOf("9 cells", "36 cells", "144 cells"),
+            0,
+            "The objective magnification increases fourfold (40 ÷ 10). For the same eyepiece, field diameter decreases to one-quarter, so about 36 ÷ 4 = 9 cells fit across the diameter. The actual cells do not shrink; their images appear larger. This is an estimate and assumes similar cell orientation and a representative field."
+        )
         "bio-transport" -> TopicScenario(
             "A farmer waters a young plant with highly concentrated saline water. After some time, its leaves begin to wilt.",
             "Which process most directly explains the loss of water from many plant cells?",
