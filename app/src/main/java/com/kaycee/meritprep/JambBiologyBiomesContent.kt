@@ -90,6 +90,12 @@ internal object JambBiologyBiomesContent {
         JambDeepObjective(
             "Compare Guinea, Sudan and Sahel savanna zones and relate organisms to their adaptations.",
             listOf(
+                JambDeepPoint("Southern and northern Guinea savanna",
+                    """The Guinea savanna is not uniform from south to north. The southern Guinea savanna generally receives more rainfall and has a longer wet season than the northern Guinea savanna. Its grasses are commonly taller and woody plants are more numerous or more developed. The northern Guinea savanna is generally drier, has a shorter wet season and shorter grasses, and grades towards the Sudan savanna. These are broad ecological tendencies, not fixed boundaries: soil, fire, grazing, cultivation and local relief modify vegetation.
+
+                    When comparing the two subdivisions, use the same criteria for each: rainfall amount and seasonality, grass height, tree density, length of the dry season and land-use pressure. Explain the relationship between moisture availability and vegetation rather than memorising a single plant as if it occurs everywhere.""",
+                    "A transect moving north may show a shorter rainy season and a shift from taller grass with more woody cover towards shorter grass and more open tree cover.",
+                    "State the south-to-north trend and compare rainfall, wet-season length and vegetation structure; avoid claiming a sharp boundary."),
                 JambDeepPoint("Guinea savanna",
                     """Guinea savanna is a broad belt of tropical grassland with scattered trees and shrubs, lying broadly south of the Sudan savanna and north of the more humid forest and derived-savanna regions. It generally receives more rainfall and has a longer wet season than the Sudan and Sahel zones. Grasses may grow tall during the rainy season, while trees are more widely spaced than in closed rainforest. Fire, grazing, soil conditions and farming influence the exact vegetation at a site.
 
@@ -102,6 +108,12 @@ internal object JambBiologyBiomesContent {
                     Seasonal water shortage affects plant growth, food availability and animal activity. Herbivores may move in response to changing grass and water availability, while some animals burrow, become less active or use shade during the hottest periods. Fire and grazing can maintain open vegetation, but excessive burning, overgrazing and cultivation can degrade soils and reduce plant cover.""",
                     "A thorny, drought-tolerant tree that sheds leaves during the dry season illustrates adaptations to seasonal water shortage.",
                     "The Sudan savanna is drier than the Guinea savanna; link its vegetation to the longer dry season."),
+                JambDeepPoint("Desert conditions and the Sahel transition",
+                    """A desert biome is characterised by very low and unreliable rainfall, high potential evaporation, sparse vegetation and organisms adapted to water shortage and temperature extremes. Plants may have reduced leaves or spines, thick cuticles, water-storage tissues, extensive roots or short life cycles that allow rapid growth after rain. Animals may avoid daytime heat by being nocturnal, sheltering in burrows or reducing activity during the hottest periods. These are possible adaptations, not features shared by every desert organism.
+
+                    Nigeria's far north-east lies in the semi-arid Sahel transition towards the Sahara. It is essential to distinguish this transition from a true hyper-arid desert: the Sahel receives more seasonal rainfall and supports more continuous vegetation than the core Sahara. The JAMB syllabus includes desert as a biome, so candidates should know the general desert features while describing Nigeria's northern conditions precisely. Desertification is land degradation in drylands; it is not the same as the natural existence of a desert biome and can be intensified by interacting climatic and human pressures.""",
+                    "A plant that remains dormant as a seed through a long dry period and germinates rapidly after rain illustrates drought avoidance through its life cycle.",
+                    "Describe desert adaptations, but do not label every semi-arid Sahel landscape as a true hyper-arid desert."),
                 JambDeepPoint("Sahel semi-arid transition",
                     """The Sahel is a semi-arid transition zone at the southern margin of the Sahara. In Nigeria it is most relevant to the far north-east and areas approaching the Lake Chad basin. Rainfall is low and unreliable, the wet season is short, and drought risk is high. Vegetation is sparse and may include drought-resistant grasses, thorny shrubs and scattered trees. Bare ground may be extensive where vegetation is degraded.
 
