@@ -24,7 +24,7 @@ class JambBiologyDeepContentTest {
 
     @Test
     fun objectiveChecksHaveUniqueStableIds() {
-        val ids = listOf("bio-cell", "bio-classification", "bio-adaptation", "bio-plant-anatomy", "bio-nutrition", "bio-transport", "bio-respiration", "bio-excretion", "bio-support", "bio-reproduction", "bio-growth", "bio-coordination", "bio-ecology-factors", "bio-interactions", "bio-habitats")
+        val ids = listOf("bio-cell", "bio-classification", "bio-adaptation", "bio-plant-anatomy", "bio-nutrition", "bio-transport", "bio-respiration", "bio-excretion", "bio-support", "bio-reproduction", "bio-growth", "bio-coordination", "bio-ecology-factors", "bio-interactions", "bio-habitats", "bio-biomes")
             .flatMap { JambBiologyDeepContent.forTopic(it) }
             .flatMap { it.checks }
             .map { it.id }
@@ -258,6 +258,21 @@ class JambBiologyDeepContentTest {
         val objectives = JambBiologyDeepContent.forTopic("bio-habitats")
         assertEquals(3, objectives.size)
         assertTrue(objectives.all { it.points.size >= 3 && it.checks.size >= 4 && it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank()
+        })
+    }
+
+    @Test
+    fun nigerianBiomesUnitCoversFiveObjectivesAndTwentyIndependentConceptChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-biomes")
+        assertEquals(5, objectives.size)
+        assertEquals(20, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.all { it.points.size >= 2 && it.checks.size == 4 && it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
                 it.example.isNotBlank() && it.examFocus.isNotBlank()
