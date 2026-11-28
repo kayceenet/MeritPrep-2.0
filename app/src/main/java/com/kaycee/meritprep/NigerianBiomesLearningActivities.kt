@@ -82,37 +82,94 @@ internal fun NigerianBiomesProjectBrief() {
 
 
 /**
- * Original climate-data interpretation practice. Values are illustrative teaching data,
+ * Summary statistics for twelve monthly climate observations.
+ * The teaching data below are illustrative and are not attributed to real stations.
+ */
+internal data class ClimateStationSummary(
+    val annualRainfallMm: Int,
+    val wetMonths: Int,
+    val annualTemperatureRangeC: Int
+)
+
+internal fun summariseClimateStation(
+    monthlyRainfallMm: List<Int>,
+    monthlyMeanTemperatureC: List<Int>,
+    wetMonthThresholdMm: Int = 50
+): ClimateStationSummary {
+    require(monthlyRainfallMm.size == 12) { "Exactly twelve monthly rainfall values are required." }
+    require(monthlyMeanTemperatureC.size == 12) { "Exactly twelve monthly temperature values are required." }
+    require(monthlyRainfallMm.all { it >= 0 }) { "Rainfall values cannot be negative." }
+    require(wetMonthThresholdMm >= 0) { "The wet-month threshold cannot be negative." }
+    return ClimateStationSummary(
+        annualRainfallMm = monthlyRainfallMm.sum(),
+        wetMonths = monthlyRainfallMm.count { it >= wetMonthThresholdMm },
+        annualTemperatureRangeC = monthlyMeanTemperatureC.max() - monthlyMeanTemperatureC.min()
+    )
+}
+
+/**
+ * Original climate-data interpretation practice. Monthly values are constructed teaching data,
  * not observations attributed to named Nigerian weather stations.
  */
 @Composable
 internal fun NigerianBiomesDataInterpretationAssessment() {
+    val months = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+    val stationARain = listOf(180, 160, 190, 210, 220, 180, 140, 120, 100, 80, 60, 40)
+    val stationATemperature = listOf(27, 27, 28, 28, 27, 26, 25, 25, 26, 27, 27, 27)
+    val stationBRain = listOf(0, 0, 20, 80, 160, 180, 150, 110, 70, 20, 0, 0)
+    val stationBTemperature = listOf(25, 27, 29, 29, 28, 27, 26, 25, 26, 28, 27, 25)
+    val stationA = summariseClimateStation(stationARain, stationATemperature)
+    val stationB = summariseClimateStation(stationBRain, stationBTemperature)
+
     val questions = listOf(
         Triple(
-            "Using the monthly values, what is Station A's annual rainfall total?",
+            "Calculate Station A's annual rainfall total.",
             listOf("1,480 mm", "1,680 mm", "1,890 mm", "2,080 mm"),
             1
         ),
         Triple(
-            "If a wet month is defined here as at least 50 mm of rainfall, how many wet months does Station B have?",
+            "Using the stated threshold of at least 50 mm, how many wet months does Station B have?",
             listOf("4 months", "5 months", "6 months", "8 months"),
             2
         ),
         Triple(
-            "Which conclusion is best supported by the two rainfall records?",
+            "What is Station A's annual mean-temperature range?",
+            listOf("2 °C", "3 °C", "4 °C", "5 °C"),
+            1
+        ),
+        Triple(
+            "Calculate Station B's annual rainfall total.",
+            listOf("690 mm", "790 mm", "890 mm", "990 mm"),
+            1
+        ),
+        Triple(
+            "Which comparison is supported by the combined climate records?",
             listOf(
-                "Station B has a longer dry season than Station A",
-                "Both stations must have identical vegetation",
-                "Rainfall proves the exact plant species at each station",
-                "Station A must be a mangrove swamp"
+                "Station B has fewer wet months and a slightly greater annual temperature range",
+                "Station A has a longer dry season and a greater temperature range",
+                "The records prove that Station A is a mangrove swamp",
+                "The records establish the exact plant species at both stations"
             ),
             0
+        ),
+        Triple(
+            "What is the strongest scientific limitation when using these records to identify a biome?",
+            listOf(
+                "Monthly means cannot be added to estimate annual rainfall",
+                "Temperature range is unrelated to climate",
+                "Climate records alone do not establish soil, drainage, salinity, fire or actual species composition",
+                "A wet-month threshold makes all climate comparisons invalid"
+            ),
+            2
         )
     )
     val explanations = listOf(
-        "Add the twelve monthly values for Station A: the total is 1,680 mm.",
-        "Station B reaches at least 50 mm from April through September: six months.",
-        "Station B has fewer wet months, so its dry season is longer. Climate data support a cautious comparison; they do not identify exact species or prove a specific ecosystem."
+        "Add all twelve Station A rainfall values: 1,680 mm. The other options are arithmetic errors; use every month exactly once.",
+        "April to September each has at least 50 mm, giving six wet months. October has only 20 mm, so it does not meet the stated threshold.",
+        "The highest monthly mean is 28 °C and the lowest is 25 °C; range = 28 − 25 = 3 °C. Range is not the annual average temperature.",
+        "Adding Station B's twelve monthly values gives 790 mm. Do not omit the low-rainfall months or count temperature values as rainfall.",
+        "Station B has six wet months compared with eleven for Station A, and its temperature range is 4 °C compared with 3 °C. The data support this comparison, not a definitive biome label.",
+        "Climate helps explain broad vegetation patterns, but local soil, drainage, salinity, fire, grazing, land use, microclimate and species interactions also affect organisms. The other options incorrectly reject valid calculations or overstate what the records prove."
     )
     var index by remember { mutableIntStateOf(0) }
     var selected by remember { mutableIntStateOf(-1) }
@@ -123,14 +180,18 @@ internal fun NigerianBiomesDataInterpretationAssessment() {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Climate-data interpretation", style = MaterialTheme.typography.titleLarge)
-            Text("Illustrative monthly rainfall (mm). These are constructed practice data, not measured records from named stations.")
-            Text("Month: Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec", style = MaterialTheme.typography.bodySmall)
-            Text("Station A: 180 160 190 210 220 180 140 120 100 80 60 40", style = MaterialTheme.typography.bodySmall)
-            Text("Station B: 0 0 20 80 160 180 150 110 70 20 0 0", style = MaterialTheme.typography.bodySmall)
+            Text("Constructed monthly climate data for two hypothetical stations. These are not measured records from named Nigerian weather stations.")
+            Text("Wet month = a month with at least 50 mm of rainfall. Temperature values are monthly means in °C.")
+            Text("Month: " + months.joinToString("  "))
+            Text("Station A rainfall (mm): " + stationARain.joinToString("  "))
+            Text("Station A temperature (°C): " + stationATemperature.joinToString("  "))
+            Text("Station B rainfall (mm): " + stationBRain.joinToString("  "))
+            Text("Station B temperature (°C): " + stationBTemperature.joinToString("  "))
+            Text("Calculated summaries: A = " + stationA.annualRainfallMm + " mm, " + stationA.wetMonths + " wet months, temperature range " + stationA.annualTemperatureRangeC + " °C; B = " + stationB.annualRainfallMm + " mm, " + stationB.wetMonths + " wet months, temperature range " + stationB.annualTemperatureRangeC + " °C.")
             Divider()
             if (!finished) {
                 val question = questions[index]
-                Text("Question ${index + 1} of ${questions.size}", style = MaterialTheme.typography.labelLarge)
+                Text("Question " + (index + 1) + " of " + questions.size, style = MaterialTheme.typography.labelLarge)
                 Text(question.first, style = MaterialTheme.typography.titleMedium)
                 question.second.forEachIndexed { optionIndex, option ->
                     OutlinedButton(
@@ -162,8 +223,8 @@ internal fun NigerianBiomesDataInterpretationAssessment() {
                     }
                 }
             } else {
-                Text("Result: $score / ${questions.size}", style = MaterialTheme.typography.headlineSmall)
-                Text(if (score == questions.size) "Excellent data interpretation. You used the table accurately and limited your ecological conclusion to the evidence." else "Review the worked explanations, especially annual totals, wet-month criteria and the limits of climate-only classification.")
+                Text("Result: " + score + " / " + questions.size, style = MaterialTheme.typography.headlineSmall)
+                Text(if (score == questions.size) "Excellent interpretation. You calculated totals and ranges, applied the wet-month rule and limited your conclusion to the evidence." else "Review the explanations. Check arithmetic, units, the stated wet-month threshold and the difference between climate evidence and field identification.")
                 OutlinedButton(onClick = {
                     index = 0
                     selected = -1
@@ -175,7 +236,6 @@ internal fun NigerianBiomesDataInterpretationAssessment() {
         }
     }
 }
-
 
 /** Summary calculations used in a quadrat-based vegetation survey. */
 internal data class QuadratSurveySummary(

@@ -361,4 +361,36 @@ class JambBiologyDeepContentTest {
         assertTrue("Invalid quadrat survey input should be rejected", rejected)
     }
 
+
+
+    @Test
+    fun nigerianBiomesClimateSummaryCalculatesRainfallWetMonthsAndTemperatureRange() {
+        val summary = summariseClimateStation(
+            monthlyRainfallMm = listOf(180, 160, 190, 210, 220, 180, 140, 120, 100, 80, 60, 40),
+            monthlyMeanTemperatureC = listOf(27, 27, 28, 28, 27, 26, 25, 25, 26, 27, 27, 27)
+        )
+        assertEquals(1680, summary.annualRainfallMm)
+        assertEquals(11, summary.wetMonths)
+        assertEquals(3, summary.annualTemperatureRangeC)
+    }
+
+    @Test
+    fun nigerianBiomesClimateSummaryRejectsIncompleteOrInvalidMonthlyData() {
+        try {
+            summariseClimateStation(List(11) { 50 }, List(12) { 27 })
+            throw AssertionError("Expected incomplete rainfall data to be rejected")
+        } catch (_: IllegalArgumentException) {
+        }
+        try {
+            summariseClimateStation(List(12) { -1 }, List(12) { 27 })
+            throw AssertionError("Expected negative rainfall to be rejected")
+        } catch (_: IllegalArgumentException) {
+        }
+        try {
+            summariseClimateStation(List(12) { 50 }, List(12) { 27 }, wetMonthThresholdMm = -1)
+            throw AssertionError("Expected negative threshold to be rejected")
+        } catch (_: IllegalArgumentException) {
+        }
+    }
+
 }
