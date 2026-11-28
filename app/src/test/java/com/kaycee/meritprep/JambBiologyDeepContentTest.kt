@@ -366,6 +366,13 @@ class JambBiologyDeepContentTest {
 
 
     @Test
+    fun climateInterpretationExplainsEveryDistractorForAllSixQuestions() {
+        val explanations = climateQuestionDistractorExplanations()
+        assertEquals(6, explanations.size)
+        assertTrue(explanations.all { it.size == 3 && it.values.all(String::isNotBlank) })
+    }
+
+    @Test
     fun nigerianBiomesClimateSummaryCalculatesRainfallWetMonthsAndTemperatureRange() {
         val summary = summariseClimateStation(
             monthlyRainfallMm = listOf(180, 160, 190, 210, 220, 180, 140, 120, 100, 80, 60, 40),

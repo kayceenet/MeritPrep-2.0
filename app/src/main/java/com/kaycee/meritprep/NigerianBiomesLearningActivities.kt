@@ -129,6 +129,39 @@ internal fun summariseClimateStation(
     )
 }
 
+internal fun climateQuestionDistractorExplanations(): List<Map<Int, String>> = listOf(
+    mapOf(
+        0 to "Adding the twelve listed values gives 1,680 mm; 1,480 mm omits or reduces rainfall, while 1,890 mm and 2,080 mm overstate the sum.",
+        2 to "1,890 mm is not the sum of the twelve monthly figures; it is an over-addition.",
+        3 to "2,080 mm is also greater than the correct sum of 1,680 mm."
+    ),
+    mapOf(
+        0 to "Only April through September meet the stated 50 mm threshold, so four months is too few.",
+        1 to "April through September gives six qualifying months; five omits one qualifying month.",
+        3 to "There are only six months at or above 50 mm; October's 20 mm does not qualify."
+    ),
+    mapOf(
+        0 to "The lowest monthly mean is 25 °C and the highest is 28 °C, so the range is 3 °C, not 2 °C.",
+        2 to "A 4 °C range is not supported; the actual difference between maximum and minimum is three.",
+        3 to "A 5 °C range is not supported by the recorded maximum of 28 °C and minimum of 25 °C."
+    ),
+    mapOf(
+        0 to "Adding all twelve monthly values gives 790 mm, not 690 mm.",
+        2 to "890 mm is 100 mm above the actual total; calculate from the monthly values.",
+        3 to "990 mm is 200 mm above the actual total of 790 mm."
+    ),
+    mapOf(
+        1 to "Station A has eleven wet months and a 3 °C temperature range; it does not have the longer dry season or greater range.",
+        2 to "The records cannot prove a mangrove swamp; salinity, tidal flooding, soils and vegetation need field evidence.",
+        3 to "Climate records cannot establish exact species identity or composition without biological field observations."
+    ),
+    mapOf(
+        0 to "Monthly rainfall values can be added to estimate annual rainfall when they cover the same twelve-month period and use consistent units.",
+        1 to "Temperature range is a valid climate measure: the difference between the highest and lowest monthly mean temperatures.",
+        3 to "A stated wet-month threshold makes the rule explicit and reproducible; it does not invalidate all comparisons."
+    )
+)
+
 /**
  * Original climate-data interpretation practice. Monthly values are constructed teaching data,
  * not observations attributed to named Nigerian weather stations.
@@ -229,6 +262,10 @@ internal fun NigerianBiomesDataInterpretationAssessment() {
                     val correct = selected == question.third
                     Text(if (correct) "Correct" else "Not quite", color = if (correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
                     Text(explanations[index], style = MaterialTheme.typography.bodyMedium)
+                    Text("Why the other options are incorrect", style = MaterialTheme.typography.labelLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                    climateQuestionDistractorExplanations()[index].toSortedMap().forEach { (optionIndex, reason) ->
+                        Text("${'A' + optionIndex}. ${question.second[optionIndex]}: $reason", style = MaterialTheme.typography.bodyMedium)
+                    }
                     Button(onClick = {
                         if (index == questions.lastIndex) finished = true
                         else {
