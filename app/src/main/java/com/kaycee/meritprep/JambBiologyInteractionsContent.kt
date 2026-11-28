@@ -1,5 +1,12 @@
 package com.kaycee.meritprep
 
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+
 /** JAMB Biology ecology: interdependence, trophic relationships and nutrient cycling. */
 internal object JambBiologyInteractionsContent {
     private val objectives = listOf(
@@ -131,4 +138,52 @@ internal object JambBiologyInteractionsContent {
 
     fun forTopic(topicId: String): List<JambDeepObjective> =
         if (topicId == "bio-interactions") objectives else emptyList()
+}
+
+
+internal fun calculateEnergyTransfer(producerEnergyKj: Int, efficiencyPercent: Int, consumerTransfers: Int): List<Double> {
+    require(producerEnergyKj > 0) { "Producer energy must be positive." }
+    require(efficiencyPercent in 1..100) { "Transfer efficiency must be between 1 and 100 percent." }
+    require(consumerTransfers in 1..5) { "Choose between one and five consumer transfers." }
+    val values = mutableListOf<Double>()
+    var available = producerEnergyKj.toDouble()
+    values += available
+    repeat(consumerTransfers) {
+        available *= efficiencyPercent / 100.0
+        values += available
+    }
+    return values
+}
+
+@Composable
+internal fun EnergyTransferInvestigationLab() {
+    var producerEnergy by remember { mutableStateOf(3000f) }
+    var efficiency by remember { mutableStateOf(10f) }
+    var transfers by remember { mutableStateOf(3f) }
+    val values = calculateEnergyTransfer(producerEnergy.toInt(), efficiency.toInt(), transfers.toInt())
+    val trophicLabels = listOf("Producers", "Primary consumers", "Secondary consumers", "Tertiary consumers", "Quaternary consumers", "Quinary consumers")
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            Text("VIRTUAL ECOLOGY INVESTIGATION", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+            Text("Model energy transfer between trophic levels", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Change the energy stored by producers, the percentage transferred at each feeding step and the number of consumer transfers. Observe how the available energy changes.")
+            Text("Producer energy: ${producerEnergy.toInt()} kJ", fontWeight = FontWeight.SemiBold)
+            Slider(value = producerEnergy, onValueChange = { producerEnergy = it }, valueRange = 1000f..10000f, steps = 8)
+            Text("Transfer efficiency: ${efficiency.toInt()}%", fontWeight = FontWeight.SemiBold)
+            Slider(value = efficiency, onValueChange = { efficiency = it }, valueRange = 5f..20f, steps = 14)
+            Text("Consumer transfers: ${transfers.toInt()}", fontWeight = FontWeight.SemiBold)
+            Slider(value = transfers, onValueChange = { transfers = it }, valueRange = 1f..5f, steps = 3)
+            Text("Calculated energy remaining", fontWeight = FontWeight.SemiBold)
+            values.forEachIndexed { index, energy ->
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+                    Row(Modifier.fillMaxWidth().padding(10.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(trophicLabels[index], modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                        Text(String.format("%.2f kJ", energy), fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+            Text("Interpretation: energy available decreases at each transfer because organisms use energy for respiration and other life processes, lose heat, and leave some biomass uneaten or undigested.", style = MaterialTheme.typography.bodyMedium)
+            Text("Model limitation: this is a simplified model that applies one constant transfer efficiency at every step. Real efficiencies vary between trophic levels and ecosystems; energy is transferred, not recycled.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
 }

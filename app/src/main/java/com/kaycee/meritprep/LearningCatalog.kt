@@ -1036,6 +1036,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
 
                 LessonStage.LAB -> {
                     if (topicId == "bio-biomes") NigerianBiomeInvestigationLab()
+                    if (topicId == "bio-interactions") EnergyTransferInvestigationLab()
                     LessonVirtualLabWorkspace(topicId, topic.subjectCode)
                 }
 

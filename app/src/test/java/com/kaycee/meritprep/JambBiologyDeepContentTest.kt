@@ -379,6 +379,33 @@ class JambBiologyDeepContentTest {
         assertInvalidQuadratSurvey { summariseQuadratCounts(listOf(2, 3), 0.0) }
     }
 
+    @Test
+    fun energyTransferInvestigationCalculatesEnergyAtEachTrophicLevel() {
+        assertEquals(
+            listOf(3000.0, 300.0, 30.0, 3.0),
+            calculateEnergyTransfer(producerEnergyKj = 3000, efficiencyPercent = 10, consumerTransfers = 3)
+        )
+    }
+
+    @Test
+    fun energyTransferInvestigationRejectsInvalidInputs() {
+        assertInvalidEnergyTransfer { calculateEnergyTransfer(0, 10, 3) }
+        assertInvalidEnergyTransfer { calculateEnergyTransfer(3000, 0, 3) }
+        assertInvalidEnergyTransfer { calculateEnergyTransfer(3000, 101, 3) }
+        assertInvalidEnergyTransfer { calculateEnergyTransfer(3000, 10, 0) }
+        assertInvalidEnergyTransfer { calculateEnergyTransfer(3000, 10, 6) }
+    }
+
+    private fun assertInvalidEnergyTransfer(block: () -> Unit) {
+        var rejected = false
+        try {
+            block()
+        } catch (_: IllegalArgumentException) {
+            rejected = true
+        }
+        assertTrue("Invalid energy-transfer inputs should be rejected", rejected)
+    }
+
     private fun assertInvalidQuadratSurvey(block: () -> Unit) {
         var rejected = false
         try {
