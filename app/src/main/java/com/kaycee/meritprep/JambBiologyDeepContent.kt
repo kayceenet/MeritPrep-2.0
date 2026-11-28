@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
-internal data class JambDeepCheck(val id:String,val question:String,val options:List<String>,val answer:Int,val explanation:String)
+internal data class JambDeepCheck(val id:String,val question:String,val options:List<String>,val answer:Int,val explanation:String,val distractorExplanations:Map<Int,String> = emptyMap())
 internal data class JambDeepPoint(val heading:String,val teaching:String,val example:String,val examFocus:String)
 internal data class JambDeepObjective(val objective:String,val points:List<JambDeepPoint>,val traps:List<String>,val checks:List<JambDeepCheck>)
 
@@ -260,6 +260,12 @@ private fun ObjectiveKnowledgeCheck(check:JambDeepCheck,number:Int) {
     Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
      Text(if(correct) "Correct" else "Review this idea",fontWeight=FontWeight.Bold)
      Text(check.explanation,style=MaterialTheme.typography.bodyMedium)
+      if (check.distractorExplanations.isNotEmpty()) {
+       Text("Why the other options are incorrect",style=MaterialTheme.typography.labelLarge,fontWeight=FontWeight.Bold)
+       check.distractorExplanations.toSortedMap().forEach { (optionIndex,reason) ->
+        Text("${'A' + optionIndex}. ${check.options[optionIndex]}: $reason",style=MaterialTheme.typography.bodyMedium)
+       }
+      }
     }
    }
    TextButton(onClick={selected=null;submitted=false}) { Text("Try again") }

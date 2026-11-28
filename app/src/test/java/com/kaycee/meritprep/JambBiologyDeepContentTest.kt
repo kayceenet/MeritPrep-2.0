@@ -278,7 +278,9 @@ class JambBiologyDeepContentTest {
                 it.example.isNotBlank() && it.examFocus.isNotBlank()
         })
         assertTrue(objectives.flatMap { it.checks }.all {
-            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank()
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
         })
     }
 
