@@ -268,18 +268,20 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
-    fun nigerianBiomesUnitCoversSixObjectivesAndTwentyFourIndependentConceptChecks() {
+    fun nigerianBiomesUnitCoversSixObjectivesAndTwentyFiveInlineConceptChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-biomes")
         assertEquals(6, objectives.size)
-        assertEquals(24, objectives.sumOf { it.checks.size })
-        assertTrue(objectives.all { it.points.size >= 2 && it.checks.size == 4 && it.traps.isNotEmpty() })
+        assertEquals(25, objectives.sumOf { it.checks.size })
+        assertEquals(listOf(4, 4, 4, 5, 4, 4), objectives.map { it.checks.size })
+        assertTrue(objectives.all { it.points.isNotEmpty() && it.traps.isNotEmpty() })
+        assertTrue(objectives.all { objective -> objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } } })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
                 it.example.isNotBlank() && it.examFocus.isNotBlank()
         })
         assertTrue(objectives.flatMap { it.checks }.all {
             it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
-                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.pointIndex != null && it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
                 it.distractorExplanations.values.all(String::isNotBlank)
         })
     }
@@ -322,9 +324,12 @@ class JambBiologyDeepContentTest {
             it.options.size == 4 &&
                 it.answer in it.options.indices &&
                 it.explanation.isNotBlank() &&
+                it.pointIndex != null &&
                 it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
                 it.distractorExplanations.values.all(String::isNotBlank)
         })
+        val objectives = JambBiologyDeepContent.forTopic("bio-ecology-factors")
+        assertTrue(objectives.all { objective -> objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } } })
     }
 
     @Test

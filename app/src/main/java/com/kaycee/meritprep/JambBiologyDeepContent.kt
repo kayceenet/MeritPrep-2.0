@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
-internal data class JambDeepCheck(val id:String,val question:String,val options:List<String>,val answer:Int,val explanation:String,val distractorExplanations:Map<Int,String> = emptyMap())
+internal data class JambDeepCheck(val id:String,val question:String,val options:List<String>,val answer:Int,val explanation:String,val distractorExplanations:Map<Int,String> = emptyMap(),val pointIndex:Int? = null)
 internal data class JambDeepPoint(val heading:String,val teaching:String,val example:String,val examFocus:String)
 internal data class JambDeepObjective(val objective:String,val points:List<JambDeepPoint>,val traps:List<String>,val checks:List<JambDeepCheck>)
 
@@ -205,7 +205,7 @@ internal fun JambBiologyDeepLessonPanel(topicId:String) {
     Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
      Text("SYLLABUS OBJECTIVE ${safeObjective+1}",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)
      Text(obj.objective,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
-     obj.points.forEach { point ->
+     obj.points.forEachIndexed { pointIndex,point ->
       Column(verticalArrangement=Arrangement.spacedBy(6.dp)) {
        Text(point.heading,style=MaterialTheme.typography.titleSmall,fontWeight=FontWeight.SemiBold)
        Text(point.teaching,style=MaterialTheme.typography.bodyLarge,lineHeight=MaterialTheme.typography.bodyLarge.lineHeight)
@@ -216,6 +216,9 @@ internal fun JambBiologyDeepLessonPanel(topicId:String) {
         }
        }
        Text("Examination focus: ${point.examFocus}",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.primary)
+       obj.checks.filter { it.pointIndex == pointIndex }.forEachIndexed { checkIndex,check ->
+        ObjectiveKnowledgeCheck(check,checkIndex+1)
+       }
       }
      }
      Surface(color=MaterialTheme.colorScheme.errorContainer.copy(alpha=0.4f),shape=MaterialTheme.shapes.medium) {
@@ -224,7 +227,7 @@ internal fun JambBiologyDeepLessonPanel(topicId:String) {
        obj.traps.forEach { Text("• $it",style=MaterialTheme.typography.bodyMedium) }
       }
      }
-     obj.checks.forEachIndexed { i,check -> ObjectiveKnowledgeCheck(check,i+1) }
+     obj.checks.filter { it.pointIndex == null }.forEachIndexed { i,check -> ObjectiveKnowledgeCheck(check,i+1) }
      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp)) {
       OutlinedButton(onClick={selectedObjective=(safeObjective-1).coerceAtLeast(0)},enabled=safeObjective>0,modifier=Modifier.weight(1f).heightIn(min=48.dp)) { Text("Previous objective") }
       Button(onClick={selectedObjective=(safeObjective+1).coerceAtMost(objectives.lastIndex)},enabled=safeObjective<objectives.lastIndex,modifier=Modifier.weight(1f).heightIn(min=48.dp)) { Text("Next objective") }
