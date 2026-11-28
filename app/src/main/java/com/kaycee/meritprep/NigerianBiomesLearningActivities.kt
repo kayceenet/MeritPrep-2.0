@@ -25,32 +25,58 @@ internal fun NigerianBiomeInvestigationLab() {
     var rainfall by remember { mutableFloatStateOf(1200f) }
     var wetMonths by remember { mutableFloatStateOf(6f) }
     var altitude by remember { mutableFloatStateOf(300f) }
+    var meanTemperature by remember { mutableFloatStateOf(27f) }
     var submitted by remember { mutableStateOf(false) }
-    val zone = when {
-        rainfall >= 1800f && wetMonths >= 9f -> "Humid southern forest conditions"
-        rainfall >= 1000f && wetMonths >= 6f -> "Seasonal forest / derived-savanna transition"
-        rainfall >= 650f && wetMonths >= 5f -> "Guinea or Sudan savanna conditions"
-        else -> "Semi-arid Sahel-like conditions"
+
+    val rainfallSignal = when {
+        rainfall >= 1800f -> "Higher annual rainfall"
+        rainfall >= 1000f -> "Intermediate annual rainfall"
+        else -> "Lower annual rainfall"
     }
+    val seasonalitySignal = when {
+        wetMonths >= 9f -> "Long wet season"
+        wetMonths >= 6f -> "Intermediate wet season"
+        else -> "Shorter wet season"
+    }
+    val elevationSignal = when {
+        altitude >= 1500f && meanTemperature <= 22f -> "High-elevation, relatively cool setting"
+        altitude >= 1500f -> "High-elevation setting with a comparatively warm recorded mean"
+        altitude >= 800f -> "Elevated inland setting"
+        else -> "Lowland setting"
+    }
+    val combinedInterpretation = when {
+        altitude >= 1500f && meanTemperature <= 22f ->
+            "The high elevation and relatively low mean temperature make a montane influence worth investigating. Combine this with the rainfall pattern, slope aspect, exposure, soil and observed vegetation before describing the site as montane."
+        altitude >= 1500f ->
+            "The elevation is high, but the recorded mean temperature is not especially cool. Check the temperature record, measurement period, slope exposure and local conditions. Elevation alone does not establish a montane ecosystem."
+        else ->
+            "Use the rainfall amount and wet-season length to discuss moisture availability. The recorded temperature adds thermal context, but local vegetation also depends on soils, drainage, fire, grazing and land use."
+    }
+
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Virtual field investigation: identify an ecological zone", style = MaterialTheme.typography.titleLarge)
-            Text("Change the measurements for a hypothetical Nigerian field station and predict broad vegetation conditions. This teaching model is not a validated biome classifier.")
+            Text("Virtual field investigation: interpret a Nigerian field station", style = MaterialTheme.typography.titleLarge)
+            Text("Enter observations for a hypothetical station. The activity compares rainfall, seasonality, altitude and mean temperature; it is not a validated biome classifier. The bands below are teaching prompts, not official ecological boundaries.")
             Text("Annual rainfall: " + rainfall.toInt() + " mm")
             Slider(value = rainfall, onValueChange = { rainfall = it; submitted = false }, valueRange = 300f..2500f, steps = 21)
-            Text("Months with substantial rainfall: " + wetMonths.toInt())
+            Text("Months identified as wet: " + wetMonths.toInt() + " of 12")
             Slider(value = wetMonths, onValueChange = { wetMonths = it; submitted = false }, valueRange = 2f..12f, steps = 9)
             Text("Station altitude: " + altitude.toInt() + " m")
             Slider(value = altitude, onValueChange = { altitude = it; submitted = false }, valueRange = 0f..2400f, steps = 23)
+            Text("Annual mean air temperature: " + meanTemperature.toInt() + " °C")
+            Slider(value = meanTemperature, onValueChange = { meanTemperature = it; submitted = false }, valueRange = 15f..34f, steps = 18)
             Button(onClick = { submitted = true }, modifier = Modifier.fillMaxWidth()) { Text("Interpret field station") }
             if (submitted) {
-                Text("Model prediction: " + zone, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-                Text(if (altitude >= 1500f) "High altitude may produce cooler local conditions. Consider slope aspect, soil, exposure and land use before assigning a montane classification." else "Use rainfall seasonality, vegetation structure, soil and drainage to refine the classification.")
-                Text("Investigation: which variable changed your prediction most? Why can this model not replace field identification?")
+                Text("Rainfall signal: " + rainfallSignal + " (" + rainfall.toInt() + " mm per year)", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                Text("Seasonality: " + seasonalitySignal + "; approximately " + (12 - wetMonths.toInt()) + " months are outside the stated wet-season count.")
+                Text("Topographic and thermal context: " + elevationSignal + "; mean temperature " + meanTemperature.toInt() + " °C.")
+                Text(combinedInterpretation)
+                Text("Investigation questions: How would a longer dry season affect seedling survival? How could a windward slope differ from a leeward slope? What field evidence would you collect before assigning a vegetation type?")
             }
         }
     }
 }
+
 
 @Composable
 internal fun NigerianBiomesProjectBrief() {
