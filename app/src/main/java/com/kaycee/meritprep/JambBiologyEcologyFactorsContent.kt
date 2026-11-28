@@ -215,3 +215,55 @@ internal fun EcologyFactorsFieldStudyProject() {
         }
     }
 }
+
+
+@Composable
+internal fun EcologyFactorsWaecPracticalAssessment() {
+    var showMarkingGuide by remember { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("WAEC-STYLE BIOLOGY PRACTICAL", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+            Text("Quadrat sampling and environmental conditions", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("A student investigated a small rooted plant in two grassland sites. Five 1 m² quadrats were placed at representative positions in each site. The table below contains constructed practice data, not an official WAEC question.")
+            Text("Plant individuals counted in each quadrat", fontWeight = FontWeight.SemiBold)
+            listOf(
+                listOf("Site A", "8", "10", "12", "10", "10"),
+                listOf("Site B", "2", "0", "3", "1", "4")
+            ).forEach { values ->
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+                    Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(values.first(), fontWeight = FontWeight.Bold)
+                        Text("Q1: ${values[1]}   Q2: ${values[2]}   Q3: ${values[3]}   Q4: ${values[4]}   Q5: ${values[5]}", style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+            Text("Additional site observations", fontWeight = FontWeight.SemiBold)
+            Text("Site A: mean soil pH 6.2; mean soil moisture 24%.")
+            Text("Site B: mean soil pH 4.8; mean soil moisture 11%.")
+            Text("Tasks", fontWeight = FontWeight.SemiBold)
+            Text("1. Calculate the total number of plants and mean number per quadrat at each site.")
+            Text("2. Calculate the frequency of occurrence at each site.")
+            Text("3. State which site has the greater plant abundance and support your answer with two calculated values.")
+            Text("4. Name suitable instruments for measuring soil pH and soil moisture.")
+            Text("5. Explain why these observations do not prove that soil pH alone caused the difference in plant abundance.")
+            Text("6. Suggest two ways to improve the reliability of the investigation.")
+            Button(onClick = { showMarkingGuide = !showMarkingGuide }, modifier = Modifier.fillMaxWidth()) {
+                Text(if (showMarkingGuide) "Hide marking guide" else "Reveal worked answers and marking guide")
+            }
+            if (showMarkingGuide) {
+                Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.medium) {
+                    Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("Worked answers", fontWeight = FontWeight.Bold)
+                        Text("Site A: total = 50 plants; mean = 50 ÷ 5 = 10 plants per quadrat; frequency = 5 ÷ 5 × 100 = 100%.")
+                        Text("Site B: total = 10 plants; mean = 10 ÷ 5 = 2 plants per quadrat; frequency = 4 ÷ 5 × 100 = 80%.")
+                        Text("Site A has the greater abundance: its mean count is 10 compared with 2 at Site B, and it occurs in all five quadrats compared with four at Site B.")
+                        Text("Use a calibrated soil pH meter or suitable soil pH test kit; use a soil-moisture meter or a stated gravimetric method.")
+                        Text("Soil pH and moisture both differ, and other factors such as light, grazing, competition, soil nutrients and sampling position may also differ. The observations show association, not proof of a single cause.")
+                        Text("Improve reliability by increasing the number of quadrats, using random or systematic placement, repeating the survey, keeping quadrat size constant and measuring at comparable times.")
+                        Text("Mark allocation • 12 marks: totals and means 3; frequency calculations 2; evidence-based comparison 2; instruments 2; limitation of inference 2; reliability 1.", fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+        }
+    }
+}

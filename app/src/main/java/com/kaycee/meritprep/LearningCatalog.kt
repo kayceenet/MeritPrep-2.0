@@ -1065,6 +1065,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                 }
 
                 LessonStage.QUIZ -> {
+                    if (topicId == "bio-ecology-factors") EcologyFactorsWaecPracticalAssessment()
                     if (topicId == "bio-biomes") NigerianBiomesDataInterpretationAssessment()
                     if (topicId == "bio-biomes") NigerianBiomesWaecTheoryPractice()
                     if (topicId == "bio-biomes") NigerianBiomesWaecFieldPractical()
