@@ -268,7 +268,7 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
-    fun nigerianBiomesUnitCoversFiveObjectivesAndTwentyIndependentConceptChecks() {
+    fun nigerianBiomesUnitCoversSixObjectivesAndTwentyFourIndependentConceptChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-biomes")
         assertEquals(6, objectives.size)
         assertEquals(24, objectives.sumOf { it.checks.size })
@@ -314,7 +314,7 @@ class JambBiologyDeepContentTest {
 
     @Test
     fun allBiologyDeepConceptChecksUseUniqueIds() {
-        val ids = listOf("bio-cell", "bio-classification", "bio-adaptation", "bio-plant-anatomy", "bio-nutrition", "bio-transport", "bio-respiration", "bio-excretion", "bio-support", "bio-reproduction", "bio-growth", "bio-coordination")
+        val ids = listOf("bio-cell", "bio-classification", "bio-adaptation", "bio-plant-anatomy", "bio-nutrition", "bio-transport", "bio-respiration", "bio-excretion", "bio-support", "bio-reproduction", "bio-growth", "bio-coordination", "bio-ecology-factors", "bio-interactions", "bio-habitats", "bio-biomes")
             .flatMap { JambBiologyDeepContent.forTopic(it) }
             .flatMap { it.checks }
             .map { it.id }
