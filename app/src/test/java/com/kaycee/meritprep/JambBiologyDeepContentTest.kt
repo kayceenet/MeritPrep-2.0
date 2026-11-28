@@ -322,4 +322,31 @@ class JambBiologyDeepContentTest {
         assertFalse(JambBiologyDeepContent.forTopic("bio-transport").isEmpty())
         assertFalse(JambBiologyDeepContent.forTopic("bio-respiration").isEmpty())
     }
+
+
+    @Test
+    fun nigerianBiomesQuadratSurveyCalculatesDensityAndFrequencyCorrectly() {
+        val result = summariseQuadratCounts(listOf(12, 15, 0, 9, 14), 1.0)
+        assertEquals(50, result.totalCount)
+        assertEquals(10.0, result.densityPerSquareMetre, 0.0001)
+        assertEquals(80.0, result.frequencyPercent, 0.0001)
+    }
+
+    @Test
+    fun nigerianBiomesQuadratSurveyRejectsInvalidSamplingInputs() {
+        assertInvalidQuadratSurvey { summariseQuadratCounts(emptyList(), 1.0) }
+        assertInvalidQuadratSurvey { summariseQuadratCounts(listOf(2, -1), 1.0) }
+        assertInvalidQuadratSurvey { summariseQuadratCounts(listOf(2, 3), 0.0) }
+    }
+
+    private fun assertInvalidQuadratSurvey(block: () -> Unit) {
+        var rejected = false
+        try {
+            block()
+        } catch (_: IllegalArgumentException) {
+            rejected = true
+        }
+        assertTrue("Invalid quadrat survey input should be rejected", rejected)
+    }
+
 }

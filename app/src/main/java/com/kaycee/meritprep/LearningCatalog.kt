@@ -1065,6 +1065,8 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
 
                 LessonStage.QUIZ -> {
                     if (topicId == "bio-biomes") NigerianBiomesDataInterpretationAssessment()
+                    if (topicId == "bio-biomes") NigerianBiomesWaecTheoryPractice()
+                    if (topicId == "bio-biomes") NigerianBiomesWaecFieldPractical()
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text("Topic assessment", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)

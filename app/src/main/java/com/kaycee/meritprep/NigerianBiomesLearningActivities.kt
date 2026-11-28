@@ -175,3 +175,94 @@ internal fun NigerianBiomesDataInterpretationAssessment() {
         }
     }
 }
+
+
+/** Summary calculations used in a quadrat-based vegetation survey. */
+internal data class QuadratSurveySummary(
+    val totalCount: Int,
+    val densityPerSquareMetre: Double,
+    val frequencyPercent: Double
+)
+
+internal fun summariseQuadratCounts(
+    counts: List<Int>,
+    quadratAreaSquareMetres: Double
+): QuadratSurveySummary {
+    require(counts.isNotEmpty()) { "At least one quadrat is required." }
+    require(counts.all { it >= 0 }) { "Organism counts cannot be negative." }
+    require(quadratAreaSquareMetres > 0.0) { "Quadrat area must be greater than zero." }
+    val totalArea = counts.size * quadratAreaSquareMetres
+    return QuadratSurveySummary(
+        totalCount = counts.sum(),
+        densityPerSquareMetre = counts.sum() / totalArea,
+        frequencyPercent = counts.count { it > 0 } * 100.0 / counts.size
+    )
+}
+
+/**
+ * Original WAEC-style structured theory practice. This is not a reproduced past question.
+ * The marking guide rewards linked comparisons and explanations, not unsupported lists.
+ */
+@Composable
+internal fun NigerianBiomesWaecTheoryPractice() {
+    var showGuide by remember { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            Text("WAEC theory practice: compare ecological zones", style = MaterialTheme.typography.titleLarge)
+            Text("Original structured practice • 10 marks")
+            Text("A student is comparing a tropical rainforest site in southern Nigeria with a Sudan savanna site in northern Nigeria.")
+            Text("(a) State and explain four differences between the two sites, using rainfall, seasonality, vegetation structure and plant adaptations. (8 marks)")
+            Text("(b) Give two reasons why rainfall data alone cannot identify every organism present at a site. (2 marks)")
+            OutlinedButton(onClick = { showGuide = !showGuide }, modifier = Modifier.fillMaxWidth()) {
+                Text(if (showGuide) "Hide marking guide" else "Reveal marking guide")
+            }
+            if (showGuide) {
+                Text("Suggested marking points", style = MaterialTheme.typography.titleMedium)
+                Text("1. Rainforest generally receives higher annual rainfall than Sudan savanna.")
+                Text("2. Rainforest usually has a shorter dry season; Sudan savanna has a longer dry season.")
+                Text("3. Rainforest vegetation is dense and vertically layered; Sudan savanna is more open, with grasses and scattered trees or shrubs.")
+                Text("4. Rainforest plants may show shade tolerance, climbing growth and broad leaves; Sudan savanna plants may show deep roots, reduced leaves, thorns, thick bark or dry-season leaf shedding. Award only adaptations linked correctly to water or light conditions.")
+                Text("5. Rainfall does not reveal soil, drainage, salinity, fire, grazing or land-use history.")
+                Text("6. Local microhabitats and species interactions also affect which organisms occur. Accept any two distinct, scientifically valid limitations for part (b).")
+                Text("Exam technique: make each comparison explicit (whereas / compared with) and explain the biological significance. Do not write two unrelated lists.")
+            }
+        }
+    }
+}
+
+/**
+ * Original WAEC-style field practical. The data are constructed for practice, not field observations.
+ */
+@Composable
+internal fun NigerianBiomesWaecFieldPractical() {
+    val counts = listOf(12, 15, 0, 9, 14)
+    val result = summariseQuadratCounts(counts, 1.0)
+    var reveal by remember { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            Text("WAEC practical: quadrat sampling", style = MaterialTheme.typography.titleLarge)
+            Text("Original field-investigation practice • constructed data")
+            Text("A student places five 1 m × 1 m quadrats at randomly selected points in a grassland. The number of grass plants counted is shown below.")
+            Text("Quadrat:       1       2       3       4       5")
+            Text("Plant count: 12     15       0       9      14")
+            Text("(a) Calculate the mean density of grass plants per square metre. (3 marks)")
+            Text("(b) Calculate the frequency of occurrence of grass in the sampled quadrats. (2 marks)")
+            Text("(c) State two precautions that improve the reliability of this investigation. (2 marks)")
+            Text("(d) Name the instrument used to measure rainfall and one instrument used to measure air temperature. (2 marks)")
+            OutlinedButton(onClick = { reveal = !reveal }, modifier = Modifier.fillMaxWidth()) {
+                Text(if (reveal) "Hide worked solution" else "Reveal worked solution")
+            }
+            if (reveal) {
+                Text("Worked calculations", style = MaterialTheme.typography.titleMedium)
+                Text("Total plants = 12 + 15 + 0 + 9 + 14 = " + result.totalCount + ".")
+                Text("Total sampled area = 5 × 1 m² = 5 m².")
+                Text("Mean density = total individuals ÷ total sampled area = 50 ÷ 5 = " + result.densityPerSquareMetre + " plants m⁻².")
+                Text("Frequency = quadrats containing the species ÷ total quadrats × 100 = 4 ÷ 5 × 100 = " + result.frequencyPercent + "%.")
+                Text("Precautions: place quadrats at preselected random points; use the same quadrat size; define clearly what counts as an individual; avoid double-counting; sample enough points to represent the site. Any two appropriate precautions earn credit.")
+                Text("Rainfall: rain gauge. Air temperature: thermometer.")
+                Text("Interpretation: density estimates abundance per unit area; frequency describes how widely a species is distributed among sampled quadrats. They are not interchangeable.")
+            }
+            Text("Field safety: obtain permission, avoid dangerous terrain and wildlife, do not damage protected vegetation, and wash hands after field sampling.", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
