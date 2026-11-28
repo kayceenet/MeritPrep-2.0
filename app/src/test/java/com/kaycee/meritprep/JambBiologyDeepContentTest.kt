@@ -283,6 +283,18 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun nigerianBiomesTeachingCoversDistinctEcologicalZonesAndFieldEvidence() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-biomes")
+        val teaching = objectives.flatMap { it.points }.joinToString(" ") { it.teaching }.lowercase()
+        listOf("rainforest", "freshwater swamp", "mangrove", "guinea savanna", "sudan savanna", "sahel", "montane", "climograph", "altitude").forEach {
+            assertTrue("Missing biome concept: " + it, it in teaching)
+        }
+        assertTrue(teaching.contains("rainfall"))
+        assertTrue(teaching.contains("seasonality"))
+        assertTrue(teaching.contains("human"))
+    }
+
+    @Test
     fun allBiologyDeepConceptChecksUseUniqueIds() {
         val ids = listOf("bio-cell", "bio-classification", "bio-adaptation", "bio-plant-anatomy", "bio-nutrition", "bio-transport", "bio-respiration", "bio-excretion", "bio-support", "bio-reproduction", "bio-growth", "bio-coordination")
             .flatMap { JambBiologyDeepContent.forTopic(it) }

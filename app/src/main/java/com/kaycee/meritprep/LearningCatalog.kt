@@ -1017,6 +1017,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
 
                 LessonStage.EXAMPLES -> {
                     TopicWorkedExampleCard(topicId)
+                    if (topicId == "bio-biomes") NigerianBiomesWorkedExample()
                     TopicVisualisationGallery(topicId)
                     BiologyInteractiveLessonActivity(topicId)
                     BiologySupplementalLessonActivity(topicId)
@@ -1034,6 +1035,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                 }
 
                 LessonStage.LAB -> {
+                    if (topicId == "bio-biomes") NigerianBiomeInvestigationLab()
                     LessonVirtualLabWorkspace(topicId, topic.subjectCode)
                 }
 
@@ -1057,6 +1059,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                             if (noteSaved) Text("Notes saved locally.", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodySmall)
                         }
                     }
+                    if (topicId == "bio-biomes") NigerianBiomesProjectBrief()
                     TopicMasteryProjectVerification(topicId, onVerified = { projectChecksPassed = it })
                 }
 
