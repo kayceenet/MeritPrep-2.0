@@ -292,6 +292,12 @@ class JambBiologyDeepContentTest {
         assertTrue(teaching.contains("rainfall"))
         assertTrue(teaching.contains("seasonality"))
         assertTrue(teaching.contains("human"))
+        assertTrue(teaching.contains("southern guinea savanna"))
+        assertTrue(teaching.contains("northern guinea savanna"))
+        assertTrue(teaching.contains("desert biome"))
+        assertTrue(teaching.contains("jos plateau"))
+        assertTrue(teaching.contains("mambilla plateau"))
+        assertTrue(teaching.contains("obudu plateau"))
     }
 
     @Test
