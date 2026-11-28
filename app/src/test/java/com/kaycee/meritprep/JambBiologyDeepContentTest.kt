@@ -243,7 +243,9 @@ class JambBiologyDeepContentTest {
     fun ecologicalInteractionsUnitCoversFourObjectivesAndIndependentConceptChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-interactions")
         assertEquals(4, objectives.size)
-        assertTrue(objectives.all { it.points.size >= 3 && it.checks.size >= 4 && it.traps.isNotEmpty() })
+        assertEquals(20, objectives.sumOf { it.checks.size })
+        assertEquals(listOf(5, 6, 4, 5), objectives.map { it.checks.size })
+        assertTrue(objectives.all { it.points.size >= 3 && it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
                 it.example.isNotBlank() && it.examFocus.isNotBlank()
