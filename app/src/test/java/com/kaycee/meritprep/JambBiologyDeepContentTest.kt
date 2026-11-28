@@ -270,8 +270,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun nigerianBiomesUnitCoversFiveObjectivesAndTwentyIndependentConceptChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-biomes")
-        assertEquals(5, objectives.size)
-        assertEquals(20, objectives.sumOf { it.checks.size })
+        assertEquals(6, objectives.size)
+        assertEquals(24, objectives.sumOf { it.checks.size })
         assertTrue(objectives.all { it.points.size >= 2 && it.checks.size == 4 && it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
@@ -298,6 +298,18 @@ class JambBiologyDeepContentTest {
         assertTrue(teaching.contains("jos plateau"))
         assertTrue(teaching.contains("mambilla plateau"))
         assertTrue(teaching.contains("obudu plateau"))
+    }
+
+    @Test
+    fun nigerianBiomesMappingObjectiveDistinguishesRegionalBeltsAndDesertification() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-biomes")
+        val mapping = objectives.last()
+        val teaching = mapping.points.joinToString(" ") { it.teaching }.lowercase()
+        listOf("lake chad", "mambilla plateau", "obudu highlands", "jos plateau", "taraba", "cross river", "state boundaries", "semi-arid sahel", "desertification").forEach {
+            assertTrue("Missing Nigerian biome mapping detail: " + it, it in teaching)
+        }
+        assertEquals(4, mapping.checks.size)
+        assertTrue(mapping.checks.all { it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() })
     }
 
     @Test
