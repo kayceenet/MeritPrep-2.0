@@ -192,10 +192,10 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
-    fun growthUnitCoversThreeObjectivesAndIndependentConceptChecks() {
+    fun growthUnitCoversAllSevenObjectivesAndIndependentConceptChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-growth")
 
-        assertEquals(3, objectives.size)
+        assertEquals(7, objectives.size)
         assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.size >= 3 })
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
