@@ -275,7 +275,7 @@ class JambBiologyDeepContentTest {
         assertEquals(listOf(4, 4, 4, 6, 4, 4), objectives.map { it.checks.size })
         assertTrue(objectives.all { it.points.isNotEmpty() && it.traps.isNotEmpty() })
         assertTrue(objectives.all { objective -> objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } } })
-        assertTrue(objectives.all { objective -> objective.checks.all { it.pointIndex in objective.points.indices } })
+        assertTrue(objectives.all { objective -> objective.checks.all { it.pointIndex != null && it.pointIndex in objective.points.indices } })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
                 it.example.isNotBlank() && it.examFocus.isNotBlank()
