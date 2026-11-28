@@ -315,6 +315,19 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun ecologyDistributionChecksExplainEveryIncorrectOption() {
+        val checks = JambBiologyDeepContent.forTopic("bio-ecology-factors").flatMap { it.checks }
+        assertEquals(12, checks.size)
+        assertTrue(checks.all {
+            it.options.size == 4 &&
+                it.answer in it.options.indices &&
+                it.explanation.isNotBlank() &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+    }
+
+    @Test
     fun allBiologyDeepConceptChecksUseUniqueIds() {
         val ids = listOf("bio-cell", "bio-classification", "bio-adaptation", "bio-plant-anatomy", "bio-nutrition", "bio-transport", "bio-respiration", "bio-excretion", "bio-support", "bio-reproduction", "bio-growth", "bio-coordination", "bio-ecology-factors", "bio-interactions", "bio-habitats", "bio-biomes")
             .flatMap { JambBiologyDeepContent.forTopic(it) }
