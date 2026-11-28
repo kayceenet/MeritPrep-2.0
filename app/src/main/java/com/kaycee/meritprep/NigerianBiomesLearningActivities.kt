@@ -54,28 +54,24 @@ internal fun NigerianBiomeInvestigationLab() {
 
 @Composable
 internal fun NigerianBiomesProjectBrief() {
-    var selected by remember { mutableStateOf(setOf<Int>()) }
-    val tasks = listOf(
-        "Choose two contrasting Nigerian ecological zones and locate them on a map.",
-        "Construct a monthly rainfall table and calculate annual totals.",
-        "Compare wet-season length, vegetation structure and two adaptations.",
-        "Explain one human pressure and propose a conservation response.",
-        "State one limitation and one additional measurement you would collect."
-    )
     Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Applied project: compare two Nigerian ecological zones", style = MaterialTheme.typography.titleMedium)
-            Text("Produce a two-page field comparison or labelled poster. Use evidence rather than unsupported lists.")
-            tasks.forEachIndexed { index, task ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Checkbox(checked = index in selected, onCheckedChange = { checked ->
-                        selected = if (checked) selected + index else selected - index
-                    })
-                    Text(task, modifier = Modifier.weight(1f))
-                }
-            }
-            Text("Project preparation: " + selected.size + "/" + tasks.size + " tasks checked")
-            Text(if (selected.size == tasks.size) "Planning requirements reviewed. Complete the written comparison in the project workspace and submit it for review." else "Tick each task as you complete the research and analysis.")
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            Text("Applied project: explain differences between two Nigerian ecological zones", style = MaterialTheme.typography.titleLarge)
+            Text("Research question", style = MaterialTheme.typography.titleMedium)
+            Text("How do differences in climate and local physical conditions help explain vegetation structure in the tropical rainforest and Sudan savanna?")
+            Text("Your investigation", style = MaterialTheme.typography.titleMedium)
+            Text("1. Select one rainforest locality and one Sudan savanna locality. Locate each on a map and record the source and period of any climate data you use.")
+            Text("2. Prepare a twelve-month rainfall and temperature table for each locality. Calculate annual rainfall, the number of wet months using a stated threshold, and annual temperature range.")
+            Text("3. Draw a climograph for each locality. Label both axes, include units, use a suitable scale and identify the months represented. Do not present constructed figures as real observations.")
+            Text("4. Compare vegetation structure, then explain at least two plant adaptations in each zone by linking each feature to water availability, temperature, light or seasonal stress.")
+            Text("5. Discuss one human pressure in each locality and recommend a realistic conservation response.")
+            Text("6. Explain why climate alone cannot identify every organism at a site. Consider soil, drainage, fire, grazing, land use and microhabitats.")
+            Text("Expected submission", style = MaterialTheme.typography.titleMedium)
+            Text("A labelled location map, two climate tables, two climographs, a 500–700 word comparison, a short evidence-based conclusion and a list of sources. If reliable monthly data are unavailable, state that limitation and use clearly labelled practice data instead.")
+            Text("Assessment guide • 20 marks", style = MaterialTheme.typography.titleMedium)
+            Text("Climate data and calculations: 4 marks. Accurate, labelled climographs: 4 marks. Ecological comparison and explanations: 4 marks. Adaptations linked to environmental pressures: 3 marks. Evaluation of limitations and human effects: 3 marks. Clear communication and traceable sources: 2 marks.")
+            Text("Use the project notes workspace above to write and save your response on this device. This brief is an instruction and marking guide; it does not itself record project completion.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Fieldwork safety: obtain permission, work with a responsible adult or teacher, avoid dangerous terrain and wildlife, do not damage protected vegetation, and wash hands after sampling.", style = MaterialTheme.typography.bodySmall)
         }
     }
 }
