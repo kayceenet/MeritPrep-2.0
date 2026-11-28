@@ -369,6 +369,10 @@ class JambBiologyDeepContentTest {
     fun climateInterpretationExplainsEveryDistractorForAllSixQuestions() {
         val explanations = climateQuestionDistractorExplanations()
         assertEquals(6, explanations.size)
+        assertEquals(
+            listOf(setOf(0, 2, 3), setOf(0, 1, 3), setOf(0, 2, 3), setOf(0, 2, 3), setOf(1, 2, 3), setOf(0, 1, 3)),
+            explanations.map { it.keys }
+        )
         assertTrue(explanations.all { it.size == 3 && it.values.all(String::isNotBlank) })
     }
 
