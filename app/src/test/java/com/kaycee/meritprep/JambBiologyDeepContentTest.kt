@@ -17,8 +17,8 @@ class JambBiologyDeepContentTest {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
                 it.example.isNotBlank() && it.examFocus.isNotBlank()
         })
-        assertEquals(listOf(4, 4, 4, 2, 3), objectives.map { it.checks.size })
-        assertEquals(17, objectives.sumOf { it.checks.size })
+        assertEquals(listOf(4, 6, 4, 2, 3), objectives.map { it.checks.size })
+        assertEquals(19, objectives.sumOf { it.checks.size })
         assertTrue(objectives.flatMap { it.checks }.all {
             it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
                 it.pointIndex != null &&
