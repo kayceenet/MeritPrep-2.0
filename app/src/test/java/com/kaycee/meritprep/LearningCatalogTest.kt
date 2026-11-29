@@ -189,4 +189,39 @@ class LearningCatalogTest {
         ).forEach { term -> assertTrue("Missing population ecology concept: $term", content.contains(term)) }
     }
 
+    @Test
+    fun soilEcologyDeepLessonCoversSixObjectivesAndAssessesEachTeachingPoint() {
+        val objectives = JambBiologySoilContent.forTopic("bio-soil")
+        assertEquals(6, objectives.size)
+        assertTrue(JambBiologySoilContent.forTopic("bio-cell").isEmpty())
+        val checks = objectives.flatMap { it.checks }
+        assertEquals(18, checks.size)
+        assertEquals(checks.size, checks.map { it.id }.toSet().size)
+        assertTrue(objectives.all { objective ->
+            objective.objective.isNotBlank() && objective.points.size == 2 &&
+                objective.traps.size >= 3 &&
+                objective.points.all { point -> point.heading.isNotBlank() &&
+                    point.teaching.length >= 700 && point.example.isNotBlank() && point.examFocus.isNotBlank()
+                } && objective.checks.isNotEmpty() &&
+                objective.points.indices.all { index -> objective.checks.any { it.pointIndex == index } }
+        })
+        assertTrue(checks.all { check -> check.question.isNotBlank() &&
+            check.options.size == 4 && check.options.toSet().size == 4 &&
+            check.answer in check.options.indices && check.explanation.isNotBlank() &&
+            check.pointIndex != null && check.pointIndex in 0..1 &&
+            check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }
+        })
+    }
+
+    @Test
+    fun soilEcologyTeachingCoversCorePropertiesProcessesAndConservation() {
+        val content = JambBiologySoilContent.forTopic("bio-soil").joinToString(" ") { objective ->
+            objective.objective + " " + objective.points.joinToString(" ") { it.teaching }
+        }.lowercase()
+        listOf("porosity", "permeability", "capillarity", "infiltration", "humus",
+            "soil profile", "rhizobium", "nitrogen fixation", "sheet erosion", "rill erosion",
+            "gully erosion", "salinisation", "contour farming", "terracing", "windbreaks"
+        ).forEach { term -> assertTrue("Missing soil ecology concept: $term", content.contains(term)) }
+    }
+
 }
