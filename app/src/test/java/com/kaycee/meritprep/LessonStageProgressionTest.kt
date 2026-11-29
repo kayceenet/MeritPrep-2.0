@@ -43,6 +43,17 @@ class LessonStageProgressionTest {
     }
 
     @Test
+    fun lessonRoutesCannotBypassSequentialCourseUnlocking() {
+        val ids = listOf("first", "second", "third")
+        assertTrue(isCourseTopicUnlocked("first", emptySet(), ids))
+        assertFalse(isCourseTopicUnlocked("second", emptySet(), ids))
+        assertFalse(isCourseTopicUnlocked("third", setOf("first"), ids))
+        assertTrue(isCourseTopicUnlocked("second", setOf("first"), ids))
+        assertTrue(isCourseTopicUnlocked("first", setOf("first"), ids))
+        assertFalse(isCourseTopicUnlocked("unknown", emptySet(), ids))
+    }
+
+    @Test
     fun objectiveRequiresEveryConceptCheckToBeCorrectlyCompleted() {
         val checks = listOf("a", "b", "c")
         assertFalse(isDeepObjectiveComplete(checks, emptySet()))
