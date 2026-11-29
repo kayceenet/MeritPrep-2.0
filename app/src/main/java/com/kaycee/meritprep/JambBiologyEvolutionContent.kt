@@ -37,10 +37,10 @@ internal object JambBiologyEvolutionContent {
                   "Amoeba, Euglena and Paramecium are eukaryotic protists, not bacteria.",
                   "A contractile vacuole removes excess water; a food vacuole digests food."),
             listOf(
-                JambDeepCheck("bio-evo-01","Which feature confirms that cyanobacteria are prokaryotes?",listOf("They contain chlorophyll","They lack a membrane-bound nucleus","They live in water","They reproduce by cell division"),1,"Photosynthesis and aquatic habitats do not make an organism eukaryotic. Cyanobacteria lack a membrane-bound nucleus."),
-                JambDeepCheck("bio-evo-02","Which organism moves mainly by cilia?",listOf("Amoeba","Euglena","Paramecium","Rhizopus"),2,"Paramecium uses numerous cilia for locomotion and to direct food towards its oral groove."),
-                JambDeepCheck("bio-evo-03","The cell wall of a typical fungus is mainly made of",listOf("cellulose","chitin","peptidoglycan","lignin"),1,"Chitin is characteristic of fungal cell walls. Peptidoglycan is typical of bacterial cell walls."),
-                JambDeepCheck("bio-evo-04","The structure that produces asexual spores in Rhizopus is the",listOf("rhizoid","stolon","sporangium","flagellum"),2,"The sporangium is the sac at the tip of a sporangiophore in which asexual spores develop.")
+                JambDeepCheck("bio-evo-01","Which feature confirms that cyanobacteria are prokaryotes?",listOf("They contain chlorophyll","They lack a membrane-bound nucleus","They live in water","They reproduce by cell division"),1,"Photosynthesis and aquatic habitats do not make an organism eukaryotic. Cyanobacteria lack a membrane-bound nucleus.", pointIndex = 0),
+                JambDeepCheck("bio-evo-02","Which organism moves mainly by cilia?",listOf("Amoeba","Euglena","Paramecium","Rhizopus"),2,"Paramecium uses numerous cilia for locomotion and to direct food towards its oral groove.", pointIndex = 1),
+                JambDeepCheck("bio-evo-03","The cell wall of a typical fungus is mainly made of",listOf("cellulose","chitin","peptidoglycan","lignin"),1,"Chitin is characteristic of fungal cell walls. Peptidoglycan is typical of bacterial cell walls.", pointIndex = 2),
+                JambDeepCheck("bio-evo-04","The structure that produces asexual spores in Rhizopus is the",listOf("rhizoid","stolon","sporangium","flagellum"),2,"The sporangium is the sac at the tip of a sporangiophore in which asexual spores develop.", pointIndex = 2),
             )
         ),
         JambDeepObjective(
@@ -63,8 +63,8 @@ internal object JambBiologyEvolutionContent {
                   "Do not equate larger body size with greater structural complexity.",
                   "State the feature used for comparison, such as vascular tissue or organ systems."),
             listOf(
-                JambDeepCheck("bio-evo-05","Which statement best describes increasing structural complexity?",listOf("All organisms become larger through time","Specialised cells and tissues can form organs and organ systems","Every unicellular organism is a juvenile","Modern bacteria are ancestors of every living animal"),1,"Increasing complexity is described by greater organisation and division of labour, not simply size or a linear ladder."),
-                JambDeepCheck("bio-evo-06","Which pair best illustrates a difference in animal organisation?",listOf("Hydra: tissue level; earthworm: organ-system level","Hydra: organ-system level; earthworm: cellular level","Both have no specialised tissues","Both are unicellular"),0,"Hydra has tissue-level organisation, while an earthworm has several specialised organ systems.")
+                JambDeepCheck("bio-evo-05","Which statement best describes increasing structural complexity?",listOf("All organisms become larger through time","Specialised cells and tissues can form organs and organ systems","Every unicellular organism is a juvenile","Modern bacteria are ancestors of every living animal"),1,"Increasing complexity is described by greater organisation and division of labour, not simply size or a linear ladder.", pointIndex = 0),
+                JambDeepCheck("bio-evo-06","Which pair best illustrates a difference in animal organisation?",listOf("Hydra: tissue level; earthworm: organ-system level","Hydra: organ-system level; earthworm: cellular level","Both have no specialised tissues","Both are unicellular"),0,"Hydra has tissue-level organisation, while an earthworm has several specialised organ systems.", pointIndex = 1),
             )
         ),
         JambDeepObjective(
@@ -88,10 +88,10 @@ internal object JambBiologyEvolutionContent {
                   "A cockroach has no pupal stage; mosquito and butterfly do.",
                   "Pollen removes the need for swimming sperm in seed plants."),
             listOf(
-                JambDeepCheck("bio-evo-07","The dominant visible generation in a moss is the",listOf("sporophyte","gametophyte","zygospore","seedling"),1,"The green leafy moss plant is the gametophyte; the sporophyte capsule remains attached to it."),
-                JambDeepCheck("bio-evo-08","Which sequence represents complete metamorphosis?",listOf("Egg → nymph → adult","Egg → larva → pupa → adult","Egg → pupa → nymph → adult","Larva → egg → adult"),1,"Mosquitoes and butterflies undergo complete metamorphosis through larval and pupal stages."),
-                JambDeepCheck("bio-evo-09","The fern gametophyte is commonly called the",listOf("prothallus","cone","sorus","rhizome"),0,"A fern spore germinates into a small gametophyte called the prothallus."),
-                JambDeepCheck("bio-evo-10","In Spirogyra, conjugation results in the formation of a",listOf("flower","zygospore","seed","fruit"),1,"Fusion of cell contents during conjugation produces a resistant zygospore.")
+                JambDeepCheck("bio-evo-07","The dominant visible generation in a moss is the",listOf("sporophyte","gametophyte","zygospore","seedling"),1,"The green leafy moss plant is the gametophyte; the sporophyte capsule remains attached to it.", pointIndex = 0),
+                JambDeepCheck("bio-evo-08","Which sequence represents complete metamorphosis?",listOf("Egg → nymph → adult","Egg → larva → pupa → adult","Egg → pupa → nymph → adult","Larva → egg → adult"),1,"Mosquitoes and butterflies undergo complete metamorphosis through larval and pupal stages.", pointIndex = 1),
+                JambDeepCheck("bio-evo-09","The fern gametophyte is commonly called the",listOf("prothallus","cone","sorus","rhizome"),0,"A fern spore germinates into a small gametophyte called the prothallus.", pointIndex = 0),
+                JambDeepCheck("bio-evo-10","In Spirogyra, conjugation results in the formation of a",listOf("flower","zygospore","seed","fruit"),1,"Fusion of cell contents during conjugation produces a resistant zygospore.", pointIndex = 0),
             )
         ),
         JambDeepObjective(
@@ -114,8 +114,8 @@ internal object JambBiologyEvolutionContent {
                   "Bryophytes have no true vascular tissue and still require water for fertilisation.",
                   "Pollen and pollen tubes reduce dependence on external water for fertilisation; seeds protect embryos."),
             listOf(
-                JambDeepCheck("bio-evo-11","Which innovation most directly removes the need for a film of water for sperm to reach the egg?",listOf("Rhizoids","Pollen and pollen tube","Spore capsule","Cuticle alone"),1,"Pollen transports the male gametophyte and the pollen tube delivers sperm to the ovule."),
-                JambDeepCheck("bio-evo-12","Why are bryophytes commonly associated with moist habitats?",listOf("They have no chlorophyll","Their sperm need water for fertilisation and they lack vascular tissue","They produce fruits","They have deep woody roots"),1,"Bryophytes lack vascular tissue and their flagellated sperm require water to reach the egg.")
+                JambDeepCheck("bio-evo-11","Which innovation most directly removes the need for a film of water for sperm to reach the egg?",listOf("Rhizoids","Pollen and pollen tube","Spore capsule","Cuticle alone"),1,"Pollen transports the male gametophyte and the pollen tube delivers sperm to the ovule.", pointIndex = 0),
+                JambDeepCheck("bio-evo-12","Why are bryophytes commonly associated with moist habitats?",listOf("They have no chlorophyll","Their sperm need water for fertilisation and they lack vascular tissue","They produce fruits","They have deep woody roots"),1,"Bryophytes lack vascular tissue and their flagellated sperm require water to reach the egg.", pointIndex = 1),
             )
         ),
         JambDeepObjective(
@@ -139,9 +139,9 @@ internal object JambBiologyEvolutionContent {
                   "Maize is a monocot; waterleaf is a dicot example in the syllabus.",
                   "Do not identify a plant from leaf shape alone."),
             listOf(
-                JambDeepCheck("bio-evo-13","Which feature distinguishes a fern from a seed plant?",listOf("Presence of chlorophyll","Production of spores rather than seeds","Presence of cellulose","Multicellular body"),1,"Ferns reproduce by spores and do not produce seeds, flowers or fruits."),
-                JambDeepCheck("bio-evo-14","The seed of a gymnosperm is described as naked because it",listOf("has no embryo","is not enclosed in an ovary-derived fruit","has no seed coat","cannot germinate"),1,"Gymnosperm ovules and seeds are exposed rather than enclosed within an ovary that develops into a fruit."),
-                JambDeepCheck("bio-evo-15","Which combination is typical of maize?",listOf("Two cotyledons and net venation","One cotyledon and parallel venation","Naked seeds and cones","Spores and sori"),1,"Maize is a monocot with one cotyledon and typically parallel-veined leaves.")
+                JambDeepCheck("bio-evo-13","Which feature distinguishes a fern from a seed plant?",listOf("Presence of chlorophyll","Production of spores rather than seeds","Presence of cellulose","Multicellular body"),1,"Ferns reproduce by spores and do not produce seeds, flowers or fruits.", pointIndex = 0),
+                JambDeepCheck("bio-evo-14","The seed of a gymnosperm is described as naked because it",listOf("has no embryo","is not enclosed in an ovary-derived fruit","has no seed coat","cannot germinate"),1,"Gymnosperm ovules and seeds are exposed rather than enclosed within an ovary that develops into a fruit.", pointIndex = 0),
+                JambDeepCheck("bio-evo-15","Which combination is typical of maize?",listOf("Two cotyledons and net venation","One cotyledon and parallel venation","Naked seeds and cones","Spores and sori"),1,"Maize is a monocot with one cotyledon and typically parallel-veined leaves.", pointIndex = 1),
             )
         ),
         JambDeepObjective(
@@ -158,8 +158,8 @@ internal object JambBiologyEvolutionContent {
                   "Harvesting a biennial before flowering does not change its natural life-cycle category.",
                   "Perennial plants may lose leaves seasonally and still remain alive."),
             listOf(
-                JambDeepCheck("bio-evo-16","A plant that grows vegetatively in the first season and flowers in the second is a",listOf("annual","biennial","perennial","parasite"),1,"A biennial normally completes its life cycle over two growing seasons."),
-                JambDeepCheck("bio-evo-17","Which is a typical perennial plant?",listOf("Maize","Mango","A short-lived annual bean crop","A biennial carrot"),1,"Mango lives for many years and can flower and fruit repeatedly, so it is perennial.")
+                JambDeepCheck("bio-evo-16","A plant that grows vegetatively in the first season and flowers in the second is a",listOf("annual","biennial","perennial","parasite"),1,"A biennial normally completes its life cycle over two growing seasons.", pointIndex = 0),
+                JambDeepCheck("bio-evo-17","Which is a typical perennial plant?",listOf("Maize","Mango","A short-lived annual bean crop","A biennial carrot"),1,"Mango lives for many years and can flower and fruit repeatedly, so it is perennial.", pointIndex = 0),
             )
         ),
         JambDeepObjective(
@@ -183,10 +183,10 @@ internal object JambBiologyEvolutionContent {
                   "Insects have three pairs of legs, not four.",
                   "Arthropods have an exoskeleton; vertebrates have an internal vertebral column."),
             listOf(
-                JambDeepCheck("bio-evo-18","Which animal has stinging cells on its tentacles?",listOf("Taenia","Hydra","Earthworm","Snail"),1,"Hydra is a cnidarian and bears cnidocytes used in prey capture and defence."),
-                JambDeepCheck("bio-evo-19","Which feature distinguishes an annelid such as an earthworm from a nematode?",listOf("Bilateral symmetry","A complete gut","Segmentation and a true coelom","A cylindrical body"),2,"Earthworms are segmented coelomate annelids; nematodes are unsegmented and pseudocoelomate."),
-                JambDeepCheck("bio-evo-20","An adult insect typically has",listOf("four pairs of legs","three pairs of legs","five pairs of legs","one pair of legs"),1,"Insects have six legs, arranged as three pairs on the thorax."),
-                JambDeepCheck("bio-evo-21","Which structure is characteristic of a snail?",listOf("Jointed appendages","Mantle and muscular foot","Cnidocytes","Vertebral column"),1,"A typical snail is a mollusc with a mantle, muscular foot and visceral mass.")
+                JambDeepCheck("bio-evo-18","Which animal has stinging cells on its tentacles?",listOf("Taenia","Hydra","Earthworm","Snail"),1,"Hydra is a cnidarian and bears cnidocytes used in prey capture and defence.", pointIndex = 0),
+                JambDeepCheck("bio-evo-19","Which feature distinguishes an annelid such as an earthworm from a nematode?",listOf("Bilateral symmetry","A complete gut","Segmentation and a true coelom","A cylindrical body"),2,"Earthworms are segmented coelomate annelids; nematodes are unsegmented and pseudocoelomate.", pointIndex = 0),
+                JambDeepCheck("bio-evo-20","An adult insect typically has",listOf("four pairs of legs","three pairs of legs","five pairs of legs","one pair of legs"),1,"Insects have six legs, arranged as three pairs on the thorax.", pointIndex = 1),
+                JambDeepCheck("bio-evo-21","Which structure is characteristic of a snail?",listOf("Jointed appendages","Mantle and muscular foot","Cnidocytes","Vertebral column"),1,"A typical snail is a mollusc with a mantle, muscular foot and visceral mass.", pointIndex = 1),
             )
         ),
         JambDeepObjective(
@@ -209,9 +209,9 @@ internal object JambBiologyEvolutionContent {
                   "Houseflies are commonly mechanical carriers, not the biological vector of malaria.",
                   "Pollination and decomposition are beneficial insect roles; crop damage and disease transmission are harmful roles."),
             listOf(
-                JambDeepCheck("bio-evo-22","Which insect is the principal vector of human malaria?",listOf("Male Aedes","Female Anopheles","Housefly","Honeybee"),1,"Female Anopheles mosquitoes transmit Plasmodium parasites to humans."),
-                JambDeepCheck("bio-evo-23","The main ecological role of bees in many flowering ecosystems is",listOf("pollination","soil erosion","nitrogen fixation","predation on all crop pests"),0,"Bees transfer pollen between flowers and support plant reproduction and crop production."),
-                JambDeepCheck("bio-evo-24","Houseflies commonly spread pathogens by",listOf("injecting venom","mechanically transferring microbes from contaminated materials to food","fixing nitrogen","producing pollen"),1,"Houseflies can carry microbes on their body surfaces and in regurgitated or faecal material.")
+                JambDeepCheck("bio-evo-22","Which insect is the principal vector of human malaria?",listOf("Male Aedes","Female Anopheles","Housefly","Honeybee"),1,"Female Anopheles mosquitoes transmit Plasmodium parasites to humans.", pointIndex = 0),
+                JambDeepCheck("bio-evo-23","The main ecological role of bees in many flowering ecosystems is",listOf("pollination","soil erosion","nitrogen fixation","predation on all crop pests"),0,"Bees transfer pollen between flowers and support plant reproduction and crop production.", pointIndex = 0),
+                JambDeepCheck("bio-evo-24","Houseflies commonly spread pathogens by",listOf("injecting venom","mechanically transferring microbes from contaminated materials to food","fixing nitrogen","producing pollen"),1,"Houseflies can carry microbes on their body surfaces and in regurgitated or faecal material.", pointIndex = 1),
             )
         ),
         JambDeepObjective(
@@ -235,10 +235,10 @@ internal object JambBiologyEvolutionContent {
                   "Mammals are defined by mammary glands and hair, not by giving birth to live young alone.",
                   "A shark is cartilaginous; a typical tilapia is bony."),
             listOf(
-                JambDeepCheck("bio-evo-25","Which feature is typical of cartilaginous fish?",listOf("Operculum covering the gills","Skeleton mainly of cartilage","Feathers","Four limbs"),1,"Cartilaginous fish such as sharks have skeletons composed mainly of cartilage."),
-                JambDeepCheck("bio-evo-26","The moist skin of many amphibians is important for",listOf("gas exchange","producing feathers","forming a hard shell","making milk"),0,"Many amphibians exchange gases through their moist skin as well as through lungs."),
-                JambDeepCheck("bio-evo-27","Which feature is unique to mammals among the listed vertebrate classes?",listOf("Lungs","A backbone","Mammary glands that produce milk","Internal fertilisation"),2,"Mammary glands producing milk are the defining mammalian feature."),
-                JambDeepCheck("bio-evo-28","Which adaptation allows reptiles to reproduce more independently of open water?",listOf("External fertilisation","Amniotic egg with protective membranes","Gills in the adult","Moist permeable skin"),1,"The amniotic egg protects the embryo and reduces the need for a free-standing aquatic environment.")
+                JambDeepCheck("bio-evo-25","Which feature is typical of cartilaginous fish?",listOf("Operculum covering the gills","Skeleton mainly of cartilage","Feathers","Four limbs"),1,"Cartilaginous fish such as sharks have skeletons composed mainly of cartilage.", pointIndex = 0),
+                JambDeepCheck("bio-evo-26","The moist skin of many amphibians is important for",listOf("gas exchange","producing feathers","forming a hard shell","making milk"),0,"Many amphibians exchange gases through their moist skin as well as through lungs.", pointIndex = 0),
+                JambDeepCheck("bio-evo-27","Which feature is unique to mammals among the listed vertebrate classes?",listOf("Lungs","A backbone","Mammary glands that produce milk","Internal fertilisation"),2,"Mammary glands producing milk are the defining mammalian feature.", pointIndex = 1),
+                JambDeepCheck("bio-evo-28","Which adaptation allows reptiles to reproduce more independently of open water?",listOf("External fertilisation","Amniotic egg with protective membranes","Gills in the adult","Moist permeable skin"),1,"The amniotic egg protects the embryo and reduces the need for a free-standing aquatic environment.", pointIndex = 1),
             )
         ),
         JambDeepObjective(
@@ -261,8 +261,8 @@ internal object JambBiologyEvolutionContent {
                   "A parasite benefits at the host's expense; a predator kills and consumes prey.",
                   "Environmental importance includes ecosystem services, not only products sold by humans."),
             listOf(
-                JambDeepCheck("bio-evo-29","Earthworms contribute to soil fertility mainly by",listOf("preventing all decomposition","improving aeration and mixing organic matter into soil","producing chlorophyll","fixing atmospheric nitrogen in root nodules"),1,"Earthworm burrowing improves aeration and mixing of organic matter, supporting soil processes."),
-                JambDeepCheck("bio-evo-30","A balanced assessment of an animal's importance should",listOf("consider only its market price","consider its ecological role and effects on people","assume all members are pests","ignore food-web relationships"),1,"Animals may have direct economic uses and indirect ecosystem roles; both should be considered.")
+                JambDeepCheck("bio-evo-29","Earthworms contribute to soil fertility mainly by",listOf("preventing all decomposition","improving aeration and mixing organic matter into soil","producing chlorophyll","fixing atmospheric nitrogen in root nodules"),1,"Earthworm burrowing improves aeration and mixing of organic matter, supporting soil processes.", pointIndex = 0),
+                JambDeepCheck("bio-evo-30","A balanced assessment of an animal's importance should",listOf("consider only its market price","consider its ecological role and effects on people","assume all members are pests","ignore food-web relationships"),1,"Animals may have direct economic uses and indirect ecosystem roles; both should be considered.", pointIndex = 1),
             )
         )
     )
