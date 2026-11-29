@@ -1,5 +1,6 @@
 package com.kaycee.meritprep
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -199,6 +200,7 @@ The onion bulb is a modified underground shoot and is an organ composed of tissu
  }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun JambBiologyDeepLessonPanel(topicId:String,completedCheckIds:Set<String>,onCheckCorrect:(String)->Unit) {
  val objectives=JambBiologyDeepContent.forTopic(topicId)
@@ -227,9 +229,9 @@ internal fun JambBiologyDeepLessonPanel(topicId:String,completedCheckIds:Set<Str
   Text("Objective ${safeObjective+1} of ${objectives.size}",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
   val obj = objectives[safeObjective]
   val currentObjectiveComplete = isDeepObjectiveComplete(obj.checks.map { it.id }, completedCheckIds)
-  Card(Modifier.fillMaxWidth().bringIntoViewRequester(objectiveRequester)) {
+  Card(Modifier.fillMaxWidth()) {
     Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
-     Text("SYLLABUS OBJECTIVE ${safeObjective+1}",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)
+     Text("SYLLABUS OBJECTIVE ${safeObjective+1}",Modifier.bringIntoViewRequester(objectiveRequester),style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)
      Text(obj.objective,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
      obj.points.forEachIndexed { pointIndex,point ->
       Column(verticalArrangement=Arrangement.spacedBy(6.dp)) {

@@ -31,14 +31,17 @@ internal fun ClassroomPillarNavigation(
                         label = {
                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(item.label, fontWeight = FontWeight.SemiBold)
-                                Text(if (item in completed) "Completed · available for review" else "Available to explore", style = MaterialTheme.typography.labelSmall)
+                                Text(when {
+                                    item in completed -> "Completed · available for review"
+                                    isLessonStageUnlocked(item, completed) -> "Available to explore"
+                                    else -> "Locked · complete previous section"
+                                }, style = MaterialTheme.typography.labelSmall)
                             }
                         },
                         selected = stage == item,
                         onClick = { if (isLessonStageUnlocked(item, completed)) onSelect(item) },
-                        enabled = isLessonStageUnlocked(item, completed),
                         badge = {
-                            Text(if (item in completed) "✓" else "›")
+                            Text(if (item in completed) "✓" else if (isLessonStageUnlocked(item, completed)) "›" else "🔒")
                         },
                         modifier = Modifier.fillMaxWidth()
                     )

@@ -899,7 +899,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                 Box {
                     IconButton(onClick = { headerActionsExpanded = true }) { Icon(Icons.Default.MoreVert, contentDescription = "Lesson actions") }
                     DropdownMenu(expanded = headerActionsExpanded, onDismissRequest = { headerActionsExpanded = false }) {
-                        DropdownMenuItem(text = { Text(if (lessonModesExpanded) "Compact lesson modes" else "Expand lesson modes") }, leadingIcon = { Icon(Icons.Default.ViewAgenda, contentDescription = null) }, onClick = { headerActionsExpanded = false; lessonModesExpanded = !lessonModesExpanded })
+                        DropdownMenuItem(text = { Text(if (lessonModesExpanded) "Compact lesson modes" else "Expand lesson modes") }, onClick = { headerActionsExpanded = false; lessonModesExpanded = !lessonModesExpanded })
                         DropdownMenuItem(text = { Text("Scientific calculator") }, leadingIcon = { Icon(Icons.Default.Calculate, contentDescription = null) }, onClick = { headerActionsExpanded = false; onOpenCalculators() })
                         DropdownMenuItem(text = { Text("Edit lesson note") }, leadingIcon = { Icon(Icons.Default.Edit, contentDescription = null) }, onClick = { headerActionsExpanded = false; noteEditorOpen = true })
                         DropdownMenuItem(text = { Text(if (bookmarked) "Remove bookmark" else "Bookmark lesson") }, leadingIcon = { Icon(if (bookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder, contentDescription = null) }, onClick = {
