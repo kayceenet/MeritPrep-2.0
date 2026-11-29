@@ -154,11 +154,11 @@ Use ethical, species-appropriate marking and handling. The method estimates abun
                 check("bio-pop-09","In a mark–release–recapture study, 50 animals are marked and released. A second sample contains 40 animals, 10 of which are marked. Estimate the population.",
                     listOf("100","150","200","250"),2,
                     "N = (M × C) ÷ R = (50 × 40) ÷ 10 = 200 animals.",
-                    listOf("This is half the estimate because the recaptured marked fraction is 10/40.","This does not apply the Lincoln–Petersen relationship correctly.","Correct: 2,000 ÷ 10 = 200 animals.","This overestimates the population by using an incorrect denominator."),2),
+                    listOf("This is half the estimate because the recaptured marked fraction is 10/40.","This does not apply the Lincoln–Petersen relationship correctly.","Correct: 2,000 ÷ 10 = 200 animals.","This overestimates the population by using an incorrect denominator."),1),
                 check("bio-pop-10","Which condition is essential for a reasonably reliable mark–release–recapture estimate?",
                     listOf("Marked animals must become easier for predators to catch","The mark must remain visible and must not alter survival or recapture chance","All animals must remain in one corner of the habitat","The second sample must contain no marked animals"),
                     1,"Marks must persist and should not affect survival, behaviour or the probability of recapture; marked animals should mix back into the population.",
-                    listOf("A mark that increases predation changes survival and biases the estimate.","Correct: stable, harmless marks and representative mixing are key assumptions.","Animals concentrated in one corner would undermine representative mixing and sampling.","If no marked animals are recaptured, the estimator cannot provide a meaningful finite estimate."),2)
+                    listOf("A mark that increases predation changes survival and biases the estimate.","Correct: stable, harmless marks and representative mixing are key assumptions.","Animals concentrated in one corner would undermine representative mixing and sampling.","If no marked animals are recaptured, the estimator cannot provide a meaningful finite estimate."),1)
             )
         ),
         JambDeepObjective(
@@ -202,7 +202,7 @@ On a logistic curve, the early phase is slow, the middle phase is rapid, and the
                 check("bio-pop-13","A prolonged drought reduces food and water in a habitat. What is the most likely immediate effect on its carrying capacity for herbivores?",
                     listOf("It increases because competition becomes stronger","It decreases because fewer resources can be supported","It remains permanently unchanged","It becomes equal to the number of predators"),
                     1,"Carrying capacity depends on available resources; drought can reduce food and water and therefore lower the number of herbivores supportable over time.",
-                    listOf("Stronger competition does not increase the number the habitat can support.","Correct: reduced resources lower carrying capacity under the drought conditions.","Carrying capacity changes with environmental conditions and is not permanently fixed.","Predator abundance is not the definition of carrying capacity."),2)
+                    listOf("Stronger competition does not increase the number the habitat can support.","Correct: reduced resources lower carrying capacity under the drought conditions.","Carrying capacity changes with environmental conditions and is not permanently fixed.","Predator abundance is not the definition of carrying capacity."),1)
             )
         ),
         JambDeepObjective(
@@ -246,7 +246,7 @@ The decisive distinction is the starting condition of the substrate, especially 
                 check("bio-pop-16","A cultivated field is abandoned after harvest. The topsoil, seeds and some roots remain. Which succession is expected?",
                     listOf("Primary succession because cultivation occurred","Secondary succession because soil and biological legacies remain","No succession because the field was previously farmed","Aquatic succession because the soil is exposed"),
                     1,"Secondary succession occurs after disturbance where soil and often seeds, roots or microorganisms remain.",
-                    listOf("The previous cultivation does not remove the soil condition that distinguishes secondary succession.","Correct: retained topsoil and biological legacies support recolonisation.","Abandoned fields can undergo community change as species recolonise.","Exposed soil does not make the habitat aquatic."),2)
+                    listOf("The previous cultivation does not remove the soil condition that distinguishes secondary succession.","Correct: retained topsoil and biological legacies support recolonisation.","Abandoned fields can undergo community change as species recolonise.","Exposed soil does not make the habitat aquatic."),1)
             )
         ),
         JambDeepObjective(
@@ -290,7 +290,7 @@ There is no single management action suitable for every ecosystem. For example, 
                 check("bio-pop-19","A conservation team finds that overgrazing is preventing tree seedlings from surviving. Which action most directly addresses the identified cause?",
                     listOf("Increase grazing intensity around seedlings","Remove all soil organisms from the site","Regulate grazing pressure and protect regenerating seedlings","Introduce unrelated exotic herbivores"),
                     2,"Reducing grazing pressure and protecting seedlings directly addresses browsing and trampling that prevent regeneration.",
-                    listOf("This would intensify the cause of poor seedling survival.","Soil organisms are not identified as the cause and are generally important to soil function.","Correct: controlled grazing and seedling protection address the pressure preventing regeneration.","Introducing more herbivores would likely increase grazing pressure and may create new ecological risks."),2)
+                    listOf("This would intensify the cause of poor seedling survival.","Soil organisms are not identified as the cause and are generally important to soil function.","Correct: controlled grazing and seedling protection address the pressure preventing regeneration.","Introducing more herbivores would likely increase grazing pressure and may create new ecological risks."),1)
             )
         )
     )
