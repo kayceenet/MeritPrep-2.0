@@ -812,7 +812,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalAlignment = androidx.compose.ui.Alignment.Start
         ) {
-            Icon(Icons.Default.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(34.dp))
+            Text("LOCKED", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             Text("Lesson locked", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text("Complete the earlier lessons in this subject before opening this lesson. This keeps the course sequence intact, including when a lesson is opened from Search, bookmarks, notes or another shortcut.")
             nextRequiredTopic?.let { requiredId ->
