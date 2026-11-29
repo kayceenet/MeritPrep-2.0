@@ -224,4 +224,17 @@ class LearningCatalogTest {
         ).forEach { term -> assertTrue("Missing soil ecology concept: $term", content.contains(term)) }
     }
 
+    @Test
+    fun soilWaterModelConservesAddedWaterAndOrdersDrainageByTexture() {
+        val sand = soilWaterModel(300f, "sand")
+        val loam = soilWaterModel(300f, "loam")
+        val clay = soilWaterModel(300f, "clay")
+        assertTrue(sand.first > loam.first && loam.first > clay.first)
+        listOf(sand, loam, clay).forEach { (drained, retained) ->
+            assertTrue(drained >= 0f && retained >= 0f)
+            assertEquals(300f, drained + retained, 0.01f)
+        }
+        assertEquals(0f, soilWaterModel(-20f, "sand").first, 0.01f)
+    }
+
 }
