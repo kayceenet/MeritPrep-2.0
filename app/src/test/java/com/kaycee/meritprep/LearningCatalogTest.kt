@@ -237,4 +237,44 @@ class LearningCatalogTest {
         assertEquals(0f, soilWaterModel(-20f, "sand").first, 0.01f)
     }
 
+
+    @Test
+    fun humansHealthEnvironmentDeepLessonCoversSixObjectivesAndAssessesEachTeachingPoint() {
+        val objectives = JambBiologyEnvironmentContent.forTopic("bio-environment")
+        assertEquals(6, objectives.size)
+        assertTrue(JambBiologyEnvironmentContent.forTopic("bio-cell").isEmpty())
+        val checks = objectives.flatMap { it.checks }
+        assertEquals(18, checks.size)
+        assertEquals(checks.size, checks.map { it.id }.toSet().size)
+        assertTrue(objectives.all { objective ->
+            objective.objective.isNotBlank() && objective.points.size == 2 &&
+                objective.traps.size >= 3 && objective.checks.isNotEmpty() &&
+                objective.points.all { point ->
+                    point.heading.isNotBlank() && point.teaching.length >= 700 &&
+                        point.example.isNotBlank() && point.examFocus.isNotBlank()
+                } && objective.points.indices.all { index ->
+                    objective.checks.any { it.pointIndex == index }
+                }
+        })
+        assertTrue(checks.all { check ->
+            check.question.isNotBlank() && check.options.size == 4 &&
+                check.options.toSet().size == 4 && check.answer in check.options.indices &&
+                check.explanation.isNotBlank() && check.pointIndex in 0..1 &&
+                check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }.toSet()
+        })
+    }
+
+    @Test
+    fun humansHealthEnvironmentTeachingCoversCoreSyllabusAreas() {
+        val content = JambBiologyEnvironmentContent.forTopic("bio-environment").joinToString(" ") { objective ->
+            objective.objective + " " + objective.points.joinToString(" ") { it.teaching }
+        }.lowercase()
+        listOf("communicable", "non-communicable", "protozoan", "faecal–oral",
+            "female anopheles", "vaccination", "antimicrobial resistance",
+            "eutrophication", "bioaccumulation", "biomagnification",
+            "in-situ", "ex-situ", "sustainable").forEach { term ->
+            assertTrue("Missing human/environment concept: $term", content.contains(term))
+        }
+    }
+
 }
