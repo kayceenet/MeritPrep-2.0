@@ -716,6 +716,10 @@ internal fun isLessonStageUnlocked(target: LessonStage, completed: Set<LessonSta
 internal fun hasPassedLessonMastery(scorePercent: Int): Boolean = scorePercent > 80
 internal fun arePreviousCourseLessonsComplete(index: Int, completedTopicIds: Set<String>, orderedTopicIds: List<String>): Boolean =
     index in orderedTopicIds.indices && orderedTopicIds.take(index).all { it in completedTopicIds }
+internal fun isCourseTopicUnlocked(topicId: String, completedTopicIds: Set<String>, orderedTopicIds: List<String>): Boolean {
+    val index = orderedTopicIds.indexOf(topicId)
+    return index >= 0 && (topicId in completedTopicIds || arePreviousCourseLessonsComplete(index, completedTopicIds, orderedTopicIds))
+}
 internal fun isDeepObjectiveComplete(checkIds: List<String>, completedCheckIds: Set<String>): Boolean =
     checkIds.isNotEmpty() && checkIds.all { it in completedCheckIds }
 
@@ -786,6 +790,37 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
         Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Lesson unavailable", style = MaterialTheme.typography.headlineSmall)
             Text("This topic is not currently in the learning catalogue.")
+        }
+        return
+    }
+
+    val orderedCourseTopicIds = remember(topic.subjectCode) {
+        if (topic.subjectCode == "BIO") {
+            BiologyCurriculum.units.mapNotNull { it.lessonId }
+        } else {
+            LearningCatalog.forSubject(topic.subjectCode).filterNot { it.isSyllabusOutline }.map { it.id }
+        }
+    }
+    val completedCourseTopicIds = remember(topic.subjectCode, topicId) {
+        orderedCourseTopicIds.filter { id -> runCatching { database.isLessonCompleted(id) }.getOrDefault(false) }.toSet()
+    }
+    val courseTopicUnlocked = isCourseTopicUnlocked(topicId, completedCourseTopicIds, orderedCourseTopicIds)
+    if (!courseTopicUnlocked) {
+        val nextRequiredTopic = orderedCourseTopicIds.firstOrNull { it !in completedCourseTopicIds }
+        Column(
+            Modifier.fillMaxSize().padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = androidx.compose.ui.Alignment.Start
+        ) {
+            Icon(Icons.Default.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(34.dp))
+            Text("Lesson locked", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text("Complete the earlier lessons in this subject before opening this lesson. This keeps the course sequence intact, including when a lesson is opened from Search, bookmarks, notes or another shortcut.")
+            nextRequiredTopic?.let { requiredId ->
+                LearningCatalog.find(requiredId)?.let { required ->
+                    Text("Next lesson to complete: ${required.title}", fontWeight = FontWeight.SemiBold)
+                }
+            }
+            Button(onClick = onBack) { Text("Return to course") }
         }
         return
     }
