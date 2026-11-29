@@ -220,7 +220,7 @@ class LearningCatalogTest {
         }.lowercase()
         listOf("porosity", "permeability", "capillarity", "infiltration", "humus",
             "soil profile", "rhizobium", "nitrogen fixation", "sheet erosion", "rill erosion",
-            "gully erosion", "salinisation", "contour farming", "terracing", "windbreaks"
+            "gully erosion", "salinisation", "leaching", "compaction", "fertility can be renewed", "contour farming", "terracing", "windbreaks"
         ).forEach { term -> assertTrue("Missing soil ecology concept: $term", content.contains(term)) }
     }
 
