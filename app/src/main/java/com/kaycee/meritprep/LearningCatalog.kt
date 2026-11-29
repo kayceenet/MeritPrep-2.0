@@ -1,6 +1,8 @@
 package com.kaycee.meritprep
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
@@ -706,13 +708,16 @@ internal enum class LessonStage(val label: String, val subtitle: String, val sho
     QUIZ("Mastery Quiz", "Demonstrate understanding and correct misconceptions", "Quiz")
 }
 
-/**
- * Lesson pillars are open for exploration and revision. Completion evidence is
- * still recorded independently; project verification and mastery assessment
- * remain the gates for their own outcomes, not for accessing learning content.
- */
-@Suppress("UNUSED_PARAMETER")
-internal fun isLessonStageUnlocked(target: LessonStage, completed: Set<LessonStage>): Boolean = true
+/** A pillar is available only after every preceding pillar has been completed. */
+internal fun isLessonStageUnlocked(target: LessonStage, completed: Set<LessonStage>): Boolean {
+    val targetIndex = LessonStage.entries.indexOf(target)
+    return LessonStage.entries.take(targetIndex).all { it in completed }
+}
+internal fun hasPassedLessonMastery(scorePercent: Int): Boolean = scorePercent > 80
+internal fun arePreviousCourseLessonsComplete(index: Int, completedTopicIds: Set<String>, orderedTopicIds: List<String>): Boolean =
+    index in orderedTopicIds.indices && orderedTopicIds.take(index).all { it in completedTopicIds }
+internal fun isDeepObjectiveComplete(checkIds: List<String>, completedCheckIds: Set<String>): Boolean =
+    checkIds.isNotEmpty() && checkIds.all { it in completedCheckIds }
 
 @Composable
 fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: () -> Unit = {}) {
@@ -726,6 +731,8 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
     var noteSaved by remember(topicId) { mutableStateOf(false) }
     var noteEditorOpen by remember(topicId) { mutableStateOf(false) }
     var headerActionsExpanded by remember(topicId) { mutableStateOf(false) }
+    var lessonModesExpanded by remember(topicId) { mutableStateOf(false) }
+    val lessonBodyScroll = rememberScrollState()
     var exerciseIndex by remember(topicId) { mutableIntStateOf(0) }
     var exerciseSelections by remember(topicId) { mutableStateOf<Map<String, Int>>(emptyMap()) }
     var exerciseChecked by remember(topicId) { mutableStateOf(false) }
@@ -790,33 +797,48 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
         runCatching { JSONObject(database.getNoteBody(progressNoteId) ?: "{}") }.getOrElse { JSONObject() }
     }
     var completedStages by remember(topicId) {
-        mutableStateOf(
-            buildSet {
+        mutableStateOf(buildSet {
+            if (completed) addAll(LessonStage.entries) else {
                 val saved = restoredPillars.optJSONArray("completedStages")
-                if (completed) addAll(LessonStage.entries) else if (saved != null) for (index in 0 until saved.length()) {
-                    runCatching { LessonStage.valueOf(saved.optString(index)) }.getOrNull()?.let { add(it) }
+                val savedSet = buildSet {
+                    if (saved != null) for (index in 0 until saved.length()) {
+                        runCatching { LessonStage.valueOf(saved.optString(index)) }.getOrNull()?.let { add(it) }
+                    }
                 }
+                addAll(LessonStage.entries.takeWhile { it in savedSet })
             }
-        )
+        })
     }
-    LaunchedEffect(topicId, stage, completedStages) {
-        val saved = JSONArray()
-        stages.filter { it in completedStages }.forEach { saved.put(it.name) }
+    var completedConceptCheckIds by remember(topicId) {
+        mutableStateOf(buildSet {
+            val saved = restoredPillars.optJSONArray("completedConceptCheckIds")
+            if (saved != null) for (index in 0 until saved.length()) add(saved.optString(index))
+        })
+    }
+    var topicConceptCheckComplete by remember(topicId) { mutableStateOf(restoredPillars.optBoolean("topicConceptCheckComplete", false)) }
+    val deepObjectives = remember(topicId) { JambBiologyDeepContent.forTopic(topicId) }
+    val conceptsComplete = if (deepObjectives.isNotEmpty()) {
+        deepObjectives.all { objective -> isDeepObjectiveComplete(objective.checks.map { it.id }, completedConceptCheckIds) }
+    } else topicConceptCheckComplete
+
+    LaunchedEffect(topicId, stage, completedStages, completedConceptCheckIds, topicConceptCheckComplete) {
+        val savedStages = JSONArray()
+        stages.filter { it in completedStages }.forEach { savedStages.put(it.name) }
+        val savedChecks = JSONArray()
+        completedConceptCheckIds.sorted().forEach { savedChecks.put(it) }
         runCatching {
-            database.saveNote(
-                progressNoteId,
-                topicId,
-                topic.title + " classroom progress",
-                JSONObject().put("completedStages", saved).put("activeStage", stage.name).toString()
-            )
+            database.saveNote(progressNoteId, topicId, topic.title + " classroom progress",
+                JSONObject().put("completedStages", savedStages)
+                    .put("completedConceptCheckIds", savedChecks)
+                    .put("topicConceptCheckComplete", topicConceptCheckComplete)
+                    .put("activeStage", stage.name).toString())
         }
     }
     fun markStageComplete(target: LessonStage) {
-        val updated = completedStages + target
-        completedStages = updated
-        val saved = JSONArray()
-        stages.filter { it in updated }.forEach { saved.put(it.name) }
-        runCatching { database.saveNote(progressNoteId, topicId, topic.title + " classroom progress", JSONObject().put("completedStages", saved).toString()) }
+        if (!isLessonStageUnlocked(target, completedStages)) return
+        if (target == LessonStage.CONCEPT && !conceptsComplete) return
+        if (target == LessonStage.PROJECT && !projectChecksPassed) return
+        completedStages = completedStages + target
         if (stage == target) stage = stages.getOrNull(stages.indexOf(target) + 1) ?: target
     }
     LaunchedEffect(topicId, completedStages) {
@@ -860,18 +882,24 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
     val exercisePercent = if (practiceQuestions.isEmpty()) 0 else exerciseScore * 100 / practiceQuestions.size
     val completion = if (completed) 100 else completedStages.size * 100 / stages.size
 
+    val headerCompact = lessonBodyScroll.value > 56
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.fillMaxWidth().animateContentSize().padding(horizontal = 16.dp, vertical = if (headerCompact) 5.dp else 12.dp), verticalArrangement = Arrangement.spacedBy(if (headerCompact) 3.dp else 8.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = "Back to syllabus") }
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text(topic.subjectCode + "  •  JAMB / WAEC CLASSROOM", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-                    Text(topic.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 2)
-                    Text((stageIndex + 1).toString() + " / " + stages.size + " learning pillars", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    AnimatedVisibility(visible = !headerCompact) {
+                        Text(topic.subjectCode + "  •  JAMB / WAEC CLASSROOM", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                    }
+                    Text(topic.title, style = if (headerCompact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = if (headerCompact) 1 else 2)
+                    AnimatedVisibility(visible = !headerCompact) {
+                        Text((stageIndex + 1).toString() + " / " + stages.size + " learning pillars", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
                 Box {
                     IconButton(onClick = { headerActionsExpanded = true }) { Icon(Icons.Default.MoreVert, contentDescription = "Lesson actions") }
                     DropdownMenu(expanded = headerActionsExpanded, onDismissRequest = { headerActionsExpanded = false }) {
+                        DropdownMenuItem(text = { Text(if (lessonModesExpanded) "Compact lesson modes" else "Expand lesson modes") }, leadingIcon = { Icon(Icons.Default.ViewAgenda, contentDescription = null) }, onClick = { headerActionsExpanded = false; lessonModesExpanded = !lessonModesExpanded })
                         DropdownMenuItem(text = { Text("Scientific calculator") }, leadingIcon = { Icon(Icons.Default.Calculate, contentDescription = null) }, onClick = { headerActionsExpanded = false; onOpenCalculators() })
                         DropdownMenuItem(text = { Text("Edit lesson note") }, leadingIcon = { Icon(Icons.Default.Edit, contentDescription = null) }, onClick = { headerActionsExpanded = false; noteEditorOpen = true })
                         DropdownMenuItem(text = { Text(if (bookmarked) "Remove bookmark" else "Bookmark lesson") }, leadingIcon = { Icon(if (bookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder, contentDescription = null) }, onClick = {
@@ -882,11 +910,15 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     }
                 }
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(if (completed) "Lesson mastered" else completedStages.size.toString() + " of " + stages.size + " pillars completed", style = MaterialTheme.typography.labelMedium)
-                Text(completion.toString() + "%", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+            AnimatedVisibility(visible = !headerCompact) {
+                Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(if (completed) "Lesson mastered" else completedStages.size.toString() + " of " + stages.size + " pillars completed", style = MaterialTheme.typography.labelMedium)
+                        Text(completion.toString() + "%", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                    }
+                    LinearProgressIndicator(progress = { completion / 100f }, modifier = Modifier.fillMaxWidth())
+                }
             }
-            LinearProgressIndicator(progress = { completion / 100f }, modifier = Modifier.fillMaxWidth())
         }
 
         if (noteEditorOpen) {
@@ -918,7 +950,6 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
             )
         }
 
-        val lessonBodyScroll = rememberScrollState()
         LaunchedEffect(stage) {
             // Every pillar starts at its own heading rather than inheriting the
             // previous pillar's scroll offset.
@@ -983,8 +1014,10 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                             }
                         }
                     }
-                    if (JambBiologyDeepContent.forTopic(topic.id).isNotEmpty()) {
-                        JambBiologyDeepLessonPanel(topic.id)
+                    if (deepObjectives.isNotEmpty()) {
+                        JambBiologyDeepLessonPanel(topicId = topic.id, completedCheckIds = completedConceptCheckIds) { checkId ->
+                            completedConceptCheckIds = completedConceptCheckIds + checkId
+                        }
                         } else {
                         topic.sections.forEachIndexed { index, section ->
                             Card(Modifier.fillMaxWidth()) {
@@ -1006,7 +1039,10 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                                             }
                                         ) { Text(if (speechReady) "Listen to this section" else "Prepare audio") }
                                     }
-                                    if (index == 0) { TopicEquationPanel(topicId); TopicConceptQuickCheck(topic) }
+                                    if (index == 0) {
+                                        TopicEquationPanel(topicId)
+                                        TopicConceptQuickCheck(topic, topicConceptCheckComplete) { topicConceptCheckComplete = true }
+                                    }
                                     TopicConceptInlineVisual(topicId, index, section.first)
                                 }
                             }
@@ -1031,7 +1067,8 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     Text("Apply the idea to a realistic scientific situation. Decide what the evidence supports before revealing the explanation.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     val hasScenario = TopicScenarioActivity(topicId)
                     if (!hasScenario) TopicScenarioReflectionCard(topicId, topic.title)
-                    ScienceMediaTopicSection(topicId)
+                    // Context is a case-based application. External media resources
+                    // belong only to the Virtual Lab's External Labs mode.
                 }
 
                 LessonStage.LAB -> {
@@ -1077,7 +1114,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text("Topic assessment", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                            Text("MeritPrep original practice • " + practiceQuestions.size + " questions • aim for at least 80%", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("MeritPrep original practice • " + practiceQuestions.size + " questions • score above 80% to unlock the next lesson", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 quizQuestionOptions.forEach { count ->
                                     FilterChip(
@@ -1126,7 +1163,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                                                 exerciseChecked = false
                                             } else {
                                                 exerciseComplete = true
-                                                if (exercisePercent >= 80) markStageComplete(LessonStage.QUIZ)
+                                                if (hasPassedLessonMastery(exercisePercent)) markStageComplete(LessonStage.QUIZ)
                                             }
                                         },
                                         modifier = Modifier.fillMaxWidth()
@@ -1138,7 +1175,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                                 Text("Assessment result", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                                 Text(exerciseScore.toString() + " / " + practiceQuestions.size + " correct", style = MaterialTheme.typography.headlineMedium, color = if (exercisePercent >= 80) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
                                 Text("Score: " + exercisePercent + "%")
-                                Text(if (exercisePercent >= 80) "You have met the lesson practice threshold. Review any missed explanations before moving on." else "You are not at the mastery threshold yet. Revisit the concept and repeat the assessment.")
+                                Text(if (hasPassedLessonMastery(exercisePercent)) "You have scored above 80% and met the lesson mastery threshold." else "You need a score above 80% to unlock the next lesson. Review the explanations and retake the assessment.")
                                 OutlinedButton(onClick = {
                                     exerciseIndex = 0
                                     exerciseSelections = emptyMap()
@@ -1153,10 +1190,10 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                             markStageComplete(LessonStage.QUIZ)
                             completed = runCatching { database.markLessonCompleted(topic.id) }.isSuccess
                         },
-                        enabled = !topic.isSyllabusOutline && !completed && exerciseComplete && exercisePercent >= 80,
+                        enabled = !topic.isSyllabusOutline && !completed && exerciseComplete && hasPassedLessonMastery(exercisePercent),
                         modifier = Modifier.fillMaxWidth()
                     ) { Text(if (topic.isSyllabusOutline) "Full lesson in development" else if (completed) "Lesson completed" else "Complete lesson") }
-                    if (!completed) Text("Complete the topic assessment with at least 80% to mark this lesson complete.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (!completed) Text("Score above 80% in the topic assessment to unlock the next lesson.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
                         when {
                             topic.isSyllabusOutline -> "Academic status: syllabus outline only. It cannot be marked as a completed lesson."
@@ -1173,12 +1210,12 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
             }
             if (isTablet) {
                 Row(Modifier.fillMaxSize()) {
-                    ClassroomPillarNavigation(stage, completedStages, lessonBodyScroll, true, onSelect = { stage = it })
+                    ClassroomPillarNavigation(stage, completedStages, lessonBodyScroll, true, forceExpanded = lessonModesExpanded, onSelect = { if (isLessonStageUnlocked(it, completedStages)) stage = it })
                     lessonContent(Modifier.weight(1f).fillMaxHeight())
                 }
             } else {
                 Column(Modifier.fillMaxSize()) {
-                    ClassroomPillarNavigation(stage, completedStages, lessonBodyScroll, false, onSelect = { stage = it })
+                    ClassroomPillarNavigation(stage, completedStages, lessonBodyScroll, false, forceExpanded = lessonModesExpanded, onSelect = { if (isLessonStageUnlocked(it, completedStages)) stage = it })
                     lessonContent(Modifier.weight(1f).fillMaxWidth())
                 }
             }
@@ -1203,7 +1240,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     ) { Text("Back", maxLines = 1) }
                     Button(
                         onClick = { markStageComplete(stage) },
-                        enabled = stage !in completedStages && (stage != LessonStage.PROJECT || projectChecksPassed),
+                        enabled = stage !in completedStages && (stage != LessonStage.CONCEPT || conceptsComplete) && (stage != LessonStage.PROJECT || projectChecksPassed),
                         modifier = Modifier.weight(1.35f).heightIn(min = 48.dp),
                         contentPadding = PaddingValues(horizontal = 8.dp)
                     ) {
@@ -1236,9 +1273,15 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
 
 
 @Composable
-private fun TopicConceptQuickCheck(topic: LearningTopic) {
-    var selected by remember(topic.id) { mutableIntStateOf(-1) }
-    var checked by remember(topic.id) { mutableStateOf(false) }
+private fun TopicConceptQuickCheck(topic: LearningTopic, alreadyCompleted: Boolean, onCorrect: () -> Unit) {
+    var selected by remember(topic.id) { mutableIntStateOf(if (alreadyCompleted) topic.correctOption else -1) }
+    var checked by remember(topic.id) { mutableStateOf(alreadyCompleted) }
+    LaunchedEffect(alreadyCompleted) {
+        if (alreadyCompleted) {
+            selected = topic.correctOption
+            checked = true
+        }
+    }
     Card(
         Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.28f))
@@ -1263,9 +1306,16 @@ private fun TopicConceptQuickCheck(topic: LearningTopic) {
                     color = if (selected == topic.correctOption) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodyMedium
                 )
-                TextButton(onClick = { selected = -1; checked = false }) { Text("Try again") }
+                if (selected == topic.correctOption) {
+                    Text("Concept check completed and saved.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+                } else {
+                    TextButton(onClick = { selected = -1; checked = false }) { Text("Try again") }
+                }
             } else {
-                Button(onClick = { checked = true }, enabled = selected >= 0, modifier = Modifier.fillMaxWidth()) { Text("Check answer") }
+                Button(onClick = {
+                    checked = true
+                    if (selected == topic.correctOption) onCorrect()
+                }, enabled = selected >= 0, modifier = Modifier.fillMaxWidth()) { Text("Check answer") }
             }
         }
     }

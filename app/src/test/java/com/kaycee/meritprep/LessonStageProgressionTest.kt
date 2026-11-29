@@ -1,30 +1,53 @@
 package com.kaycee.meritprep
 
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LessonStageProgressionTest {
     @Test
-    fun everyLessonPillarIsAccessibleBeforeAnyCompletionEvidence() {
-        LessonStage.entries.forEach { stage ->
-            assertTrue("$stage should be available for exploration", isLessonStageUnlocked(stage, emptySet()))
+    fun onlyTheFirstPillarIsInitiallyUnlocked() {
+        assertTrue(isLessonStageUnlocked(LessonStage.CONCEPT, emptySet()))
+        LessonStage.entries.drop(1).forEach { stage ->
+            assertFalse("$stage must remain locked until the previous pillar is complete", isLessonStageUnlocked(stage, emptySet()))
         }
     }
 
     @Test
-    fun completedPillarsRemainAccessibleForRevision() {
+    fun pillarsUnlockSequentiallyAndCompletedPillarsRemainAvailableForRevision() {
         val completed = setOf(LessonStage.CONCEPT, LessonStage.EXAMPLES)
-        LessonStage.entries.forEach { stage ->
-            assertTrue("$stage should remain accessible for review", isLessonStageUnlocked(stage, completed))
-        }
+        assertTrue(isLessonStageUnlocked(LessonStage.CONCEPT, completed))
+        assertTrue(isLessonStageUnlocked(LessonStage.EXAMPLES, completed))
+        assertTrue(isLessonStageUnlocked(LessonStage.APPLICATIONS, completed))
+        assertFalse(isLessonStageUnlocked(LessonStage.LAB, completed))
+        assertFalse(isLessonStageUnlocked(LessonStage.PROJECT, completed))
+        assertFalse(isLessonStageUnlocked(LessonStage.QUIZ, completed))
     }
 
     @Test
-    fun projectAndMasteryVerificationRemainSeparateCompletionRequirements() {
-        // Navigation access is intentionally independent from completion.
-        // Project checks and quiz pass criteria are enforced by their own
-        // lesson workflows, not by hiding the learning pillars.
-        assertTrue(isLessonStageUnlocked(LessonStage.PROJECT, emptySet()))
-        assertTrue(isLessonStageUnlocked(LessonStage.QUIZ, emptySet()))
+    fun masteryRequiresMoreThanEightyPercent() {
+        assertFalse(hasPassedLessonMastery(80))
+        assertFalse(hasPassedLessonMastery(79))
+        assertTrue(hasPassedLessonMastery(81))
+        assertTrue(hasPassedLessonMastery(100))
+    }
+
+    @Test
+    fun courseTopicsUnlockOnlyAfterEveryEarlierTopicIsCompleted() {
+        val ids = listOf("first", "second", "third")
+        assertTrue(arePreviousCourseLessonsComplete(0, emptySet(), ids))
+        assertFalse(arePreviousCourseLessonsComplete(1, emptySet(), ids))
+        assertTrue(arePreviousCourseLessonsComplete(1, setOf("first"), ids))
+        assertFalse(arePreviousCourseLessonsComplete(2, setOf("first"), ids))
+        assertTrue(arePreviousCourseLessonsComplete(2, setOf("first", "second"), ids))
+    }
+
+    @Test
+    fun objectiveRequiresEveryConceptCheckToBeCorrectlyCompleted() {
+        val checks = listOf("a", "b", "c")
+        assertFalse(isDeepObjectiveComplete(checks, emptySet()))
+        assertFalse(isDeepObjectiveComplete(checks, setOf("a", "b")))
+        assertTrue(isDeepObjectiveComplete(checks, setOf("a", "b", "c")))
+        assertFalse(isDeepObjectiveComplete(emptyList(), emptySet()))
     }
 }

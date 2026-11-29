@@ -346,7 +346,10 @@ private fun HomeScreen(nav: NavHostController, navigationRevision: Int = 0) {
                                 Text(topic.title, fontWeight = FontWeight.SemiBold)
                                 Text(topic.subjectCode + " · " + topic.objectives.size + " learning objectives", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            Icon(Icons.Default.ChevronRight, contentDescription = "Open lesson", tint = MaterialTheme.colorScheme.primary)
+                            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Icon(if (unlocked) Icons.Default.ChevronRight else Icons.Default.Lock, contentDescription = if (unlocked) "Open lesson" else "Locked lesson", tint = MaterialTheme.colorScheme.primary)
+                            if (!unlocked) Text("Complete previous", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                         }
                     }
                 }
@@ -594,6 +597,12 @@ private fun SubjectCard(subject: Subject, onClick: () -> Unit) {
 @Composable
 private fun SubjectScreen(subject: Subject, nav: NavHostController) {
     val topics = LearningCatalog.forSubject(subject.code)
+    val context = LocalContext.current
+    val database = remember(context) { MeritDatabase(context) }
+    val completedTopicIds = topics.filter { topic ->
+        runCatching { database.isLessonCompleted(topic.id) }.getOrDefault(false)
+    }.map { it.id }.toSet()
+    val orderedTopicIds = topics.map { it.id }
     val objectiveCount = topics.sumOf { it.objectives.size }
     val summary = when (subject.code) {
         "BIO" -> "Start with cell foundations, build your understanding of living systems, then connect each topic to practical Biology and examination questions."
@@ -694,8 +703,11 @@ private fun SubjectScreen(subject: Subject, nav: NavHostController) {
             item { Text("Lessons are being prepared for this subject.") }
         } else {
             items(topics) { topic ->
+                val topicIndex = topics.indexOf(topic)
+                val unlocked = arePreviousCourseLessonsComplete(topicIndex, completedTopicIds, orderedTopicIds)
                 Card(
-                    onClick = { nav.navigate("lesson/" + topic.id) },
+                    onClick = { if (unlocked) nav.navigate("lesson/" + topic.id) },
+                    enabled = unlocked,
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)

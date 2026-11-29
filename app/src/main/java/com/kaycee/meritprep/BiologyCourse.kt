@@ -4,11 +4,13 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
+import com.kaycee.meritprep.data.MeritDatabase
 
 data class BiologySyllabusUnit(
     val id: String, val section: String, val title: String,
@@ -62,6 +64,13 @@ object BiologyCurriculum {
 
 @Composable
 fun BiologyCourseScreen(onOpenLesson: (String) -> Unit, onOpenGlossary: () -> Unit = {}) {
+    val context = LocalContext.current
+    val database = remember(context) { MeritDatabase(context) }
+    val lessonUnits = BiologyCurriculum.units.filter { it.lessonId != null }
+    val orderedLessonIds = lessonUnits.mapNotNull { it.lessonId }
+    val completedLessonIds = orderedLessonIds.filter { id ->
+        runCatching { database.isLessonCompleted(id) }.getOrDefault(false)
+    }.toSet()
     LazyColumn(Modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Text("Biology", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
@@ -79,12 +88,14 @@ fun BiologyCourseScreen(onOpenLesson: (String) -> Unit, onOpenGlossary: () -> Un
             item { Text(section, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold) }
             items(BiologyCurriculum.units.filter { it.section == section }, key = { it.id }) { unit ->
                 val ready = unit.lessonId != null
-                Card(onClick = { unit.lessonId?.let(onOpenLesson) }, enabled = ready, modifier = Modifier.fillMaxWidth()) {
+                val sequenceIndex = lessonUnits.indexOfFirst { it.id == unit.id }
+                val unlocked = ready && arePreviousCourseLessonsComplete(sequenceIndex, completedLessonIds, orderedLessonIds)
+                Card(onClick = { if (unlocked) unit.lessonId?.let(onOpenLesson) }, enabled = unlocked, modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(unit.title, modifier = Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
-                            AssistChip(onClick = { unit.lessonId?.let(onOpenLesson) }, enabled = ready,
-                                label = { Text(if (ready) "Open lesson" else "In development") })
+                            AssistChip(onClick = { if (unlocked) unit.lessonId?.let(onOpenLesson) }, enabled = unlocked,
+                                label = { Text(if (!ready) "In development" else if (unlocked) "Open lesson" else "Locked · complete previous lesson") })
                         }
                         Text(unit.scope, style = MaterialTheme.typography.bodyMedium)
                         Text("JAMB outcome: ${unit.outcomes}", style = MaterialTheme.typography.bodySmall)

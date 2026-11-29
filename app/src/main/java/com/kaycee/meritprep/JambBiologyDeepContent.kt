@@ -3,6 +3,8 @@ package com.kaycee.meritprep
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -198,11 +200,16 @@ The onion bulb is a modified underground shoot and is an organ composed of tissu
 }
 
 @Composable
-internal fun JambBiologyDeepLessonPanel(topicId:String) {
+internal fun JambBiologyDeepLessonPanel(topicId:String,completedCheckIds:Set<String>,onCheckCorrect:(String)->Unit) {
  val objectives=JambBiologyDeepContent.forTopic(topicId)
  if(objectives.isEmpty()) return
  var selectedObjective by remember(topicId) { mutableIntStateOf(0) }
  val safeObjective = selectedObjective.coerceIn(0, objectives.lastIndex)
+ val objectiveRequester = remember(topicId) { BringIntoViewRequester() }
+ val firstIncompleteObjective = objectives.indexOfFirst { objective ->
+  !isDeepObjectiveComplete(objective.checks.map { it.id }, completedCheckIds)
+ }.let { if (it < 0) objectives.lastIndex else it }
+ LaunchedEffect(safeObjective) { objectiveRequester.bringIntoView() }
  Column(verticalArrangement=Arrangement.spacedBy(12.dp)) {
   Card(Modifier.fillMaxWidth()) {
    Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
@@ -214,18 +221,19 @@ internal fun JambBiologyDeepLessonPanel(topicId:String) {
   Text("JUMP TO AN OBJECTIVE",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)
   Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
    objectives.forEachIndexed { index,obj ->
-    FilterChip(selected=safeObjective==index,onClick={selectedObjective=index},label={Text("Objective ${index+1}")})
+    FilterChip(selected=safeObjective==index,onClick={selectedObjective=index},enabled=index<=firstIncompleteObjective,label={Text((if (isDeepObjectiveComplete(obj.checks.map { it.id }, completedCheckIds)) "✓ " else "") + "Objective " + (index+1))})
    }
   }
   Text("Objective ${safeObjective+1} of ${objectives.size}",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
   val obj = objectives[safeObjective]
-  Card(Modifier.fillMaxWidth()) {
+  val currentObjectiveComplete = isDeepObjectiveComplete(obj.checks.map { it.id }, completedCheckIds)
+  Card(Modifier.fillMaxWidth().bringIntoViewRequester(objectiveRequester)) {
     Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
      Text("SYLLABUS OBJECTIVE ${safeObjective+1}",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)
      Text(obj.objective,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
      obj.points.forEachIndexed { pointIndex,point ->
       Column(verticalArrangement=Arrangement.spacedBy(6.dp)) {
-       Text(point.heading,style=MaterialTheme.typography.titleSmall,fontWeight=FontWeight.SemiBold)
+       Text(point.heading,style=MaterialTheme.typography.titleSmall,fontWeight=FontWeight.Bold)
        Text(point.teaching,style=MaterialTheme.typography.bodyLarge,lineHeight=MaterialTheme.typography.bodyLarge.lineHeight)
        Surface(color=MaterialTheme.colorScheme.secondaryContainer,shape=MaterialTheme.shapes.medium) {
         Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
@@ -235,7 +243,7 @@ internal fun JambBiologyDeepLessonPanel(topicId:String) {
        }
        Text("Examination focus: ${point.examFocus}",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.primary)
        obj.checks.filter { it.pointIndex == pointIndex }.forEachIndexed { checkIndex,check ->
-        ObjectiveKnowledgeCheck(check,obj.checks.indexOfFirst { it.id == check.id }+1)
+        ObjectiveKnowledgeCheck(check,obj.checks.indexOfFirst { it.id == check.id }+1,check.id in completedCheckIds,onCheckCorrect)
        }
       }
      }
@@ -245,10 +253,14 @@ internal fun JambBiologyDeepLessonPanel(topicId:String) {
        obj.traps.forEach { Text("• $it",style=MaterialTheme.typography.bodyMedium) }
       }
      }
-     obj.checks.filter { it.pointIndex == null }.forEachIndexed { i,check -> ObjectiveKnowledgeCheck(check,obj.checks.indexOfFirst { it.id == check.id }+1) }
+     obj.checks.filter { it.pointIndex == null }.forEachIndexed { i,check ->
+      ObjectiveKnowledgeCheck(check,obj.checks.indexOfFirst { it.id == check.id }+1,check.id in completedCheckIds,onCheckCorrect)
+     }
+     if (!currentObjectiveComplete) Text("Complete every concept check correctly to unlock the next objective.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+     else Text("Objective mastered. You can proceed to the next objective.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp)) {
       OutlinedButton(onClick={selectedObjective=(safeObjective-1).coerceAtLeast(0)},enabled=safeObjective>0,modifier=Modifier.weight(1f).heightIn(min=48.dp)) { Text("Previous objective") }
-      Button(onClick={selectedObjective=(safeObjective+1).coerceAtMost(objectives.lastIndex)},enabled=safeObjective<objectives.lastIndex,modifier=Modifier.weight(1f).heightIn(min=48.dp)) { Text("Next objective") }
+      Button(onClick={selectedObjective=(safeObjective+1).coerceAtMost(objectives.lastIndex)},enabled=safeObjective<objectives.lastIndex && currentObjectiveComplete,modifier=Modifier.weight(1f).heightIn(min=48.dp)) { Text("Next objective") }
      }
     }
   }
@@ -256,9 +268,15 @@ internal fun JambBiologyDeepLessonPanel(topicId:String) {
 }
 
 @Composable
-private fun ObjectiveKnowledgeCheck(check:JambDeepCheck,number:Int) {
+private fun ObjectiveKnowledgeCheck(check:JambDeepCheck,number:Int,alreadyCompleted:Boolean,onCorrect:(String)->Unit) {
  var selected by remember(check.id) { mutableStateOf<Int?>(null) }
  var submitted by remember(check.id) { mutableStateOf(false) }
+ LaunchedEffect(alreadyCompleted) {
+  if (alreadyCompleted) {
+   selected=check.answer
+   submitted=true
+  }
+ }
  Column(verticalArrangement=Arrangement.spacedBy(5.dp)) {
   Text("CONCEPT CHECK $number",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.tertiary,fontWeight=FontWeight.Bold)
   Text(check.question,style=MaterialTheme.typography.bodyLarge,fontWeight=FontWeight.SemiBold)
@@ -274,7 +292,10 @@ private fun ObjectiveKnowledgeCheck(check:JambDeepCheck,number:Int) {
     Text(option,Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge)
    }
   }
-  Button(onClick={submitted=true},enabled=selected!=null && !submitted,modifier=Modifier.fillMaxWidth()) { Text("Check understanding") }
+  Button(onClick={
+   submitted=true
+   if (selected==check.answer) onCorrect(check.id)
+  },enabled=selected!=null && !submitted,modifier=Modifier.fillMaxWidth()) { Text("Check understanding") }
   if(submitted && selected!=null) {
    val correct=selected==check.answer
    Surface(color=if(correct) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.errorContainer,shape=MaterialTheme.shapes.medium) {
@@ -289,7 +310,8 @@ private fun ObjectiveKnowledgeCheck(check:JambDeepCheck,number:Int) {
       }
     }
    }
-   TextButton(onClick={selected=null;submitted=false}) { Text("Try again") }
+   if (!correct) TextButton(onClick={selected=null;submitted=false}) { Text("Try again") }
+   else Text("Concept check completed and saved.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold)
   }
  }
 }
