@@ -141,4 +141,52 @@ class LearningCatalogTest {
         }
     }
 
+    @Test
+    fun populationEcologyDeepLessonCoversAllSixSyllabusObjectives() {
+        val objectives = JambBiologyPopulationContent.forTopic("bio-populations")
+        assertEquals(6, objectives.size)
+        assertTrue(JambBiologyPopulationContent.forTopic("bio-cell").isEmpty())
+        val checks = objectives.flatMap { it.checks }
+        assertEquals(19, checks.size)
+        assertEquals(checks.size, checks.map { it.id }.toSet().size)
+        assertTrue(objectives.all { objective ->
+            objective.objective.isNotBlank() &&
+                objective.points.size == 2 &&
+                objective.traps.size >= 3 &&
+                objective.points.all { point ->
+                    point.heading.isNotBlank() &&
+                        point.teaching.length >= 700 &&
+                        point.example.isNotBlank() &&
+                        point.examFocus.isNotBlank()
+                } &&
+                objective.checks.isNotEmpty() &&
+                objective.points.indices.all { pointIndex ->
+                    objective.checks.any { it.pointIndex == pointIndex }
+                }
+        })
+        assertTrue(checks.all { check ->
+            check.question.isNotBlank() &&
+                check.options.size == 4 &&
+                check.options.toSet().size == 4 &&
+                check.answer in check.options.indices &&
+                check.explanation.isNotBlank() &&
+                check.pointIndex in 0..1 &&
+                check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }.toSet()
+        })
+    }
+
+    @Test
+    fun populationEcologyTeachingIncludesCoreCalculationsAndDistinctions() {
+        val content = JambBiologyPopulationContent.forTopic("bio-populations")
+            .joinToString(" ") { objective ->
+                objective.objective + " " + objective.points.joinToString(" ") { it.teaching }
+            }.lowercase()
+        listOf(
+            "births + immigration", "deaths + emigration", "carrying capacity",
+            "mark–release–recapture", "lincoln–petersen", "frequency",
+            "quadrats", "primary succession", "secondary succession",
+            "density-dependent", "density-independent"
+        ).forEach { term -> assertTrue("Missing population ecology concept: $term", content.contains(term)) }
+    }
+
 }
