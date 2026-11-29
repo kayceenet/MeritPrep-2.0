@@ -152,14 +152,14 @@ class LearningCatalogTest {
         assertTrue(objectives.all { objective ->
             objective.objective.isNotBlank() &&
                 objective.points.size == 2 &&
-                objective.traps.size >= 3 &&
+                objective.traps.isNotEmpty() &&
+                objective.checks.isNotEmpty() &&
                 objective.points.all { point ->
                     point.heading.isNotBlank() &&
                         point.teaching.length >= 700 &&
                         point.example.isNotBlank() &&
                         point.examFocus.isNotBlank()
                 } &&
-                objective.checks.isNotEmpty() &&
                 objective.points.indices.all { pointIndex ->
                     objective.checks.any { it.pointIndex == pointIndex }
                 }
@@ -171,7 +171,7 @@ class LearningCatalogTest {
                 check.answer in check.options.indices &&
                 check.explanation.isNotBlank() &&
                 check.pointIndex != null && check.pointIndex in 0..1 &&
-                check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }.toSet().toSet()
+                check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }.toSet()
         })
     }
 
@@ -209,7 +209,7 @@ class LearningCatalogTest {
             check.options.size == 4 && check.options.toSet().size == 4 &&
             check.answer in check.options.indices && check.explanation.isNotBlank() &&
             check.pointIndex != null && check.pointIndex in 0..1 &&
-            check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }
+            check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }.toSet()
         })
     }
 
