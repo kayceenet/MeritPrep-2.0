@@ -170,7 +170,7 @@ class LearningCatalogTest {
                 check.options.toSet().size == 4 &&
                 check.answer in check.options.indices &&
                 check.explanation.isNotBlank() &&
-                check.pointIndex in 0..1 &&
+                check.pointIndex != null && check.pointIndex in 0..1 &&
                 check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }.toSet()
         })
     }
