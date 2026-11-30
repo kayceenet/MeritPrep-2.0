@@ -244,7 +244,7 @@ class LearningCatalogTest {
         assertEquals(6, objectives.size)
         assertTrue(JambBiologyEnvironmentContent.forTopic("bio-cell").isEmpty())
         val checks = objectives.flatMap { it.checks }
-        assertEquals(18, checks.size)
+        assertEquals(21, checks.size)
         assertEquals(checks.size, checks.map { it.id }.toSet().size)
         assertTrue(objectives.all { objective ->
             objective.objective.isNotBlank() && objective.points.size == 2 &&
@@ -271,7 +271,9 @@ class LearningCatalogTest {
         }.lowercase()
         listOf("communicable", "non-communicable", "protozoan", "faecal–oral",
             "female anopheles", "vaccination", "antimicrobial resistance",
-            "eutrophication", "bioaccumulation", "biomagnification",
+            "endemic", "onchocerciasis", "schistosomiasis", "simulium",
+            "sedimentation", "activated-sludge", "biological treatment",
+            "yankari", "okomu", "eutrophication", "bioaccumulation", "biomagnification",
             "in-situ", "ex-situ", "sustainable").forEach { term ->
             assertTrue("Missing human/environment concept: $term", content.contains(term))
         }
