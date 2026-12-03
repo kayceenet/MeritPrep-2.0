@@ -1112,6 +1112,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     if (topicId == "bio-interactions") EnergyTransferInvestigationLab()
                     if (topicId == "bio-soil") SoilInfiltrationVirtualLab()
                     if (topicId == "bio-environment") HumanHealthTransmissionVirtualLab()
+                     if (topicId == "bio-variation") VariationFrequencyVirtualLab()
                     LessonVirtualLabWorkspace(topicId, topic.subjectCode)
                 }
 
@@ -1137,6 +1138,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     }
                     if (topicId == "bio-soil") SoilConservationFieldProject()
                     if (topicId == "bio-environment") CommunityEnvironmentalHealthProject()
+                     if (topicId == "bio-variation") VariationPopulationProject()
                     if (topicId == "bio-cell") BiologyTopicProjectBrief(topicId)
                     if (topicId == "bio-biomes") NigerianBiomesProjectBrief()
                     if (topicId == "bio-ecology-factors") EcologyFactorsFieldStudyProject()

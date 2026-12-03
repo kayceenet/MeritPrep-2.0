@@ -495,4 +495,31 @@ class JambBiologyDeepContentTest {
         }
     }
 
+
+    @Test
+    fun variationUnitCoversSixObjectivesAndEveryTeachingPointIsChecked() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-variation")
+        assertEquals(6, objectives.size)
+        assertEquals(12, objectives.sumOf { it.points.size })
+        assertEquals(18, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.all { it.traps.isNotEmpty() && it.points.size == 2 })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 && it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet()
+        })
+        val teaching = objectives.joinToString(" ") { it.objective + " " + it.points.joinToString(" ") { point -> point.teaching } }.lowercase()
+        listOf("continuous variation","discontinuous variation","morphological","physiological","mutation","crossing over",
+            "independent assortment","environmental variation","frequency distribution","histogram","mean","range",
+            "codominant","rhesus","fingerprint","ptc","paternity","dna").forEach { term ->
+            assertTrue("Missing variation teaching concept: $term", teaching.contains(term))
+        }
+    }
+
+
 }
