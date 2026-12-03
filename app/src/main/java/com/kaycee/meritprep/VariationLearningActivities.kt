@@ -25,8 +25,11 @@ internal data class VariationSummary(val count:Int,val mean:Double,val median:Do
 internal fun summariseVariationMeasurements(values:List<Double>):VariationSummary? {
     if(values.isEmpty() || values.any { !it.isFinite() || it < 0.0 }) return null
     val sorted=values.sorted()
-    val mean=sorted.sum()/sorted.size
-    val median=if(sorted.size%2==1) sorted[sorted.size/2] else (sorted[sorted.size/2-1]+sorted[sorted.size/2])/2.0
+    // Divide before summing so a valid finite sample cannot overflow merely
+    // because its intermediate total exceeds Double.MAX_VALUE.
+    val mean=sorted.sumOf { it / sorted.size }
+    val median=if(sorted.size%2==1) sorted[sorted.size/2] else
+        sorted[sorted.size/2-1] / 2.0 + sorted[sorted.size/2] / 2.0
     return VariationSummary(sorted.size,mean,median,sorted.first(),sorted.last())
 }
 
