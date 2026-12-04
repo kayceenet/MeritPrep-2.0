@@ -18,9 +18,26 @@ class BiologyTheoryBankTest {
     }
 
     @Test
+    fun coordinationTheoryTasksCoverJambAndWaecWrittenRequirements() {
+        val tasks = BiologyTheoryBank.all.filter { it.topicId == "bio-coordination" }
+        assertEquals(5, tasks.size)
+        assertTrue(tasks.all { it.marks == it.markingPoints.size && it.modelAnswer.isNotBlank() })
+        val content = tasks.joinToString(" ") { it.title + " " + it.instruction + " " + it.modelAnswer }.lowercase()
+        listOf(
+            "reflex arc", "dorsal root", "ventral root", "growth hormone",
+            "pituitary dwarfism", "gigantism", "thyroxine", "tadpole",
+            "homeostasis", "adh", "ammonia", "urea", "optic nerve",
+            "organ of corti", "myopia", "hypermetropia", "presbyopia",
+            "neurone slide", "mammalian skin", "non-harmful stimulus"
+        ).forEach { term ->
+            assertTrue("Coordination theory bank is missing: $term", content.contains(term))
+        }
+    }
+
+    @Test
     fun theoryTasksHaveUniqueIdsAndValidMarkingGuides() {
         val tasks = BiologyTheoryBank.all
-        assertEquals(16, tasks.size)
+        assertEquals(21, tasks.size)
         assertEquals(tasks.size, tasks.map { it.id }.toSet().size)
         tasks.forEach { task ->
             assertTrue(task.title.isNotBlank())
