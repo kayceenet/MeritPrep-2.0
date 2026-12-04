@@ -388,9 +388,9 @@ class JambBiologyDeepContentTest {
     @Test
     fun biotechnologyUnitCoversJambDefinitionAndAllFourApplicationSectors() {
         val objectives = JambBiologyDeepContent.forTopic("bio-biotechnology")
-        assertEquals(4, objectives.size)
-        assertEquals(8, objectives.sumOf { it.points.size })
-        assertEquals(16, objectives.sumOf { it.checks.size })
+        assertEquals(6, objectives.size)
+        assertEquals(12, objectives.sumOf { it.points.size })
+        assertEquals(24, objectives.sumOf { it.checks.size })
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
@@ -410,7 +410,7 @@ class JambBiologyDeepContentTest {
         val teaching = objectives.joinToString(" ") { it.objective + " " + it.points.joinToString(" ") { point -> point.teaching } }.lowercase()
         listOf("agriculture","medicine","pharmaceutical","food industry","tissue culture","micropropagation",
             "rhizobium","bacillus thuringiensis","recombinant dna","insulin","interferon","yeast",
-            "lactic acid bacteria","lactase","pasteurisation").forEach { term ->
+            "lactic acid bacteria","lactase","pasteurisation","kenkey","tanning","bioleaching","methanogens","biogas","bioethanol","hydrogenase","organic acids","alcoholic drinks","citric acid").forEach { term ->
             assertTrue("Missing biotechnology concept: " + term, teaching.contains(term))
         }
     }
