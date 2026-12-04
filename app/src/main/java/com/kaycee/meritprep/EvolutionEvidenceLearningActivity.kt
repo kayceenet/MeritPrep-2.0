@@ -132,6 +132,24 @@ internal val evolutionWaecTheoryTasks = listOf(
             "Sampling, gene choice, evolutionary rate and interpretation affect conclusions."
         ),
         modelResponse = "Early embryos of related vertebrates may share developmental structures and patterns because they inherited parts of their developmental programme from common ancestors. These similarities support evolutionary relationships but do not mean that an embryo passes through the adult forms of its ancestors. Scientists compare DNA or protein sequences by aligning them and examining shared similarities and differences. Closely related species generally have more similar sequences, while mutations accumulate over generations and provide variation for comparison. Conclusions should use several genes or proteins and be considered alongside fossils, anatomy and other evidence because sequence evolution rates differ and similar features can sometimes evolve independently."
+    ),
+    EvolutionWaecTheoryTask(
+        heading = "Question 4 — Recognising different forms of evidence",
+        prompt = "State five different forms of evidence that scientists use to investigate organic evolution. Give a brief indication of what is compared or observed in each case. (5 marks)",
+        marks = 5,
+        markingPoints = listOf(
+            "Fossil evidence: preserved remains and traces in geological context.",
+            "Comparative anatomy: homologous structures and vestigial features.",
+            "Comparative physiology: shared functions and biochemical processes.",
+            "Embryology: similarities and differences in developmental patterns.",
+            "Molecular evidence: DNA, RNA or protein sequence comparisons.",
+            "Cytology: chromosome and cell-structure comparisons.",
+            "Serology: controlled comparisons of antigen–antibody reactions involving serum proteins.",
+            "Biogeography: geographical distribution and isolation of organisms.",
+            "Comparative biochemistry: similarities in enzymes and other molecules.",
+            "Adaptive radiation: diversification of a lineage into different ecological niches."
+        ),
+        modelResponse = "Five forms of evidence include: (1) palaeontology, which studies fossils in geological context; (2) comparative anatomy, which compares homologous and vestigial structures; (3) embryology, which compares developmental patterns; (4) molecular biology and comparative biochemistry, which compare DNA and protein sequences; and (5) biogeography, which studies geographical distribution and isolation. Other recognised forms include comparative physiology, cytology, serology and adaptive radiation."
     )
 )
 
@@ -148,7 +166,7 @@ internal fun EvolutionEvidenceWaecTheoryPractice() {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("WAEC-style structured theory practice", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Text("MeritPrep original practice, not a reproduced WAEC past question. Total: 22 marks. Attempt each response before opening its marking points. The app does not automatically award marks for written answers.")
+            Text("MeritPrep original practice, not a reproduced WAEC past question. Total: 27 marks. Attempt each response before opening its marking points. The app does not automatically award marks for written answers.")
             evolutionWaecTheoryTasks.forEachIndexed { index, task ->
                 HorizontalDivider()
                 Text(task.heading, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
@@ -189,8 +207,8 @@ internal fun EvolutionEvidenceWaecTheoryPractice() {
             }
             val attempted = isEvolutionWaecTheoryAttemptReady(responses)
             Text(
-                if (attempted && reviewed.size == evolutionWaecTheoryTasks.size) "All three written responses have been reviewed. Use the marking points to identify omissions and improve scientific wording."
-                else "Complete all three written responses and review each marking guide. This is a practice-completion check, not an automatic mark.",
+                if (attempted && reviewed.size == evolutionWaecTheoryTasks.size) "All four written responses have been reviewed. Use the marking points to identify omissions and improve scientific wording."
+                else "Complete all four written responses and review each marking guide. This is a practice-completion check, not an automatic mark.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

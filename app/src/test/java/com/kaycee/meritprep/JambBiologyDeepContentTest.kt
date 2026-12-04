@@ -390,7 +390,7 @@ class JambBiologyDeepContentTest {
         val objectives = JambBiologyDeepContent.forTopic("bio-evolution-theory")
         assertEquals(6, objectives.size)
         assertEquals(12, objectives.sumOf { it.points.size })
-        assertEquals(24, objectives.sumOf { it.checks.size })
+        assertEquals(28, objectives.sumOf { it.checks.size })
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
@@ -589,7 +589,7 @@ class JambBiologyDeepContentTest {
         assertEquals(6, objectives.size)
         assertEquals(12, objectives.sumOf { it.points.size })
         assertEquals(24, objectives.sumOf { it.checks.size })
-        assertTrue(objectives.all { it.traps.isNotEmpty() && it.points.size == 2 && it.checks.size == 4 })
+        assertTrue(objectives.all { it.traps.isNotEmpty() && it.points.size == 2 && it.checks.size in 4..6 })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 && it.example.isNotBlank() && it.examFocus.isNotBlank()
         })
@@ -603,7 +603,7 @@ class JambBiologyDeepContentTest {
         val teaching = objectives.joinToString(" ") { it.objective + " " + it.points.joinToString(" ") { point -> point.teaching } }.lowercase()
         listOf("trace fossil","superposition","radiometric dating","transitional fossil","homologous","analogous",
             "vestigial","comparative physiology","pharyngeal arches","ontogeny recapitulates phylogeny",
-            "dna sequence","mutation","recombination","vascular tissue","angiosperms","convergent evolution").forEach { term ->
+            "dna sequence","mutation","recombination","vascular tissue","angiosperms","convergent evolution","serological","cytological","biogeography","adaptive radiation","karyotype","precipitin").forEach { term ->
             assertTrue("Missing evolution evidence concept: $term", teaching.contains(term))
         }
     }

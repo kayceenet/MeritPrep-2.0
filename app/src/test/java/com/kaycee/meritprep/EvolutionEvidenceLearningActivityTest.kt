@@ -59,9 +59,9 @@ class EvolutionEvidenceLearningActivityTest {
 
     @Test
     fun waecTheoryTasksHaveDistinctQuestionsAndMarkingGuides() {
-        assertEquals(3, evolutionWaecTheoryTasks.size)
-        assertEquals(22, evolutionWaecTheoryTasks.sumOf { it.marks })
-        assertEquals(3, evolutionWaecTheoryTasks.map { it.heading }.distinct().size)
+        assertEquals(4, evolutionWaecTheoryTasks.size)
+        assertEquals(27, evolutionWaecTheoryTasks.sumOf { it.marks })
+        assertEquals(4, evolutionWaecTheoryTasks.map { it.heading }.distinct().size)
         assertTrue(evolutionWaecTheoryTasks.all { it.markingPoints.isNotEmpty() })
         assertTrue(evolutionWaecTheoryTasks.all { it.modelResponse.length >= 100 })
     }
