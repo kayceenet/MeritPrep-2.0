@@ -743,6 +743,11 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
     var exerciseChecked by remember(topicId) { mutableStateOf(false) }
     var exerciseComplete by remember(topicId) { mutableStateOf(false) }
     var projectChecksPassed by remember(topicId) { mutableStateOf(false) }
+    var projectReasoningPassed by remember(topicId) { mutableStateOf(false) }
+    var supportProjectPassed by remember(topicId) { mutableStateOf(topicId != "bio-support") }
+    LaunchedEffect(projectReasoningPassed, supportProjectPassed) {
+        projectChecksPassed = projectReasoningPassed && supportProjectPassed
+    }
     var stage by remember(topicId) {
         mutableStateOf(
             runCatching {
@@ -1149,7 +1154,10 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     if (topicId == "bio-biomes") NigerianBiomesProjectBrief()
                     if (topicId == "bio-ecology-factors") EcologyFactorsFieldStudyProject()
                     if (topicId == "bio-interactions") EcologicalInteractionsProjectBrief()
-                    TopicMasteryProjectVerification(topicId, onVerified = { projectChecksPassed = it })
+                    if (topicId == "bio-support") {
+                        SupportMovementProjectBrief(noteText, noteSaved) { supportProjectPassed = it }
+                    }
+                    TopicMasteryProjectVerification(topicId, onVerified = { projectReasoningPassed = it })
                 }
 
                 LessonStage.QUIZ -> {
@@ -1372,11 +1380,15 @@ private fun TopicConceptQuickCheck(topic: LearningTopic, alreadyCompleted: Boole
 @Composable
 private fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Unit) {
     val questions = remember(topicId) {
-        listOf(
-            Triple("A scientific claim is strongest when it is:", listOf("Supported by a relevant principle and evidence", "Repeated several times", "Based only on personal opinion", "Presented without qualification"), 0),
-            Triple("To investigate the effect of one factor on a result, you should:", listOf("Change every factor together", "Change the independent variable and control relevant factors", "Ignore measurement units", "Record only expected outcomes"), 1),
-            Triple("A responsible conclusion should:", listOf("Hide conflicting observations", "Claim the model has no limitations", "Refer to evidence and state a limitation", "Avoid explaining uncertainty"), 2)
-        )
+        if (topicId == "bio-support") {
+            supportMovementProjectVerificationQuestions()
+        } else {
+            listOf(
+                Triple("A scientific claim is strongest when it is:", listOf("Supported by a relevant principle and evidence", "Repeated several times", "Based only on personal opinion", "Presented without qualification"), 0),
+                Triple("To investigate the effect of one factor on a result, you should:", listOf("Change every factor together", "Change the independent variable and control relevant factors", "Ignore measurement units", "Record only expected outcomes"), 1),
+                Triple("A responsible conclusion should:", listOf("Hide conflicting observations", "Claim the model has no limitations", "Refer to evidence and state a limitation", "Avoid explaining uncertainty"), 2)
+            )
+        }
     }
     var answers by remember(topicId) { mutableStateOf<Map<Int, Int>>(emptyMap()) }
     var submitted by remember(topicId) { mutableStateOf(false) }
