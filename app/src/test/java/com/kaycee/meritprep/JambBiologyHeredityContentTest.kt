@@ -8,9 +8,9 @@ class JambBiologyHeredityContentTest {
     @Test
     fun heredityUnitCoversNineObjectivesAndEveryTeachingPointHasAnInlineCheck() {
         val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
-        assertEquals(9, objectives.size)
-        assertEquals(18, objectives.sumOf { it.points.size })
-        assertEquals(18, objectives.sumOf { it.checks.size })
+        assertEquals(10, objectives.size)
+        assertEquals(21, objectives.sumOf { it.points.size })
+        assertEquals(21, objectives.sumOf { it.checks.size })
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
@@ -24,7 +24,7 @@ class JambBiologyHeredityContentTest {
         assertTrue(objectives.flatMap { it.checks }.all {
             it.options.size == 4 && it.answer in it.options.indices &&
                 it.explanation.isNotBlank() &&
-                it.pointIndex != null && it.pointIndex in 0..1 &&
+                it.pointIndex != null && it.pointIndex in 0..2 &&
                 it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
                 it.distractorExplanations.values.all(String::isNotBlank)
         })
@@ -41,7 +41,7 @@ class JambBiologyHeredityContentTest {
             "meiosis", "segregation", "fertilisation", "probability", "cross-breeding",
             "inbreeding", "outbreeding", "sickle-cell", "rhesus", "haemophilia",
             "colour-vision", "genetically modified", "gene therapy", "biosafety",
-            "recombinant dna", "insulin", "interferons", "enzymes"
+            "recombinant dna", "insulin", "interferons", "enzymes", "mendel", "dihybrid", "linkage", "back cross", "gene replication", "root tips", "semi-conservative", "9:3:3:1", "waec"
         ).forEach { term -> assertTrue("Missing syllabus concept: $term", text.contains(term)) }
     }
 
@@ -49,7 +49,7 @@ class JambBiologyHeredityContentTest {
     fun heredityRouteDoesNotLeakIntoUnrelatedTopics() {
         assertTrue(JambBiologyHeredityContent.forTopic("bio-variation").isEmpty())
         assertTrue(JambBiologyHeredityContent.forTopic("chem-organic").isEmpty())
-        assertEquals(9, JambBiologyHeredityContent.forTopic("bio-heredity").size)
+        assertEquals(10, JambBiologyHeredityContent.forTopic("bio-heredity").size)
     }
 
     @Test
