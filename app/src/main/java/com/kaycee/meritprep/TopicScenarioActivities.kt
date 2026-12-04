@@ -58,6 +58,17 @@ internal object TopicScenarioLibrary {
             1,
             "Random placement reduces selection bias. A suitable number of quadrats and a representative sampling frame are still needed, especially when organisms are clustered."
         )
+        "bio-support" -> TopicScenario(
+            "A bean seedling is placed horizontally in a dark, ventilated box. After several days, its root curves downwards while its shoot curves upwards.",
+            "Which explanation best accounts for the opposite growth directions?",
+            listOf(
+                "The root shows positive gravitropism and the shoot shows negative gravitropism; both responses involve directional growth.",
+                "Both organs show positive phototropism because gravity is a form of light.",
+                "The whole seedling moves by positive taxis, as a motile animal would."
+            ),
+            0,
+            "Gravity is the stimulus. The root grows towards gravity and shows positive gravitropism; the shoot grows away from gravity and shows negative gravitropism. These are tropisms because they involve directional growth of plant organs. Taxis is directional locomotion of a whole motile cell or organism. The dark box removes directional light as the explanation for the bending."
+        )
         "bio-heredity" -> TopicScenario(
             "Two heterozygous tall pea plants (Tt) are crossed. Tallness is dominant over shortness in this simplified single-gene model.",
             "What phenotypic ratio is expected among a large number of offspring?",
