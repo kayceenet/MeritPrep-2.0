@@ -288,6 +288,18 @@ private fun CoordinationPracticalRecord() {
             "Distinguish a neurone from a nerve bundle",
             "Record magnification and visible limitations"
         )
+        "Eye and ear" -> listOf(
+            "Identify cornea, iris, lens, retina and optic nerve on the eye specimen or model",
+            "Identify tympanic membrane, ossicles and cochlea on the ear specimen or model",
+            "Distinguish visual defects from hearing and balance structures",
+            "Record labels and visible features accurately"
+        )
+        "Mammalian skin" -> listOf(
+            "Distinguish epidermis from dermis",
+            "Identify hair follicle, sweat gland and blood vessels where visible",
+            "Relate sensory endings to touch, pressure, temperature or pain",
+            "Relate sweat and skin blood flow to temperature regulation"
+        )
         else -> listOf(
             "State the safe stimulus and obtain consent",
             "Describe the observed response without exaggeration",
@@ -301,7 +313,7 @@ private fun CoordinationPracticalRecord() {
         "This is a guided record, not a substitute for supervised specimen work. Never touch the cornea, use a flame or apply painful heat to provoke a reflex."
     ) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            listOf("Brain and spinal cord", "Neurone slide", "Reflex observation").forEach { item ->
+            listOf("Brain and spinal cord", "Neurone slide", "Eye and ear", "Mammalian skin", "Reflex observation").forEach { item ->
                 FilterChip(
                     selected = specimen == item,
                     onClick = { specimen = item },
