@@ -49,6 +49,14 @@ A WAEC Nigeria-specific activity layer has been embedded in relevant Biology les
 - structural adaptation, colouration and competition; biological drawing/magnification, food tests, dichotomous keys, plant tissue sections, seed germination and soil practical activities;
 - agricultural practices and ecological consequences; nitrogen, carbon and water cycle process selectors;
 
+## WAEC examination evidence informing the heredity activities
+
+The current syllabus text remains a secondary reproduction, so this evidence is used to guide exam preparation and practical design, not to claim that the direct syllabus PDF has been verified:
+
+- [WAEC Biology Paper 2, 2021 — gene replication, chromosome structure, gamete chromosome number and complementary DNA strand](https://www.waeconline.org.ng/e-learning/Biology/Bio233bq4.html). The examiner's commentary records weak answers on gene replication, meiosis-related chromosome number and DNA base pairing.
+- [WAEC Biology Paper 2, 2023 — Chief Examiner observations](https://www.waeconline.org.ng/e-learning/Biology/Bio240mw.html). The report identifies difficulty answering a dihybrid-cross Punnett-square question and recommends stronger teaching of Genetics.
+- The reproduced syllabus text specifies maize-cob kernel-colour ratio work, observation of chromosomes in prepared slides/root tips, and states that formal probability computation is not required. This is retained as provisional until checked against a direct WAEC syllabus document.
+
 ## Remaining work and release gate
 
 - Retrieve and verify the direct WAEC Biology PDF from WAEC; this crosswalk is provisional.
