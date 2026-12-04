@@ -55,7 +55,7 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
-    fun evolutionUnitCoversItsSyllabusDomainsWithIndependentConceptChecks() {
+    fun classificationAndDiversityUnitCoversItsSyllabusDomainsWithIndependentConceptChecksAndDistractorFeedback() {
         val objectives = JambBiologyDeepContent.forTopic("bio-classification")
 
         assertEquals(10, objectives.size)
@@ -66,7 +66,7 @@ class JambBiologyDeepContentTest {
                 it.example.isNotBlank() && it.examFocus.isNotBlank()
         })
         assertTrue(objectives.flatMap { it.checks }.all {
-            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() && it.pointIndex != null
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() && it.pointIndex != null && it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() && it.distractorExplanations.values.all(String::isNotBlank)
         })
         assertTrue(objectives.all { objective ->
             objective.checks.all { check -> check.pointIndex != null && check.pointIndex in objective.points.indices }
