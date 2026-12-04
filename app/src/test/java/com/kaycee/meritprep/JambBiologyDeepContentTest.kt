@@ -332,21 +332,24 @@ class JambBiologyDeepContentTest {
     fun coordinationUnitCoversEightJambObjectivesAndAssessesEveryTeachingPoint() {
         val objectives = JambBiologyDeepContent.forTopic("bio-coordination")
 
-        assertEquals(8, objectives.size)
-        assertEquals(25, objectives.sumOf { it.points.size })
+        assertEquals(9, objectives.size)
+        assertEquals(32, objectives.sumOf { it.points.size })
         val teaching = objectives.flatMap { it.points }.joinToString(" ") { it.teaching }.lowercase()
         listOf(
             "meissner corpuscles", "pacinian corpuscles", "merkel", "ruffini endings",
             "olfactory epithelium", "taste buds", "rods", "cones", "myopia",
-            "hypermetropia", "astigmatism", "cataract", "organ of corti", "cochlea",
-            "semicircular canals", "insulin", "glucagon", "parathyroid hormone",
-            "aldosterone", "adh", "auxins", "gibberellins", "cytokinins", "ethylene",
-            "negative feedback", "vasodilation", "vasoconstriction", "shivering"
+            "hypermetropia", "astigmatism", "presbyopia", "cataract", "glaucoma",
+            "organ of corti", "cochlea", "semicircular canals", "insulin", "glucagon",
+            "parathyroid hormone", "aldosterone", "adh", "auxins", "gibberellins",
+            "cytokinins", "ethylene", "negative feedback", "vasodilation",
+            "vasoconstriction", "shivering", "sympathetic", "parasympathetic",
+            "hyposecretion", "hypersecretion", "thyroxine", "metamorphosis",
+            "dorsal root", "ventral root", "ammonia", "urea"
         ).forEach { term ->
             assertTrue("Coordination teaching is missing: $term", teaching.contains(term))
         }
-        assertEquals(27, objectives.sumOf { it.checks.size })
-        assertEquals(27, objectives.flatMap { it.checks }.map { it.id }.toSet().size)
+        assertEquals(38, objectives.sumOf { it.checks.size })
+        assertEquals(38, objectives.flatMap { it.checks }.map { it.id }.toSet().size)
         assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.isNotEmpty() })
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
