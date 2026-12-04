@@ -612,11 +612,12 @@ object LearningCatalog {
             "bio-evolution-evidence", "Evidence and trends in evolution", "BIO",
             "Scientists do not rely on one observation to explain evolution. Fossils, comparative anatomy, embryology, DNA and the geographical distribution of organisms provide different kinds of evidence. When several independent lines of evidence support the same explanation, confidence in common ancestry and evolutionary change becomes stronger.",
             listOf(
-                "Explain how fossils provide evidence of past life and change",
-                "Distinguish homologous, analogous and vestigial structures",
-                "Describe evidence from embryology and molecular biology",
-                "Explain how geographical distribution supports evolutionary explanations",
-                "Identify broad evolutionary trends without treating evolution as a ladder of progress"
+                "Explain how fossil records provide evidence of past life, extinction and evolutionary change",
+                "Use comparative anatomy to distinguish homologous, analogous and vestigial structures",
+                "Explain how comparative physiology and functional similarities contribute to evidence of evolution",
+                "Describe embryological evidence and interpret similarities in early development accurately",
+                "Explain genetic and molecular evidence for evolutionary relationships, including mutation",
+                "Trace broad evolutionary trends in plants and animals and integrate independent evidence"
             ),
             listOf(
                 "The fossil record" to "Fossils are preserved remains, impressions or traces of organisms from the past. They occur in sedimentary rocks and other materials such as amber or ice. Fossils show that organisms have changed through geological time, that some species became extinct and that different forms existed in different periods. The fossil record is incomplete because fossilisation is uncommon and many fossils have been destroyed, altered or not yet discovered. Rock layers and radiometric dating help scientists estimate the ages of fossils and surrounding rocks.",
