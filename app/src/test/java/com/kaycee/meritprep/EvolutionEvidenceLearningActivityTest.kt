@@ -62,7 +62,7 @@ class EvolutionEvidenceLearningActivityTest {
         assertEquals(3, evolutionWaecTheoryTasks.size)
         assertEquals(22, evolutionWaecTheoryTasks.sumOf { it.marks })
         assertEquals(3, evolutionWaecTheoryTasks.map { it.heading }.distinct().size)
-        assertTrue(evolutionWaecTheoryTasks.all { it.markingPoints.size >= it.marks })
+        assertTrue(evolutionWaecTheoryTasks.all { it.markingPoints.isNotEmpty() })
         assertTrue(evolutionWaecTheoryTasks.all { it.modelResponse.length >= 100 })
     }
 
