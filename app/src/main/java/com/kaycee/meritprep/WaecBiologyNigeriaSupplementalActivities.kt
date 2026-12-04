@@ -473,8 +473,6 @@ private fun WaecSoilPracticalActivity() {
 
 
 @Composable
-
-@Composable
 private fun WaecSupportMovementPractical() {
     val specimens = listOf("Young dicot stem", "Woody stem", "Arthropod exoskeleton", "Mammalian elbow joint")
     var specimen by remember { mutableStateOf(specimens.first()) }
@@ -538,6 +536,7 @@ private fun WaecSupportMovementPractical() {
     }
 }
 
+@Composable
 private fun WaecExcretoryHealthActivity() {
     var condition by remember { mutableStateOf("Kidney stones") }
     val detail = when (condition) {
