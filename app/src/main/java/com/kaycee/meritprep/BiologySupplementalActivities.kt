@@ -335,10 +335,10 @@ private fun CoordinationPracticalRecord() {
             onClick = { submitted = true },
             enabled = observed.size == requirements.size && notes.trim().length >= 40,
             modifier = Modifier.fillMaxWidth()
-        ) { Text("Submit practical record") }
+        ) { Text("Check practical record") }
         if (submitted) {
             Text(
-                "Record accepted for review. Check that your labels and written evidence match the specimen or demonstration you actually observed.",
+                "Checklist complete. Review your labels and written evidence against the specimen or demonstration you actually observed.",
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.SemiBold
             )
