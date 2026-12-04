@@ -37,7 +37,7 @@ class HeredityLearningActivitiesTest {
     @Test
     fun maizeKernelCountsReduceUnequalRatioAndRejectInvalidSamples() {
         assertEquals("2:1", summariseMendelianPhenotypeSample(20, 10)!!.observedRatio)
-        assertEquals("0:5", summariseMendelianPhenotypeSample(0, 5)!!.observedRatio)
+        assertEquals("0:1", summariseMendelianPhenotypeSample(0, 5)!!.observedRatio)
         assertNull(summariseMendelianPhenotypeSample(0, 0))
         assertNull(summariseMendelianPhenotypeSample(-1, 4))
         assertNull(summariseMendelianPhenotypeSample(4, -1))

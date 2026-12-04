@@ -36,7 +36,7 @@ internal fun summariseMendelianPhenotypeSample(dominantCount:Int,recessiveCount:
     if(dominantCount<0 || recessiveCount<0 || dominantCount+recessiveCount<=0) return null
     val total=dominantCount+recessiveCount
     fun gcd(a:Int,b:Int):Int = if(b==0) a else gcd(b,a%b)
-    val divisor=if(dominantCount==0 || recessiveCount==0) 1 else gcd(dominantCount,recessiveCount)
+    val divisor=when { dominantCount==0 -> recessiveCount; recessiveCount==0 -> dominantCount; else -> gcd(dominantCount,recessiveCount) }
     return MendelianPhenotypeSampleSummary(dominantCount,recessiveCount,total,"${dominantCount/divisor}:${recessiveCount/divisor}",dominantCount.toDouble()/total*100.0,recessiveCount.toDouble()/total*100.0,total*0.75,total*0.25)
 }
 internal fun complementaryDnaStrand(sequence:String):String? {
