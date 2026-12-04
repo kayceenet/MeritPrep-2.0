@@ -583,4 +583,30 @@ class JambBiologyDeepContentTest {
     }
 
 
+    @Test
+    fun evolutionEvidenceUnitCoversSixObjectivesTwelveTeachingPointsAndTwentyFourChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-evolution-evidence")
+        assertEquals(6, objectives.size)
+        assertEquals(12, objectives.sumOf { it.points.size })
+        assertEquals(24, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.all { it.traps.isNotEmpty() && it.points.size == 2 && it.checks.size == 4 })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 && it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }
+        })
+        val teaching = objectives.joinToString(" ") { it.objective + " " + it.points.joinToString(" ") { point -> point.teaching } }.lowercase()
+        listOf("trace fossil","superposition","radiometric dating","transitional fossil","homologous","analogous",
+            "vestigial","comparative physiology","pharyngeal arches","ontogeny recapitulates phylogeny",
+            "dna sequence","mutation","recombination","vascular tissue","angiosperms","convergent evolution").forEach { term ->
+            assertTrue("Missing evolution evidence concept: $term", teaching.contains(term))
+        }
+    }
+
+
 }
