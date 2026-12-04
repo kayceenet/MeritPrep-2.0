@@ -47,6 +47,7 @@ A WAEC Nigeria-specific activity layer has been embedded in relevant Biology les
 - microorganisms, food/water hygiene, vectors and public health; kidney/liver disease awareness and sense-organ function; recombinant insulin production sequence;
 - ABO red-cell compatibility with Rh/crossmatch and paternity limitations;
 - structural adaptation, colouration and competition; biological drawing/magnification, food tests, dichotomous keys, plant tissue sections, seed germination and soil practical activities;
+- support and movement: specimen practice for transverse sections of herbaceous stems and roots, woody stems, arthropod exoskeletons and mammalian skeletons/joints, plus an original structured theory task covering plant supporting tissues, skeletal materials, named bones and respiratory movement;
 - agricultural practices and ecological consequences; nitrogen, carbon and water cycle process selectors;
 
 ## WAEC examination evidence informing the heredity activities
@@ -76,7 +77,7 @@ The activity design is informed by WAEC e-learning Biology Paper 2 resources: [2
 ## Remaining work and release gate
 
 - Retrieve and verify the direct WAEC Biology PDF from WAEC; this crosswalk is provisional.
-- Add full WAEC practical/alternative-to-practical tasks for biological drawings, specimens, microscope work, ecological field sampling and experimental data handling.
+- Extend and independently review WAEC practical/alternative-to-practical tasks across biological drawings, specimens, microscope work, ecological field sampling and experimental data handling; the new support-and-movement practical is one topic-specific addition, not complete Paper 3 coverage.
 - Link every Section A and C statement to lesson paragraphs, objective questions, theory tasks, practical tasks and marking points.
 - Verify Nigerian Section C only; do not accidentally include Ghana-only Section B.
 - Obtain independent Biology academic sign-off.
