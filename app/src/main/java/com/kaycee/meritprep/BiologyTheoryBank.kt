@@ -263,6 +263,85 @@ object BiologyTheoryBank {
                 "Mitosis supports growth, tissue repair and asexual reproduction; meiosis produces haploid gametes or spores and helps maintain chromosome number across sexual generations."
             ),
             "Mitosis consists of one nuclear division after DNA replication. Replicated chromosomes align individually at the equator, and sister chromatids separate when centromeres divide. Cytokinesis normally produces two daughter cells. For a parent cell with 2n = 6, each daughter normally has six chromosomes and remains diploid. Mitosis supports growth, tissue repair and asexual reproduction.\n\nMeiosis has one round of DNA replication followed by two nuclear divisions. During prophase I, homologous chromosomes pair as bivalents and non-sister chromatids may exchange corresponding segments by crossing over. Homologous chromosomes separate in anaphase I while sister chromatids remain joined, producing two haploid cells. There is no DNA replication between meiosis I and meiosis II. In anaphase II, centromeres divide and sister chromatids separate. The process normally produces four haploid products, each with three chromosomes in this example. Crossing over and independent assortment contribute to genetic variation. Meiosis produces haploid gametes or spores and helps maintain the chromosome number of a species after fertilisation."
+        ),
+        BiologyTheoryTask(
+            "theory-coordination-17", "bio-coordination", "Reflex arc and voluntary action",
+            "A learner accidentally touches a hot surface and withdraws the hand. (a) Describe the pathway of the reflex response from receptor to effector. (b) State two differences between this reflex and a voluntary action.",
+            8,
+            listOf(
+                "Heat/pain receptors in the skin detect the potentially damaging stimulus.",
+                "A sensory (afferent) neurone carries impulses towards the spinal cord, entering through a dorsal root.",
+                "A relay neurone or spinal interneurone links the sensory pathway to motor output.",
+                "A motor (efferent) neurone carries impulses out through a ventral root towards the effector.",
+                "The arm muscle acts as the effector and contracts to withdraw the hand.",
+                "The response is rapid and automatic; conscious decision-making is not required before the initial withdrawal.",
+                "A voluntary action is consciously initiated or directed by the brain.",
+                "Reflex actions are generally stereotyped and protective, whereas voluntary actions are selected or modified according to intention."
+            ),
+            "Receptors in the skin detect the harmful heat stimulus and generate impulses. A sensory neurone carries the impulses towards the spinal cord through a dorsal root. A relay neurone in the spinal cord connects the sensory pathway to a motor neurone. The motor neurone carries impulses out through a ventral root to the arm muscle, which contracts and withdraws the hand. The response is rapid and automatic, so the initial withdrawal does not wait for conscious decision-making. A voluntary action is consciously initiated or directed by the brain and can be selected or modified according to intention; a reflex is generally more stereotyped and protective."
+        ),
+        BiologyTheoryTask(
+            "theory-coordination-18", "bio-coordination", "Endocrine glands and hormone imbalance",
+            "Describe the functions of growth hormone, thyroxine and insulin. For each, give one effect associated with under-secretion or over-secretion. Explain the role of thyroxine in tadpole metamorphosis.",
+            8,
+            listOf(
+                "Growth hormone is secreted by the anterior pituitary and supports body growth and metabolism.",
+                "Growth hormone deficiency during childhood can cause pituitary dwarfism.",
+                "Excess growth hormone before epiphyseal closure can cause gigantism; excess after closure can cause acromegaly.",
+                "Thyroxine is secreted by the thyroid gland and influences metabolic rate, growth and development.",
+                "Thyroid hormone deficiency reduces metabolic activity and may impair growth; excess can cause hyperthyroid effects.",
+                "Insulin is secreted by pancreatic beta cells and lowers blood glucose by promoting uptake and storage.",
+                "Insulin deficiency or reduced action contributes to diabetes mellitus; excessive insulin can cause hypoglycaemia.",
+                "Thyroxine coordinates tadpole metamorphosis, including limb development, tail resorption and changes in organ systems."
+            ),
+            "Growth hormone from the anterior pituitary supports growth. Too little during childhood can cause pituitary dwarfism; too much before the growth plates close can cause gigantism, while excess after closure can cause acromegaly. Thyroxine from the thyroid influences metabolic rate, growth and development. Deficiency reduces metabolic activity and excess produces hyperthyroid effects. Insulin from pancreatic beta cells lowers blood glucose by promoting uptake and storage; deficiency or reduced action contributes to diabetes mellitus, while excessive insulin may cause hypoglycaemia. In tadpoles, thyroxine coordinates metamorphosis, including limb development, tail resorption and changes in the digestive and respiratory systems."
+        ),
+        BiologyTheoryTask(
+            "theory-coordination-19", "bio-coordination", "Homeostasis in mammals",
+            "Explain how a mammal responds when body temperature rises, and describe how ADH and the liver contribute to maintaining the internal environment.",
+            8,
+            listOf(
+                "Homeostasis regulates internal conditions within ranges compatible with normal cell function.",
+                "Thermoreceptors and the hypothalamus detect and coordinate responses to a rise in body temperature.",
+                "Skin arterioles undergo vasodilation, increasing blood flow near the surface and heat loss.",
+                "Sweat secretion increases and evaporation removes heat; hairs lie flatter and behaviour may reduce heat gain.",
+                "Osmoreceptors in the hypothalamus detect increased blood osmotic concentration and promote ADH release.",
+                "ADH increases collecting-duct water permeability, increasing water reabsorption and producing a smaller volume of concentrated urine.",
+                "The liver stores excess glucose as glycogen and can release glucose between meals.",
+                "The liver deaminates excess amino acids and converts toxic ammonia to urea, which the kidneys excrete."
+            ),
+            "Homeostasis keeps internal conditions within ranges that allow cells to function. When body temperature rises, thermoreceptors signal the hypothalamus, which coordinates increased skin blood flow by vasodilation and increased sweating. Evaporation removes heat, and behavioural responses can reduce heat gain. When blood water potential falls, hypothalamic osmoreceptors promote ADH release from the posterior pituitary. ADH increases the water permeability of kidney collecting ducts, so more water is reabsorbed and a smaller volume of concentrated urine is produced. The liver helps regulate blood glucose by storing glucose as glycogen after meals and releasing it between meals. It also deaminates excess amino acids and converts toxic ammonia to urea, which is carried to the kidneys for excretion."
+        ),
+        BiologyTheoryTask(
+            "theory-coordination-20", "bio-coordination", "Sense organs and defects",
+            "Describe how the eye and ear detect stimuli. Name three eye defects and state an appropriate correction or management for each.",
+            8,
+            listOf(
+                "The cornea and lens refract light to focus an image on the retina.",
+                "Rods support dim-light vision; cones support colour vision and high visual acuity.",
+                "Retinal signals pass through the optic nerve to the brain.",
+                "Cochlear hair cells in the organ of Corti convert mechanical vibration into auditory nerve signals.",
+                "Semicircular canals detect rotational head movement and contribute to balance.",
+                "Myopia focuses distant images in front of the retina and is corrected with a concave lens.",
+                "Hypermetropia focuses near images behind the retina and is commonly corrected with a convex lens.",
+                "Presbyopia involves reduced lens elasticity and accommodation; convex reading or multifocal lenses may help. Cataract and glaucoma require different clinical management."
+            ),
+            "The cornea and lens refract incoming light towards the retina. Rods are sensitive in dim light, while cones support colour vision and high acuity. Retinal signals travel through the optic nerve to the brain. In the ear, vibrations are transmitted through the middle-ear ossicles to the cochlea, where hair cells in the organ of Corti convert mechanical stimulation into nerve signals. The semicircular canals detect rotational head movement and contribute to balance. Myopia causes distant images to focus in front of the retina and is corrected with a concave lens. Hypermetropia causes near images to focus behind the retina and is commonly corrected with a convex lens. Presbyopia is reduced accommodation due to age-related lens changes and may be helped by reading or multifocal lenses. Cataract is lens opacity; glaucoma damages the optic nerve and requires clinical treatment rather than ordinary spectacles."
+        ),
+        BiologyTheoryTask(
+            "theory-coordination-21", "bio-coordination", "WAEC practical observation and drawing",
+            "Describe how you would make a biological drawing and observation record of a neurone slide and a mammalian skin section. State two safety or reliability precautions for a reflex demonstration.",
+            7,
+            listOf(
+                "Identify the specimen and record magnification or scale where required.",
+                "Draw what is actually visible using clear, single, proportional outlines.",
+                "Use straight non-crossing label lines and label only identifiable structures.",
+                "For a neurone, identify the cell body, nucleus, dendrites and axon where visible.",
+                "For skin, identify epidermis, dermis and structures such as hair follicles, sweat glands or blood vessels where visible.",
+                "Use a safe non-harmful stimulus, obtain consent and work under appropriate supervision.",
+                "Do not touch the cornea, use a flame or apply painful heat; record observations and limitations honestly."
+            ),
+            "First identify the specimen and record its magnification or scale. Make a large, clear and proportionate drawing using single outlines without decorative shading. Use straight non-crossing label lines and label only structures that can actually be distinguished. On a neurone slide, identify the cell body, nucleus, dendrites and axon where visible. On a skin section, identify the epidermis, dermis, and structures such as hair follicles, sweat glands or blood vessels where visible. For a reflex demonstration, use a safe non-harmful stimulus, obtain consent and work under appropriate supervision. Never touch the cornea, use a flame or apply painful heat; record observations and limitations honestly."
         )
 
     )
