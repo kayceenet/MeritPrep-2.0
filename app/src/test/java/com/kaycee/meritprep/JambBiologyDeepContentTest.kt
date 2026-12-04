@@ -256,6 +256,15 @@ class JambBiologyDeepContentTest {
         assertTrue(objectives.all { objective ->
             objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
         })
+        assertTrue(objectives.flatMap { it.checks }.all { check ->
+            check.distractorExplanations.size == 3 &&
+                check.distractorExplanations.values.distinct().size == 3 &&
+                check.distractorExplanations.values.all { feedback ->
+                    feedback.length >= 35 &&
+                        !feedback.contains("is not the correct answer") &&
+                        !feedback.endsWith(check.explanation)
+                }
+        })
     }
 
     @Test
