@@ -139,8 +139,18 @@ class JambBiologyDeepContentTest {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
                 it.example.isNotBlank() && it.examFocus.isNotBlank()
         })
+        assertEquals(18, objectives.sumOf { it.checks.size })
         assertTrue(objectives.flatMap { it.checks }.all {
-            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank()
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.pointIndex != null &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { check -> check.pointIndex != null && check.pointIndex in objective.points.indices }
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
         })
     }
 
