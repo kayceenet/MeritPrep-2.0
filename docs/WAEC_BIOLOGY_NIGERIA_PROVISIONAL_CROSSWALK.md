@@ -71,7 +71,7 @@ The lesson `bio-evolution-evidence` teaches the principal evidence categories re
 
 The lesson contains 6 objectives, 12 teaching points and 28 concept checks. Its interactive stratigraphy lab teaches relative ordering and the limits of superposition; the synthesis project requires students to state an observation, inference and limitation for five evidence categories. The Quiz stage includes four original WAEC-style structured theory questions worth 27 marks, with model responses and point-by-point self-assessment guides. These are MeritPrep practice questions, not reproduced official past-paper questions.
 
-The activity design is informed by WAEC e-learning Biology Paper 2 resources: [2017 Question 4](https://www.waeconline.org.ng/e-learning/Biology/Bio221bq4.html) addresses evidence of evolution; [2015 Paper 2](https://www.waeconline.org.ng/e-learning/Biology/Bio219bq4.html) addresses comparative anatomy; and [2018 Paper 2](https://www.waeconline.org.ng/e-learning/Biology/Bio222bq4.html) addresses convergent and divergent evolution. These past-paper materials indicate examination demand; they do not replace verification against the direct current syllabus PDF.
+The activity design is informed by WAEC e-learning Biology Paper 2 resources: [2017 Question 4](https://waeconline.org.ng/e-learning/biology/Bio226nq4.html) addresses evidence of evolution; [2015 Paper 2](https://www.waeconline.org.ng/e-learning/Biology/Bio224nq4.html) addresses comparative anatomy; and [2018 Paper 2](https://waeconline.org.ng/e-learning/Biology/Bio227jq4.html) addresses convergent and divergent evolution. These past-paper materials indicate examination demand; they do not replace verification against the direct current syllabus PDF.
 
 ## Remaining work and release gate
 
