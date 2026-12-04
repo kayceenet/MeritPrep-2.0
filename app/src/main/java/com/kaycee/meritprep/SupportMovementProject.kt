@@ -12,7 +12,7 @@ internal fun supportMovementProjectChecklistComplete(
     completedTaskIds: Set<Int>,
     notes: String,
     notesSaved: Boolean
-): Boolean = completedTaskIds.containsAll(1..5) && notesSaved && notes.trim().length >= 150
+): Boolean = completedTaskIds.containsAll((1..5).toSet()) && notesSaved && notes.trim().length >= 150
 
 internal fun supportMovementProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
     Triple(
