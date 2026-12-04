@@ -335,13 +335,15 @@ internal fun SenseOrganDefectLab() {
         "Myopia" -> "Distant objects focus in front of the retina. A concave (diverging) lens moves the focal point back onto the retina."
         "Hypermetropia" -> "Near objects tend to focus behind the retina. A convex (converging) lens helps bring the focus forward onto the retina."
         "Astigmatism" -> "Unequal curvature of the cornea or lens causes different focal powers in different meridians. A cylindrical or toric lens can correct the refractive difference."
+        "Presbyopia" -> "Age-related loss of lens elasticity reduces accommodation for near vision. Convex reading lenses or multifocal lenses can help."
+        "Glaucoma" -> "Optic nerve damage, often associated with raised intraocular pressure, can cause progressive and irreversible visual-field loss. Treatment aims to lower eye pressure; ordinary spectacles do not reverse nerve damage."
         else -> "The lens becomes cloudy and scatters light. Cataract is not corrected by ordinary concave or convex glasses; surgery may replace the cloudy lens."
     }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
             Text("VISION DEFECT INVESTIGATION", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             Text("Match the defect to its correction", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            listOf("Myopia", "Hypermetropia", "Astigmatism", "Cataract").forEach { option ->
+            listOf("Myopia", "Hypermetropia", "Astigmatism", "Presbyopia", "Cataract", "Glaucoma").forEach { option ->
                 FilterChip(selected = condition == option, onClick = { condition = option }, label = { Text(option) })
             }
             Text(explanation)
