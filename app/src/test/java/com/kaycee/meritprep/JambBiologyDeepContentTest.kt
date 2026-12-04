@@ -333,7 +333,7 @@ class JambBiologyDeepContentTest {
         val objectives = JambBiologyDeepContent.forTopic("bio-coordination")
 
         assertEquals(9, objectives.size)
-        assertEquals(32, objectives.sumOf { it.points.size })
+        assertEquals(34, objectives.sumOf { it.points.size })
         val teaching = objectives.flatMap { it.points }.joinToString(" ") { it.teaching }.lowercase()
         listOf(
             "meissner corpuscles", "pacinian corpuscles", "merkel", "ruffini endings",
@@ -344,12 +344,12 @@ class JambBiologyDeepContentTest {
             "cytokinins", "ethylene", "negative feedback", "vasodilation",
             "vasoconstriction", "shivering", "sympathetic", "parasympathetic",
             "hyposecretion", "hypersecretion", "thyroxine", "metamorphosis",
-            "dorsal root", "ventral root", "ammonia", "urea"
+            "dorsal root", "ventral root", "ammonia", "urea", "optic nerve", "tympanic membrane", "ossicles", "epidermis", "dermis", "sweat glands", "hair follicles"
         ).forEach { term ->
             assertTrue("Coordination teaching is missing: $term", teaching.contains(term))
         }
-        assertEquals(38, objectives.sumOf { it.checks.size })
-        assertEquals(38, objectives.flatMap { it.checks }.map { it.id }.toSet().size)
+        assertEquals(40, objectives.sumOf { it.checks.size })
+        assertEquals(40, objectives.flatMap { it.checks }.map { it.id }.toSet().size)
         assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.isNotEmpty() })
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
@@ -361,7 +361,7 @@ class JambBiologyDeepContentTest {
                 "Invalid options, answer, point link or feedback for ${check.id}",
                 check.options.size == 4 && check.options.toSet().size == 4 &&
                     check.answer in check.options.indices && check.explanation.isNotBlank() &&
-                    check.pointIndex != null && check.pointIndex in 0..3 &&
+                    check.pointIndex != null && check.pointIndex in 0..4 &&
                     check.distractorExplanations.keys == check.options.indices.filter { option -> option != check.answer }.toSet() &&
                     check.distractorExplanations.values.all(String::isNotBlank)
             )
