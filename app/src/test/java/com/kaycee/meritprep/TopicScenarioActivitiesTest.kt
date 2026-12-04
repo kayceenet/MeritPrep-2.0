@@ -6,6 +6,19 @@ import org.junit.Test
 
 class TopicScenarioActivitiesTest {
     @Test
+    fun supportContextDistinguishesRootAndShootGravitropismFromTaxis() {
+        val scenario = TopicScenarioLibrary.find("bio-support")
+        requireNotNull(scenario)
+        assertEquals(3, scenario.options.size)
+        assertEquals(0, scenario.answer)
+        val explanation = scenario.explanation.lowercase()
+        listOf("positive gravitropism", "negative gravitropism", "directional growth", "taxis").forEach { term ->
+            assertTrue("Support context is missing: $term", explanation.contains(term))
+        }
+        assertTrue(scenario.setting.contains("dark", ignoreCase = true))
+    }
+
+    @Test
     fun cellMicroscopyContextTestsFieldOfViewReasoningWithAWorkedExplanation() {
         val scenario = TopicScenarioLibrary.find("bio-cell")
         requireNotNull(scenario)
