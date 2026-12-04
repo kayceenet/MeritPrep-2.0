@@ -497,20 +497,22 @@ private fun WaecExcretoryHealthActivity() {
 
 @Composable
 private fun WaecSenseOrgansActivity() {
-    var organ by remember { mutableStateOf("Nose") }
+    var organ by remember { mutableStateOf("Eye") }
     val detail = when (organ) {
-        "Nose" -> "Olfactory receptor cells in the nasal epithelium detect dissolved airborne chemicals and transmit signals through the olfactory pathway."
-        "Tongue" -> "Taste receptor cells in taste buds detect dissolved chemicals associated with sweet, salty, sour, bitter and umami sensations."
-        else -> "The skin contains receptors for touch, pressure, vibration, temperature and pain. Different receptor endings respond to different stimuli."
+        "Eye" -> "Light passes through the cornea, pupil and lens to the retina. Rods support dim-light vision; cones support colour and high acuity. Accommodation changes lens curvature for near and distant objects. Myopia is corrected with a concave lens; hypermetropia and presbyopia commonly use convex lenses; astigmatism may require a cylindrical or toric lens. Cataract is lens opacity; glaucoma damages the optic nerve and needs clinical treatment to lower eye pressure."
+        "Ear" -> "The pinna collects sound; the auditory canal directs it to the tympanic membrane. The malleus, incus and stapes transmit vibration to the oval window. Cochlear hair cells in the organ of Corti transduce vibration into nerve signals. The Eustachian tube equalises pressure. Semicircular canals detect rotational head movement; the utricle and saccule detect linear acceleration and head position."
+        "Skin" -> "The skin contains mechanoreceptors for touch, pressure and vibration, thermoreceptors for temperature and nociceptors for potentially damaging stimuli. Meissner corpuscles are associated with light touch; Pacinian corpuscles respond to deep pressure and vibration; Merkel complexes contribute to sustained pressure and texture; Ruffini endings respond to skin stretch. Sweat glands and skin blood vessels also contribute to temperature regulation."
+        "Nose" -> "Olfactory receptor cells in the olfactory epithelium detect airborne chemicals that dissolve in mucus and bind receptor proteins. Signals travel through the olfactory nerve to the olfactory bulb and brain. Smell contributes strongly to flavour perception."
+        else -> "Taste receptor cells in taste buds detect chemicals dissolved in saliva. The commonly taught taste qualities are sweet, salty, sour, bitter and umami. Flavour also depends on smell, texture and temperature; taste buds do not detect all aspects of flavour alone."
     }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("WAEC Nigeria focus: sense organs", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            listOf("Nose", "Tongue", "Skin").forEach {
+            listOf("Eye", "Ear", "Skin", "Nose", "Tongue").forEach {
                 FilterChip(organ == it, { organ = it }, { Text(it) })
             }
             Text(detail)
-            Text("A receptor converts a stimulus into a signal that can be processed by the nervous system. Receptors have adequate stimuli and may adapt at different rates.", style = MaterialTheme.typography.bodySmall)
+            Text("For a practical record, identify the structure, state the stimulus detected, link the receptor to its function and distinguish visible specimen features from details supplied by a diagram.", style = MaterialTheme.typography.bodySmall)
         }
     }
 }
