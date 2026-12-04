@@ -200,6 +200,7 @@ The onion bulb is a modified underground shoot and is an organ composed of tissu
   "bio-soil" -> JambBiologySoilContent.forTopic(topicId)
   "bio-environment" -> JambBiologyEnvironmentContent.forTopic(topicId)
   "bio-variation" -> JambBiologyVariationContent.forTopic(topicId)
+  "bio-heredity" -> JambBiologyHeredityContent.forTopic(topicId)
   else -> emptyList()
  }
 }
