@@ -334,21 +334,24 @@ class JambBiologyDeepContentTest {
 
         assertEquals(8, objectives.size)
         assertEquals(25, objectives.sumOf { it.points.size })
-        assertEquals(25, objectives.sumOf { it.checks.size })
-        assertEquals(25, objectives.flatMap { it.checks }.map { it.id }.toSet().size)
+        assertEquals(27, objectives.sumOf { it.checks.size })
+        assertEquals(27, objectives.flatMap { it.checks }.map { it.id }.toSet().size)
         assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.isNotEmpty() })
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
                 it.example.isNotBlank() && it.examFocus.isNotBlank()
         })
-        assertTrue(objectives.flatMap { it.checks }.all {
-            it.options.size == 4 && it.options.toSet().size == 4 &&
-                it.answer in it.options.indices && it.explanation.isNotBlank() &&
-                it.pointIndex != null && it.pointIndex in 0..3 &&
-                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer } &&
-                it.distractorExplanations.values.all(String::isNotBlank)
-        })
+        objectives.flatMap { it.checks }.forEach { check ->
+            assertTrue(
+                "Invalid options, answer, point link or feedback for ${check.id}",
+                check.options.size == 4 && check.options.toSet().size == 4 &&
+                    check.answer in check.options.indices && check.explanation.isNotBlank() &&
+                    check.pointIndex != null && check.pointIndex in 0..3 &&
+                    check.distractorExplanations.keys == check.options.indices.filter { option -> option != check.answer }.toSet() &&
+                    check.distractorExplanations.values.all(String::isNotBlank)
+            )
+        }
         assertTrue(objectives.all { objective ->
             objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
         })
