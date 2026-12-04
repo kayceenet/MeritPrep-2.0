@@ -300,7 +300,7 @@ private fun CoordinationPracticalRecord() {
         "Choose a specimen or demonstration, record only what you can observe, and complete each evidence item before submitting your practical record.",
         "This is a guided record, not a substitute for supervised specimen work. Never touch the cornea, use a flame or apply painful heat to provoke a reflex."
     ) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             listOf("Brain and spinal cord", "Neurone slide", "Reflex observation").forEach { item ->
                 FilterChip(
                     selected = specimen == item,
