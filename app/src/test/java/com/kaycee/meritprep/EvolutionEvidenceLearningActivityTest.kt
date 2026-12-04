@@ -49,4 +49,21 @@ class EvolutionEvidenceLearningActivityTest {
         assertFalse(isEvolutionEvidenceProjectReady(observations,inferences.dropLast(1),limitations))
         assertFalse(isEvolutionEvidenceProjectReady(observations,inferences,limitations.toMutableList().also{it[2]="short"}))
     }
+    @Test
+    fun waecTheoryPracticeRequiresThreeSubstantialWrittenResponses() {
+        assertFalse(isEvolutionWaecTheoryAttemptReady(emptyList()))
+        assertFalse(isEvolutionWaecTheoryAttemptReady(List(2) { "A sufficiently long response for this question." }))
+        assertFalse(isEvolutionWaecTheoryAttemptReady(List(3) { "Too short" }))
+        assertTrue(isEvolutionWaecTheoryAttemptReady(List(3) { "A complete written response with explanation and relevant biological detail." }))
+    }
+
+    @Test
+    fun waecTheoryTasksHaveDistinctQuestionsAndMarkingGuides() {
+        assertEquals(3, evolutionWaecTheoryTasks.size)
+        assertEquals(22, evolutionWaecTheoryTasks.sumOf { it.marks })
+        assertEquals(3, evolutionWaecTheoryTasks.map { it.heading }.distinct().size)
+        assertTrue(evolutionWaecTheoryTasks.all { it.markingPoints.size >= it.marks })
+        assertTrue(evolutionWaecTheoryTasks.all { it.modelResponse.length >= 100 })
+    }
+
 }

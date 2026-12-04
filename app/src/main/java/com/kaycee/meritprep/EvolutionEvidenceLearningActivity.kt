@@ -77,3 +77,123 @@ internal fun EvolutionEvidenceSynthesisProject() {
         }
     }
 }
+
+
+internal data class EvolutionWaecTheoryTask(
+    val heading: String,
+    val prompt: String,
+    val marks: Int,
+    val markingPoints: List<String>,
+    val modelResponse: String
+)
+
+internal val evolutionWaecTheoryTasks = listOf(
+    EvolutionWaecTheoryTask(
+        heading = "Question 1 — Fossil evidence",
+        prompt = "A sequence of sedimentary rock layers contains fossils of different organisms. (a) Explain how the fossil record provides evidence that life has changed through geological time. (4 marks) (b) State two reasons why the fossil record is incomplete. (2 marks)",
+        marks = 6,
+        markingPoints = listOf(
+            "Fossils are preserved remains, impressions or traces of past organisms.",
+            "Different rock strata contain fossils from different geological periods.",
+            "The succession of fossil forms records appearance, change and extinction through time.",
+            "Some fossils show combinations of ancestral and later-group characteristics.",
+            "Fossilisation is uncommon and requires particular conditions.",
+            "Many organisms decay, lack hard parts, or their fossils are destroyed, altered or undiscovered."
+        ),
+        modelResponse = "Fossils are preserved remains, impressions or traces of organisms that lived in the past. Fossils found in sedimentary strata of different ages show that the kinds of organisms present have changed through geological time; some groups appear, diversify and become extinct. Transitional fossils may preserve combinations of features associated with different groups. The record is incomplete because fossilisation requires unusual conditions, many organisms decay without being preserved, and geological processes can destroy or alter fossils. Some fossils also remain undiscovered."
+    ),
+    EvolutionWaecTheoryTask(
+        heading = "Question 2 — Comparative anatomy",
+        prompt = "The forelimbs of a human, a bat and a whale contain corresponding bones but perform different functions. (a) Name this type of structure and explain its evolutionary significance. (3 marks) (b) Distinguish it from analogous structures, using one suitable example. (3 marks) (c) What is a vestigial structure? (2 marks)",
+        marks = 8,
+        markingPoints = listOf(
+            "The corresponding forelimbs are homologous structures.",
+            "They share an underlying structural pattern inherited from a common ancestor.",
+            "Different functions illustrate divergent evolution and modification in different lineages.",
+            "Analogous structures perform similar functions but have different evolutionary origins and structural plans.",
+            "Bird and insect wings are an example of analogous organs for flight.",
+            "A vestigial structure is a reduced remnant inherited from ancestors in which it had a more developed function.",
+            "A vestigial structure may retain a minor or modified function; it should not automatically be called completely useless."
+        ),
+        modelResponse = "The forelimbs are homologous structures. Their corresponding bones have a similar basic arrangement because they were inherited from a common ancestor, although they have become modified for grasping, flying or swimming. This is evidence of divergent evolution. Analogous structures perform similar functions but have different evolutionary origins; for example, the wings of birds and insects both enable flight but differ in their structural plan and evolutionary origin. A vestigial structure is a reduced inherited feature that was more developed or had a different function in ancestors. Vestigial does not necessarily mean entirely functionless."
+    ),
+    EvolutionWaecTheoryTask(
+        heading = "Question 3 — Embryological and molecular evidence",
+        prompt = "(a) Explain how similarities in early vertebrate development can support an evolutionary relationship. (3 marks) (b) Explain how DNA or protein comparisons can be used to investigate relationships between organisms. (3 marks) (c) State two precautions when interpreting these forms of evidence. (2 marks)",
+        marks = 8,
+        markingPoints = listOf(
+            "Related vertebrates may share developmental features because of inherited developmental pathways.",
+            "Similarities in early development can support, but do not alone prove, common ancestry.",
+            "Embryos do not pass through the adult stages of their ancestors.",
+            "DNA or protein sequences can be aligned and compared for similarities and differences.",
+            "Closely related organisms generally show greater sequence similarity, interpreted with other evidence.",
+            "Mutation creates sequence variation; shared derived changes can help infer relationships.",
+            "Similarities may also arise through convergence or functional constraint.",
+            "Sampling, gene choice, evolutionary rate and interpretation affect conclusions."
+        ),
+        modelResponse = "Early embryos of related vertebrates may share developmental structures and patterns because they inherited parts of their developmental programme from common ancestors. These similarities support evolutionary relationships but do not mean that an embryo passes through the adult forms of its ancestors. Scientists compare DNA or protein sequences by aligning them and examining shared similarities and differences. Closely related species generally have more similar sequences, while mutations accumulate over generations and provide variation for comparison. Conclusions should use several genes or proteins and be considered alongside fossils, anatomy and other evidence because sequence evolution rates differ and similar features can sometimes evolve independently."
+    )
+)
+
+internal fun isEvolutionWaecTheoryAttemptReady(responses: List<String>): Boolean =
+    responses.size == evolutionWaecTheoryTasks.size &&
+        responses.all { it.trim().length >= 30 }
+
+@Composable
+internal fun EvolutionEvidenceWaecTheoryPractice() {
+    var responses by remember { mutableStateOf(List(evolutionWaecTheoryTasks.size) { "" }) }
+    var reviewed by remember { mutableStateOf(emptySet<Int>()) }
+    var selfChecks by remember { mutableStateOf(evolutionWaecTheoryTasks.map { emptySet<Int>() }) }
+
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("WAEC-style structured theory practice", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("MeritPrep original practice, not a reproduced WAEC past question. Total: 22 marks. Attempt each response before opening its marking points. The app does not automatically award marks for written answers.")
+            evolutionWaecTheoryTasks.forEachIndexed { index, task ->
+                HorizontalDivider()
+                Text(task.heading, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(task.prompt, style = MaterialTheme.typography.bodyMedium)
+                OutlinedTextField(
+                    value = responses[index],
+                    onValueChange = { value ->
+                        responses = responses.toMutableList().also { it[index] = value }
+                        reviewed = reviewed - index
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    minLines = 4,
+                    label = { Text("Your answer (${task.marks} marks)") }
+                )
+                Button(
+                    onClick = { reviewed = reviewed + index },
+                    enabled = responses[index].trim().length >= 30,
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text("Review marking points") }
+                if (index in reviewed) {
+                    Text("Self-assessment guide — compare your answer with each point", fontWeight = FontWeight.SemiBold)
+                    task.markingPoints.forEachIndexed { pointIndex, point ->
+                        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                            Checkbox(
+                                checked = pointIndex in selfChecks[index],
+                                onCheckedChange = { checked ->
+                                    selfChecks = selfChecks.toMutableList().also { current ->
+                                        current[index] = if (checked) current[index] + pointIndex else current[index] - pointIndex
+                                    }
+                                }
+                            )
+                            Text(point, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                    Text("Model response", fontWeight = FontWeight.SemiBold)
+                    Text(task.modelResponse, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+            val attempted = isEvolutionWaecTheoryAttemptReady(responses)
+            Text(
+                if (attempted && reviewed.size == evolutionWaecTheoryTasks.size) "All three written responses have been reviewed. Use the marking points to identify omissions and improve scientific wording."
+                else "Complete all three written responses and review each marking guide. This is a practice-completion check, not an automatic mark.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
