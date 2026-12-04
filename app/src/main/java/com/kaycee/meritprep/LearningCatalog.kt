@@ -1121,6 +1121,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     if (topicId == "bio-environment") HumanHealthTransmissionVirtualLab()
                      if (topicId == "bio-variation") VariationFrequencyVirtualLab()
                     LessonVirtualLabWorkspace(topicId, topic.subjectCode)
+                    if (topicId.startsWith("bio-")) WaecBiologyNigeriaSupplementalActivity(topicId)
                 }
 
                 LessonStage.PROJECT -> {
