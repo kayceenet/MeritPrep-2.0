@@ -36,7 +36,7 @@ internal object JambBiologySupportContent {
             listOf(
                 JambDeepCheck("bio-supp-01","Which is a major function of support in an organism?",listOf("To prevent all metabolism","To maintain body shape and position of organs","To stop response to stimuli","To prevent growth"),1,"Support maintains form, protects structures and positions body parts for effective function."),
                 JambDeepCheck("bio-supp-02","A shoot bending towards light is best described as",listOf("locomotion of the whole plant","movement of a plant part","egestion","muscular contraction"),1,"The shoot changes direction through growth; the whole plant does not move from place to place."),
-                JambDeepCheck("bio-supp-03","In a typical mammalian limb, the structure that attaches a muscle to a bone is a",listOf("ligament","tendon","cartilage disc","synovial membrane"),1,"Tendons connect muscle to bone; ligaments connect bone to bone.")
+                JambDeepCheck("bio-supp-03","In a typical mammalian limb, the structure that attaches a muscle to a bone is a",listOf("ligament","tendon","cartilage disc","synovial membrane"),1, "Tendons connect muscle to bone; ligaments connect bone to bone.", mapOf(0 to "“ligament” is not the correct answer. Tendons connect muscle to bone; ligaments connect bone to bone.", 2 to "“cartilage disc” is not the correct answer. Tendons connect muscle to bone; ligaments connect bone to bone.", 3 to "“synovial membrane” is not the correct answer. Tendons connect muscle to bone; ligaments connect bone to bone."), 2)
             )
         ),
         JambDeepObjective(
@@ -65,7 +65,7 @@ internal object JambBiologySupportContent {
             listOf(
                 JambDeepCheck("bio-supp-04","Which plant tissue gives flexible support to a young growing stem?",listOf("Collenchyma","Sclerenchyma","Epidermal cuticle","Cork"),0,"Collenchyma cells have unevenly thickened primary walls and can support organs that are still growing."),
                 JambDeepCheck("bio-supp-05","The rigidity of sclerenchyma is mainly due to",listOf("chlorophyll","lignified thick secondary walls","large central vacuoles","thin cellulose walls only"),1,"Lignin strengthens the thick secondary walls of sclerenchyma cells."),
-                JambDeepCheck("bio-supp-06","Jute fibres are associated mainly with",listOf("phloem fibres","root hairs","guard cells","xylem vessels"),0,"Jute is a bast fibre obtained from phloem-associated sclerenchyma fibres.")
+                JambDeepCheck("bio-supp-06","Jute fibres are associated mainly with",listOf("phloem fibres","root hairs","guard cells","xylem vessels"),0, "Jute is a bast fibre obtained from phloem-associated sclerenchyma fibres.", mapOf(1 to "“root hairs” is not the correct answer. Jute is a bast fibre obtained from phloem-associated sclerenchyma fibres.", 2 to "“guard cells” is not the correct answer. Jute is a bast fibre obtained from phloem-associated sclerenchyma fibres.", 3 to "“xylem vessels” is not the correct answer. Jute is a bast fibre obtained from phloem-associated sclerenchyma fibres."), 2)
             )
         ),
         JambDeepObjective(
@@ -94,7 +94,7 @@ internal object JambBiologySupportContent {
             listOf(
                 JambDeepCheck("bio-supp-07","In a typical young dicot stem, collenchyma is commonly found",listOf("beneath the epidermis","only in the root cap","inside the pith only","in the seed coat"),0,"Subepidermal collenchyma supports young stems while they continue to elongate."),
                 JambDeepCheck("bio-supp-08","A typical dicot root has",listOf("a central star-shaped xylem","scattered vascular bundles throughout the cortex","no vascular tissue","xylem only in the epidermis"),0,"Many dicot roots have central star-shaped xylem with phloem between the arms."),
-                JambDeepCheck("bio-supp-09","In a typical leaf vascular bundle, xylem is positioned towards the",listOf("lower epidermis","upper epidermis","stomatal pore","root cap"),1,"Xylem is generally on the adaxial or upper side of a leaf vascular bundle.")
+                JambDeepCheck("bio-supp-09","In a typical leaf vascular bundle, xylem is positioned towards the",listOf("lower epidermis","upper epidermis","stomatal pore","root cap"),1, "Xylem is generally on the adaxial or upper side of a leaf vascular bundle.", mapOf(0 to "“lower epidermis” is not the correct answer. Xylem is generally on the adaxial or upper side of a leaf vascular bundle.", 2 to "“stomatal pore” is not the correct answer. Xylem is generally on the adaxial or upper side of a leaf vascular bundle.", 3 to "“root cap” is not the correct answer. Xylem is generally on the adaxial or upper side of a leaf vascular bundle."), 2)
             )
         ),
         JambDeepObjective(
@@ -123,7 +123,7 @@ internal object JambBiologySupportContent {
             listOf(
                 JambDeepCheck("bio-supp-10","A root growing towards a source of water shows",listOf("positive hydrotropism","negative phototropism","positive phototaxis","nyctinasty"),0,"Hydrotropism is a directional growth response to water; growth towards water is positive hydrotropism."),
                 JambDeepCheck("bio-supp-11","A motile alga swimming towards light demonstrates",listOf("phototropism","positive phototaxis","thigmonasty","geotropism"),1,"Phototaxis is locomotion in response to light; movement towards it is positive."),
-                JambDeepCheck("bio-supp-12","The folding of Mimosa leaflets after touch is an example of",listOf("positive phototropism","thigmonasty","negative hydrotropism","geotaxis"),1,"Mimosa responds to touch with a nastic movement whose direction is not set by the direction of the stimulus.")
+                JambDeepCheck("bio-supp-12","The folding of Mimosa leaflets after touch is an example of",listOf("positive phototropism","thigmonasty","negative hydrotropism","geotaxis"),1, "Mimosa responds to touch with a nastic movement whose direction is not set by the direction of the stimulus.", mapOf(0 to "“positive phototropism” is not the correct answer. Mimosa responds to touch with a nastic movement whose direction is not set by the direction of the stimulus.", 2 to "“negative hydrotropism” is not the correct answer. Mimosa responds to touch with a nastic movement whose direction is not set by the direction of the stimulus.", 3 to "“geotaxis” is not the correct answer. Mimosa responds to touch with a nastic movement whose direction is not set by the direction of the stimulus."), 2)
             )
         ),
         JambDeepObjective(
@@ -152,7 +152,7 @@ internal object JambBiologySupportContent {
             listOf(
                 JambDeepCheck("bio-supp-13","The zone chiefly responsible for cell division near a root tip is the",listOf("root hair zone","apical meristem","mature xylem","root cap only"),1,"The apical meristem contains actively dividing cells; the root cap protects it."),
                 JambDeepCheck("bio-supp-14","In a shoot exposed to one-sided light, auxin accumulation on the shaded side usually causes",listOf("less elongation on the shaded side","greater elongation on the shaded side","immediate cell death","the root cap to form"),1,"Auxin promotes elongation in shoots, so the shaded side grows faster and the shoot bends towards light."),
-                JambDeepCheck("bio-supp-15","A key difference between root and shoot gravitropism is that",listOf("auxin has no effect in roots","lower-side auxin promotes elongation equally in both","lower-side auxin inhibits root elongation but promotes shoot elongation","roots do not respond to gravity"),2,"Roots are more sensitive to auxin; higher auxin on the lower side inhibits elongation, while in shoots it promotes elongation.")
+                JambDeepCheck("bio-supp-15","A key difference between root and shoot gravitropism is that",listOf("auxin has no effect in roots","lower-side auxin promotes elongation equally in both","lower-side auxin inhibits root elongation but promotes shoot elongation","roots do not respond to gravity"),2, "Roots are more sensitive to auxin; higher auxin on the lower side inhibits elongation, while in shoots it promotes elongation.", mapOf(0 to "“auxin has no effect in roots” is not the correct answer. Roots are more sensitive to auxin; higher auxin on the lower side inhibits elongation, while in shoots it promotes elongation.", 1 to "“lower-side auxin promotes elongation equally in both” is not the correct answer. Roots are more sensitive to auxin; higher auxin on the lower side inhibits elongation, while in shoots it promotes elongation.", 3 to "“roots do not respond to gravity” is not the correct answer. Roots are more sensitive to auxin; higher auxin on the lower side inhibits elongation, while in shoots it promotes elongation."), 2)
             )
         ),
         JambDeepObjective(
@@ -181,7 +181,7 @@ internal object JambBiologySupportContent {
             listOf(
                 JambDeepCheck("bio-supp-16","The main structural material in the arthropod exoskeleton is",listOf("cellulose","chitin","keratin","calcium carbonate only"),1,"Chitin is a tough structural polysaccharide in arthropod cuticle."),
                 JambDeepCheck("bio-supp-17","Cartilage at the ends of bones in a synovial joint mainly",listOf("produces red blood cells","reduces friction and absorbs compression","forms the tendon","secretes bile"),1,"Articular cartilage provides a smooth low-friction surface and distributes compressive loads."),
-                JambDeepCheck("bio-supp-18","The hardness of bone is mainly due to",listOf("glycogen","mineral salts such as calcium phosphate","haemoglobin","chitin"),1,"Mineral salts, especially calcium phosphate, mineralise the collagen matrix and make bone hard.")
+                JambDeepCheck("bio-supp-18","The hardness of bone is mainly due to",listOf("glycogen","mineral salts such as calcium phosphate","haemoglobin","chitin"),1, "Mineral salts, especially calcium phosphate, mineralise the collagen matrix and make bone hard.", mapOf(0 to "“glycogen” is not the correct answer. Mineral salts, especially calcium phosphate, mineralise the collagen matrix and make bone hard.", 2 to "“haemoglobin” is not the correct answer. Mineral salts, especially calcium phosphate, mineralise the collagen matrix and make bone hard.", 3 to "“chitin” is not the correct answer. Mineral salts, especially calcium phosphate, mineralise the collagen matrix and make bone hard."), 2)
             )
         ),
         JambDeepObjective(
@@ -210,7 +210,7 @@ internal object JambBiologySupportContent {
             listOf(
                 JambDeepCheck("bio-supp-19","Which structure belongs to the axial skeleton?",listOf("Femur","Scapula","Vertebral column","Humerus"),2,"The vertebral column is part of the axial skeleton."),
                 JambDeepCheck("bio-supp-20","The pelvic girdle is especially important for",listOf("attaching the hindlimbs and transferring body weight","forming the skull","producing digestive enzymes","filtering blood"),0,"The pelvic girdle attaches the hindlimbs and transfers trunk weight to them."),
-                JambDeepCheck("bio-supp-21","During locomotion, bones mainly act as",listOf("digestive glands","levers pulled by contracting muscles","sources of nerve impulses","air sacs"),1,"Muscles pull on bones across joints; bones act as levers.")
+                JambDeepCheck("bio-supp-21","During locomotion, bones mainly act as",listOf("digestive glands","levers pulled by contracting muscles","sources of nerve impulses","air sacs"),1, "Muscles pull on bones across joints; bones act as levers.", mapOf(0 to "“digestive glands” is not the correct answer. Muscles pull on bones across joints; bones act as levers.", 2 to "“sources of nerve impulses” is not the correct answer. Muscles pull on bones across joints; bones act as levers.", 3 to "“air sacs” is not the correct answer. Muscles pull on bones across joints; bones act as levers."), 2)
             )
         ),
         JambDeepObjective(
@@ -239,7 +239,7 @@ internal object JambBiologySupportContent {
             listOf(
                 JambDeepCheck("bio-supp-22","The joints between most skull bones are",listOf("hinge joints","fibrous sutures","ball-and-socket joints","pivot joints"),1,"Skull sutures are fibrous joints that permit little or no movement."),
                 JambDeepCheck("bio-supp-23","Which joint allows rotation of the head from side to side?",listOf("Hinge","Pivot","Saddle","Gliding"),1,"The atlanto-axial pivot joint permits rotation of the head."),
-                JambDeepCheck("bio-supp-24","The shoulder joint is classified as",listOf("ball-and-socket","fibrous","hinge","cartilaginous"),0,"The shoulder is a synovial ball-and-socket joint that permits movement in several planes.")
+                JambDeepCheck("bio-supp-24","The shoulder joint is classified as",listOf("ball-and-socket","fibrous","hinge","cartilaginous"),0, "The shoulder is a synovial ball-and-socket joint that permits movement in several planes.", mapOf(1 to "“fibrous” is not the correct answer. The shoulder is a synovial ball-and-socket joint that permits movement in several planes.", 2 to "“hinge” is not the correct answer. The shoulder is a synovial ball-and-socket joint that permits movement in several planes.", 3 to "“cartilaginous” is not the correct answer. The shoulder is a synovial ball-and-socket joint that permits movement in several planes."), 2)
             )
         ),
         JambDeepObjective(
@@ -268,7 +268,7 @@ internal object JambBiologySupportContent {
             listOf(
                 JambDeepCheck("bio-supp-25","The vertebral column protects the",listOf("heart","spinal cord","liver","stomach"),1,"The vertebral canal encloses the spinal cord and protects it from injury."),
                 JambDeepCheck("bio-supp-26","Which pair of muscles produces opposite movements at the elbow?",listOf("Biceps and triceps","Diaphragm and deltoid","Masseter and temporalis","Quadriceps and hamstrings"),0,"Biceps flexes the elbow while triceps extends it; they act as an antagonistic pair."),
-                JambDeepCheck("bio-supp-27","During inspiration, the rib cage",listOf("moves down and in as thoracic volume falls","moves up and out as thoracic volume increases","remains fixed","closes the trachea"),1,"External intercostal contraction lifts the ribs up and out, increasing thoracic volume.")
+                JambDeepCheck("bio-supp-27","During inspiration, the rib cage",listOf("moves down and in as thoracic volume falls","moves up and out as thoracic volume increases","remains fixed","closes the trachea"),1, "External intercostal contraction lifts the ribs up and out, increasing thoracic volume.", mapOf(0 to "“moves down and in as thoracic volume falls” is not the correct answer. External intercostal contraction lifts the ribs up and out, increasing thoracic volume.", 2 to "“remains fixed” is not the correct answer. External intercostal contraction lifts the ribs up and out, increasing thoracic volume.", 3 to "“closes the trachea” is not the correct answer. External intercostal contraction lifts the ribs up and out, increasing thoracic volume."), 2)
             )
         )
     )
