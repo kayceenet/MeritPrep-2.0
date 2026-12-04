@@ -43,7 +43,8 @@ class BiologyTheoryBankTest {
         listOf(
             "collenchyma", "sclerenchyma", "turgid parenchyma", "xylem",
             "chitin", "moulting", "cartilage", "bone", "calcium-phosphate",
-            "muscle attachment", "levers"
+            "muscle attachment", "levers",
+            "vertebral column", "pectoral girdle", "pelvic girdle", "humerus", "femur", "respiratory movement"
         ).forEach { term ->
             assertTrue("Support and movement theory task is missing: $term", content.contains(term))
         }
