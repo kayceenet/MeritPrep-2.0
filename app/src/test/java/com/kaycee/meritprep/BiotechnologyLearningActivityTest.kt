@@ -13,6 +13,13 @@ class BiotechnologyLearningActivityTest {
     }
 
     @Test
+    fun biotechnologyProjectRequiresSpecificEntriesForEveryProjectComponent() {
+        assertEquals(true,isBiotechnologyProjectReady("Food industry","Saccharomyces cerevisiae","Sugar solution","Anaerobic fermentation","Carbon dioxide and raised dough","Clean equipment and safe gas release"))
+        assertEquals(false,isBiotechnologyProjectReady("Food","Yeast","Sugar","Fermentation","Bread","Clean"))
+        assertEquals(false,isBiotechnologyProjectReady("Food industry","","Sugar solution","Anaerobic fermentation","Raised dough","Clean equipment and safe gas release"))
+    }
+
+    @Test
     fun fermentationRateRejectsInvalidReadingsAndTime() {
         assertNull(calculateFermentationRate(-1.0, 10.0, 5.0))
         assertNull(calculateFermentationRate(10.0, 9.0, 5.0))

@@ -36,6 +36,51 @@ internal fun calculateFermentationRate(
     return FermentationRateResult(produced, elapsedMinutes, produced / elapsedMinutes)
 }
 
+internal fun isBiotechnologyProjectReady(
+    industry: String,
+    biologicalAgent: String,
+    rawMaterial: String,
+    process: String,
+    product: String,
+    qualityAndSafetyControl: String
+): Boolean = listOf(industry, biologicalAgent, rawMaterial, process, product, qualityAndSafetyControl)
+    .all { it.trim().length >= 8 }
+
+@Composable
+internal fun BiotechnologyIndustryProject() {
+    var industry by remember { mutableStateOf("") }
+    var agent by remember { mutableStateOf("") }
+    var rawMaterial by remember { mutableStateOf("") }
+    var process by remember { mutableStateOf("") }
+    var product by remember { mutableStateOf("") }
+    var controls by remember { mutableStateOf("") }
+    var reviewed by remember { mutableStateOf(false) }
+    var submitted by remember { mutableStateOf(false) }
+
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
+            Text("Applied project: design a biotechnology process",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
+            Text("Choose one sector studied in this lesson: agriculture, medicine, pharmaceuticals or food. Propose a realistic process and explain how the biological system produces a useful result.")
+            OutlinedTextField(value=industry,onValueChange={industry=it;reviewed=false},modifier=Modifier.fillMaxWidth(),label={Text("Industry and practical need")})
+            OutlinedTextField(value=agent,onValueChange={agent=it;reviewed=false},modifier=Modifier.fillMaxWidth(),label={Text("Organism, cell, enzyme or biological agent")})
+            OutlinedTextField(value=rawMaterial,onValueChange={rawMaterial=it;reviewed=false},modifier=Modifier.fillMaxWidth(),label={Text("Raw material or starting material")})
+            OutlinedTextField(value=process,onValueChange={process=it;reviewed=false},modifier=Modifier.fillMaxWidth(),label={Text("Biological process and key conditions")})
+            OutlinedTextField(value=product,onValueChange={product=it;reviewed=false},modifier=Modifier.fillMaxWidth(),label={Text("Useful product and how it is applied")})
+            OutlinedTextField(value=controls,onValueChange={controls=it;reviewed=false},modifier=Modifier.fillMaxWidth(),label={Text("Quality, safety and environmental controls")})
+            Button(onClick={
+                reviewed=isBiotechnologyProjectReady(industry,agent,rawMaterial,process,product,controls)
+                submitted=true
+            },modifier=Modifier.fillMaxWidth()) { Text("Review project plan") }
+            if(submitted && !reviewed) Text("Complete all six fields with specific explanations before submitting the project for review.",color=MaterialTheme.colorScheme.error)
+            if(reviewed) {
+                Text("Project plan ready for teacher or subject-expert review.",fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.primary)
+                Text("Check your work: the agent must match the process; the raw material must supply the required substrate; the product must meet the stated need; and the controls must address contamination, quality and relevant environmental risks.")
+                Text("This check confirms that the plan has the required components. It is not a laboratory safety approval or evidence that the process has been experimentally validated.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+}
+
 @Composable
 internal fun BiotechnologyFermentationInvestigation() {
     var initial by remember { mutableStateOf("0") }
