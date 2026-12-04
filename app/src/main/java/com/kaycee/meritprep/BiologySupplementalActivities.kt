@@ -30,7 +30,7 @@ fun BiologySupplementalLessonActivity(topicId: String) {
         "bio-excretion" -> NephronExplorer()
         "bio-support" -> MovementLeverExplorer()
         "bio-reproduction" -> FlowerReproductionExplorer()
-        "bio-coordination" -> ReflexArcExplorer()
+        "bio-coordination" -> { ReflexArcExplorer(); CoordinationPracticalRecord() }
         "bio-ecology-factors" -> EcologicalToleranceExplorer()
         "bio-habitats", "bio-biomes" -> HabitatExplorer(topicId)
         "bio-soil" -> SoilExplorer()
@@ -265,6 +265,85 @@ private fun ReflexArcExplorer() {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             OutlinedButton(onClick = { step = (step - 1).coerceAtLeast(0) }, enabled = step > 0) { Text("Previous") }
             Button(onClick = { step = (step + 1).coerceAtMost(labels.lastIndex) }, enabled = step < labels.lastIndex) { Text("Trace impulse") }
+        }
+    }
+}
+
+@Composable
+private fun CoordinationPracticalRecord() {
+    var specimen by remember { mutableStateOf("Brain and spinal cord") }
+    var observed by remember(specimen) { mutableStateOf(emptySet<String>()) }
+    var notes by remember(specimen) { mutableStateOf("") }
+    var submitted by remember(specimen) { mutableStateOf(false) }
+    val requirements = when (specimen) {
+        "Brain and spinal cord" -> listOf(
+            "Identify cerebrum, cerebellum and medulla oblongata",
+            "Locate the spinal cord in the vertebral canal",
+            "Distinguish spinal cord from spinal nerves",
+            "Record relative positions and visible features"
+        )
+        "Neurone slide" -> listOf(
+            "Identify the cell body and nucleus where visible",
+            "Identify dendrites and axon where visible",
+            "Distinguish a neurone from a nerve bundle",
+            "Record magnification and visible limitations"
+        )
+        else -> listOf(
+            "State the safe stimulus and obtain consent",
+            "Describe the observed response without exaggeration",
+            "Relate the response to receptor and effector pathways",
+            "Record a limitation or source of variation"
+        )
+    }
+    BiologyModelCard(
+        "WAEC practical observation record",
+        "Choose a specimen or demonstration, record only what you can observe, and complete each evidence item before submitting your practical record.",
+        "This is a guided record, not a substitute for supervised specimen work. Never touch the cornea, use a flame or apply painful heat to provoke a reflex."
+    ) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf("Brain and spinal cord", "Neurone slide", "Reflex observation").forEach { item ->
+                FilterChip(
+                    selected = specimen == item,
+                    onClick = { specimen = item },
+                    label = { Text(item) }
+                )
+            }
+        }
+        Text("Observation checklist", fontWeight = FontWeight.Bold)
+        requirements.forEach { item ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Checkbox(
+                    checked = item in observed,
+                    onCheckedChange = { checked ->
+                        observed = if (checked) observed + item else observed - item
+                        submitted = false
+                    }
+                )
+                Text(item, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        OutlinedTextField(
+            value = notes,
+            onValueChange = { notes = it; submitted = false },
+            modifier = Modifier.fillMaxWidth(),
+            minLines = 3,
+            label = { Text("Evidence and observation notes") },
+            supportingText = { Text("Record visible features, specimen identity, magnification or response details. Avoid copying an expected answer without observation.") }
+        )
+        Text("Completed: ${observed.size} of ${requirements.size}", fontWeight = FontWeight.SemiBold)
+        Button(
+            onClick = { submitted = true },
+            enabled = observed.size == requirements.size && notes.trim().length >= 40,
+            modifier = Modifier.fillMaxWidth()
+        ) { Text("Submit practical record") }
+        if (submitted) {
+            Text(
+                "Record accepted for review. Check that your labels and written evidence match the specimen or demonstration you actually observed.",
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.SemiBold
+            )
+        } else {
+            Text("Complete every observation item and write at least 40 characters of evidence before submitting.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
