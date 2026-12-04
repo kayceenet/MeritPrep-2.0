@@ -47,7 +47,7 @@ class JambBiologyDeepContentTest {
 
     @Test
     fun objectiveChecksHaveUniqueStableIds() {
-        val ids = listOf("bio-cell", "bio-classification", "bio-adaptation", "bio-plant-anatomy", "bio-nutrition", "bio-transport", "bio-respiration", "bio-excretion", "bio-support", "bio-reproduction", "bio-growth", "bio-coordination", "bio-ecology-factors", "bio-interactions", "bio-habitats", "bio-biomes", "bio-populations", "bio-soil", "bio-environment", "bio-variation")
+        val ids = listOf("bio-cell", "bio-classification", "bio-adaptation", "bio-plant-anatomy", "bio-nutrition", "bio-transport", "bio-respiration", "bio-excretion", "bio-support", "bio-reproduction", "bio-growth", "bio-coordination", "bio-ecology-factors", "bio-interactions", "bio-habitats", "bio-biomes", "bio-populations", "bio-soil", "bio-environment", "bio-variation", "bio-evolution-evidence")
             .flatMap { JambBiologyDeepContent.forTopic(it) }
             .flatMap { it.checks }
             .map { it.id }

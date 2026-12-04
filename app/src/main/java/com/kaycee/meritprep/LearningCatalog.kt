@@ -1107,6 +1107,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                 }
 
                 LessonStage.LAB -> {
+                    if (topicId == "bio-evolution-evidence") EvolutionEvidenceVirtualLab()
                     if (topicId == "bio-cell") CellMicroscopyVirtualLab()
                     if (topicId == "bio-biomes") NigerianBiomeInvestigationLab()
                     if (topicId == "bio-interactions") EnergyTransferInvestigationLab()
