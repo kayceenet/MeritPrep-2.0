@@ -309,7 +309,7 @@ private fun CoordinationPracticalRecord() {
     }
     BiologyModelCard(
         "WAEC practical observation record",
-        "Choose a specimen or demonstration, record only what you can observe, and complete each evidence item before submitting your practical record.",
+        "Choose a specimen or demonstration, record only what you can observe, and complete each evidence item before checking your practical record.",
         "This is a guided record, not a substitute for supervised specimen work. Never touch the cornea, use a flame or apply painful heat to provoke a reflex."
     ) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -355,7 +355,7 @@ private fun CoordinationPracticalRecord() {
                 fontWeight = FontWeight.SemiBold
             )
         } else {
-            Text("Complete every observation item and write at least 40 characters of evidence before submitting.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Complete every observation item and write at least 40 characters of evidence before checking the record.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
