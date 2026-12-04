@@ -44,6 +44,18 @@ class HeredityLearningActivitiesTest {
     }
 
     @Test
+    fun dihybridCrossProducesSixteenCombinationsAndNineThreeThreeOneRatio() {
+        val result = evaluateDihybridHeterozygoteCross()
+        assertEquals(listOf("AB", "Ab", "aB", "ab"), result.gametes)
+        assertEquals(4, result.offspringGrid.size)
+        assertEquals(16, result.offspringGrid.flatten().size)
+        assertEquals(9, result.phenotypeCounts["Both dominant"])
+        assertEquals(3, result.phenotypeCounts["A dominant, b recessive"])
+        assertEquals(3, result.phenotypeCounts["a recessive, B dominant"])
+        assertEquals(1, result.phenotypeCounts["Both recessive"])
+    }
+
+    @Test
     fun dnaModelBuildsComplementaryStrandInTemplateOrder() {
         assertEquals("TACG", complementaryDnaStrand("ATGC"))
         assertEquals("TACG", complementaryDnaStrand("at gc"))

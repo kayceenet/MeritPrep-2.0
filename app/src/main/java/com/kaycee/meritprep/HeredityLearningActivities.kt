@@ -30,6 +30,22 @@ internal fun summariseBreedingSample(observed:Int,total:Int):BreedingSampleSumma
     return BreedingSampleSummary(observed,total,observed.toDouble()/total*100.0)
 }
 
+internal data class DihybridCrossResult(val gametes:List<String>,val offspringGrid:List<List<String>>,val phenotypeCounts:Map<String,Int>)
+
+internal fun evaluateDihybridHeterozygoteCross():DihybridCrossResult {
+    val gametes=listOf("AB","Ab","aB","ab")
+    fun pair(first:Char,second:Char)=if(first.isUpperCase()) "${first}${second}" else "${second}${first}"
+    val grid=gametes.map { first -> gametes.map { second -> pair(first[0],second[0])+pair(first[1],second[1]) } }
+    val counts=linkedMapOf("Both dominant" to 0,"A dominant, b recessive" to 0,"a recessive, B dominant" to 0,"Both recessive" to 0)
+    grid.flatten().forEach { genotype ->
+        val hasA=genotype.take(2).any { it=='A' }
+        val hasB=genotype.drop(2).any { it=='B' }
+        val phenotype=when { hasA && hasB -> "Both dominant"; hasA -> "A dominant, b recessive"; hasB -> "a recessive, B dominant"; else -> "Both recessive" }
+        counts[phenotype]=(counts[phenotype] ?: 0)+1
+    }
+    return DihybridCrossResult(gametes,grid,counts)
+}
+
 internal data class MendelianPhenotypeSampleSummary(val dominantCount:Int,val recessiveCount:Int,val total:Int,val observedRatio:String,val dominantPercentage:Double,val recessivePercentage:Double,val expectedDominantAtThreeToOne:Double,val expectedRecessiveAtThreeToOne:Double)
 
 internal fun summariseMendelianPhenotypeSample(dominantCount:Int,recessiveCount:Int):MendelianPhenotypeSampleSummary? {
@@ -48,7 +64,7 @@ internal fun complementaryDnaStrand(sequence:String):String? {
 @Composable
 internal fun HeredityInheritanceLab() {
     var tab by remember { mutableIntStateOf(0) }
-    val labels=listOf("One gene","Sex-linked","ABO groups","DNA model","Maize data")
+    val labels=listOf("One gene","Two genes","Sex-linked","ABO groups","DNA model","Maize data")
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
             Text("Heredity and inheritance laboratory",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -58,9 +74,10 @@ internal fun HeredityInheritanceLab() {
             }
             when(tab) {
                 0 -> MendelianCrossLabPanel()
-                1 -> XLinkedCrossLabPanel()
-                2 -> ABOCrossLabPanel()
-                3 -> DNAReplicationModelPanel()
+                1 -> DihybridCrossLabPanel()
+                2 -> XLinkedCrossLabPanel()
+                3 -> ABOCrossLabPanel()
+                4 -> DNAReplicationModelPanel()
                 else -> MaizeCobDataPanel()
             }
         }
@@ -89,6 +106,20 @@ private fun MendelianCrossLabPanel() {
     Text("Recessive phenotype: ${result.recessivePhenotypePercentage}%")
     Text(result.explanation)
     Text("Model limits: one gene, complete dominance, equal gamete probabilities and no selection or mutation. Expected ratios are not guaranteed family counts.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun DihybridCrossLabPanel() {
+    val result=remember { evaluateDihybridHeterozygoteCross() }
+    Text("Dihybrid cross: AaBb × AaBb",fontWeight=FontWeight.Bold)
+    Text("Assume complete dominance at each gene and independent assortment. Each parent can form four gametes: AB, Ab, aB and ab.")
+    Text("Punnett square (offspring genotypes)",fontWeight=FontWeight.SemiBold)
+    result.offspringGrid.forEachIndexed { index,row -> Text(result.gametes[index]+" × "+row.joinToString("     "),fontWeight=FontWeight.Medium) }
+    Text("Phenotype classes in the 16 equally likely combinations",fontWeight=FontWeight.SemiBold)
+    result.phenotypeCounts.forEach { (phenotype,count) -> Text("$phenotype: $count/16") }
+    Text("Expected phenotype ratio: 9 : 3 : 3 : 1",fontWeight=FontWeight.Bold)
+    Text("Nine show both dominant traits; three show dominant A with recessive b; three show recessive a with dominant B; one shows both recessive traits.")
+    Text("Linked genes may not assort independently. Incomplete dominance, epistasis, lethal alleles, differential survival or unequal gamete production can change the expected ratio. A real sample need not contain exactly 9:3:3:1.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable
