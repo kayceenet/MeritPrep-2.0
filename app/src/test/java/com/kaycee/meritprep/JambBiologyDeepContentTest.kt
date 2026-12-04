@@ -334,6 +334,17 @@ class JambBiologyDeepContentTest {
 
         assertEquals(8, objectives.size)
         assertEquals(25, objectives.sumOf { it.points.size })
+        val teaching = objectives.flatMap { it.points }.joinToString(" ") { it.teaching }.lowercase()
+        listOf(
+            "meissner corpuscles", "pacinian corpuscles", "merkel", "ruffini endings",
+            "olfactory epithelium", "taste buds", "rods", "cones", "myopia",
+            "hypermetropia", "astigmatism", "cataract", "organ of corti", "cochlea",
+            "semicircular canals", "insulin", "glucagon", "parathyroid hormone",
+            "aldosterone", "adh", "auxins", "gibberellins", "cytokinins", "ethylene",
+            "negative feedback", "vasodilation", "vasoconstriction", "shivering"
+        ).forEach { term ->
+            assertTrue("Coordination teaching is missing: $term", teaching.contains(term))
+        }
         assertEquals(27, objectives.sumOf { it.checks.size })
         assertEquals(27, objectives.flatMap { it.checks }.map { it.id }.toSet().size)
         assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.isNotEmpty() })
