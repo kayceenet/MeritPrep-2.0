@@ -329,18 +329,28 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
-    fun coordinationUnitCoversEightJambObjectivesAndIndependentConceptChecks() {
+    fun coordinationUnitCoversEightJambObjectivesAndAssessesEveryTeachingPoint() {
         val objectives = JambBiologyDeepContent.forTopic("bio-coordination")
 
         assertEquals(8, objectives.size)
-        assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.size >= 3 })
+        assertEquals(25, objectives.sumOf { it.points.size })
+        assertEquals(25, objectives.sumOf { it.checks.size })
+        assertEquals(25, objectives.flatMap { it.checks }.map { it.id }.toSet().size)
+        assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.isNotEmpty() })
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
                 it.example.isNotBlank() && it.examFocus.isNotBlank()
         })
         assertTrue(objectives.flatMap { it.checks }.all {
-            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank()
+            it.options.size == 4 && it.options.toSet().size == 4 &&
+                it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.pointIndex != null && it.pointIndex in 0..3 &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer } &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
         })
     }
 
