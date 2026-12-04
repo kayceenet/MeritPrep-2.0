@@ -50,11 +50,11 @@ class EvolutionEvidenceLearningActivityTest {
         assertFalse(isEvolutionEvidenceProjectReady(observations,inferences,limitations.toMutableList().also{it[2]="short"}))
     }
     @Test
-    fun waecTheoryPracticeRequiresThreeSubstantialWrittenResponses() {
+    fun waecTheoryPracticeRequiresFourSubstantialWrittenResponses() {
         assertFalse(isEvolutionWaecTheoryAttemptReady(emptyList()))
-        assertFalse(isEvolutionWaecTheoryAttemptReady(List(2) { "A sufficiently long response for this question." }))
-        assertFalse(isEvolutionWaecTheoryAttemptReady(List(3) { "Too short" }))
-        assertTrue(isEvolutionWaecTheoryAttemptReady(List(3) { "A complete written response with explanation and relevant biological detail." }))
+        assertFalse(isEvolutionWaecTheoryAttemptReady(List(3) { "A sufficiently long response for this question." }))
+        assertFalse(isEvolutionWaecTheoryAttemptReady(List(4) { "Too short" }))
+        assertTrue(isEvolutionWaecTheoryAttemptReady(List(4) { "A complete written response with explanation and relevant biological detail." }))
     }
 
     @Test
