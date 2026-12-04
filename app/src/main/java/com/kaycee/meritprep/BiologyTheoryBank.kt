@@ -204,6 +204,24 @@ object BiologyTheoryBank {
             "Blood enters the glomerulus through the afferent arteriole. The high pressure in its capillaries forces water and small dissolved substances into Bowman's capsule; blood cells and most plasma proteins remain in the blood. As filtrate passes along the nephron, selective reabsorption returns useful substances, including glucose, amino acids and needed ions, to the blood. Water is also reabsorbed, with hormonal regulation helping adjust its amount. Tubular secretion transfers selected substances from blood into the tubule. Glucose is normally absent from urine because it is reabsorbed in the proximal convoluted tubule, provided the filtered load does not exceed the transport capacity."
         ),
         BiologyTheoryTask(
+            "theory-support-22", "bio-support", "Plant and animal supporting systems",
+            "A student examines a young herbaceous stem, a woody stem and models of animal skeletons. (a) Describe the supporting roles of collenchyma and sclerenchyma. (b) Explain how turgid parenchyma and woody xylem contribute to plant support. (c) Describe the supporting significance of chitin, cartilage and bone in animals. (d) State two general functions of an animal skeleton.",
+            10,
+            listOf(
+                "Collenchyma consists of living cells with unevenly thickened primary walls containing cellulose and pectin; it gives flexible support to growing stems, petioles and leaf midribs.",
+                "Sclerenchyma cells usually die at maturity and have thick lignified secondary walls; they provide rigid mechanical strength.",
+                "Turgid parenchyma supports soft plant organs because water-filled cells press against their walls and maintain firmness.",
+                "Woody xylem contains lignified conducting elements and fibres; the lignified secondary walls strengthen the stem while xylem conducts water.",
+                "Chitin is a tough structural polysaccharide in the cuticle of arthropods and forms the main material of their exoskeleton.",
+                "The arthropod exoskeleton protects soft tissues and provides sites for muscle attachment; moulting is needed because the rigid cuticle cannot expand continuously.",
+                "Cartilage is a firm but flexible connective tissue with chondrocytes in an extracellular matrix; it supports structures such as the ear, nose and trachea and covers joint surfaces.",
+                "Bone is a strong mineralised connective tissue; collagen gives tensile strength while calcium-phosphate mineral salts provide hardness.",
+                "The skeleton supports the body, maintains shape and posture, and protects delicate organs.",
+                "The skeleton provides attachment for muscles and acts as a system of levers for movement."
+            ),
+            "Collenchyma is made of living cells with unevenly thickened cellulose- and pectin-containing primary walls. It provides flexible support to growing stems, petioles and leaf midribs. Sclerenchyma cells are usually dead at maturity and have thick lignified secondary walls, giving rigid support. Turgid parenchyma supports soft plant organs through the pressure of water-filled cells against their walls. Woody xylem contains lignified vessels, tracheids and fibres that strengthen stems while conducting water. Chitin is the tough polysaccharide in the arthropod cuticle; the exoskeleton protects the body and provides muscle attachment, but must be shed during moulting for growth. Cartilage is firm but flexible connective tissue found in structures such as the ear, nose, trachea and joint surfaces. Bone is mineralised connective tissue in which collagen provides tensile strength and calcium-phosphate salts provide hardness. Animal skeletons maintain body shape and posture, protect delicate organs, provide muscle attachment and act as levers during movement."
+        ),
+        BiologyTheoryTask(
             "theory-reproduction-13", "bio-reproduction", "Pollination and fertilisation in flowering plants",
             "Distinguish pollination from fertilisation. Trace the events from pollen landing on a compatible stigma to the formation of a seed and fruit.",
             7,
