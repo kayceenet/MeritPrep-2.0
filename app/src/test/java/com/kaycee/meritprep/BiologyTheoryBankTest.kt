@@ -35,9 +35,24 @@ class BiologyTheoryBankTest {
     }
 
     @Test
+    fun supportAndMovementTheoryTaskCoversPlantAndAnimalSupportMaterials() {
+        val task = BiologyTheoryBank.all.single { it.topicId == "bio-support" }
+        assertEquals(10, task.marks)
+        assertEquals(10, task.markingPoints.size)
+        val content = (task.title + " " + task.instruction + " " + task.modelAnswer).lowercase()
+        listOf(
+            "collenchyma", "sclerenchyma", "turgid parenchyma", "xylem",
+            "chitin", "moulting", "cartilage", "bone", "calcium-phosphate",
+            "muscle attachment", "levers"
+        ).forEach { term ->
+            assertTrue("Support and movement theory task is missing: $term", content.contains(term))
+        }
+    }
+
+    @Test
     fun theoryTasksHaveUniqueIdsAndValidMarkingGuides() {
         val tasks = BiologyTheoryBank.all
-        assertEquals(21, tasks.size)
+        assertEquals(22, tasks.size)
         assertEquals(tasks.size, tasks.map { it.id }.toSet().size)
         tasks.forEach { task ->
             assertTrue(task.title.isNotBlank())
