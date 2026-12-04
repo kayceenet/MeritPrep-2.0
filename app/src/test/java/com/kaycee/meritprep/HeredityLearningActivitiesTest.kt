@@ -24,6 +24,26 @@ class HeredityLearningActivitiesTest {
     }
 
     @Test
+    fun maizeKernelCountsReduceRatioAndCompareExpectedThreeToOneCounts() {
+        val result = summariseMendelianPhenotypeSample(30, 10)
+        assertNotNull(result)
+        assertEquals("3:1", result!!.observedRatio)
+        assertEquals(40, result.total)
+        assertEquals(30.0, result.expectedDominantAtThreeToOne, 0.000001)
+        assertEquals(10.0, result.expectedRecessiveAtThreeToOne, 0.000001)
+        assertEquals(75.0, result.dominantPercentage, 0.000001)
+    }
+
+    @Test
+    fun maizeKernelCountsReduceUnequalRatioAndRejectInvalidSamples() {
+        assertEquals("2:1", summariseMendelianPhenotypeSample(20, 10)!!.observedRatio)
+        assertEquals("0:5", summariseMendelianPhenotypeSample(0, 5)!!.observedRatio)
+        assertNull(summariseMendelianPhenotypeSample(0, 0))
+        assertNull(summariseMendelianPhenotypeSample(-1, 4))
+        assertNull(summariseMendelianPhenotypeSample(4, -1))
+    }
+
+    @Test
     fun dnaModelBuildsComplementaryStrandInTemplateOrder() {
         assertEquals("TACG", complementaryDnaStrand("ATGC"))
         assertEquals("TACG", complementaryDnaStrand("at gc"))

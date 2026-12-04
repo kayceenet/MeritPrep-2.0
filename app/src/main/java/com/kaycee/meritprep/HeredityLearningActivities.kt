@@ -30,6 +30,15 @@ internal fun summariseBreedingSample(observed:Int,total:Int):BreedingSampleSumma
     return BreedingSampleSummary(observed,total,observed.toDouble()/total*100.0)
 }
 
+internal data class MendelianPhenotypeSampleSummary(val dominantCount:Int,val recessiveCount:Int,val total:Int,val observedRatio:String,val dominantPercentage:Double,val recessivePercentage:Double,val expectedDominantAtThreeToOne:Double,val expectedRecessiveAtThreeToOne:Double)
+
+internal fun summariseMendelianPhenotypeSample(dominantCount:Int,recessiveCount:Int):MendelianPhenotypeSampleSummary? {
+    if(dominantCount<0 || recessiveCount<0 || dominantCount+recessiveCount<=0) return null
+    val total=dominantCount+recessiveCount
+    fun gcd(a:Int,b:Int):Int = if(b==0) a else gcd(b,a%b)
+    val divisor=if(dominantCount==0 || recessiveCount==0) 1 else gcd(dominantCount,recessiveCount)
+    return MendelianPhenotypeSampleSummary(dominantCount,recessiveCount,total,"${dominantCount/divisor}:${recessiveCount/divisor}",dominantCount.toDouble()/total*100.0,recessiveCount.toDouble()/total*100.0,total*0.75,total*0.25)
+}
 internal fun complementaryDnaStrand(sequence:String):String? {
     val bases=sequence.filterNot { it.isWhitespace() }.uppercase()
     if(bases.isEmpty() || bases.any { it !in "ATGC" }) return null
@@ -39,7 +48,7 @@ internal fun complementaryDnaStrand(sequence:String):String? {
 @Composable
 internal fun HeredityInheritanceLab() {
     var tab by remember { mutableIntStateOf(0) }
-    val labels=listOf("One gene","Sex-linked","ABO groups","DNA model")
+    val labels=listOf("One gene","Sex-linked","ABO groups","DNA model","Maize data")
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
             Text("Heredity and inheritance laboratory",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -51,7 +60,8 @@ internal fun HeredityInheritanceLab() {
                 0 -> MendelianCrossLabPanel()
                 1 -> XLinkedCrossLabPanel()
                 2 -> ABOCrossLabPanel()
-                else -> DNAReplicationModelPanel()
+                3 -> DNAReplicationModelPanel()
+                else -> MaizeCobDataPanel()
             }
         }
     }
@@ -165,6 +175,35 @@ internal fun HeredityBreedingProject() {
     }
 }
 
+@Composable
+private fun MaizeCobDataPanel() {
+    var dominant by remember { mutableStateOf("30") }
+    var recessive by remember { mutableStateOf("10") }
+    var result by remember { mutableStateOf<MendelianPhenotypeSampleSummary?>(null) }
+    var error by remember { mutableStateOf<String?>(null) }
+    Text("WAEC practical-style investigation: maize kernel colour",fontWeight=FontWeight.Bold)
+    Text("Count the two stated kernel phenotypes on a supplied or simulated maize cob. Enter the counts, calculate the observed ratio and compare it with the 3:1 phenotype ratio expected from a simple heterozygote × heterozygote monohybrid cross under complete dominance.")
+    OutlinedTextField(value=dominant,onValueChange={dominant=it;result=null;error=null},modifier=Modifier.fillMaxWidth(),label={Text("Kernels with dominant phenotype")})
+    OutlinedTextField(value=recessive,onValueChange={recessive=it;result=null;error=null},modifier=Modifier.fillMaxWidth(),label={Text("Kernels with recessive phenotype")})
+    Button(onClick={
+        val first=dominant.toIntOrNull()
+        val second=recessive.toIntOrNull()
+        val summary=if(first!=null && second!=null) summariseMendelianPhenotypeSample(first,second) else null
+        result=summary
+        error=if(summary==null) "Enter non-negative whole-number counts, with at least one kernel counted." else null
+    },modifier=Modifier.fillMaxWidth()) { Text("Analyse kernel counts") }
+    error?.let { Text(it,color=MaterialTheme.colorScheme.error) }
+    result?.let { sample ->
+        Text("Observed phenotype ratio (dominant : recessive): ${sample.observedRatio}",fontWeight=FontWeight.Bold)
+        Text("Total kernels counted: ${sample.total}")
+        Text("Dominant phenotype: ${"%.1f".format(sample.dominantPercentage)}%")
+        Text("Recessive phenotype: ${"%.1f".format(sample.recessivePercentage)}%")
+        Text("For a theoretical 3:1 model, expected counts in this sample size are approximately ${"%.1f".format(sample.expectedDominantAtThreeToOne)} dominant and ${"%.1f".format(sample.expectedRecessiveAtThreeToOne)} recessive.")
+        Text("Interpretation: compare the observed ratio with 3:1 and describe whether the difference could reasonably arise from sampling variation. Do not claim that a small sample must reproduce the exact theoretical ratio.")
+    }
+    Text("Practical record: state the phenotype definitions; record each count and the total; show the ratio in simplest whole-number form; compare with the stated Mendelian model; give two limitations (for example, uncertain phenotype classification or a small/non-random sample).")
+    Text("Scientific limitation: kernel colour inheritance depends on the maize varieties and genes involved. Use a simple dominant/recessive model only when the exercise or supplied genetic information establishes that model. This activity does not diagnose the genotype of an actual crop.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+}
 @Composable
 private fun DNAReplicationModelPanel() {
     var template by remember { mutableStateOf("ATGC") }
