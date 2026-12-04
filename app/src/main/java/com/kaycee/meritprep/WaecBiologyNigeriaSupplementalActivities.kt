@@ -13,7 +13,7 @@ internal object WaecBiologyActivityRoutes {
         "bio-cell", "bio-classification", "bio-nutrition", "bio-plant-anatomy",
         "bio-reproduction", "bio-interactions", "bio-ecology-factors", "bio-habitats",
         "bio-populations", "bio-environment", "bio-variation", "bio-adaptation",
-        "bio-soil", "bio-excretion", "bio-coordination", "bio-biomes", "bio-biotechnology"
+        "bio-soil", "bio-excretion", "bio-support", "bio-coordination", "bio-biomes", "bio-biotechnology"
     )
 }
 
@@ -26,6 +26,7 @@ fun WaecBiologyNigeriaSupplementalActivity(topicId: String) {
             WaecBiologicalDrawingActivity()
         }
         "bio-excretion" -> WaecExcretoryHealthActivity()
+        "bio-support" -> WaecSupportMovementPractical()
         "bio-coordination" -> WaecSenseOrgansActivity()
         "bio-classification" -> WaecDichotomousKeyActivity()
         "bio-nutrition" -> {
@@ -472,6 +473,71 @@ private fun WaecSoilPracticalActivity() {
 
 
 @Composable
+
+@Composable
+private fun WaecSupportMovementPractical() {
+    val specimens = listOf("Young dicot stem", "Woody stem", "Arthropod exoskeleton", "Mammalian elbow joint")
+    var specimen by remember { mutableStateOf(specimens.first()) }
+    var drawingCompleted by remember { mutableStateOf(false) }
+    var observations by remember { mutableStateOf("") }
+    var guideVisible by remember { mutableStateOf(false) }
+    val task = when (specimen) {
+        "Young dicot stem" -> "Make a large labelled drawing of the transverse section. Record the position and visible features of supporting tissues and vascular bundles."
+        "Woody stem" -> "Examine the cut surface or a teaching model. Identify the wood and other visible tissues; explain how lignified tissues strengthen the stem."
+        "Arthropod exoskeleton" -> "Examine an insect or crustacean specimen/model. Record the external supporting material, jointed appendages and how the covering relates to growth."
+        else -> "Use an elbow model or articulated skeleton. Identify the bones, joint type and structures that stabilise the joint and produce movement."
+    }
+    val guide = when (specimen) {
+        "Young dicot stem" -> "A typical young dicot stem has collenchyma beneath the epidermis, often in strands or ridges. Collenchyma cells are living and have unevenly thickened primary walls. Vascular bundles contain xylem towards the inner side and phloem towards the outer side; lignified xylem and associated fibres contribute support. Label epidermis, cortex, vascular bundle, xylem and phloem only where they can be identified."
+        "Woody stem" -> "Wood is mainly secondary xylem produced by the vascular cambium. Lignified vessel elements, tracheids and fibres strengthen the stem while conducting water. Secondary phloem lies outside the cambium. Growth rings may be visible in some species, but they are not equally distinct in every woody plant."
+        "Arthropod exoskeleton" -> "The exoskeleton is a non-living cuticle containing chitin. It protects soft tissues, reduces water loss in many terrestrial arthropods and provides attachment for muscles on its inner surface. Jointed regions allow movement. Because the rigid cuticle cannot expand continuously, growth requires moulting (ecdysis)."
+        else -> "The elbow is a synovial hinge joint involving the humerus, radius and ulna. Articular cartilage reduces friction; synovial fluid lubricates the joint; ligaments connect bone to bone; tendons attach muscle to bone. Biceps contraction flexes the forearm, while triceps contraction extends it."
+    }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            Text("WAEC-STYLE PRACTICAL · SUPPORT AND MOVEMENT", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+            Text("Specimen observation and biological drawing", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("This is original MeritPrep practical practice, not an official WAEC past question. Use a real specimen or teaching model where available. If you use a model, identify it as a model in your record.")
+            specimens.forEach { item ->
+                FilterChip(selected = specimen == item, onClick = {
+                    specimen = item
+                    drawingCompleted = false
+                    observations = ""
+                    guideVisible = false
+                }, label = { Text(item) })
+            }
+            Text("Practical task", fontWeight = FontWeight.Bold)
+            Text(task)
+            Text("Draw the specimen on paper using clear single lines, a suitable title and straight label lines. Avoid shading and do not invent structures that are not visible.")
+            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                Checkbox(checked = drawingCompleted, onCheckedChange = { drawingCompleted = it; guideVisible = false })
+                Text("I have completed the labelled drawing")
+            }
+            OutlinedTextField(
+                value = observations,
+                onValueChange = { observations = it; guideVisible = false },
+                modifier = Modifier.fillMaxWidth(),
+                minLines = 3,
+                label = { Text("Record your observations") },
+                placeholder = { Text("Describe at least two visible features and relate each to its function.") }
+            )
+            Button(
+                onClick = { guideVisible = true },
+                enabled = drawingCompleted && observations.trim().length >= 80,
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Compare with observation guide") }
+            if (guideVisible) {
+                HorizontalDivider()
+                Text("Observation guide", fontWeight = FontWeight.Bold)
+                Text(guide)
+                Text("Self-assessment · 10 marks", fontWeight = FontWeight.Bold)
+                Text("Specimen identification: 2. Drawing quality and title: 2. Accurate labels: 2. Relevant observations: 2. Structure-function explanation: 2.")
+                Text("Check that your answer distinguishes what you actually observed from what you inferred about function.", style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    }
+}
+
 private fun WaecExcretoryHealthActivity() {
     var condition by remember { mutableStateOf("Kidney stones") }
     val detail = when (condition) {
