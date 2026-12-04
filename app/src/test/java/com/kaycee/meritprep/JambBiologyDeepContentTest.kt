@@ -378,11 +378,41 @@ class JambBiologyDeepContentTest {
 
     @Test
     fun allBiologyDeepConceptChecksUseUniqueIds() {
-        val ids = listOf("bio-cell", "bio-classification", "bio-adaptation", "bio-plant-anatomy", "bio-nutrition", "bio-transport", "bio-respiration", "bio-excretion", "bio-support", "bio-reproduction", "bio-growth", "bio-coordination", "bio-ecology-factors", "bio-interactions", "bio-habitats", "bio-biomes", "bio-populations", "bio-soil", "bio-environment", "bio-variation", "bio-heredity")
+        val ids = listOf("bio-cell", "bio-classification", "bio-adaptation", "bio-plant-anatomy", "bio-nutrition", "bio-transport", "bio-respiration", "bio-excretion", "bio-support", "bio-reproduction", "bio-growth", "bio-coordination", "bio-ecology-factors", "bio-interactions", "bio-habitats", "bio-biomes", "bio-populations", "bio-soil", "bio-environment", "bio-variation", "bio-heredity", "bio-biotechnology")
             .flatMap { JambBiologyDeepContent.forTopic(it) }
             .flatMap { it.checks }
             .map { it.id }
         assertEquals(ids.size, ids.toSet().size)
+    }
+
+    @Test
+    fun biotechnologyUnitCoversJambDefinitionAndAllFourApplicationSectors() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-biotechnology")
+        assertEquals(4, objectives.size)
+        assertEquals(8, objectives.sumOf { it.points.size })
+        assertEquals(16, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { it.pointIndex != null && it.pointIndex in objective.points.indices }
+        })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer } &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        val teaching = objectives.joinToString(" ") { it.objective + " " + it.points.joinToString(" ") { point -> point.teaching } }.lowercase()
+        listOf("agriculture","medicine","pharmaceutical","food industry","tissue culture","micropropagation",
+            "rhizobium","bacillus thuringiensis","recombinant dna","insulin","interferon","yeast",
+            "lactic acid bacteria","lactase","pasteurisation").forEach { term ->
+            assertTrue("Missing biotechnology concept: " + term, teaching.contains(term))
+        }
     }
 
     @Test

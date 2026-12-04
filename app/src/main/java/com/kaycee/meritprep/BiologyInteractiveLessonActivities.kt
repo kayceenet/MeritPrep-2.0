@@ -24,6 +24,7 @@ fun BiologyInteractiveLessonActivity(topicId: String) {
         "bio-nutrition" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { PhotosynthesisInquiryActivity(); EnzymeInquiryActivity() }
         "bio-growth" -> CellDivisionInquiryActivity()
         "bio-heredity" -> HeredityInheritanceLab()
+        "bio-biotechnology" -> BiotechnologyFermentationInvestigation()
         "bio-evolution-theory" -> NaturalSelectionInquiryActivity()
         "bio-populations" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             BiologyPopulationSamplingCard()
