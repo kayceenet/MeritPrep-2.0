@@ -474,22 +474,24 @@ private fun WaecSoilPracticalActivity() {
 
 @Composable
 private fun WaecSupportMovementPractical() {
-    val specimens = listOf("Young dicot stem", "Woody stem", "Arthropod exoskeleton", "Mammalian elbow joint")
+    val specimens = listOf("Young dicot stem", "Herbaceous root section", "Woody stem", "Arthropod exoskeleton", "Mammalian skeleton and joints")
     var specimen by remember { mutableStateOf(specimens.first()) }
     var drawingCompleted by remember { mutableStateOf(false) }
     var observations by remember { mutableStateOf("") }
     var guideVisible by remember { mutableStateOf(false) }
     val task = when (specimen) {
         "Young dicot stem" -> "Make a large labelled drawing of the transverse section. Record the position and visible features of supporting tissues and vascular bundles."
+        "Herbaceous root section" -> "Make a low-power transverse-section drawing of a herbaceous root. Label the epidermis, cortex and stele, and identify vascular tissues where they can be distinguished.",
         "Woody stem" -> "Examine the cut surface or a teaching model. Identify the wood and other visible tissues; explain how lignified tissues strengthen the stem."
         "Arthropod exoskeleton" -> "Examine an insect or crustacean specimen/model. Record the external supporting material, jointed appendages and how the covering relates to growth."
-        else -> "Use an elbow model or articulated skeleton. Identify the bones, joint type and structures that stabilise the joint and produce movement."
+        else -> "Examine an articulated mammalian skeleton. Identify the vertebral column, pectoral and pelvic girdles, selected long bones and examples of movable joints. Explain how the rib cage contributes to breathing."
     }
     val guide = when (specimen) {
         "Young dicot stem" -> "A typical young dicot stem has collenchyma beneath the epidermis, often in strands or ridges. Collenchyma cells are living and have unevenly thickened primary walls. Vascular bundles contain xylem towards the inner side and phloem towards the outer side; lignified xylem and associated fibres contribute support. Label epidermis, cortex, vascular bundle, xylem and phloem only where they can be identified."
+        "Herbaceous root section" -> "A transverse section of a herbaceous root has an outer epidermis, a cortex and a central stele. The stele contains the vascular tissues. In a typical dicot root, xylem is central and often star-shaped, with phloem between its arms; many monocot roots have several xylem poles around a central pith. Identify the specimen type and label epidermis, cortex and stele accurately before adding vascular labels.",
         "Woody stem" -> "Wood is mainly secondary xylem produced by the vascular cambium. Lignified vessel elements, tracheids and fibres strengthen the stem while conducting water. Secondary phloem lies outside the cambium. Growth rings may be visible in some species, but they are not equally distinct in every woody plant."
         "Arthropod exoskeleton" -> "The exoskeleton is a non-living cuticle containing chitin. It protects soft tissues, reduces water loss in many terrestrial arthropods and provides attachment for muscles on its inner surface. Jointed regions allow movement. Because the rigid cuticle cannot expand continuously, growth requires moulting (ecdysis)."
-        else -> "The elbow is a synovial hinge joint involving the humerus, radius and ulna. Articular cartilage reduces friction; synovial fluid lubricates the joint; ligaments connect bone to bone; tendons attach muscle to bone. Biceps contraction flexes the forearm, while triceps contraction extends it."
+        else -> "The axial skeleton includes the skull, vertebral column, ribs and sternum. The appendicular skeleton includes the pectoral and pelvic girdles and limb bones. Long bones include the humerus, radius, ulna, femur, tibia and fibula. At the elbow, the humerus, radius and ulna form a synovial hinge joint. Articular cartilage reduces friction; synovial fluid lubricates the joint; ligaments connect bone to bone; tendons attach muscle to bone. Biceps contraction flexes the forearm, while triceps contraction extends it. The rib cage moves with the intercostal muscles during ventilation."
     }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
