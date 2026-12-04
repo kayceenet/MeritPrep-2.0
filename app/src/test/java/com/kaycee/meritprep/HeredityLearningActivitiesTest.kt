@@ -22,4 +22,17 @@ class HeredityLearningActivitiesTest {
         assertNull(summariseBreedingSample(-1, 10))
         assertNull(summariseBreedingSample(11, 10))
     }
+
+    @Test
+    fun dnaModelBuildsComplementaryStrandInTemplateOrder() {
+        assertEquals("TACG", complementaryDnaStrand("ATGC"))
+        assertEquals("TACG", complementaryDnaStrand("at gc"))
+    }
+
+    @Test
+    fun dnaModelRejectsEmptyOrNonDnaCharacters() {
+        assertNull(complementaryDnaStrand(""))
+        assertNull(complementaryDnaStrand("ATGX"))
+        assertNull(complementaryDnaStrand("123"))
+    }
 }

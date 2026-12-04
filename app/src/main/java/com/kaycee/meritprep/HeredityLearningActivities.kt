@@ -30,10 +30,16 @@ internal fun summariseBreedingSample(observed:Int,total:Int):BreedingSampleSumma
     return BreedingSampleSummary(observed,total,observed.toDouble()/total*100.0)
 }
 
+internal fun complementaryDnaStrand(sequence:String):String? {
+    val bases=sequence.filterNot { it.isWhitespace() }.uppercase()
+    if(bases.isEmpty() || bases.any { it !in "ATGC" }) return null
+    return bases.map { base -> when(base) { 'A' -> 'T'; 'T' -> 'A'; 'G' -> 'C'; else -> 'G' } }.joinToString("")
+}
+
 @Composable
 internal fun HeredityInheritanceLab() {
     var tab by remember { mutableIntStateOf(0) }
-    val labels=listOf("One gene","Sex-linked","ABO groups")
+    val labels=listOf("One gene","Sex-linked","ABO groups","DNA model")
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
             Text("Heredity and inheritance laboratory",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -44,7 +50,8 @@ internal fun HeredityInheritanceLab() {
             when(tab) {
                 0 -> MendelianCrossLabPanel()
                 1 -> XLinkedCrossLabPanel()
-                else -> ABOCrossLabPanel()
+                2 -> ABOCrossLabPanel()
+                else -> DNAReplicationModelPanel()
             }
         }
     }
@@ -156,4 +163,31 @@ internal fun HeredityBreedingProject() {
             Text("Do not infer genotype from phenotype unless the inheritance model supports it. A single small offspring sample cannot prove that a breeding strategy will work in every environment.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
+}
+
+@Composable
+private fun DNAReplicationModelPanel() {
+    var template by remember { mutableStateOf("ATGC") }
+    val normalised=template.filterNot { it.isWhitespace() }.uppercase()
+    val complement=complementaryDnaStrand(template)
+    Text("DNA complementary-strand and replication model",fontWeight=FontWeight.Bold)
+    Text("Enter one DNA strand in the 5′ to 3′ direction. The model applies complementary base pairing.")
+    OutlinedTextField(value=template,onValueChange={template=it},modifier=Modifier.fillMaxWidth(),label={Text("Template DNA strand (5′ → 3′)")})
+    if(complement==null) {
+        Text("Use at least one valid DNA base: A, T, G or C.",color=MaterialTheme.colorScheme.error)
+    } else {
+        Text("Original strand 1: 5′-$normalised-3′",fontWeight=FontWeight.SemiBold)
+        Text("Complementary strand 2: 3′-$complement-5′",fontWeight=FontWeight.SemiBold)
+        Text("Daughter DNA molecule A",fontWeight=FontWeight.Bold)
+        Text("Old strand 1: 5′-$normalised-3′")
+        Text("New strand 2: 3′-$complement-5′")
+        Text("Daughter DNA molecule B",fontWeight=FontWeight.Bold)
+        Text("New strand 1: 5′-$normalised-3′")
+        Text("Old strand 2: 3′-$complement-5′")
+        Text("Each daughter molecule contains one original strand and one newly synthesised strand. This is semi-conservative replication. A pairs with T; G pairs with C.")
+    }
+    androidx.compose.material3.HorizontalDivider()
+    Text("WAEC chromosome-observation practical",fontWeight=FontWeight.Bold)
+    Text("Use a permanently prepared slide of a dividing cell or an onion/lily root tip. Begin with low power to locate the meristematic region, then use higher power to examine cells. Identify a cell with visible condensed chromosomes, make a clear biological drawing, label only structures you can see and record the magnification. Compare cells at different stages of mitosis; do not assume every cell in the field is at the same stage.")
+    Text("Safety and method: handle slides carefully, follow the teacher's microscope instructions and use prepared material. The model above demonstrates base pairing; it is not a physical image of a chromosome or a measured laboratory result.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
 }
