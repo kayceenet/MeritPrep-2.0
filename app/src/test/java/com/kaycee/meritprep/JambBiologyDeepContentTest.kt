@@ -386,6 +386,37 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun evolutionTheoryCoversCoreSyllabusObjectivesAndEveryTeachingPointHasConceptChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-evolution-theory")
+        assertEquals(6, objectives.size)
+        assertEquals(12, objectives.sumOf { it.points.size })
+        assertEquals(24, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { it.pointIndex != null && it.pointIndex in objective.points.indices }
+        })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        val teaching = objectives.joinToString(" ") { it.objective + " " + it.points.joinToString(" ") { point -> point.teaching } }.lowercase()
+        listOf("organic evolution", "inherited characteristics", "lamarck", "use and disuse",
+            "acquired characteristics", "darwin", "natural selection", "heritable variation",
+            "reproductive success", "mutation", "recombination", "gene flow", "genetic drift",
+            "artificial selection", "acclimatisation").forEach { term ->
+            assertTrue("Missing evolution teaching concept: " + term, teaching.contains(term))
+        }
+    }
+
+    @Test
     fun biotechnologyUnitCoversJambDefinitionAndAllFourApplicationSectors() {
         val objectives = JambBiologyDeepContent.forTopic("bio-biotechnology")
         assertEquals(6, objectives.size)
