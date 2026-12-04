@@ -329,7 +329,7 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
-    fun coordinationUnitCoversEightJambObjectivesAndAssessesEveryTeachingPoint() {
+    fun coordinationUnitCoversJambObjectivesAndWaecPracticalExtension() {
         val objectives = JambBiologyDeepContent.forTopic("bio-coordination")
 
         assertEquals(9, objectives.size)
