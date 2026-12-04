@@ -344,7 +344,7 @@ class JambBiologyDeepContentTest {
             "cytokinins", "ethylene", "negative feedback", "vasodilation",
             "vasoconstriction", "shivering", "sympathetic", "parasympathetic",
             "hyposecretion", "hypersecretion", "thyroxine", "metamorphosis",
-            "dorsal root", "ventral root", "ammonia", "urea", "optic nerve", "tympanic membrane", "ossicles", "epidermis", "dermis", "sweat glands", "hair follicles"
+            "dorsal root", "ventral root", "ammonia", "urea", "optic nerve", "tympanic membrane", "ossicles", "epidermis", "dermis", "sweat glands", "hair follicles", "ciliary muscles", "suspensory ligaments", "accommodation", "extraocular muscles"
         ).forEach { term ->
             assertTrue("Coordination teaching is missing: $term", teaching.contains(term))
         }
