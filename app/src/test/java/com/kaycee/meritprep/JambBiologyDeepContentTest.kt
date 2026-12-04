@@ -378,7 +378,7 @@ class JambBiologyDeepContentTest {
 
     @Test
     fun allBiologyDeepConceptChecksUseUniqueIds() {
-        val ids = listOf("bio-cell", "bio-classification", "bio-adaptation", "bio-plant-anatomy", "bio-nutrition", "bio-transport", "bio-respiration", "bio-excretion", "bio-support", "bio-reproduction", "bio-growth", "bio-coordination", "bio-ecology-factors", "bio-interactions", "bio-habitats", "bio-biomes", "bio-populations", "bio-soil", "bio-environment", "bio-variation", "bio-heredity", "bio-biotechnology")
+        val ids = listOf("bio-cell", "bio-classification", "bio-adaptation", "bio-plant-anatomy", "bio-nutrition", "bio-transport", "bio-respiration", "bio-excretion", "bio-support", "bio-reproduction", "bio-growth", "bio-coordination", "bio-ecology-factors", "bio-interactions", "bio-habitats", "bio-biomes", "bio-populations", "bio-soil", "bio-environment", "bio-variation", "bio-heredity", "bio-biotechnology", "bio-evolution-theory", "bio-evolution-evidence")
             .flatMap { JambBiologyDeepContent.forTopic(it) }
             .flatMap { it.checks }
             .map { it.id }
@@ -390,7 +390,7 @@ class JambBiologyDeepContentTest {
         val objectives = JambBiologyDeepContent.forTopic("bio-evolution-theory")
         assertEquals(6, objectives.size)
         assertEquals(12, objectives.sumOf { it.points.size })
-        assertEquals(28, objectives.sumOf { it.checks.size })
+        assertEquals(24, objectives.sumOf { it.checks.size })
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
@@ -584,11 +584,11 @@ class JambBiologyDeepContentTest {
 
 
     @Test
-    fun evolutionEvidenceUnitCoversSixObjectivesTwelveTeachingPointsAndTwentyFourChecks() {
+    fun evolutionEvidenceUnitCoversSixObjectivesTwelveTeachingPointsAndTwentyEightChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-evolution-evidence")
         assertEquals(6, objectives.size)
         assertEquals(12, objectives.sumOf { it.points.size })
-        assertEquals(24, objectives.sumOf { it.checks.size })
+        assertEquals(28, objectives.sumOf { it.checks.size })
         assertTrue(objectives.all { it.traps.isNotEmpty() && it.points.size == 2 && it.checks.size in 4..6 })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 && it.example.isNotBlank() && it.examFocus.isNotBlank()
