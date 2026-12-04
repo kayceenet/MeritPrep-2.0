@@ -8,7 +8,7 @@ The official PDF organises Biology into Variety of Organisms, Form and Functions
 
 | Official syllabus area | Required content statements to evidence | Lesson ID |
 |---|---|---|
-| A1. Living organisms | Characteristics of life; plant/animal cell structures and functions; levels of organisation from cell through tissue, organ and system to organism; unicellular examples. | `bio-cell` (unit `bio-living`) |
+| A1. Living organisms | Characteristics of life; plant/animal cell structures and functions; levels of organisation from cell through tissue, organ and system to organism; unicellular examples. | `bio-cell` (unit `bio-living`; 5 objectives, 17 teaching points and 19 concept checks) |
 | A2. Diversity/evolution among organisms | Monera, Protista, Fungi, Plantae and Animalia; major plant divisions; invertebrate and vertebrate groups; external features, life histories, increasing structural complexity and transition from aquatic to terrestrial life. | `bio-classification` (10 objectives; 30 concept checks; all 90 incorrect-option explanations present and checked by unit test) |
 | A3. Adaptations | Structural, functional and behavioural adaptations; adaptive colouration; social behaviour/castes; hibernation and aestivation; feeding, defence, mate attraction, temperature regulation and water conservation. | `bio-adaptation` (5 objectives; 10 teaching points; 16 concept checks; all 48 incorrect-option explanations present; every check linked to a teaching point) |
 | B1. Internal structure | Root, stem and leaf transverse sections; supporting tissues and their distribution; mammalian internal organs and their positions/functions. | `bio-plant-anatomy` |
@@ -37,6 +37,7 @@ The official PDF organises Biology into Variety of Organisms, Form and Functions
 
 The following figures describe the current deep-content implementation on the course-development branch. They are implementation evidence, not a claim that the complete syllabus area has been signed off:
 
+- **A1 Living organisms/cell biology:** 5 objectives, 17 teaching points and 19 concept checks. Automated tests require four options, correct-answer feedback, three separate incorrect-option explanations per check, valid teaching-point links and coverage of every teaching point. Tests also assert explicit teaching of cell theory and prokaryotic organisation.
 - **A2 Diversity/classification:** 10 objectives and 30 concept checks. Automated tests require four options per check, a correct-answer explanation, a separate explanation for each of the three incorrect options, and a valid teaching-point link. The tests also require every teaching point to be assessed.
 - **A3 Adaptations:** 5 objectives, 10 teaching points and 16 concept checks. Automated tests enforce the same answer-feedback and teaching-point-link requirements. The unit includes a four-scenario interactive adaptation lab.
 - **Verification boundary:** CI confirms these structural/content assertions and compiles the Android app. It does not establish that every official syllabus statement has been taught to sufficient depth, that WAEC requirements are fully covered, or that the lessons have been validated on a physical device.
