@@ -1,0 +1,159 @@
+package com.kaycee.meritprep
+
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+
+internal data class BreedingSampleSummary(val observed:Int,val total:Int,val percentage:Double)
+
+internal fun summariseBreedingSample(observed:Int,total:Int):BreedingSampleSummary? {
+    if(total<=0 || observed<0 || observed>total) return null
+    return BreedingSampleSummary(observed,total,observed.toDouble()/total*100.0)
+}
+
+@Composable
+internal fun HeredityInheritanceLab() {
+    var tab by remember { mutableIntStateOf(0) }
+    val labels=listOf("One gene","Sex-linked","ABO groups")
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
+            Text("Heredity and inheritance laboratory",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+            Text("Change parental genotypes and inspect the possible offspring. These are probability models with stated assumptions, not predictions for a particular family.")
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                labels.forEachIndexed { index,label -> FilterChip(selected=tab==index,onClick={tab=index},label={Text(label)}) }
+            }
+            when(tab) {
+                0 -> MendelianCrossLabPanel()
+                1 -> XLinkedCrossLabPanel()
+                else -> ABOCrossLabPanel()
+            }
+        }
+    }
+}
+
+@Composable
+private fun MendelianCrossLabPanel() {
+    val genotypes=MendelianGenotype.values()
+    var first by remember { mutableIntStateOf(1) }
+    var second by remember { mutableIntStateOf(1) }
+    val result=remember(first,second){MendelianInheritanceSimulation.evaluate(genotypes[first],genotypes[second])}
+    Text("Complete-dominance monohybrid cross",fontWeight=FontWeight.Bold)
+    Text("Choose each parent's genotype. A is dominant and a is recessive.")
+    Text("Parent 1")
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+        genotypes.forEachIndexed { index,value -> FilterChip(selected=first==index,onClick={first=index},label={Text(value.notation)}) }
+    }
+    Text("Parent 2")
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+        genotypes.forEachIndexed { index,value -> FilterChip(selected=second==index,onClick={second=index},label={Text(value.notation)}) }
+    }
+    Text("Gamete combinations: "+result.fourPossibleCombinations.joinToString("  |  "),fontWeight=FontWeight.SemiBold)
+    result.outcomes.forEach { Text("${it.genotype}: ${it.countOutOfFour}/4 (${it.percentage}%)") }
+    Text("Dominant phenotype: ${result.dominantPhenotypePercentage}%")
+    Text("Recessive phenotype: ${result.recessivePhenotypePercentage}%")
+    Text(result.explanation)
+    Text("Model limits: one gene, complete dominance, equal gamete probabilities and no selection or mutation. Expected ratios are not guaranteed family counts.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun XLinkedCrossLabPanel() {
+    val mothers=XLinkedMotherGenotype.values()
+    val fathers=XLinkedFatherGenotype.values()
+    var mother by remember { mutableIntStateOf(1) }
+    var father by remember { mutableIntStateOf(0) }
+    val result=remember(mother,father){XLinkedInheritanceSimulation.evaluate(mothers[mother],fathers[father])}
+    Text("X-linked recessive inheritance",fontWeight=FontWeight.Bold)
+    Text("H represents the usual allele and h the recessive allele in this teaching model.")
+    Text("Mother")
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+        mothers.forEachIndexed { index,value -> FilterChip(selected=mother==index,onClick={mother=index},label={Text(value.notation)}) }
+    }
+    Text("Father")
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+        fathers.forEachIndexed { index,value -> FilterChip(selected=father==index,onClick={father=index},label={Text(value.notation)}) }
+    }
+    Text("Possible combinations: "+result.fourPossibleCombinations.joinToString("  |  "),fontWeight=FontWeight.SemiBold)
+    result.outcomes.forEach { Text("${it.genotype}: ${it.phenotype} — ${it.percentage}%") }
+    Text(result.explanation)
+    Text("Model limit: simplified X-linked recessive inheritance. It does not represent every sex-development pattern or every condition listed as sex-associated.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun ABOCrossLabPanel() {
+    val genotypes=ABOGenotype.values()
+    var first by remember { mutableIntStateOf(ABOGenotype.A_HETEROZYGOUS.ordinal) }
+    var second by remember { mutableIntStateOf(ABOGenotype.B_HETEROZYGOUS.ordinal) }
+    val result=remember(first,second){ABOInheritanceSimulation.evaluate(genotypes[first],genotypes[second])}
+    Text("ABO multiple-allele inheritance",fontWeight=FontWeight.Bold)
+    Text("Select the parental genotypes. Iᴬ and Iᴮ are codominant; each is dominant over i.")
+    Text("Parent 1")
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+        genotypes.forEachIndexed { index,value -> FilterChip(selected=first==index,onClick={first=index},label={Text(value.notation)}) }
+    }
+    Text("Parent 2")
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+        genotypes.forEachIndexed { index,value -> FilterChip(selected=second==index,onClick={second=index},label={Text(value.notation)}) }
+    }
+    Text("Possible combinations: "+result.fourPossibleCombinations.joinToString("  |  "),fontWeight=FontWeight.SemiBold)
+    result.outcomes.forEach { Text("Group ${it.phenotype} (${it.genotype}): ${it.percentage}%") }
+    Text(result.explanation)
+    Text("ABO is separate from Rh(D). This model teaches inheritance only; it is not a transfusion-compatibility or clinical decision tool.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+internal fun HeredityBreedingProject() {
+    var organism by remember { mutableStateOf("Maize") }
+    var goal by remember { mutableStateOf("Improve drought tolerance while retaining acceptable yield") }
+    var parentA by remember { mutableStateOf("Locally adapted line") }
+    var parentB by remember { mutableStateOf("High-yielding line") }
+    var observed by remember { mutableStateOf("18") }
+    var total by remember { mutableStateOf("40") }
+    var method by remember { mutableStateOf("Cross-breeding") }
+    var result by remember { mutableStateOf<BreedingSampleSummary?>(null) }
+    var error by remember { mutableStateOf<String?>(null) }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            Text("Applied genetics project: plan and evaluate a breeding programme",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+            Text("Choose a crop or livestock example. Define a heritable target, select parent lines, record offspring evidence and evaluate the breeding strategy. Use simulated or approved public data; do not collect private family genetic information.")
+            OutlinedTextField(value=organism,onValueChange={organism=it},modifier=Modifier.fillMaxWidth(),label={Text("Crop or livestock")})
+            OutlinedTextField(value=goal,onValueChange={goal=it},modifier=Modifier.fillMaxWidth(),label={Text("Breeding objective")},minLines=2)
+            OutlinedTextField(value=parentA,onValueChange={parentA=it},modifier=Modifier.fillMaxWidth(),label={Text("Parent line A and its trait")})
+            OutlinedTextField(value=parentB,onValueChange={parentB=it},modifier=Modifier.fillMaxWidth(),label={Text("Parent line B and its trait")})
+            Text("Breeding approach")
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+                listOf("Cross-breeding","Inbreeding","Outbreeding").forEach { option -> FilterChip(selected=method==option,onClick={method=option},label={Text(option)}) }
+            }
+            OutlinedTextField(value=observed,onValueChange={observed=it;result=null;error=null},modifier=Modifier.fillMaxWidth(),label={Text("Offspring showing target trait")})
+            OutlinedTextField(value=total,onValueChange={total=it;result=null;error=null},modifier=Modifier.fillMaxWidth(),label={Text("Total offspring assessed")})
+            Button(onClick={
+                val n=total.toIntOrNull(); val k=observed.toIntOrNull()
+                val summary=if(n!=null && k!=null) summariseBreedingSample(k,n) else null
+                result=summary
+                error=if(summary==null) "Enter whole numbers with total greater than zero and target-trait count between zero and total." else null
+            },modifier=Modifier.fillMaxWidth()) { Text("Analyse offspring sample") }
+            error?.let { Text(it,color=MaterialTheme.colorScheme.error) }
+            result?.let { Text("Observed target-trait proportion: ${it.observed}/${it.total} = ${"%.1f".format(it.percentage)}%") }
+            Text("Project report must include: research question; hypothesis; definition of the inherited trait; parent selection rationale; expected cross or breeding strategy; sample size and raw data; observed versus expected result; advantages and disadvantages; environmental influences; genetic-diversity risks; conclusion and limitations.")
+            Text("Do not infer genotype from phenotype unless the inheritance model supports it. A single small offspring sample cannot prove that a breeding strategy will work in every environment.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
