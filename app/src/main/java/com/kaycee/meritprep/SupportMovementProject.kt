@@ -50,10 +50,10 @@ internal fun SupportMovementProjectBrief(
 ) {
     val tasks = remember {
         listOf(
-            "Prepare a labelled drawing or annotated photograph of a young stem cross-section. Identify the position and likely role of collenchyma, sclerenchyma, xylem and phloem.",
+            "Prepare labelled low-power drawings of transverse sections of a herbaceous stem and root. Identify epidermis, cortex and stele, then label supporting and vascular tissues where they can be distinguished.",
             "Compare a herbaceous stem with a woody stem. Explain how turgor, cellulose walls and lignified tissues contribute differently to support.",
             "Design a controlled plant-response investigation for light, gravity, water or touch. State the independent variable, dependent variable, at least three controlled variables and the control arrangement.",
-            "Compare one hydrostatic skeleton, one exoskeleton and one endoskeleton. Give an organism example and explain one advantage and one limitation of each.",
+            "Compare one hydrostatic skeleton, one exoskeleton and one endoskeleton. Give an organism example and explain one advantage and one limitation of each. On a mammalian skeleton, identify the vertebral column, pectoral and pelvic girdles, and selected long bones.",
             "Examine a joint or movement model. Identify the joint type, permitted movement, relevant bones and the roles of muscle, tendon, ligament, cartilage and synovial fluid where applicable."
         )
     }
