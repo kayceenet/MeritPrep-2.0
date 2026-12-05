@@ -713,6 +713,18 @@ internal fun isLessonStageUnlocked(target: LessonStage, completed: Set<LessonSta
     return stages.take(index).all { it in completed }
 }
 
+internal fun canCompleteLessonStage(
+    stage: LessonStage,
+    conceptCheckPassed: Boolean,
+    projectChecksPassed: Boolean,
+    quizPassed: Boolean
+): Boolean = when (stage) {
+    LessonStage.CONCEPT -> conceptCheckPassed
+    LessonStage.PROJECT -> projectChecksPassed
+    LessonStage.QUIZ -> quizPassed
+    else -> true
+}
+
 @Composable
 fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: () -> Unit = {}) {
     val topic = LearningCatalog.find(topicId)
@@ -1200,12 +1212,12 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     ) { Text("← Prev", maxLines = 1) }
                     Button(
                         onClick = { markStageComplete(stage) },
-                        enabled = stage !in completedStages && when (stage) {
-                            LessonStage.CONCEPT -> conceptCheckPassed
-                            LessonStage.PROJECT -> projectChecksPassed
-                            LessonStage.QUIZ -> exerciseComplete && exercisePercent >= 80
-                            else -> true
-                        },
+                        enabled = stage !in completedStages && canCompleteLessonStage(
+                            stage = stage,
+                            conceptCheckPassed = conceptCheckPassed,
+                            projectChecksPassed = projectChecksPassed,
+                            quizPassed = exerciseComplete && exercisePercent >= 80
+                        ),
                         modifier = Modifier.weight(1.35f).heightIn(min = 48.dp),
                         contentPadding = PaddingValues(horizontal = 8.dp)
                     ) {
