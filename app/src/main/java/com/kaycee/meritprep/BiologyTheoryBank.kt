@@ -504,5 +504,29 @@ object BiologyTheoryBank {
             "First identify the specimen and record its magnification or scale. Make a large, clear and proportionate drawing using single outlines without decorative shading. Use straight non-crossing label lines and label only structures that can actually be distinguished. On a neurone slide, identify the cell body, nucleus, dendrites and axon where visible. On a skin section, identify the epidermis, dermis, and structures such as hair follicles, sweat glands or blood vessels where visible. For a reflex demonstration, use a safe non-harmful stimulus, obtain consent and work under appropriate supervision. Never touch the cornea, use a flame or apply painful heat; record observations and limitations honestly."
         )
 
+        BiologyTheoryTask(
+            "theory-reproduction-23", "bio-reproduction", "Puberty, antenatal care, labour and lactation",
+            "Explain the development of secondary sexual characteristics at puberty. Define antenatal care and state its purposes. Describe the stages of labour and distinguish the roles of oxytocin and prolactin.",
+            15,
+            listOf(
+                "Puberty is the period when hormonal changes bring reproductive organs towards maturity and secondary sexual characteristics develop.",
+                "The pituitary gonadotropins FSH and LH regulate gonadal activity during puberty.",
+                "Testosterone contributes to facial/body hair growth, voice deepening and increased muscle development in boys.",
+                "Oestrogens contribute to breast development, pelvic widening and changes in fat distribution in girls.",
+                "Pubic and axillary hair growth and a growth spurt occur in both sexes.",
+                "Primary sexual characteristics are reproductive organs; secondary characteristics are features that develop at puberty but are not themselves gamete-producing organs.",
+                "Antenatal care is planned monitoring and support provided during pregnancy before birth.",
+                "Antenatal care monitors maternal and fetal wellbeing and helps identify risks early.",
+                "Monitoring may include blood pressure, weight, fetal growth, urine and blood tests or infection screening as appropriate.",
+                "Counselling includes nutrition, medicine safety, avoidance of alcohol and tobacco, warning signs and birth preparedness.",
+                "Antenatal care can reduce preventable risks but cannot guarantee a complication-free pregnancy or birth.",
+                "The first stage of labour involves cervical dilation.",
+                "The second stage is expulsion or delivery of the baby.",
+                "The third stage is delivery of the placenta (afterbirth); oxytocin promotes uterine contractions through positive feedback.",
+                "Prolactin stimulates milk production, while oxytocin causes milk ejection from the mammary glands."
+            ),
+            "Puberty is the period when hormonal changes bring the reproductive system towards maturity and secondary sexual characteristics appear. FSH and LH from the pituitary regulate gonadal activity. Testosterone contributes to facial and body hair growth, deepening of the voice and increased muscle development in boys. Oestrogens contribute to breast development, pelvic widening and changes in fat distribution in girls. Pubic and axillary hair growth and a growth spurt occur in both sexes. Primary sexual characteristics are reproductive organs; secondary sexual characteristics are features that develop at puberty but are not themselves gamete-producing organs. Antenatal care is planned monitoring and support during pregnancy. It assesses maternal and fetal wellbeing, identifies risks early and provides counselling on nutrition, medicine safety, harmful exposures, warning signs and birth preparedness. Monitoring may include blood pressure, weight, fetal growth and appropriate blood and urine tests. Antenatal care reduces some preventable risks but cannot guarantee a complication-free birth. Labour has three stages: cervical dilation, delivery of the baby and delivery of the placenta. Oxytocin stimulates uterine contractions and participates in a positive-feedback cycle; prostaglandins also contribute to cervical ripening and contractions. After birth, prolactin stimulates milk production, while oxytocin causes milk ejection."
+        ),
+
     )
 }
