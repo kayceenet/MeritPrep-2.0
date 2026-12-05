@@ -25,7 +25,7 @@ internal data class GrowthWaecTheoryTask(
     val markingPoints: List<String>
 ) {
     val totalAwardedMarks: Int get() = markingPoints.sumOf { point ->
-        Regex("""\\[(\\d+) mark\\]""").find(point)?.groupValues?.get(1)?.toIntOrNull() ?: 0
+        Regex("""\[(\d+) marks?\]""").find(point)?.groupValues?.get(1)?.toIntOrNull() ?: 0
     }
 }
 
