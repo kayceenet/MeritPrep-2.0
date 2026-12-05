@@ -69,4 +69,18 @@ class WaecReproductionCoverageTest {
         assertTrue(modes.last().example.contains("placental mammals"))
     }
 
+    @Test
+    fun houseflyLifeHistoryAndCourtshipObservationPromptsCoverNigeriaSectionC() {
+        val stages = waecHouseflyLifeStages()
+        assertEquals(listOf("Egg", "Larva (maggot)", "Pupa", "Adult"), stages.map { it.first })
+        assertTrue(stages.first { it.first == "Larva (maggot)" }.second.contains("moults"))
+        assertTrue(stages.first { it.first == "Pupa" }.second.contains("puparium"))
+        val prompts = waecCourtshipObservationPrompts()
+        assertEquals(listOf("Pairing", "Display", "Territoriality", "Seasonal migration"), prompts.map { it.first })
+        assertTrue(prompts.first { it.first == "Display" }.second.contains("peacock"))
+        assertTrue(prompts.first { it.first == "Territoriality" }.second.contains("lizard"))
+        assertTrue(prompts.first { it.first == "Seasonal migration" }.second.contains("herrings"))
+        assertTrue(prompts.all { it.second.contains("observ", ignoreCase = true) })
+    }
+
 }
