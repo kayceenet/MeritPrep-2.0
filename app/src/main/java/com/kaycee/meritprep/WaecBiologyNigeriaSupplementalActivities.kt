@@ -44,6 +44,7 @@ fun WaecBiologyNigeriaSupplementalActivity(topicId: String) {
             WaecMammalianReproductionSpecimenActivity()
             WaecFlowerPollinationAdaptationActivity()
             WaecPollenTubePathVirtualLab()
+            WaecEmbryoDevelopmentPracticalActivity()
             WaecFruitClassificationAndDispersalActivity()
             WaecSeedGerminationActivity()
         }
