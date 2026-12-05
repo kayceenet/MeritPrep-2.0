@@ -62,12 +62,18 @@ class WaecBiologySpecimenAssessmentTest {
     @Test
     fun timedPracticalContainsDistinctReproductionSpecimenStations() {
         val tasks = WaecBiologySpecimenAssessment.tasks.associateBy { it.id }
-        assertEquals(setOf("butterfly", "cockroach", "bird-egg", "placenta", "flower", "fruit"), tasks.keys)
+        assertEquals(
+            setOf("butterfly", "cockroach", "catfish-eggs", "bird-egg", "uterus-fetus", "placenta", "flower", "flower-ovary", "fruit"),
+            tasks.keys
+        )
         assertTrue(tasks.getValue("butterfly").requiredLabels.containsAll(listOf("Egg", "Larva (caterpillar)", "Pupa (chrysalis)", "Adult")))
         assertTrue(tasks.getValue("cockroach").requiredLabels.containsAll(listOf("Ootheca (egg case)", "Nymph", "Adult")))
         assertTrue(tasks.getValue("cockroach").requiredLabels.none { it.contains("pupa", ignoreCase = true) })
-        assertTrue(tasks.getValue("bird-egg").requiredLabels.containsAll(listOf("Albumen", "Yolk", "Germinal disc")))
+        assertTrue(tasks.getValue("catfish-eggs").requiredLabels.contains("Egg cluster"))
+        assertTrue(tasks.getValue("bird-egg").requiredLabels.containsAll(listOf("Albumen", "Yolk", "Germinal disc", "Chalaza")))
+        assertTrue(tasks.getValue("uterus-fetus").requiredLabels.containsAll(listOf("Uterus", "Foetus", "Placenta", "Umbilical cord")))
         assertTrue(tasks.getValue("placenta").requiredLabels.containsAll(listOf("Umbilical arteries", "Umbilical vein", "Amnion")))
+        assertTrue(tasks.getValue("flower-ovary").requiredLabels.containsAll(listOf("Ovary wall", "Locule", "Placenta", "Ovules")))
         assertTrue(tasks.values.all { it.instruction.isNotBlank() && it.interpretationPrompt.isNotBlank() })
     }
 
