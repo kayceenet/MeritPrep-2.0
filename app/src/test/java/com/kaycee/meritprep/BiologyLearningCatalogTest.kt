@@ -38,6 +38,11 @@ class BiologyLearningCatalogTest {
     fun cellLessonHasAValidCheckpointForEveryTeachingSection() {
         val topic = LearningCatalog.find("bio-cell") ?: error("Cell lesson must exist")
         assertEquals("Each cell-lesson section must have its own concept checkpoint.", topic.sections.size, topic.conceptChecks.size)
+        assertEquals(
+            "Every teaching section must be mapped explicitly and in lesson order.",
+            topic.sections.map { it.first },
+            topic.conceptChecks.map { it.sectionTitle }
+        )
         topic.conceptChecks.forEachIndexed { index, check ->
             assertTrue("Checkpoint ${index + 1} prompt is required", check.prompt.isNotBlank())
             assertTrue("Checkpoint ${index + 1} needs plausible answer options", check.options.size >= 4)
