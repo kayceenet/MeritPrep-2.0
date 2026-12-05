@@ -23,6 +23,7 @@ class WaecBiologySpecimenAssessmentTest {
         assertEquals(criteria.size, criteria.map { it.id }.toSet().size)
         assertEquals(10, criteria.sumOf { it.points })
         assertEquals(10, WaecBiologySpecimenAssessment.maximumScore)
+        assertTrue(criteria.first { it.id == "title" }.title.contains("magnification", ignoreCase = true))
         assertEquals(10, WaecBiologySpecimenAssessment.score(criteria.map { it.id }.toSet()))
         assertEquals(0, WaecBiologySpecimenAssessment.score(emptySet()))
     }
