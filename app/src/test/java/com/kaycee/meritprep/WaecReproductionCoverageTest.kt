@@ -31,4 +31,16 @@ class WaecReproductionCoverageTest {
             assertTrue("Missing fruit or dispersal concept: $it", all.contains(it, ignoreCase = true))
         }
     }
+    @Test
+    fun mammalianReproductiveSpecimenCoversMaleFemaleOrgansAndTheirFunctions() {
+        val structures = waecMammalianReproductiveStructures()
+        val male = structures.filter { it.system == "Male" }.map { it.structure }.toSet()
+        val female = structures.filter { it.system == "Female" }.map { it.structure }.toSet()
+        assertTrue(male.containsAll(setOf("Testis", "Epididymis", "Vas deferens", "Prostate gland", "Penis and urethra")))
+        assertTrue(female.containsAll(setOf("Ovary", "Oviduct", "Uterus", "Endometrium", "Cervix and vagina")))
+        assertTrue(structures.all { it.location.isNotBlank() && it.function.length >= 35 })
+        assertTrue(structures.first { it.structure == "Oviduct" }.function.contains("ampulla"))
+        assertTrue(structures.first { it.structure == "Endometrium" }.function.contains("implantation"))
+    }
+
 }
