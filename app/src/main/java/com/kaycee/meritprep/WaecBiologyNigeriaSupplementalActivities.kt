@@ -37,6 +37,7 @@ fun WaecBiologyNigeriaSupplementalActivity(topicId: String) {
         "bio-plant-anatomy" -> WaecPlantTissueActivity()
         "bio-reproduction" -> {
             WaecReproductionExtensionActivity()
+            WaecAnimalReproductionComparisonActivity()
             WaecSeedGerminationActivity()
         }
         "bio-interactions" -> {
@@ -434,19 +435,67 @@ private fun WaecPlantTissueActivity() {
 }
 
 @Composable
+private fun WaecAnimalReproductionComparisonActivity() {
+    var selected by remember { mutableStateOf("Fish") }
+    val comparisons = listOf(
+        "Fish" to "Many bony fish release eggs and sperm into water; fertilisation is commonly external. Large numbers of eggs may be produced, and parental care varies greatly among species.",
+        "Amphibians" to "In many frogs, eggs are laid in water and fertilisation is external. The jelly-like coverings protect eggs from drying; development commonly includes an aquatic tadpole larva and metamorphosis.",
+        "Reptiles" to "Fertilisation is internal. Many reptiles lay leathery-shelled amniotic eggs on land; some retain eggs internally or give birth to live young. Parental care varies.",
+        "Birds" to "Fertilisation is internal. Birds lay hard-shelled amniotic eggs; incubation maintains suitable conditions for embryonic development, and many species provide post-hatching care.",
+        "Mammals" to "Fertilisation is internal. Most mammals develop embryos in the uterus and nourish them through a placenta, then feed young with milk. Monotremes lay eggs, while marsupials and placental mammals differ in gestation and development."
+    )
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("WAEC practical and theory: compare reproduction in vertebrates", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Select a vertebrate group and compare fertilisation, egg structure or embryo nourishment, offspring number and parental care.")
+            comparisons.forEach { (name, _) ->
+                FilterChip(selected == name, { selected = name }, { Text(name) })
+            }
+            val detail = comparisons.first { it.first == selected }.second
+            Text(detail)
+            Text("Do not treat these patterns as universal rules for every species. There are important exceptions within each vertebrate group.", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+@Composable
 private fun WaecSeedGerminationActivity() {
     var water by remember { mutableStateOf(true) }
     var oxygen by remember { mutableStateOf(true) }
     var warmth by remember { mutableStateOf(true) }
+    var seedType by remember { mutableStateOf("Bean") }
+    var germinationType by remember { mutableStateOf("Epigeal") }
     val germination = water && oxygen && warmth
+    val typeExplanation = if (germinationType == "Epigeal") {
+        "During epigeal germination, hypocotyl elongation lifts the cotyledons above the soil surface; bean and castor are familiar examples."
+    } else {
+        "During hypogeal germination, the cotyledons remain below the soil while the epicotyl elongates; pea and maize are commonly used examples."
+    }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("WAEC practical skill: conditions for seed germination", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("WAEC practical skill: seed structure, germination and experimental design", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Essential external conditions")
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { Checkbox(water, { water = it }); Text("Water available") }
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { Checkbox(oxygen, { oxygen = it }); Text("Oxygen available") }
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { Checkbox(warmth, { warmth = it }); Text("Suitable temperature") }
             Text(if (germination) "The three basic external conditions are present in this simplified model." else "At least one essential external condition is absent; normal germination is inhibited.", fontWeight = FontWeight.Bold)
-            Text("Viability and species-specific requirements also matter. Some seeds require light, darkness, scarification or a period of dormancy-breaking treatment.", style = MaterialTheme.typography.bodySmall)
+            Text("Viability and species-specific requirements also matter. Some seeds require light, darkness, scarification or a dormancy-breaking treatment.", style = MaterialTheme.typography.bodySmall)
+            HorizontalDivider()
+            Text("Germination sequence", fontWeight = FontWeight.Bold)
+            Text("A viable seed absorbs water (imbibition); metabolism and enzyme activity increase; stored food is mobilised; the radicle usually emerges first to form the primary root; the plumule develops into the shoot. Respiration supplies energy for growth.")
+            Text("A typical dicot seed contains a seed coat, embryo (radicle and plumule) and one or two cotyledons. In many monocots, the endosperm remains a major food store and the embryo has a scutellum.")
+            HorizontalDivider()
+            Text("Compare germination types", fontWeight = FontWeight.Bold)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(germinationType == "Epigeal", { germinationType = "Epigeal" }, { Text("Epigeal") })
+                FilterChip(germinationType == "Hypogeal", { germinationType = "Hypogeal" }, { Text("Hypogeal") })
+            }
+            Text(typeExplanation)
+            HorizontalDivider()
+            Text("Plan a fair test", fontWeight = FontWeight.Bold)
+            Text("Set up four groups using equal numbers of viable seeds of the same species. Keep container, seed number and observation period constant; vary one condition at a time.")
+            Text("A: moist cotton, air and suitable warmth — expected germination. B: dry cotton, air and warmth — water is absent. C: seeds fully submerged in boiled-and-cooled water with an oil layer — oxygen is limited. D: moist cotton and air at a low temperature — germination is slowed or inhibited.")
+            Text("Record the number germinated each day, calculate percentage germination = (number germinated ÷ total viable seeds) × 100, and state that these are predicted outcomes until observations are actually made.")
         }
     }
 }
