@@ -39,6 +39,17 @@ class WaecEmbryoDevelopmentPracticalTest {
     }
 
     @Test
+    fun monocotStageExplorerExplainsScutellumColeoptileAndColeorhiza() {
+        val stages = WaecEmbryoDevelopmentPractical.monocotStageDetails
+        assertEquals(WaecEmbryoDevelopmentPractical.monocotStages, stages.map { it.name })
+        assertTrue(stages.all { it.biologicalExplanation.length >= 60 })
+        assertTrue(stages.first { it.id == "scutellar" }.biologicalExplanation.contains("endosperm"))
+        assertTrue(stages.first { it.id == "coleoptilar" }.biologicalExplanation.contains("coleorhiza"))
+        assertTrue(stages.last().biologicalExplanation.contains("scutellum"))
+        assertTrue(stages.last().drawingInstruction.contains("coleoptile"))
+    }
+
+    @Test
     fun everyChartQuestionHasAValidAnswerAndSpecificDistractorFeedback() {
         val questions = WaecEmbryoDevelopmentPractical.questions
         assertEquals(6, questions.size)
