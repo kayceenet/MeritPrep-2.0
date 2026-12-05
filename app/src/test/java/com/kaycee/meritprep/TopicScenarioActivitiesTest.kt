@@ -29,4 +29,16 @@ class TopicScenarioActivitiesTest {
         assertTrue(scenario.explanation.contains("36 ÷ 4 = 9"))
         assertTrue(scenario.explanation.contains("actual cells do not shrink", ignoreCase = true))
     }
+    @Test
+    fun reproductionContextTestsControlledCrossPollinationAndSeparatesItFromFertilisation() {
+        val scenario = TopicScenarioLibrary.find("bio-reproduction")
+        requireNotNull(scenario)
+        assertEquals(3, scenario.options.size)
+        assertEquals(0, scenario.answer)
+        listOf("emasculation", "bagging", "receptive stigma", "rebagged", "tagged", "pollen tube", "fertilisation").forEach { term ->
+            assertTrue("Reproduction context is missing: $term", scenario.explanation.contains(term, ignoreCase = true))
+        }
+        assertTrue(scenario.setting.contains("hibiscus", ignoreCase = true))
+    }
+
 }
