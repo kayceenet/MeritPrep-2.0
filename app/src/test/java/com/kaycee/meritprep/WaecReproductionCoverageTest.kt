@@ -155,4 +155,47 @@ class WaecReproductionCoverageTest {
         assertTrue(labels.getValue("Tomato").containsAll(setOf("Pericarp", "Locules", "Placenta", "Seeds")))
     }
 
+
+    @Test
+    fun metamorphosisDataPracticeUsesTransparentSimulatedCohortsAndCorrectStagePatterns() {
+        val butterfly = WaecMetamorphosisDataPractice.butterflyObservations
+        val cockroach = WaecMetamorphosisDataPractice.cockroachObservations
+        assertEquals(listOf(0, 3, 6, 9, 12, 15, 18), butterfly.map { it.day })
+        assertEquals(listOf(0, 5, 10, 15, 20, 25, 30), cockroach.map { it.day })
+        assertTrue(butterfly.all { it.observedTotal <= 20 })
+        assertTrue(cockroach.all { it.observedTotal <= 20 })
+        assertEquals(20, butterfly.first().observedTotal)
+        assertEquals(18, butterfly.last().observedTotal)
+        assertEquals(18, cockroach.last().observedTotal)
+        assertTrue(butterfly.any { it.pupae > 0 })
+        assertTrue(cockroach.all { it.pupae == 0 })
+        assertTrue(butterfly.last().adults == 18)
+        assertTrue(cockroach.last().adults == 18)
+    }
+
+    @Test
+    fun metamorphosisDataPracticeCalculatesPercentagesUsingValidDenominators() {
+        assertEquals(40.0, WaecMetamorphosisDataPractice.percentage(8, 20)!!, 0.0001)
+        assertEquals(33.3333, WaecMetamorphosisDataPractice.percentage(6, 18)!!, 0.001)
+        assertEquals(null, WaecMetamorphosisDataPractice.percentage(1, 0))
+        assertEquals(null, WaecMetamorphosisDataPractice.percentage(-1, 10))
+        assertEquals(null, WaecMetamorphosisDataPractice.percentage(11, 10))
+    }
+
+    @Test
+    fun metamorphosisQuestionsExplainEveryCorrectAndIncorrectOption() {
+        val questions = WaecMetamorphosisDataPractice.questions
+        assertEquals(6, questions.size)
+        questions.forEach { question ->
+            assertTrue(question.prompt.isNotBlank())
+            assertTrue(question.explanation.length > 40)
+            assertTrue(question.options.contains(question.correctOption))
+            val incorrect = question.options.filterNot { it == question.correctOption }
+            assertEquals(incorrect.toSet(), question.distractorExplanations.keys)
+            assertTrue(question.distractorExplanations.values.all { it.length > 25 })
+        }
+        assertTrue(questions.first { it.id == "cockroach-stage" }.explanation.contains("no pupal stage"))
+        assertTrue(questions.first { it.id == "missing-individuals" }.explanation.contains("cannot decide"))
+        assertTrue(questions.first { it.id == "timing" }.explanation.contains("simulated"))
+    }
 }
