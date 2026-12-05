@@ -153,3 +153,14 @@ The WAEC 2023 Biology Paper 2 Chief Examiner observations are used as a quality 
 - `theory-reproduction-14` and `theory-reproduction-21`: consistently distinguish the human ovulated secondary oocyte from the ovum formed after completion of meiosis II following sperm entry.
 
 Regression tests check the key distinctions and the presence of the expected marking points. These are original WAEC-style practice tasks, not official past questions or an official WAEC marking scheme. The WAEC syllabus crosswalk remains provisional until the primary syllabus document is verified.
+
+## WAEC 2023 genetics examiner-feedback response
+
+The official WAEC Biology Paper 2, May–June 2023, Question 4 is used as an examination-evidence anchor for the new theory task `theory-genetics-26`:
+
+- The question crosses a pure-breeding black, short-tailed rat (`BBtt`) with a pure-breeding brown, long-tailed rat (`bbTT`). Students must identify the parental gametes, place them correctly in the cross, derive the F1 genotype, and calculate phenotype counts in a sample of 16.
+- Each parent is homozygous at both loci and therefore produces only one gamete type: `Bt` and `bT`. All F1 offspring are `BbTt`, with black fur and long tails. A `9:3:3:1` ratio is incorrect for this particular parental cross; that familiar ratio applies under the relevant assumptions to a cross between two dihybrid heterozygotes, not these pure-breeding parents.
+- The question also asks for chromosome numbers in a pollen grain, guard cell, ovule and root cell when a plant has `2n = 20`. The task explicitly teaches pollen grain `n = 10`, guard cell `2n = 20`, root cell `2n = 20`, and the haploid egg cell/female gametophyte (`n = 10`) within the ovule.
+- Terminology is deliberately precise: an ovule is a multicellular structure. Its embryo sac (female gametophyte) is haploid, while the integuments and nucellus are diploid sporophytic tissues. WAEC's 2023 examiner page lists 10 chromosomes for "ovule"; the teaching note explains that this expected value refers to the haploid reproductive component, not every cell in the ovule. Where an examination question uses the shorthand "ovule", candidates should follow the question's expected convention while understanding the biological distinction.
+
+The exercise is original MeritPrep practice aligned to the official WAEC question and examiner comments; it is not presented as an official past-question reproduction or marking scheme. Its regression test checks gamete orientation, the all-`BbTt` outcome, the phenotype count, ploidy and the ovule terminology distinction.
