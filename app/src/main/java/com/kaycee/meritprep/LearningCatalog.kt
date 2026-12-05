@@ -709,7 +709,6 @@ internal fun isLessonStageUnlocked(target: LessonStage, completed: Set<LessonSta
     val stages = LessonStage.entries
     val index = stages.indexOf(target)
     if (index < 0) return false
-    if (target in completed) return true
     return stages.take(index).all { it in completed }
 }
 
