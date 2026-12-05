@@ -3,8 +3,43 @@ package com.kaycee.meritprep
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.json.JSONObject
 
 class WaecBiologySpecimenAssessmentTest {
+    @Test
+    fun evidenceSubmissionRoundTripsAllFieldsAndCheckedCriteria() {
+        val original = WaecSpecimenEvidenceSubmission(
+            photoUri = "content://photos/specimen-1",
+            observation = "Three distinct structures are visible.",
+            inference = "The specimen is consistent with the identified stage.",
+            feedback = "Improve label-line placement.",
+            submitted = true,
+            checkedCriteria = listOf("observed", "labels", "title"),
+            savedAt = 1_800_000_000_000L
+        )
+
+        val restored = WaecSpecimenEvidenceSubmission.fromJson(
+            JSONObject(original.toJson().toString())
+        )
+
+        assertEquals(original, restored)
+    }
+
+    @Test
+    fun evidenceSubmissionHandlesOlderOrIncompleteSavedRecordsSafely() {
+        val restored = WaecSpecimenEvidenceSubmission.fromJson(
+            JSONObject("""{"photoUri":"content://legacy/photo","observation":"Observed detail"}""")
+        )
+
+        assertEquals("content://legacy/photo", restored.photoUri)
+        assertEquals("Observed detail", restored.observation)
+        assertEquals("", restored.inference)
+        assertEquals("", restored.feedback)
+        assertEquals(false, restored.submitted)
+        assertTrue(restored.checkedCriteria.isEmpty())
+        assertEquals(0L, restored.savedAt)
+    }
+
     @Test
     fun timedPracticalContainsDistinctReproductionSpecimenStations() {
         val tasks = WaecBiologySpecimenAssessment.tasks.associateBy { it.id }
