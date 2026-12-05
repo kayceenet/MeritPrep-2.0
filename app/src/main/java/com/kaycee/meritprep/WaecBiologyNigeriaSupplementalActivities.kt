@@ -695,16 +695,27 @@ internal data class WaecReproductiveStructure(
 )
 
 internal fun waecMammalianReproductiveStructures(): List<WaecReproductiveStructure> = listOf(
-    WaecReproductiveStructure("Male", "Testis", "Paired organs in the scrotum", "Produces sperm in seminiferous tubules and secretes testosterone."),
+    WaecReproductiveStructure("Male", "Scrotum", "External pouch below the pelvic cavity", "Houses the testes and helps maintain a temperature slightly below core body temperature for normal sperm production."),
+    WaecReproductiveStructure("Male", "Testis", "Paired organs within the scrotum", "Produces sperm in seminiferous tubules and secretes testosterone."),
     WaecReproductiveStructure("Male", "Epididymis", "A coiled duct on the posterior surface of each testis", "Sperm mature and are stored here before transport."),
     WaecReproductiveStructure("Male", "Vas deferens", "Duct running from epididymis towards the ejaculatory duct", "Transports sperm during ejaculation."),
-    WaecReproductiveStructure("Male", "Prostate gland", "Below the urinary bladder, surrounding the proximal urethra", "Adds fluid to semen; it does not produce sperm."),
-    WaecReproductiveStructure("Male", "Penis and urethra", "External copulatory organ and its passage", "The penis deposits semen; the urethra carries semen out of the male body."),
+    WaecReproductiveStructure("Male", "Seminal vesicles", "Paired glands behind the urinary bladder", "Add fructose-rich secretion that provides an energy source for sperm and forms part of semen."),
+    WaecReproductiveStructure("Male", "Prostate gland", "Below the urinary bladder, surrounding the proximal urethra", "Adds fluid to semen that supports sperm function; it does not produce sperm."),
+    WaecReproductiveStructure("Male", "Bulbourethral glands", "Small paired glands below the prostate near the base of the penis", "Secrete mucus-like fluid that lubricates and helps prepare the urethra."),
+    WaecReproductiveStructure("Male", "Urethra", "Tube passing through the prostate and penis to the exterior", "Conducts semen out of the male body during ejaculation; it also carries urine at a different time."),
+    WaecReproductiveStructure("Male", "Penis", "External copulatory organ", "Deposits semen in the female reproductive tract during intercourse."),
     WaecReproductiveStructure("Female", "Ovary", "One on each side of the uterus", "Produces ova and secretes oestrogen and progesterone."),
     WaecReproductiveStructure("Female", "Oviduct", "Tube extending from near an ovary towards the uterus", "Receives the ovulated secondary oocyte; fertilisation commonly occurs in its ampulla."),
     WaecReproductiveStructure("Female", "Uterus", "Muscular organ in the pelvic cavity", "Supports implantation and development of the embryo and fetus."),
     WaecReproductiveStructure("Female", "Endometrium", "Inner lining of the uterus", "Changes during the menstrual cycle and is the usual site of blastocyst implantation."),
-    WaecReproductiveStructure("Female", "Cervix and vagina", "Lower uterine opening and muscular canal below it", "The cervix connects uterus and vagina; the vagina receives semen and forms the birth canal.")
+    WaecReproductiveStructure("Female", "Cervix", "Narrow lower part of the uterus", "Connects the uterus to the vagina and dilates during childbirth."),
+    WaecReproductiveStructure("Female", "Vagina", "Muscular canal between cervix and exterior", "Receives semen, allows menstrual flow and forms the birth canal."),
+    WaecReproductiveStructure("Female", "Vulva", "External female genital structures", "Protects the openings of the reproductive and urinary tracts.")
+)
+
+internal fun waecGameteDrawingLabels(): Map<String, List<String>> = mapOf(
+    "Sperm" to listOf("Head", "Acrosome", "Haploid nucleus", "Midpiece", "Mitochondria", "Flagellum"),
+    "Ovum" to listOf("Haploid nucleus", "Cytoplasm", "Zona pellucida", "Corona radiata")
 )
 
 @Composable
