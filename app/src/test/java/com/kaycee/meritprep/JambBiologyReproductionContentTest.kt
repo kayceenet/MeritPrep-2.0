@@ -39,7 +39,7 @@ class JambBiologyReproductionContentTest {
         assertEquals(checks.size, checks.map { it.id }.toSet().size)
         assertTrue(checks.all {
             it.id.isNotBlank() &&
-                it.prompt.isNotBlank() &&
+                it.question.isNotBlank() &&
                 it.options.size == 4 &&
                 it.answer in it.options.indices &&
                 it.explanation.isNotBlank() &&
