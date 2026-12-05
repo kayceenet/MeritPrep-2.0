@@ -43,4 +43,30 @@ class WaecReproductionCoverageTest {
         assertTrue(structures.first { it.structure == "Endometrium" }.function.contains("implantation"))
     }
 
+    @Test
+    fun birdEggAndMammalianPlacentalConnectionCoverNourishmentAndProtection() {
+        val egg = waecBirdEggParts()
+        val placenta = waecPlacentalConnectionParts()
+        assertTrue(egg.map { it.part }.containsAll(setOf("Shell", "Shell membranes", "Albumen", "Yolk", "Chalazae", "Germinal disc")))
+        assertTrue(egg.first { it.part == "Albumen" }.function.contains("water"))
+        assertTrue(egg.first { it.part == "Yolk" }.function.contains("nutrient"))
+        assertTrue(placenta.map { it.part }.containsAll(setOf("Placenta", "Umbilical cord", "Amnion", "Amniotic fluid")))
+        val placentalFunction = placenta.first { it.part == "Placenta" }.function
+        assertTrue(placentalFunction.contains("separate circulations"))
+        val cord = placenta.first { it.part == "Umbilical cord" }.function
+        assertTrue(cord.contains("two umbilical arteries"))
+        assertTrue(cord.contains("one umbilical vein"))
+        assertTrue(placenta.first { it.part == "Amnion" }.function.contains("cushions"))
+    }
+
+    @Test
+    fun oviparityAndViviparityAreDistinguishedWithoutOvergeneralising() {
+        val modes = waecReproductiveModes()
+        assertEquals(listOf("Oviparity", "Viviparity"), modes.map { it.mode })
+        assertTrue(modes.first().description.contains("outside"))
+        assertTrue(modes.last().description.contains("inside"))
+        assertTrue(modes.last().description.contains("placenta"))
+        assertTrue(modes.last().example.contains("placental mammals"))
+    }
+
 }
