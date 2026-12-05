@@ -755,4 +755,14 @@ class JambBiologyDeepContentTest {
         }
     }
 
+    @Test
+    fun reproductionChecksMapToTheirSpecificTeachingPoints() {
+        val checks = JambBiologyDeepContent.forTopic("bio-reproduction").flatMap { it.checks }.associateBy { it.id }
+        assertEquals(6, checks.getValue("bio-repro-24").pointIndex)
+        assertEquals(6, checks.getValue("bio-repro-25").pointIndex)
+        assertEquals(3, checks.getValue("bio-repro-26").pointIndex)
+        assertEquals(4, checks.getValue("bio-repro-27").pointIndex)
+        assertEquals(5, checks.getValue("bio-repro-28").pointIndex)
+    }
+
 }
