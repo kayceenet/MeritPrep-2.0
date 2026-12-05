@@ -41,6 +41,19 @@ class Waec2023ReproductionSpecimenPracticeTest {
     }
 
     @Test
+    fun classificationQuestionCoversAllFourWaecSpecimens() {
+        val q = Waec2023ReproductionSpecimenPractice.questions.first { it.id == "classification-ovary" }
+        assertTrue(q.prompt.contains("specimens A"))
+        assertTrue(q.prompt.contains("B"))
+        assertTrue(q.prompt.contains("C"))
+        assertTrue(q.prompt.contains("D"))
+        assertTrue(q.answer.contains("Osteichthyes"))
+        assertTrue(q.answer.contains("Aves"))
+        assertTrue(q.answer.contains("Mammalia"))
+        assertTrue(q.answer.contains("Magnoliophyta/Magnoliopsida"))
+    }
+
+    @Test
     fun eggStructureFunctionsDoNotConfuseAlbumenYolkAndChalaza() {
         val q = Waec2023ReproductionSpecimenPractice.questions.first { it.id == "egg-structures" }
         assertTrue(q.explanation.contains("chalaza"))
