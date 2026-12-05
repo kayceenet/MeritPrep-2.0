@@ -48,7 +48,7 @@ fun NotebookScreen(onOpenLesson: (String) -> Unit) {
             Text("Keep your explanations, bookmarked lessons and corrections together.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         TabRow(selectedTabIndex = selectedTab) {
-            listOf("Notes", "Saved lessons", "Mistakes", "Practical evidence").forEachIndexed { index, label ->
+            listOf("Notes", "Saved lessons", "Mistakes", "Practicals").forEachIndexed { index, label ->
                 Tab(selected = selectedTab == index, onClick = { selectedTab = index }, text = { Text(label) })
             }
         }
