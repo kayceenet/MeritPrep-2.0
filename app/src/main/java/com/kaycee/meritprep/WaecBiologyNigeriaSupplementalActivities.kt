@@ -38,6 +38,8 @@ fun WaecBiologyNigeriaSupplementalActivity(topicId: String) {
         "bio-reproduction" -> {
             WaecReproductionExtensionActivity()
             WaecAnimalReproductionComparisonActivity()
+            WaecMammalianReproductionSpecimenActivity()
+            WaecFlowerPollinationAdaptationActivity()
             WaecFruitClassificationAndDispersalActivity()
             WaecSeedGerminationActivity()
         }
@@ -432,6 +434,76 @@ private fun WaecPlantTissueActivity() {
             }
             Text(detail)
             Text("When drawing a transverse section, orient the specimen correctly, draw only structures visible at the given magnification and label xylem, phloem and tissues only where they are actually present.", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+internal data class WaecReproductiveStructure(
+    val system: String,
+    val structure: String,
+    val location: String,
+    val function: String
+)
+
+internal fun waecMammalianReproductiveStructures(): List<WaecReproductiveStructure> = listOf(
+    WaecReproductiveStructure("Male", "Testis", "Paired organs in the scrotum", "Produces sperm in seminiferous tubules and secretes testosterone."),
+    WaecReproductiveStructure("Male", "Epididymis", "A coiled duct on the posterior surface of each testis", "Sperm mature and are stored here before transport."),
+    WaecReproductiveStructure("Male", "Vas deferens", "Duct running from epididymis towards the ejaculatory duct", "Transports sperm during ejaculation."),
+    WaecReproductiveStructure("Male", "Prostate gland", "Below the urinary bladder, surrounding the proximal urethra", "Adds fluid to semen; it does not produce sperm."),
+    WaecReproductiveStructure("Male", "Penis and urethra", "External copulatory organ and its passage", "The penis deposits semen; the urethra carries semen out of the male body."),
+    WaecReproductiveStructure("Female", "Ovary", "One on each side of the uterus", "Produces ova and secretes oestrogen and progesterone."),
+    WaecReproductiveStructure("Female", "Oviduct", "Tube extending from near an ovary towards the uterus", "Receives the ovulated secondary oocyte; fertilisation commonly occurs in its ampulla."),
+    WaecReproductiveStructure("Female", "Uterus", "Muscular organ in the pelvic cavity", "Supports implantation and development of the embryo and fetus."),
+    WaecReproductiveStructure("Female", "Endometrium", "Inner lining of the uterus", "Changes during the menstrual cycle and is the usual site of blastocyst implantation."),
+    WaecReproductiveStructure("Female", "Cervix and vagina", "Lower uterine opening and muscular canal below it", "The cervix connects uterus and vagina; the vagina receives semen and forms the birth canal.")
+)
+
+@Composable
+private fun WaecMammalianReproductionSpecimenActivity() {
+    var system by remember { mutableStateOf("Male") }
+    var selected by remember { mutableStateOf("Testis") }
+    val structures = waecMammalianReproductiveStructures().filter { it.system == system }
+    val item = structures.firstOrNull { it.structure == selected } ?: structures.first()
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("WAEC practical skill: mammalian reproductive anatomy", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Identify the organ, state its position and relate its structure to its function. Use this as a guide when examining a labelled specimen or approved dissection image.")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(system == "Male", { system = "Male"; selected = "Testis" }, { Text("Male system") })
+                FilterChip(system == "Female", { system = "Female"; selected = "Ovary" }, { Text("Female system") })
+            }
+            structures.forEach { structure ->
+                FilterChip(selected == structure.structure, { selected = structure.structure }, { Text(structure.structure) })
+            }
+            Text(item.structure, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            Text("Position: ${item.location}")
+            Text("Function: ${item.function}")
+            HorizontalDivider()
+            Text("Gamete drawing guide", fontWeight = FontWeight.Bold)
+            Text("Sperm: label the haploid nucleus and acrosome in the head, mitochondria-rich midpiece and flagellum (tail). Relate the acrosome to penetration of egg coverings, mitochondria to ATP supply and the tail to propulsion.")
+            Text("Ovum: show the haploid nucleus, abundant cytoplasm and protective coverings such as the zona pellucida; in a mammalian ovum, the corona radiata is an outer layer of follicle cells.")
+            Text("Practical drawing: use a large clear outline, single ruled label lines that do not cross, a title and magnification where supplied. Draw only structures visible in the specimen or image.")
+        }
+    }
+}
+
+@Composable
+private fun WaecFlowerPollinationAdaptationActivity() {
+    var flowerType by remember { mutableStateOf("Insect-pollinated") }
+    val detail = if (flowerType == "Insect-pollinated") {
+        "Common features include conspicuous petals, scent and nectar rewards; pollen may be relatively heavy, sticky or spiny; anthers and stigma are often positioned so visiting insects contact them. The stigma is commonly sticky."
+    } else {
+        "Common features include small inconspicuous petals, little or no scent or nectar, exposed dangling anthers, abundant small light pollen and a large feathery stigma that traps pollen from air currents."
+    }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("WAEC practical skill: compare insect- and wind-pollinated flowers", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(flowerType == "Insect-pollinated", { flowerType = "Insect-pollinated" }, { Text("Insect-pollinated") })
+                FilterChip(flowerType == "Wind-pollinated", { flowerType = "Wind-pollinated" }, { Text("Wind-pollinated") })
+            }
+            Text(detail)
+            Text("Use named examples such as hibiscus for insect pollination and maize or grasses for wind pollination. Pollination is pollen transfer; fertilisation is the later fusion of gamete nuclei. Self-pollination occurs within the same flower or plant; cross-pollination transfers pollen between plants of the same species.", style = MaterialTheme.typography.bodySmall)
         }
     }
 }
