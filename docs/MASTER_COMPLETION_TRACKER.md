@@ -4,7 +4,7 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `fix/lesson-crash-diagnostics`  
-**Last recorded commit:** `2c5779a436623785766bdfcfeab18bd865e6f1f8`  
+**Last recorded commit:** `5751b3339b2797a3a5625f7bac910ea2de0cdbb6`  
 **Status key:** [x] verified complete for the stated scope · [~] partly implemented / evidence incomplete · [ ] not complete · [!] release blocker
 
 ## 1. Platform and engineering
@@ -26,7 +26,7 @@
 - [x] Biology classification lesson has nine concept checkpoints explicitly mapped in order to all nine teaching sections; exact-commit CI passed in run [47572422476](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47572422476).
 - [~] Project completion evidence is gated; audit the quality and persistence of project checks across all lessons.
 - [~] Lesson depth and assessment quality require topic-by-topic academic review.
-- [~] Roll out granular concept checks to the remaining lessons, mapped to individual examinable concepts, with explanations for correct and incorrect options; five Biology lessons now have full section-level checkpoint sets in source; adaptation exact-commit CI passed, while plant-anatomy, nutrition and transport test/build verification is pending.
+- [~] Roll out granular concept checks to the remaining lessons, mapped to individual examinable concepts, with explanations for correct and incorrect options; seven Biology lessons now have full section-level checkpoint sets in source; cell, classification, adaptation and plant-anatomy exact-commit CI passed. Nutrition, transport, respiration and excretion test/build verification is pending.
 - [ ] Verify remediation, fresh reassessment and skill-level mastery across recall, explanation, application and practical/data skills.
 
 ## 3. Syllabus and course coverage
@@ -50,7 +50,7 @@
 - [x] Biology CBT, mistake notebook and study-planner foundations are implemented.
 - [~] Biology practical prototypes and native simulations exist; they are not yet a complete practical examination system.
 - [~] Independent academic approval is pending for Biology lessons, questions and marking guidance.
-- [~] Five Biology lessons now have section-level concept checks in source; exact CI is confirmed for cell, classification and adaptation. Plant anatomy, nutrition and transport exact-commit verification and independent academic review remain outstanding.
+- [~] Seven Biology lessons now have section-level concept checks in source; exact CI is confirmed for cell, classification, adaptation and plant anatomy. Nutrition, transport, respiration and excretion exact-commit verification and independent academic review remain outstanding.
 
 ## 5. Chemistry, Physics and other subjects
 
@@ -73,7 +73,7 @@
 ## 7. App quality and release
 
 - [x] A previous CI run completed unit tests, debug APK build and artifact upload (historical run 45661633907; not evidence for the latest commit).
-- [~] Cell/classification implementation has a successful exact-commit APK artifact. Adaptation passed exact CI; plant anatomy, nutrition and transport are under exact-commit CI verification. No artifact for the latest combined source is confirmed.
+- [~] Cell/classification implementation has a successful exact-commit APK artifact. Adaptation and plant anatomy passed exact-commit CI; nutrition, transport, respiration and excretion are under exact-commit CI verification. No artifact for the latest combined source is confirmed.
 - [ ] Verify lesson navigation, scrolling, compact header, objective jumps, menus, touch targets, large text and no-overlap behaviour on small screens.
 - [ ] Verify persistence, offline use, app restart recovery and data migration.
 - [ ] Complete device testing on supported Android versions and record device/build details.
@@ -84,7 +84,7 @@
 
 1. [ ] Recheck CI run [47555379628](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47555379628) and record exact result/artifact.
 2. [ ] Inspect lesson progress persistence; fix only if a defect is confirmed.
-3. [~] Roll out section-mapped concept checks beyond the three CI-verified Biology lessons; plant anatomy, nutrition and transport now have section-mapped checks and exact mapping tests, with CI pending.
+3. [~] Roll out section-mapped concept checks beyond the four CI-verified Biology lessons; nutrition, transport, respiration and excretion now have section-mapped checks and exact mapping tests, with CI pending.
 4. [ ] Complete and academically review one Biology lesson end-to-end as the quality benchmark, then apply the proven template in batches.
 5. [ ] Verify official WAEC syllabus sources and update provisional crosswalk statuses.
 6. [ ] Expand subject coverage in priority batches, with syllabus evidence and tests attached to each batch.
@@ -109,3 +109,6 @@ undefined
 
 
 - **2026-12-05 —** Added eight section-mapped checkpoints to Biology adaptation and plant anatomy, plus eight to nutrition and nine to transport. Exact mapping tests were added for all four. Adaptation test CI passed at [47573270832](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573270832); plant anatomy content build passed at [47573303445](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573303445), but its exact test commit remains pending. Nutrition [47573654314](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573654314), transport [47573674130](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573674130), and the preceding plant anatomy test run [47573316086](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573316086) were still running at this update. Latest source/test commit: `2c5779a436623785766bdfcfeab18bd865e6f1f8`. No APK for these combined changes is confirmed.
+
+
+- **2026-12-05 —** Added eight section-mapped checkpoints each to Biology nutrition and respiration, nine to transport and nine to excretion. Added exact section-order and answer-quality tests for all four. Earlier exact CI runs now confirm adaptation [47573270832](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573270832) and plant anatomy [47573316086](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573316086). Nutrition [47573654314](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573654314), transport [47573674130](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573674130), respiration [47573740067](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573740067) and excretion [47573780963](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573780963) were still running when recorded. Latest source/test commit: `5751b3339b2797a3a5625f7bac910ea2de0cdbb6`; no APK for this combined batch is confirmed.
