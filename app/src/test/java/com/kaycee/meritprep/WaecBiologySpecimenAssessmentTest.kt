@@ -78,6 +78,27 @@ class WaecBiologySpecimenAssessmentTest {
     }
 
     @Test
+    fun 2023WaecPaperThreeMarkingPointsCoverClassificationReproductiveModesAndObservation() {
+        val tasks = WaecBiologySpecimenAssessment.tasks.associateBy { it.id }
+        val catfish = tasks.getValue("catfish-eggs").markingPoints.joinToString(" ").lowercase()
+        val birdEgg = tasks.getValue("bird-egg").markingPoints.joinToString(" ").lowercase()
+        val uterus = tasks.getValue("uterus-fetus").markingPoints.joinToString(" ").lowercase()
+        val ovary = tasks.getValue("flower-ovary").markingPoints.joinToString(" ").lowercase()
+
+        assertTrue(catfish.contains("external fertilisation and oviparous"))
+        assertTrue(catfish.contains("chordata"))
+        assertTrue(catfish.contains("osteichthyes"))
+        assertTrue(catfish.contains("pond"))
+        assertTrue(birdEgg.contains("albumen"))
+        assertTrue(birdEgg.contains("chalaza"))
+        assertTrue(birdEgg.contains("vitelline membrane"))
+        assertTrue(uterus.contains("mammalia"))
+        assertTrue(uterus.contains("viviparity"))
+        assertTrue(ovary.contains("angiospermophyta"))
+        assertTrue(ovary.contains("magnoliopsida"))
+    }
+
+    @Test
     fun magnificationUsesImageSizeDividedByActualSizeAndRejectsInvalidMeasurements() {
         assertEquals(4.0, WaecBiologySpecimenAssessment.calculateMagnification(20.0, 5.0)!!, 0.0001)
         assertEquals(0.5, WaecBiologySpecimenAssessment.calculateMagnification(5.0, 10.0)!!, 0.0001)
