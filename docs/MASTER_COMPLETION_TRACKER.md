@@ -4,7 +4,7 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `fix/lesson-crash-diagnostics`  
-**Last recorded commit:** `5d82a739b6e50572672d32a34afed105bddea29d`  
+**Last recorded commit:** `672425034e011121739079f9f806fe9cce0df640`  
 **Status key:** [x] verified complete for the stated scope · [~] partly implemented / evidence incomplete · [ ] not complete · [!] release blocker
 
 ## 1. Platform and engineering
@@ -50,7 +50,7 @@
 - [x] Biology CBT, mistake notebook and study-planner foundations are implemented.
 - [~] Biology practical prototypes and native simulations exist; they are not yet a complete practical examination system.
 - [~] Independent academic approval is pending for Biology lessons, questions and marking guidance.
-- [~] Twelve Biology lessons now have section-level concept checks in source; ten have passed exact-commit CI. Growth and development and coordination/homeostasis have new section-mapped checks and tests; their exact-commit CI is pending. Independent academic review remains outstanding.
+- [~] Thirteen Biology lessons now have section-level concept checks in source; ten have passed exact-commit CI. Growth and development, coordination/homeostasis and ecology factors have new section-mapped checks and tests; their exact-commit CI is pending. Independent academic review remains outstanding.
 
 ## 5. Chemistry, Physics and other subjects
 
@@ -84,7 +84,7 @@
 
 1. [ ] Recheck CI run [47555379628](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47555379628) and record exact result/artifact.
 2. [ ] Inspect lesson progress persistence; fix only if a defect is confirmed.
-3. [~] Roll out section-mapped concept checks beyond the ten CI-verified Biology lessons; growth and development and coordination/homeostasis now have section-mapped checks and exact mapping tests, with CI pending.
+3. [~] Roll out section-mapped concept checks beyond the ten CI-verified Biology lessons; growth and development, coordination/homeostasis and ecology factors now have section-mapped checks and exact mapping tests, with CI pending.
 4. [ ] Complete and academically review one Biology lesson end-to-end as the quality benchmark, then apply the proven template in batches.
 5. [ ] Verify official WAEC syllabus sources and update provisional crosswalk statuses.
 6. [ ] Expand subject coverage in priority batches, with syllabus evidence and tests attached to each batch.
@@ -121,3 +121,5 @@ undefined
 - **2026-12-05 —** Support and movement and reproduction passed exact-commit CI, including the new per-section concept-check mapping tests: Support and movement [47574889134](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47574889134), Reproduction [47574964075](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47574964075), tracker [47575006226](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47575006226). This raises the verified Biology checkpoint rollout to ten lessons.
 - **2026-12-05 —** Added ten section-mapped checks to Growth and Development with exact-order and validity tests. Source [47eb1f8](https://github.com/kayceenet/MeritPrep-2.0/commit/47eb1f8cdda356e41543505b0db51365da201973); tests [d8f55ff](https://github.com/kayceenet/MeritPrep-2.0/commit/d8f55ff2bffb825090a205b061a997952eb04141). CI [47575629723](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47575629723) was still running when recorded.
 - **2026-12-05 —** Added nine section-mapped checks to Coordination, Control and Homeostasis with exact-order and validity tests. Source [4d2cf76](https://github.com/kayceenet/MeritPrep-2.0/commit/4d2cf7669ed568568840a5b9ea9d02c3e3398c8c); tests [5d82a73](https://github.com/kayceenet/MeritPrep-2.0/commit/5d82a739b6e50572672d32a34afed105bddea29d). Exact-commit CI pending; no pass is claimed.
+
+- **2026-12-05 —** Added eight section-mapped concept checks to Factors Affecting the Distribution of Organisms, with exact section-order and checkpoint validity tests. Source [abf050e](https://github.com/kayceenet/MeritPrep-2.0/commit/abf050e697a4d86776fd124fd977dc9bd1747744); tests [6724250](https://github.com/kayceenet/MeritPrep-2.0/commit/672425034e011121739079f9f806fe9cce0df640). Exact-commit CI pending; no pass is claimed.
