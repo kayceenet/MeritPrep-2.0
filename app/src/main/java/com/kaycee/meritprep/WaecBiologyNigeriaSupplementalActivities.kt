@@ -435,16 +435,18 @@ private fun WaecPlantTissueActivity() {
     }
 }
 
+internal fun waecAnimalReproductionProfiles(): List<Pair<String, String>> = listOf(
+    "Fish" to "Many bony fish release eggs and sperm into water; fertilisation is commonly external. Large numbers of eggs may be produced, and parental care varies greatly among species.",
+    "Amphibians" to "In many frogs, eggs are laid in water and fertilisation is external. The jelly-like coverings protect eggs from drying; development commonly includes an aquatic tadpole larva and metamorphosis.",
+    "Reptiles" to "Fertilisation is internal. Many reptiles lay leathery-shelled amniotic eggs on land; some retain eggs internally or give birth to live young. Parental care varies.",
+    "Birds" to "Fertilisation is internal. Birds lay hard-shelled amniotic eggs; incubation maintains suitable conditions for embryonic development, and many species provide post-hatching care.",
+    "Mammals" to "Fertilisation is internal. Most mammals develop embryos in the uterus and nourish them through a placenta, then feed young with milk. Monotremes lay eggs, while marsupials and placental mammals differ in gestation and development."
+)
+
 @Composable
 private fun WaecAnimalReproductionComparisonActivity() {
     var selected by remember { mutableStateOf("Fish") }
-    val comparisons = listOf(
-        "Fish" to "Many bony fish release eggs and sperm into water; fertilisation is commonly external. Large numbers of eggs may be produced, and parental care varies greatly among species.",
-        "Amphibians" to "In many frogs, eggs are laid in water and fertilisation is external. The jelly-like coverings protect eggs from drying; development commonly includes an aquatic tadpole larva and metamorphosis.",
-        "Reptiles" to "Fertilisation is internal. Many reptiles lay leathery-shelled amniotic eggs on land; some retain eggs internally or give birth to live young. Parental care varies.",
-        "Birds" to "Fertilisation is internal. Birds lay hard-shelled amniotic eggs; incubation maintains suitable conditions for embryonic development, and many species provide post-hatching care.",
-        "Mammals" to "Fertilisation is internal. Most mammals develop embryos in the uterus and nourish them through a placenta, then feed young with milk. Monotremes lay eggs, while marsupials and placental mammals differ in gestation and development."
-    )
+    val comparisons = waecAnimalReproductionProfiles()
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("WAEC practical and theory: compare reproduction in vertebrates", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
@@ -452,8 +454,7 @@ private fun WaecAnimalReproductionComparisonActivity() {
             comparisons.forEach { (name, _) ->
                 FilterChip(selected == name, { selected = name }, { Text(name) })
             }
-            val detail = comparisons.first { it.first == selected }.second
-            Text(detail)
+            Text(comparisons.first { it.first == selected }.second)
             Text("Do not treat these patterns as universal rules for every species. There are important exceptions within each vertebrate group.", style = MaterialTheme.typography.bodySmall)
         }
     }
