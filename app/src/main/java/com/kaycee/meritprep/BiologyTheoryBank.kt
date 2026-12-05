@@ -539,7 +539,7 @@ object BiologyTheoryBank {
                 "Asexual reproduction involves one parent; sexual reproduction involves fusion of gametes, which may be produced by one or two individuals.",
                 "Asexual reproduction does not involve gametes; sexual reproduction involves male and female gametes.",
                 "Asexual reproduction has no fertilisation or zygote formation; sexual reproduction involves fertilisation and formation of a zygote.",
-                "Asexual reproduction normally relies on mitosis; sexual life cycles include meiosis to reduce chromosome number and restore diploidy at fertilisation.",
+                "In eukaryotes, asexual reproduction commonly uses mitotic cell division; prokaryotes such as bacteria divide by binary fission. Sexual life cycles include meiosis to reduce chromosome number and fertilisation to restore diploidy.",
                 "Asexual offspring are usually genetically very similar or identical to the parent; sexual offspring show genetic variation.",
                 "Asexual reproduction is often faster and can produce many offspring rapidly; sexual reproduction often requires more time for gamete formation, transfer and fertilisation.",
                 "Sexual reproduction creates new combinations of alleles through meiosis and fertilisation, increasing genetic variation.",
