@@ -54,7 +54,7 @@ class LessonStageProgressionTest {
     @Test
     fun aSavedLaterPillarCannotSkipAnEarlierIncompletePillar() {
         val inconsistentLegacyState = setOf(LessonStage.EXAMPLES)
-        assertTrue(isLessonStageUnlocked(LessonStage.EXAMPLES, inconsistentLegacyState))
+        assertFalse(isLessonStageUnlocked(LessonStage.EXAMPLES, inconsistentLegacyState))
         assertFalse(isLessonStageUnlocked(LessonStage.APPLICATIONS, inconsistentLegacyState))
     }
 
