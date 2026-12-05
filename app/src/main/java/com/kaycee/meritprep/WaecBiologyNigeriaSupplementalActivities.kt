@@ -576,8 +576,8 @@ private fun WaecPollenTubePathVirtualLab() {
             Text("Virtual lab: investigate pollen germination and tube growth", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Text("Change the two biological conditions and advance the model. This is a qualitative teaching simulation, not measured growth-rate data; real compatibility and receptivity depend on plant species and developmental timing.")
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(compatible, { compatible = it; stageIndex = 0 }, { Text("Compatible pollen") })
-                FilterChip(receptive, { receptive = it; stageIndex = 0 }, { Text("Receptive stigma") })
+                FilterChip(compatible, { compatible = !compatible; stageIndex = 0 }, { Text("Compatible pollen") })
+                FilterChip(receptive, { receptive = !receptive; stageIndex = 0 }, { Text("Receptive stigma") })
             }
             Text(
                 if (canGrow) "Conditions permit the modelled pollen tube sequence."
