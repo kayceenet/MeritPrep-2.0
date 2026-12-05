@@ -54,6 +54,46 @@ internal data class BiologyDrawingAssessmentCriterion(
     val rationale: String
 )
 
+internal data class WaecSpecimenEvidenceSubmission(
+    val photoUri: String,
+    val observation: String,
+    val inference: String,
+    val feedback: String,
+    val submitted: Boolean,
+    val checkedCriteria: List<String>,
+    val savedAt: Long
+) {
+    fun toJson(): JSONObject = JSONObject()
+        .put("photoUri", photoUri)
+        .put("observation", observation)
+        .put("inference", inference)
+        .put("feedback", feedback)
+        .put("submitted", submitted)
+        .put("checkedCriteria", org.json.JSONArray(checkedCriteria))
+        .put("savedAt", savedAt)
+
+    companion object {
+        fun fromJson(json: JSONObject): WaecSpecimenEvidenceSubmission {
+            val criteria = json.optJSONArray("checkedCriteria")
+            val checked = buildList {
+                if (criteria != null) for (index in 0 until criteria.length()) {
+                    val value = criteria.optString(index)
+                    if (value.isNotBlank()) add(value)
+                }
+            }
+            return WaecSpecimenEvidenceSubmission(
+                photoUri = json.optString("photoUri"),
+                observation = json.optString("observation"),
+                inference = json.optString("inference"),
+                feedback = json.optString("feedback"),
+                submitted = json.optBoolean("submitted", false),
+                checkedCriteria = checked,
+                savedAt = json.optLong("savedAt", 0L)
+            )
+        }
+    }
+}
+
 internal object WaecBiologySpecimenAssessment {
     const val practiceDurationSeconds = 20 * 60
     const val maximumScore = 10
@@ -102,27 +142,19 @@ fun WaecBiologySpecimenAssessmentActivity() {
     val savedEvidence = remember(selectedTaskId) {
         runCatching {
             MeritDatabase(context).getNoteBody(evidenceNoteId)?.let(::JSONObject)
-        }.getOrNull() ?: JSONObject()
+                ?.let(WaecSpecimenEvidenceSubmission::fromJson)
+        }.getOrNull() ?: WaecSpecimenEvidenceSubmission("", "", "", "", false, emptyList(), 0L)
     }
     var selectedPhotoUri by remember(selectedTaskId) {
-        mutableStateOf(savedEvidence.optString("photoUri").takeIf { it.isNotBlank() })
+        mutableStateOf(savedEvidence.photoUri.takeIf { it.isNotBlank() })
     }
-    var observationNotes by remember(selectedTaskId) {
-        mutableStateOf(savedEvidence.optString("observation"))
-    }
-    var inferenceNotes by remember(selectedTaskId) {
-        mutableStateOf(savedEvidence.optString("inference"))
-    }
-    var examinerFeedback by remember(selectedTaskId) {
-        mutableStateOf(savedEvidence.optString("feedback"))
-    }
-    var evidenceSubmitted by remember(selectedTaskId) {
-        mutableStateOf(savedEvidence.optBoolean("submitted", false))
-    }
+    var observationNotes by remember(selectedTaskId) { mutableStateOf(savedEvidence.observation) }
+    var inferenceNotes by remember(selectedTaskId) { mutableStateOf(savedEvidence.inference) }
+    var examinerFeedback by remember(selectedTaskId) { mutableStateOf(savedEvidence.feedback) }
+    var evidenceSubmitted by remember(selectedTaskId) { mutableStateOf(savedEvidence.submitted) }
     val checkedCriteria = remember(selectedTaskId) {
         androidx.compose.runtime.mutableStateListOf<String>().apply {
-            val saved = savedEvidence.optJSONArray("checkedCriteria")
-            if (saved != null) for (index in 0 until saved.length()) add(saved.optString(index))
+            addAll(savedEvidence.checkedCriteria)
         }
     }
     val photoPicker = rememberLauncherForActivityResult(
@@ -266,19 +298,20 @@ fun WaecBiologySpecimenAssessmentActivity() {
             )
             Button(
                 onClick = {
-                    val evidence = JSONObject()
-                        .put("photoUri", selectedPhotoUri.orEmpty())
-                        .put("observation", observationNotes.trim())
-                        .put("inference", inferenceNotes.trim())
-                        .put("feedback", examinerFeedback.trim())
-                        .put("submitted", true)
-                        .put("checkedCriteria", org.json.JSONArray(checkedCriteria.toList()))
-                        .put("savedAt", System.currentTimeMillis())
+                    val evidence = WaecSpecimenEvidenceSubmission(
+                        photoUri = selectedPhotoUri.orEmpty(),
+                        observation = observationNotes.trim(),
+                        inference = inferenceNotes.trim(),
+                        feedback = examinerFeedback.trim(),
+                        submitted = true,
+                        checkedCriteria = checkedCriteria.toList(),
+                        savedAt = System.currentTimeMillis()
+                    )
                     MeritDatabase(context).saveNote(
                         evidenceNoteId,
                         "bio-reproduction",
                         "Specimen evidence: ${task.title}",
-                        evidence.toString()
+                        evidence.toJson().toString()
                     )
                     evidenceSubmitted = true
                 },
