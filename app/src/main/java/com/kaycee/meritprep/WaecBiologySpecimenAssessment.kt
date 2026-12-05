@@ -152,6 +152,119 @@ internal object WaecBiologySpecimenAssessment {
     }
 }
 
+internal data class MetamorphosisObservation(
+    val day: Int,
+    val eggs: Int,
+    val larvaeOrNymphs: Int,
+    val pupae: Int,
+    val adults: Int
+) {
+    val observedTotal: Int get() = eggs + larvaeOrNymphs + pupae + adults
+}
+
+internal data class MetamorphosisDataQuestion(
+    val id: String,
+    val prompt: String,
+    val options: List<String>,
+    val correctOption: String,
+    val explanation: String,
+    val distractorExplanations: Map<String, String>
+)
+
+internal object WaecMetamorphosisDataPractice {
+    // Deliberately simulated teaching data. These are not published species-development times.
+    val butterflyObservations = listOf(
+        MetamorphosisObservation(0, 20, 0, 0, 0),
+        MetamorphosisObservation(3, 0, 20, 0, 0),
+        MetamorphosisObservation(6, 0, 16, 4, 0),
+        MetamorphosisObservation(9, 0, 8, 10, 2),
+        MetamorphosisObservation(12, 0, 2, 10, 8),
+        MetamorphosisObservation(15, 0, 0, 4, 16),
+        MetamorphosisObservation(18, 0, 0, 0, 18)
+    )
+    val cockroachObservations = listOf(
+        MetamorphosisObservation(0, 20, 0, 0, 0),
+        MetamorphosisObservation(5, 0, 18, 0, 0),
+        MetamorphosisObservation(10, 0, 16, 0, 2),
+        MetamorphosisObservation(15, 0, 12, 0, 6),
+        MetamorphosisObservation(20, 0, 8, 0, 10),
+        MetamorphosisObservation(25, 0, 3, 0, 15),
+        MetamorphosisObservation(30, 0, 0, 0, 18)
+    )
+
+    fun percentage(part: Int, total: Int): Double? =
+        if (part < 0 || total <= 0 || part > total) null else part.toDouble() * 100.0 / total
+
+    val questions = listOf(
+        MetamorphosisDataQuestion(
+            "sequence",
+            "Which sequence correctly describes complete metamorphosis in a butterfly?",
+            listOf("Egg → larva → pupa → adult", "Egg → nymph → adult", "Egg → pupa → nymph → adult"),
+            "Egg → larva → pupa → adult",
+            "A butterfly passes through an egg, a feeding larva (caterpillar), a pupa (chrysalis) and an adult. The pupa is a distinct stage of complete metamorphosis.",
+            mapOf(
+                "Egg → nymph → adult" to "This is the general sequence for incomplete metamorphosis, not a butterfly.",
+                "Egg → pupa → nymph → adult" to "A butterfly has a larval stage before the pupa; it does not have a nymph stage."
+            )
+        ),
+        MetamorphosisDataQuestion(
+            "butterfly-percentage",
+            "On day 12, 8 of the 20 butterflies in the simulated cohort were adults. What percentage were adults?",
+            listOf("8%", "40%", "60%"),
+            "40%",
+            "Percentage = (number of adults ÷ total cohort) × 100 = (8 ÷ 20) × 100 = 40%.",
+            mapOf(
+                "8%" to "This reports the number 8 as a percentage without dividing by the cohort size.",
+                "60%" to "This is not supported by 8 adults out of 20; 12/20, not 8/20, would give 60%."
+            )
+        ),
+        MetamorphosisDataQuestion(
+            "cockroach-percentage",
+            "On day 15, 6 cockroaches were adults and 12 were nymphs. Using only the 18 individuals observed that day, what percentage were adults?",
+            listOf("25%", "33.3%", "50%"),
+            "33.3%",
+            "The observed total is 6 + 12 = 18. Adult percentage = (6 ÷ 18) × 100 ≈ 33.3%. The denominator is the individuals observed on that day, not the original 20.",
+            mapOf(
+                "25%" to "This divides 6 by the original cohort of 24, which is not the stated total or the original cohort.",
+                "50%" to "This would require equal adult and nymph counts; the data show 6 adults and 12 nymphs."
+            )
+        ),
+        MetamorphosisDataQuestion(
+            "cockroach-stage",
+            "Which observation supports classifying cockroach development as incomplete metamorphosis?",
+            listOf("A pupa occurs between nymph and adult", "The nymph resembles a smaller adult and there is no pupal stage", "The adult develops directly from the egg without moulting"),
+            "The nymph resembles a smaller adult and there is no pupal stage",
+            "Cockroach nymphs generally resemble smaller, wingless versions of the adult and become adult through successive moults. There is no pupal stage.",
+            mapOf(
+                "A pupa occurs between nymph and adult" to "A distinct pupal stage is characteristic of complete metamorphosis, not cockroaches.",
+                "The adult develops directly from the egg without moulting" to "Cockroach nymphs undergo repeated moults before reaching adulthood."
+            )
+        ),
+        MetamorphosisDataQuestion(
+            "missing-individuals",
+            "The simulated cockroach record began with 20 eggs but only 18 adults were observed on day 30. Which conclusion is scientifically justified?",
+            listOf("Exactly two died", "Two were not accounted for; the record alone cannot establish why", "All 20 completed development"),
+            "Two were not accounted for; the record alone cannot establish why",
+            "The observation establishes that 18 adults were recorded. Without tracking the other two, one cannot decide whether they died, escaped, were missed or had another outcome.",
+            mapOf(
+                "Exactly two died" to "Death is only one possible explanation. The observations do not record the fate of the two missing individuals.",
+                "All 20 completed development" to "Only 18 adults were observed; the data do not show that the other two reached adulthood."
+            )
+        ),
+        MetamorphosisDataQuestion(
+            "timing",
+            "Why should the day numbers in this practice dataset not be treated as fixed development times for every butterfly or cockroach?",
+            listOf("Development is affected by species and environmental conditions", "All insects develop at exactly the same rate", "Only the number of eggs affects development"),
+            "Development is affected by species and environmental conditions",
+            "Development rate varies with species and can be affected by temperature, food availability, humidity and other conditions. The day values here are simulated for practising data interpretation.",
+            mapOf(
+                "All insects develop at exactly the same rate" to "Insect development is not identical across species or environmental conditions.",
+                "Only the number of eggs affects development" to "Egg number does not alone determine developmental rate; species and environmental conditions matter."
+            )
+        )
+    )
+}
+
 @Composable
 fun WaecBiologySpecimenAssessmentActivity() {
     var selectedTaskId by remember { mutableStateOf(WaecBiologySpecimenAssessment.tasks.first().id) }
@@ -382,6 +495,56 @@ fun WaecBiologySpecimenAssessmentActivity() {
             Text("Self-assessment score: $score / ${WaecBiologySpecimenAssessment.maximumScore}", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(WaecBiologySpecimenAssessment.performanceBand(score), color = MaterialTheme.colorScheme.primary)
             Text("This is a MeritPrep formative rubric, not an official WAEC marking scheme. It does not replace examiner assessment of the actual specimen, drawing or labels.")
+        }
+    }
+
+    var metamorphosisAnswers by remember {
+        mutableStateOf<Map<String, String>>(emptyMap())
+    }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Metamorphosis: examination data interpretation", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("The following is a simulated classroom dataset created for practice. It is not a published measurement of the normal development time of either insect. Actual development varies with species and environmental conditions.")
+            Text("Butterfly cohort observations", fontWeight = FontWeight.SemiBold)
+            Text("Day | Eggs | Larvae | Pupae | Adults", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+            WaecMetamorphosisDataPractice.butterflyObservations.forEach { row ->
+                Text("${row.day} | ${row.eggs} | ${row.larvaeOrNymphs} | ${row.pupae} | ${row.adults}", style = MaterialTheme.typography.bodyMedium)
+            }
+            HorizontalDivider()
+            Text("Cockroach cohort observations", fontWeight = FontWeight.SemiBold)
+            Text("Day | Eggs | Nymphs | Pupae | Adults", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+            WaecMetamorphosisDataPractice.cockroachObservations.forEach { row ->
+                Text("${row.day} | ${row.eggs} | ${row.larvaeOrNymphs} | ${row.pupae} | ${row.adults}", style = MaterialTheme.typography.bodyMedium)
+            }
+            Text("Interpretation guide", fontWeight = FontWeight.SemiBold)
+            Text("For a percentage, state the numerator and denominator before multiplying by 100. Use the total individuals actually observed when the question specifies that denominator. Do not infer the fate of unobserved organisms without evidence.")
+            HorizontalDivider()
+            WaecMetamorphosisDataPractice.questions.forEachIndexed { index, question ->
+                Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    Text("${index + 1}. ${question.prompt}", fontWeight = FontWeight.SemiBold)
+                    question.options.forEach { option ->
+                        FilterChip(
+                            selected = metamorphosisAnswers[question.id] == option,
+                            onClick = { metamorphosisAnswers = metamorphosisAnswers + (question.id to option) },
+                            label = { Text(option) }
+                        )
+                    }
+                    metamorphosisAnswers[question.id]?.let { answer ->
+                        val correct = answer == question.correctOption
+                        Text(
+                            if (correct) question.explanation
+                            else question.distractorExplanations[answer] ?: "Review the observation table and identify the correct denominator or developmental stage.",
+                            color = if (correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
+                }
+                if (index < WaecMetamorphosisDataPractice.questions.lastIndex) HorizontalDivider()
+            }
+            val answered = metamorphosisAnswers.filterKeys { key -> WaecMetamorphosisDataPractice.questions.any { it.id == key } }
+            val correctCount = WaecMetamorphosisDataPractice.questions.count { metamorphosisAnswers[it.id] == it.correctOption }
+            Text("Practice score: $correctCount / ${WaecMetamorphosisDataPractice.questions.size} (${answered.size} answered)", fontWeight = FontWeight.Bold)
+            Text("These are original MeritPrep practice questions, not official WAEC past questions or a WAEC marking scheme.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
