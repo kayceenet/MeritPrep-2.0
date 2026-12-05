@@ -168,8 +168,8 @@ internal fun WaecEmbryoDevelopmentPracticalActivity() {
 
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("WAEC practical: interpret an embryo-development chart", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text("The stage explorer is a text reference, not a microscope image. Use a teacher-provided or textbook chart when practising specimen interpretation; in an examination, draw only what is shown in the supplied chart or specimen.")
+            Text("Supplementary practical: interpret an embryo-development chart", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("This is an enrichment extension for developmental reasoning, not a claim that every named plant-embryo stage is an explicit WAEC objective. The stage explorer is a text reference, not a microscope image. Use a teacher-provided or textbook chart when practising specimen interpretation; in an examination, draw only what is shown in the supplied chart or specimen.")
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(!monocot, { monocot = false; selectedStage = 0 }, { Text("Typical dicot") })
