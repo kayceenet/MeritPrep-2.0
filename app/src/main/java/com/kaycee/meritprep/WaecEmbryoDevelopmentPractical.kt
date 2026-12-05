@@ -200,7 +200,7 @@ internal fun WaecEmbryoDevelopmentPracticalActivity() {
                 }
             } else {
                 Text("Checkpoint set complete", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text("You answered $answered questions correctly on $correct occasions. Review any explanations shown, then retry to practise again.")
+                Text("You answered $answered of ${questions.size} questions. Correct answers: $correct. Review the explanations, then retry to practise again.")
                 Button(onClick = {
                     questionIndex = 0
                     selectedAnswer = null
