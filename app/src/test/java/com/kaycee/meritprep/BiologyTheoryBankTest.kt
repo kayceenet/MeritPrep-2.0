@@ -110,6 +110,7 @@ class BiologyTheoryBankTest {
             assertTrue("Dihybrid/chromosome task is missing: $term", content.contains(term))
         }
         assertTrue(content.contains("ovule itself is a structure"))
+        assertTrue(content.contains("9:3:3:1 ratio does not apply"))
     }
 
     @Test
