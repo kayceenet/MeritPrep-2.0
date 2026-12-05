@@ -134,13 +134,13 @@ fun GrowthRegionsMicroscopyLab() {
 
 @Composable
 private fun GrowthMeasurementInputs(values: List<String>, onChange: (List<String>) -> Unit) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         values.forEachIndexed { index, value ->
             OutlinedTextField(
                 value = value,
                 onValueChange = { updated -> onChange(values.toMutableList().also { it[index] = updated }) },
-                label = { Text("Cell ${index + 1}") },
-                modifier = Modifier.weight(1f),
+                label = { Text("Cell ${index + 1} length (µm)") },
+                modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)
             )
