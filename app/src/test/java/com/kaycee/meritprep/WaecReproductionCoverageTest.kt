@@ -145,4 +145,14 @@ class WaecReproductionCoverageTest {
         assertTrue(labels.getValue("Ovum").containsAll(setOf("Haploid nucleus", "Cytoplasm", "Zona pellucida", "Corona radiata")))
     }
 
+    @Test
+    fun fruitSpecimenDrawingLabelsCoverWaecInternalStructures() {
+        val labels = waecFruitInternalStructureLabels()
+        assertEquals(setOf("Pea pod", "Orange", "Maize grain", "Tomato"), labels.keys)
+        assertTrue(labels.getValue("Pea pod").containsAll(setOf("Pericarp (pod wall)", "Dorsal and ventral sutures", "Seeds")))
+        assertTrue(labels.getValue("Orange").containsAll(setOf("Epicarp (flavedo)", "Mesocarp (white albedo)", "Endocarp segments", "Juice vesicles")))
+        assertTrue(labels.getValue("Maize grain").containsAll(setOf("Pericarp fused to seed coat", "Endosperm", "Scutellum", "Plumule", "Radicle")))
+        assertTrue(labels.getValue("Tomato").containsAll(setOf("Pericarp", "Locules", "Placenta", "Seeds")))
+    }
+
 }
