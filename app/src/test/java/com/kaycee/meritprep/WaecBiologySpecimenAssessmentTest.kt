@@ -1,0 +1,43 @@
+package com.kaycee.meritprep
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class WaecBiologySpecimenAssessmentTest {
+    @Test
+    fun timedPracticalContainsDistinctReproductionSpecimenStations() {
+        val tasks = WaecBiologySpecimenAssessment.tasks.associateBy { it.id }
+        assertEquals(setOf("butterfly", "cockroach", "bird-egg", "placenta", "flower", "fruit"), tasks.keys)
+        assertTrue(tasks.getValue("butterfly").requiredLabels.containsAll(listOf("Egg", "Larva (caterpillar)", "Pupa (chrysalis)", "Adult")))
+        assertTrue(tasks.getValue("cockroach").requiredLabels.containsAll(listOf("Ootheca (egg case)", "Nymph", "Adult")))
+        assertTrue(tasks.getValue("cockroach").requiredLabels.none { it.contains("pupa", ignoreCase = true) })
+        assertTrue(tasks.getValue("bird-egg").requiredLabels.containsAll(listOf("Albumen", "Yolk", "Germinal disc")))
+        assertTrue(tasks.getValue("placenta").requiredLabels.containsAll(listOf("Umbilical arteries", "Umbilical vein", "Amnion")))
+        assertTrue(tasks.values.all { it.instruction.isNotBlank() && it.interpretationPrompt.isNotBlank() })
+    }
+
+    @Test
+    fun selfMarkingRubricHasUniqueCriteriaAndTransparentTenPointTotal() {
+        val criteria = WaecBiologySpecimenAssessment.criteria
+        assertEquals(criteria.size, criteria.map { it.id }.toSet().size)
+        assertEquals(10, criteria.sumOf { it.points })
+        assertEquals(10, WaecBiologySpecimenAssessment.maximumScore)
+        assertEquals(10, WaecBiologySpecimenAssessment.score(criteria.map { it.id }.toSet()))
+        assertEquals(0, WaecBiologySpecimenAssessment.score(emptySet()))
+    }
+
+    @Test
+    fun rubricScoreIgnoresUnknownCriteriaAndUsesClearPerformanceBands() {
+        assertEquals(2, WaecBiologySpecimenAssessment.score(setOf("observed", "unknown")))
+        assertEquals("Strong practical presentation", WaecBiologySpecimenAssessment.performanceBand(9))
+        assertEquals("Good foundation; refine the missed criteria", WaecBiologySpecimenAssessment.performanceBand(7))
+        assertEquals("Developing; revise drawing and labelling technique", WaecBiologySpecimenAssessment.performanceBand(5))
+        assertEquals("Needs further practice before examination conditions", WaecBiologySpecimenAssessment.performanceBand(4))
+    }
+
+    @Test
+    fun practiceTimerIsClearlyConfiguredAsMeritprepPracticeTime() {
+        assertEquals(1_200, WaecBiologySpecimenAssessment.practiceDurationSeconds)
+    }
+}
