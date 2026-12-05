@@ -313,7 +313,7 @@ fun WaecBiologySpecimenAssessmentActivity() {
                 value = examinerFeedback,
                 onValueChange = { examinerFeedback = it; evidenceSubmitted = false },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Teacher/examiner feedback or next improvement") },
+                label = { Text("Feedback notes (after review, if applicable)") },
                 minLines = 2
             )
             Button(
@@ -337,10 +337,10 @@ fun WaecBiologySpecimenAssessmentActivity() {
                 },
                 enabled = selectedPhotoUri != null && observationNotes.isNotBlank() && inferenceNotes.isNotBlank(),
                 modifier = Modifier.fillMaxWidth()
-            ) { Text(if (evidenceSubmitted) "Update saved submission" else "Save evidence submission") }
+            ) { Text(if (evidenceSubmitted) "Update saved record" else "Save practical record") }
             Text(
-                if (evidenceSubmitted) "Evidence saved on this device. A teacher/examiner must review the photograph and feedback; no automatic marking or remote submission has occurred."
-                else "To save: attach a photograph and complete both the observation and inference fields.",
+                if (evidenceSubmitted) "Practical record saved on this device. If this is for assessment, a teacher/examiner must review the photograph and feedback. The app does not mark it or send it remotely."
+                else "To save a practical record, attach a photograph and complete both the observation and inference fields.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
