@@ -45,7 +45,8 @@ internal data class WaecBiologySpecimenTask(
     val title: String,
     val instruction: String,
     val requiredLabels: List<String>,
-    val interpretationPrompt: String
+    val interpretationPrompt: String,
+    val markingPoints: List<String> = emptyList()
 )
 
 internal data class BiologyDrawingAssessmentCriterion(
@@ -120,12 +121,12 @@ internal object WaecBiologySpecimenAssessment {
     val tasks = listOf(
         WaecBiologySpecimenTask("butterfly", "Butterfly life-cycle drawing", "Draw a clear, labelled sequence showing complete metamorphosis. Use arrows to show the direction of development.", listOf("Egg", "Larva (caterpillar)", "Pupa (chrysalis)", "Adult"), "State why this is complete metamorphosis and identify the principal feeding and growth stage."),
         WaecBiologySpecimenTask("cockroach", "Cockroach life-cycle drawing", "Draw a labelled sequence from the egg case to the adult. Show the nymph as an immature form that resembles the adult.", listOf("Ootheca (egg case)", "Nymph", "Adult"), "Explain why cockroach development is incomplete metamorphosis and state which stage is absent."),
-        WaecBiologySpecimenTask("catfish-eggs", "Catfish eggs: external observation and comparison", "Study the mature fresh catfish eggs supplied by the teacher. Draw a representative group and record only observable features. Compare them with a domestic fowl egg; do not invent internal structures that are not visible.", listOf("Egg cluster", "Individual egg", "Outer egg envelope (if visible)"), "Compare number, colour, size, shape, clustering, shell covering and texture. Relate catfish eggs to external fertilisation and oviparity without claiming that every fish species reproduces identically."),
-        WaecBiologySpecimenTask("bird-egg", "Bird egg: longitudinal section", "Draw the supplied egg specimen or approved practical image as a longitudinal section. Label only structures visible in the specimen.", listOf("Shell", "Shell membranes", "Air space", "Albumen", "Yolk", "Vitelline membrane", "Germinal disc", "Chalaza"), "Explain the functions of shell, membranes, albumen, yolk and chalaza. Distinguish the germinal disc from the yolk mass."),
-        WaecBiologySpecimenTask("uterus-fetus", "Uterus containing a foetus: model or chart", "Study the teacher-provided model, picture or chart of a uterus containing a foetus. Draw the view supplied and label only structures that can be identified.", listOf("Uterus", "Uterine wall", "Foetus", "Placenta", "Umbilical cord", "Amniotic sac or fluid (if shown)"), "Identify the organism as a mammal, classify the reproductive process as viviparity and state that fertilisation is internal. Explain the roles of the placenta and umbilical cord."),
+        WaecBiologySpecimenTask("catfish-eggs", "Catfish eggs: external observation and comparison", "Study the mature fresh catfish eggs supplied by the teacher. Draw a representative group and record only observable features. Compare them with a domestic fowl egg; do not invent internal structures that are not visible.", listOf("Egg cluster", "Individual egg", "Outer egg envelope (if visible)"), "Compare number, colour, size, shape, clustering, shell covering and texture. Relate catfish eggs to external fertilisation and oviparity without claiming that every fish species reproduces identically.", listOf("Catfish eggs are usually numerous and clustered; a domestic fowl egg is laid singly.", "Catfish eggs lack the hard calcareous shell of a bird egg.", "Catfish eggs are relatively small, rounded and soft; a fowl egg is larger, oval and hard-shelled.", "Catfish eggs may appear yellow, orange or greenish; fowl eggs may be cream, white, brown or other breed-dependent colours.", "For the supplied catfish specimen: external fertilisation and oviparity. For the domestic fowl: internal fertilisation and oviparity.")),
+        WaecBiologySpecimenTask("bird-egg", "Bird egg: longitudinal section", "Draw the supplied egg specimen or approved practical image as a longitudinal section. Label only structures visible in the specimen.", listOf("Shell", "Shell membranes", "Air space", "Albumen", "Yolk", "Vitelline membrane", "Germinal disc", "Chalaza"), "Explain the functions of shell, membranes, albumen, yolk and chalaza. Distinguish the germinal disc from the yolk mass.", listOf("Shell: mechanical protection; pores permit gaseous exchange and the shell reduces water loss.", "Shell membranes: additional protection and a barrier to microbial entry; separation of the membranes forms the air space.", "Albumen: supplies water and proteins and cushions the developing embryo.", "Yolk: major stored food reserve for the embryo.", "Germinal disc: region where embryonic development begins after fertilisation; do not confuse it with the yolk mass.", "Chalaza: twisted albumen cords that help keep the yolk and germinal disc positioned centrally.")),
+        WaecBiologySpecimenTask("uterus-fetus", "Uterus containing a foetus: model or chart", "Study the teacher-provided model, picture or chart of a uterus containing a foetus. Draw the view supplied and label only structures that can be identified.", listOf("Uterus", "Uterine wall", "Foetus", "Placenta", "Umbilical cord", "Amniotic sac or fluid (if shown)"), "Identify the organism as a mammal, classify the reproductive process as viviparity and state that fertilisation is internal. Explain the roles of the placenta and umbilical cord.", listOf("The foetus develops inside the uterus; the uterine wall supports the pregnancy.", "The placenta is the exchange organ for oxygen, nutrients and fetal waste products.", "The umbilical cord connects the foetus to the placenta; the umbilical vein carries oxygenated, nutrient-rich blood towards the foetus and the two umbilical arteries carry blood towards the placenta.", "Amniotic fluid cushions the foetus and permits movement when the amniotic sac is shown.", "Mammalian fertilisation is internal and the specimen represents viviparity; avoid claiming that every mammal has a placenta because monotremes lay eggs.")),
         WaecBiologySpecimenTask("placenta", "Placental connection", "Draw a simple, accurate labelled diagram of the placenta and fetal connection using the supplied practical image.", listOf("Placenta", "Umbilical cord", "Umbilical arteries", "Umbilical vein", "Amnion", "Amniotic fluid"), "Explain how exchange occurs while maternal and fetal blood normally remain in separate circulations."),
         WaecBiologySpecimenTask("flower", "Flower reproductive structures", "Draw the flower or supplied dissection image. Show reproductive structures in their observed positions.", listOf("Stigma", "Style", "Ovary", "Ovule", "Anther", "Filament", "Petal", "Sepal"), "Trace the route of a compatible pollen tube from stigma to ovule and distinguish pollination from fertilisation."),
-        WaecBiologySpecimenTask("flower-ovary", "Pride of Barbados: longitudinal section of ovary", "Study the supplied longitudinal section of the flower ovary. Draw the section and label only the visible wall, cavity and ovule-bearing region; use a hand lens if the teacher provides a fresh specimen.", listOf("Ovary wall", "Locule", "Placenta", "Ovules", "Funicle (if visible)"), "Identify it as a flowering-plant reproductive structure. Explain how ovules develop into seeds and the ovary develops into a fruit after fertilisation; identify marginal placentation only when the arrangement shown supports that conclusion."),
+        WaecBiologySpecimenTask("flower-ovary", "Pride of Barbados: longitudinal section of ovary", "Study the supplied longitudinal section of the flower ovary. Draw the section and label only the visible wall, cavity and ovule-bearing region; use a hand lens if the teacher provides a fresh specimen.", listOf("Ovary wall", "Locule", "Placenta", "Ovules", "Funicle (if visible)"), "Identify it as a flowering-plant reproductive structure. Explain how ovules develop into seeds and the ovary develops into a fruit after fertilisation; identify marginal placentation only when the arrangement shown supports that conclusion.", listOf("The ovary wall encloses the locule or locules.", "Ovules are attached to the placenta by funicles where these can be seen.", "After fertilisation, each ovule normally develops into a seed; the ovary develops into the fruit and its wall forms the pericarp.", "Placentation describes how ovules are arranged inside the ovary. Name marginal placentation only if the ovules are visibly attached along the margin of the carpel.")),
         WaecBiologySpecimenTask("fruit", "Fruit internal structure", "Draw the supplied fruit specimen in section. Do not add internal structures that cannot be seen.", listOf("Pericarp", "Locule or segment", "Placenta", "Seed"), "Identify the fruit type from the specimen and explain one feature supporting your classification.")
     )
 
@@ -315,6 +316,7 @@ internal object WaecMetamorphosisDataPractice {
 @Composable
 fun WaecBiologySpecimenAssessmentActivity() {
     var selectedTaskId by remember { mutableStateOf(WaecBiologySpecimenAssessment.tasks.first().id) }
+    var showMarkingPoints by remember(selectedTaskId) { mutableStateOf(false) }
     val task = WaecBiologySpecimenAssessment.tasks.first { it.id == selectedTaskId }
     val context = LocalContext.current
     val evidenceDatabase = remember(context) { MeritDatabase(context) }
@@ -435,6 +437,18 @@ fun WaecBiologySpecimenAssessmentActivity() {
             }
             Text("Interpretation question", fontWeight = FontWeight.SemiBold)
             Text(task.interpretationPrompt)
+            if (task.markingPoints.isNotEmpty()) {
+                OutlinedButton(onClick = { showMarkingPoints = !showMarkingPoints }) {
+                    Text(if (showMarkingPoints) "Hide marking guide" else "Reveal marking guide")
+                }
+                if (showMarkingPoints) {
+                    Text("Study reference points", fontWeight = FontWeight.SemiBold)
+                    task.markingPoints.forEach { point ->
+                        Text("• $point", style = MaterialTheme.typography.bodyMedium)
+                    }
+                    Text("These are study guidance points, not a claim that every item carries a fixed mark in every WAEC paper.", style = MaterialTheme.typography.bodySmall)
+                }
+            }
             HorizontalDivider()
             Text("Specimen evidence submission", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text("Attach a clear photograph of your completed drawing. Record what you directly observed separately from the biological inference you made. Evidence is saved on this device; it is not sent to a teacher or examiner.")
