@@ -1,5 +1,13 @@
 package com.kaycee.meritprep
 
+import android.content.Intent
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import coil3.compose.AsyncImage
+import androidx.compose.ui.layout.ContentScale
+import org.json.JSONObject
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,9 +20,11 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -87,7 +97,47 @@ internal object WaecBiologySpecimenAssessment {
 fun WaecBiologySpecimenAssessmentActivity() {
     var selectedTaskId by remember { mutableStateOf(WaecBiologySpecimenAssessment.tasks.first().id) }
     val task = WaecBiologySpecimenAssessment.tasks.first { it.id == selectedTaskId }
-    val checkedCriteria = remember(selectedTaskId) { androidx.compose.runtime.mutableStateListOf<String>() }
+    val context = LocalContext.current
+    val evidenceNoteId = "waec-specimen-evidence-${task.id}"
+    val savedEvidence = remember(selectedTaskId) {
+        runCatching {
+            MeritDatabase(context).getNoteBody(evidenceNoteId)?.let(::JSONObject)
+        }.getOrNull() ?: JSONObject()
+    }
+    var selectedPhotoUri by remember(selectedTaskId) {
+        mutableStateOf(savedEvidence.optString("photoUri").takeIf { it.isNotBlank() })
+    }
+    var observationNotes by remember(selectedTaskId) {
+        mutableStateOf(savedEvidence.optString("observation"))
+    }
+    var inferenceNotes by remember(selectedTaskId) {
+        mutableStateOf(savedEvidence.optString("inference"))
+    }
+    var examinerFeedback by remember(selectedTaskId) {
+        mutableStateOf(savedEvidence.optString("feedback"))
+    }
+    var evidenceSubmitted by remember(selectedTaskId) {
+        mutableStateOf(savedEvidence.optBoolean("submitted", false))
+    }
+    val checkedCriteria = remember(selectedTaskId) {
+        androidx.compose.runtime.mutableStateListOf<String>().apply {
+            val saved = savedEvidence.optJSONArray("checkedCriteria")
+            if (saved != null) for (index in 0 until saved.length()) add(saved.optString(index))
+        }
+    }
+    val photoPicker = rememberLauncherForActivityResult(
+        ActivityResultContracts.PickVisualMedia()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.takePersistableUriPermission(
+                    uri, Intent.FLAG_GRANT_READ_URI_PERMISSION
+                )
+            }
+            selectedPhotoUri = uri.toString()
+            evidenceSubmitted = false
+        }
+    }
     var remainingSeconds by remember(selectedTaskId) { mutableIntStateOf(WaecBiologySpecimenAssessment.practiceDurationSeconds) }
     var isRunning by remember(selectedTaskId) { mutableStateOf(false) }
     var imageSizeMm by remember(selectedTaskId) { mutableStateOf("") }
@@ -173,6 +223,74 @@ fun WaecBiologySpecimenAssessmentActivity() {
             }
             Text("Interpretation question", fontWeight = FontWeight.SemiBold)
             Text(task.interpretationPrompt)
+            HorizontalDivider()
+            Text("Specimen evidence submission", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("Attach a clear photograph of your completed drawing. Record what you directly observed separately from the biological inference you made. Evidence is saved on this device; it is not sent to a teacher or examiner.")
+            OutlinedButton(
+                onClick = {
+                    photoPicker.launch(
+                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                    )
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text(if (selectedPhotoUri == null) "Choose drawing photograph" else "Replace drawing photograph") }
+            selectedPhotoUri?.let { uri ->
+                AsyncImage(
+                    model = uri,
+                    contentDescription = "Selected specimen drawing evidence",
+                    modifier = Modifier.fillMaxWidth().height(220.dp),
+                    contentScale = ContentScale.Fit
+                )
+                Text("Drawing photograph attached", color = MaterialTheme.colorScheme.primary)
+            }
+            OutlinedTextField(
+                value = observationNotes,
+                onValueChange = { observationNotes = it; evidenceSubmitted = false },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("Observation: what can you directly see?") },
+                minLines = 3
+            )
+            OutlinedTextField(
+                value = inferenceNotes,
+                onValueChange = { inferenceNotes = it; evidenceSubmitted = false },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("Inference: what does the observation suggest biologically?") },
+                minLines = 3
+            )
+            OutlinedTextField(
+                value = examinerFeedback,
+                onValueChange = { examinerFeedback = it; evidenceSubmitted = false },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("Teacher/examiner feedback or next improvement") },
+                minLines = 2
+            )
+            Button(
+                onClick = {
+                    val evidence = JSONObject()
+                        .put("photoUri", selectedPhotoUri.orEmpty())
+                        .put("observation", observationNotes.trim())
+                        .put("inference", inferenceNotes.trim())
+                        .put("feedback", examinerFeedback.trim())
+                        .put("submitted", true)
+                        .put("checkedCriteria", org.json.JSONArray(checkedCriteria.toList()))
+                        .put("savedAt", System.currentTimeMillis())
+                    MeritDatabase(context).saveNote(
+                        evidenceNoteId,
+                        "bio-reproduction",
+                        "Specimen evidence: ${task.title}",
+                        evidence.toString()
+                    )
+                    evidenceSubmitted = true
+                },
+                enabled = selectedPhotoUri != null && observationNotes.isNotBlank() && inferenceNotes.isNotBlank(),
+                modifier = Modifier.fillMaxWidth()
+            ) { Text(if (evidenceSubmitted) "Update saved submission" else "Save evidence submission") }
+            Text(
+                if (evidenceSubmitted) "Evidence saved on this device. A teacher/examiner must review the photograph and feedback; no automatic marking or remote submission has occurred."
+                else "To save: attach a photograph and complete both the observation and inference fields.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
             HorizontalDivider()
             Text("Practice timer: %02d:%02d".format(minutes, seconds), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text("The 20-minute duration is a MeritPrep practice setting, not an official WAEC paper allocation.")
