@@ -38,6 +38,7 @@ fun WaecBiologyNigeriaSupplementalActivity(topicId: String) {
         "bio-reproduction" -> {
             WaecReproductionExtensionActivity()
             WaecBiologySpecimenAssessmentActivity()
+            Waec2023ReproductionSpecimenPracticeActivity()
             WaecCourtshipAndHouseflyObservationActivity()
             WaecDevelopingAnimalAdaptationsActivity()
             WaecAnimalReproductionComparisonActivity()
