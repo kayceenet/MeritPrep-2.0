@@ -307,6 +307,22 @@ class WaecBiologySpecimenAssessmentTest {
     }
 
     @Test
+    fun butterflyAndCockroachDatasetsUseBiologicallyDistinctStages() {
+        val butterfly = WaecMetamorphosisDataPractice.butterflyObservations
+        val cockroach = WaecMetamorphosisDataPractice.cockroachObservations
+
+        assertTrue(butterfly.any { it.larvaeOrNymphs > 0 })
+        assertTrue(butterfly.any { it.pupae > 0 })
+        assertTrue(butterfly.any { it.adults > 0 })
+
+        assertEquals(20, cockroach.first().eggs)
+        assertEquals(18, cockroach[1].larvaeOrNymphs)
+        assertTrue(cockroach.any { it.larvaeOrNymphs > 0 })
+        assertTrue(cockroach.any { it.adults > 0 })
+        assertTrue(cockroach.all { it.pupae == 0 })
+    }
+
+    @Test
     fun metamorphosisObservationTablesHaveOrderedDaysAndValidObservedCounts() {
         listOf(
             WaecMetamorphosisDataPractice.butterflyObservations,
