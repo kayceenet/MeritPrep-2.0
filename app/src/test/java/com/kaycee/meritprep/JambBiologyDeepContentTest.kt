@@ -319,9 +319,9 @@ class JambBiologyDeepContentTest {
 
         listOf(
             "paramecium", "yeast", "natural vegetative propagation", "grafting",
-            "budding", "layering", "floral", "pollination", "fertilisation",
+            "budding", "layering", "flower", "pollination", "fertilisation",
             "cross-pollination", "placentation", "simple fruit", "aggregate fruit",
-            "multiple fruit", "succulent", "male reproductive", "female reproductive",
+            "multiple and succulent fruits", "succulent", "male reproductive", "female reproductive",
             "mother", "maternal", "nutrition", "indiscriminate", "drug", "ivf",
             "in vitro", "birth-control"
         ).forEach { required ->
