@@ -151,7 +151,7 @@ fun NotebookScreen(onOpenLesson: (String) -> Unit) {
                                         Text("Biological inference", fontWeight = FontWeight.SemiBold)
                                         Text(evidence.inference)
                                         if (evidence.feedback.isNotBlank()) {
-                                            Text("Teacher/examiner feedback recorded", fontWeight = FontWeight.SemiBold)
+                                            Text("Feedback notes", fontWeight = FontWeight.SemiBold)
                                             Text(evidence.feedback)
                                         }
                                         Text(if (evidence.submitted) "Saved on this device" else "Draft record", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
