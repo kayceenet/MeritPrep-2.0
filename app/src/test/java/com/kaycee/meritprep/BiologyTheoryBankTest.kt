@@ -102,13 +102,16 @@ class BiologyTheoryBankTest {
         assertTrue(task.instruction.contains("BBtt × bbTT"))
         val content = (task.instruction + " " + task.markingPoints.joinToString(" ") + " " + task.modelAnswer).lowercase()
         listOf(
-            "bt gametes", "btt", "bbtt", "black fur", "long tail",
-            "16 of 16", "n = 10", "2n = 20", "pollen grain",
-            "guard cell", "egg cell", "root cell", "integuments",
-            "nucellus", "haploid", "diploid", "horizontal", "vertical"
+            "bbtt × bbtt", "bt gametes", "bbtt", "bbt", "black fur",
+            "long tail", "16 of 16", "horizontal", "vertical",
+            "haploid", "diploid", "integuments", "nucellus"
         ).forEach { term ->
             assertTrue("Dihybrid/chromosome task is missing: $term", content.contains(term))
         }
+        assertTrue(task.markingPoints.any { it.contains("pollen grain is haploid (n = 10)") })
+        assertTrue(task.markingPoints.any { it.contains("guard cell is diploid (2n = 20)") })
+        assertTrue(task.markingPoints.any { it.contains("egg cell inside the embryo sac") && it.contains("n = 10") })
+        assertTrue(task.markingPoints.any { it.contains("root cell is diploid (2n = 20)") })
         assertTrue(content.contains("ovule itself is a structure"))
         assertTrue(content.contains("9:3:3:1 ratio does not apply"))
     }
