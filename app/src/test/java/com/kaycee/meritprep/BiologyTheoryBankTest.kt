@@ -53,7 +53,7 @@ class BiologyTheoryBankTest {
     @Test
     fun theoryTasksHaveUniqueIdsAndValidMarkingGuides() {
         val tasks = BiologyTheoryBank.all
-        assertEquals(29, tasks.size)
+        assertEquals(31, tasks.size)
         assertEquals(tasks.size, tasks.map { it.id }.toSet().size)
         tasks.forEach { task ->
             assertTrue(task.title.isNotBlank())
@@ -68,7 +68,7 @@ class BiologyTheoryBankTest {
     @Test
     fun reproductionTheoryBankCoversMammalianAnatomyPollinationGerminationAndWaecNigeriaContent() {
         val tasks = BiologyTheoryBank.all.filter { it.topicId == "bio-reproduction" }
-        assertEquals(8, tasks.size)
+        assertEquals(10, tasks.size)
         assertTrue(tasks.all { it.marks == it.markingPoints.size && it.modelAnswer.isNotBlank() })
         val content = tasks.joinToString(" ") { it.title + " " + it.instruction + " " + it.markingPoints.joinToString(" ") + " " + it.modelAnswer }.lowercase()
         listOf(
@@ -78,7 +78,9 @@ class BiologyTheoryBankTest {
             "territoriality", "seasonal migration", "housefly", "maggot", "pupa",
             "yolk", "placenta", "tadpole", "leathery-shelled", "monotremes",
             "hesperidium", "caryopsis", "aggregate", "multiple fruit",
-            "feathery stigmas", "axile", "marginal", "parietal"
+            "feathery stigmas", "axile", "marginal", "parietal",
+            "spermatogenesis", "oogenesis", "lh surge", "corpus luteum", "menstruation",
+            "morula", "blastocyst", "endometrium", "oxytocin", "positive-feedback", "prostaglandins", "cervical mucus"
         ).forEach { term ->
             assertTrue("Reproduction theory bank is missing: $term", content.contains(term))
         }
