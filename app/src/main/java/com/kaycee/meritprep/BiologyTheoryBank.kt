@@ -504,7 +504,7 @@ object BiologyTheoryBank {
                 "Do not touch the cornea, use a flame or apply painful heat; record observations and limitations honestly."
             ),
             "First identify the specimen and record its magnification or scale. Make a large, clear and proportionate drawing using single outlines without decorative shading. Use straight non-crossing label lines and label only structures that can actually be distinguished. On a neurone slide, identify the cell body, nucleus, dendrites and axon where visible. On a skin section, identify the epidermis, dermis, and structures such as hair follicles, sweat glands or blood vessels where visible. For a reflex demonstration, use a safe non-harmful stimulus, obtain consent and work under appropriate supervision. Never touch the cornea, use a flame or apply painful heat; record observations and limitations honestly."
-        )
+        ),
 
         BiologyTheoryTask(
             "theory-reproduction-23", "bio-reproduction", "Puberty, antenatal care, labour and lactation",
