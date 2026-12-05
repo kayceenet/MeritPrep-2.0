@@ -3,7 +3,6 @@ package com.kaycee.meritprep
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import org.json.JSONObject
 
 class WaecBiologySpecimenAssessmentTest {
     @Test
@@ -18,8 +17,8 @@ class WaecBiologySpecimenAssessmentTest {
             savedAt = 1_800_000_000_000L
         )
 
-        val restored = WaecSpecimenEvidenceSubmission.fromJson(
-            JSONObject(original.toJson().toString())
+        val restored = WaecSpecimenEvidenceSubmission.fromStorageString(
+            original.toStorageString()
         )
 
         assertEquals(original, restored)
@@ -27,17 +26,37 @@ class WaecBiologySpecimenAssessmentTest {
 
     @Test
     fun evidenceSubmissionHandlesOlderOrIncompleteSavedRecordsSafely() {
-        val restored = WaecSpecimenEvidenceSubmission.fromJson(
-            JSONObject("""{"photoUri":"content://legacy/photo","observation":"Observed detail"}""")
+        val incomplete = WaecSpecimenEvidenceSubmission(
+            photoUri = "content://legacy/photo",
+            observation = "Observed detail",
+            inference = "",
+            feedback = "",
+            submitted = false,
+            checkedCriteria = emptyList(),
+            savedAt = 0L
+        )
+        val restored = WaecSpecimenEvidenceSubmission.fromStorageString(
+            incomplete.toStorageString()
         )
 
-        assertEquals("content://legacy/photo", restored.photoUri)
-        assertEquals("Observed detail", restored.observation)
-        assertEquals("", restored.inference)
-        assertEquals("", restored.feedback)
-        assertEquals(false, restored.submitted)
-        assertTrue(restored.checkedCriteria.isEmpty())
-        assertEquals(0L, restored.savedAt)
+        assertEquals(incomplete, restored)
+    }
+
+    @Test
+    fun evidenceSubmissionEscapesDelimitersAndUnicodeInLearnerNotes() {
+        val original = WaecSpecimenEvidenceSubmission(
+            photoUri = "content://photos/a|b",
+            observation = "I observed a label, line and shell: ✓",
+            inference = "The structure's function is not inferred from appearance alone.",
+            feedback = "Check comma, pipe | and line breaks.\nThen revise.",
+            submitted = true,
+            checkedCriteria = listOf("observed|actual", "labels, correct", "title"),
+            savedAt = 123456L
+        )
+        assertEquals(
+            original,
+            WaecSpecimenEvidenceSubmission.fromStorageString(original.toStorageString())
+        )
     }
 
     @Test
