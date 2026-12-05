@@ -584,7 +584,7 @@ object BiologyTheoryBank {
                 "The BBtt parent can form only Bt gametes; the bbTT parent can form only bT gametes.",
                 "Place the Bt gamete from one parent across the top (horizontal) and the bT gamete from the other parent down the side (vertical); parental gamete placement must be clear.",
                 "Every fertilisation combines B with b and t with T, producing BbTt offspring.",
-                "All F1 offspring have black fur and long tails because B and T are dominant.",
+                "All F1 offspring have black fur and long tails because B and T are dominant; a 9:3:3:1 ratio does not apply here because each homozygous parent produces only one type of gamete.",
                 "Expected black fur with short tail: 0 of 16.",
                 "Expected brown fur with long tail: 0 of 16.",
                 "Expected black fur with long tail: 16 of 16.",
@@ -597,7 +597,7 @@ object BiologyTheoryBank {
                 "Meiosis halves chromosome number during spore formation; fertilisation restores diploidy in the zygote.",
                 "Do not describe the entire ovule as a single haploid cell: distinguish the haploid egg cell/embryo sac from diploid ovule tissues."
             ),
-            "The cross is BBtt × bbTT. The first parent forms only Bt gametes and the second forms only bT gametes. Put Bt horizontally and bT vertically in the cross. Every offspring receives B and b for fur colour and t and T for tail length, so all F1 offspring are BbTt. Since black fur and long tail are dominant, all 16 expected offspring have black fur and long tails; the other three phenotype combinations each have an expected count of zero. For a plant with 2n = 20, a pollen grain has n = 10 chromosomes, a guard cell has 2n = 20, the egg cell within the embryo sac of an ovule has n = 10, and a root cell has 2n = 20. Pollen and egg cells are haploid; guard and root cells are diploid sporophyte cells. The ovule is not itself one haploid cell: it contains the haploid female gametophyte and diploid sporophytic tissues such as the integuments and nucellus."
+            "The cross is BBtt × bbTT. The first parent forms only Bt gametes and the second forms only bT gametes. Put Bt horizontally and bT vertically in the cross. Every offspring receives B and b for fur colour and t and T for tail length, so all F1 offspring are BbTt. Since black fur and long tail are dominant, all 16 expected offspring have black fur and long tails; the other three phenotype combinations each have an expected count of zero. A 9:3:3:1 ratio would be incorrect for these homozygous parents because each produces only one gamete type. For a plant with 2n = 20, a pollen grain has n = 10 chromosomes, a guard cell has 2n = 20, the egg cell within the embryo sac of an ovule has n = 10, and a root cell has 2n = 20. Pollen and egg cells are haploid; guard and root cells are diploid sporophyte cells. The ovule is not itself one haploid cell: it contains the haploid female gametophyte and diploid sporophytic tissues such as the integuments and nucellus."
         ),
 
     )
