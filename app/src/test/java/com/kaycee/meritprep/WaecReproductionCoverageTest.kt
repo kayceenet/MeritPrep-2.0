@@ -157,6 +157,26 @@ class WaecReproductionCoverageTest {
 
 
     @Test
+    fun practicalStationsIncludeWaec2023ReproductiveSpecimenTypes() {
+        val tasks = WaecBiologySpecimenAssessment.tasks.associateBy { it.id }
+        assertTrue(tasks.keys.containsAll(setOf(
+            "catfish-eggs", "bird-egg", "uterus-fetus", "flower-ovary", "placenta"
+        )))
+        val catfish = tasks.getValue("catfish-eggs")
+        assertTrue(catfish.title.contains("Catfish"))
+        assertTrue(catfish.labels.contains("Egg cluster"))
+        assertTrue(catfish.interpretationPrompt.contains("external fertilisation"))
+        val birdEgg = tasks.getValue("bird-egg")
+        assertTrue(birdEgg.labels.containsAll(setOf("Shell", "Albumen", "Yolk", "Chalaza")))
+        val uterus = tasks.getValue("uterus-fetus")
+        assertTrue(uterus.labels.containsAll(setOf("Uterus", "Foetus", "Placenta", "Umbilical cord")))
+        assertTrue(uterus.interpretationPrompt.contains("viviparity"))
+        val ovary = tasks.getValue("flower-ovary")
+        assertTrue(ovary.labels.containsAll(setOf("Ovary wall", "Locule", "Placenta", "Ovules")))
+        assertTrue(ovary.interpretationPrompt.contains("ovules develop into seeds"))
+    }
+
+    @Test
     fun metamorphosisDataPracticeUsesTransparentSimulatedCohortsAndCorrectStagePatterns() {
         val butterfly = WaecMetamorphosisDataPractice.butterflyObservations
         val cockroach = WaecMetamorphosisDataPractice.cockroachObservations
