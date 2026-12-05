@@ -169,7 +169,7 @@ internal fun WaecEmbryoDevelopmentPracticalActivity() {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("WAEC practical: interpret an embryo-development chart", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text("This is a chart-reading and drawing exercise. The stage sequence is a teaching reference; use the actual supplied chart or specimen for an examination drawing and never add a structure that is not visible.")
+            Text("The stage explorer is a text reference, not a microscope image. Use a teacher-provided or textbook chart when practising specimen interpretation; in an examination, draw only what is shown in the supplied chart or specimen.")
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(!monocot, { monocot = false; selectedStage = 0 }, { Text("Typical dicot") })
@@ -235,7 +235,7 @@ internal fun WaecEmbryoDevelopmentPracticalActivity() {
 
             HorizontalDivider()
             Text("Practical drawing self-assessment (10 marks)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Text("Draw the supplied embryo-development chart on paper. Use the pathway selected above. Then assess your work against these criteria. This checklist does not inspect or automatically mark a photograph.")
+            Text("Using the stage explorer and a teacher-provided or textbook reference chart, draw the developmental sequence on paper. Use the pathway selected above. Then assess your work against these criteria. This checklist does not inspect or automatically mark a photograph.")
             WaecEmbryoDevelopmentPractical.drawingCriteria.forEach { criterion ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = criterion.id in checkedCriteria, onCheckedChange = { checked ->
