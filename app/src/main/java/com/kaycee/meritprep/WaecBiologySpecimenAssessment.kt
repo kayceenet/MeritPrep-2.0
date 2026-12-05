@@ -22,9 +22,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -428,6 +430,7 @@ fun WaecBiologySpecimenAssessmentActivity() {
     var showMarkingPoints by remember(selectedTaskId) { mutableStateOf(false) }
     val task = WaecBiologySpecimenAssessment.tasks.first { it.id == selectedTaskId }
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     val evidenceDatabase = remember(context) { MeritDatabase(context) }
     val evidenceNoteId = "waec-specimen-evidence-${task.id}"
     val savedEvidence = remember(selectedTaskId) {
@@ -697,6 +700,9 @@ fun WaecBiologySpecimenAssessmentActivity() {
                 }
                 Text(reference.conditions, style = MaterialTheme.typography.bodySmall)
                 Text("Source: ${reference.sourceName}", style = MaterialTheme.typography.bodySmall)
+                TextButton(onClick = { uriHandler.openUri(reference.sourceUrl) }) {
+                    Text("Open source reference")
+                }
             }
             Text("These reference ranges apply to the named species and stated source conditions. Do not generalise them to every butterfly or cockroach.", style = MaterialTheme.typography.bodySmall)
             Text("Butterfly cohort observations (simulated)", fontWeight = FontWeight.SemiBold)
