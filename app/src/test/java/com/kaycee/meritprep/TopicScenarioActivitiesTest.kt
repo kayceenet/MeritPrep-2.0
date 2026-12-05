@@ -1,0 +1,44 @@
+package com.kaycee.meritprep
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class TopicScenarioActivitiesTest {
+    @Test
+    fun supportContextDistinguishesRootAndShootGravitropismFromTaxis() {
+        val scenario = TopicScenarioLibrary.find("bio-support")
+        requireNotNull(scenario)
+        assertEquals(3, scenario.options.size)
+        assertEquals(0, scenario.answer)
+        val explanation = scenario.explanation.lowercase()
+        listOf("positive gravitropism", "negative gravitropism", "directional growth", "taxis").forEach { term ->
+            assertTrue("Support context is missing: $term", explanation.contains(term))
+        }
+        assertTrue(scenario.setting.contains("dark", ignoreCase = true))
+    }
+
+    @Test
+    fun cellMicroscopyContextTestsFieldOfViewReasoningWithAWorkedExplanation() {
+        val scenario = TopicScenarioLibrary.find("bio-cell")
+        requireNotNull(scenario)
+        assertEquals(3, scenario.options.size)
+        assertEquals(0, scenario.answer)
+        assertTrue(scenario.question.contains("cells", ignoreCase = true))
+        assertTrue(scenario.explanation.contains("fourfold", ignoreCase = true))
+        assertTrue(scenario.explanation.contains("36 ÷ 4 = 9"))
+        assertTrue(scenario.explanation.contains("actual cells do not shrink", ignoreCase = true))
+    }
+    @Test
+    fun reproductionContextTestsControlledCrossPollinationAndSeparatesItFromFertilisation() {
+        val scenario = TopicScenarioLibrary.find("bio-reproduction")
+        requireNotNull(scenario)
+        assertEquals(3, scenario.options.size)
+        assertEquals(0, scenario.answer)
+        listOf("emasculation", "bagging", "receptive stigma", "rebagged", "tagging", "pollen tube", "fertilisation").forEach { term ->
+            assertTrue("Reproduction context is missing: $term", scenario.explanation.contains(term, ignoreCase = true))
+        }
+        assertTrue(scenario.setting.contains("hibiscus", ignoreCase = true))
+    }
+
+}

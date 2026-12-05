@@ -1,0 +1,934 @@
+package com.kaycee.meritprep
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class JambBiologyDeepContentTest {
+    @Test
+    fun livingOrganismsCoversEveryJambCandidateObjectiveWithIndependentChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-cell")
+
+        assertEquals(5, objectives.size)
+        assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.size >= 2 })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertEquals(listOf(4, 6, 4, 2, 3), objectives.map { it.checks.size })
+        assertEquals(19, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.pointIndex != null &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        assertTrue(objectives.all { objective -> objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } } })
+        assertTrue(objectives.all { objective -> objective.checks.all { it.pointIndex != null && it.pointIndex in objective.points.indices } })
+    }
+
+    @Test
+    fun cellTheoryAndProkaryoticOrganisationAreTaughtExplicitly() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-cell")
+        assertEquals(17, objectives.sumOf { it.points.size })
+        val cellPoints = objectives[1].points
+        val theory = cellPoints.first { it.heading.contains("Cell theory", ignoreCase = true) }
+        val prokaryote = cellPoints.first { it.heading.contains("Prokaryotic", ignoreCase = true) }
+        assertTrue(theory.teaching.contains("pre-existing cells", ignoreCase = true))
+        assertTrue(theory.teaching.contains("Viruses are acellular", ignoreCase = true))
+        assertTrue(theory.teaching.contains("DNA", ignoreCase = true))
+        assertTrue(prokaryote.teaching.contains("nucleoid", ignoreCase = true))
+        assertTrue(prokaryote.teaching.contains("70S", ignoreCase = true))
+        assertTrue(prokaryote.teaching.contains("peptidoglycan", ignoreCase = true))
+        assertTrue(prokaryote.teaching.contains("plasmids", ignoreCase = true))
+    }
+
+    @Test
+    fun objectiveChecksHaveUniqueStableIds() {
+        val ids = listOf("bio-cell", "bio-classification", "bio-adaptation", "bio-plant-anatomy", "bio-nutrition", "bio-transport", "bio-respiration", "bio-excretion", "bio-support", "bio-reproduction", "bio-growth", "bio-coordination", "bio-ecology-factors", "bio-interactions", "bio-habitats", "bio-biomes", "bio-populations", "bio-soil", "bio-environment", "bio-variation", "bio-evolution-evidence")
+            .flatMap { JambBiologyDeepContent.forTopic(it) }
+            .flatMap { it.checks }
+            .map { it.id }
+        assertEquals(ids.size, ids.toSet().size)
+    }
+
+    @Test
+    fun classificationAndDiversityUnitCoversItsSyllabusDomainsWithIndependentConceptChecksAndDistractorFeedback() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-classification")
+
+        assertEquals(10, objectives.size)
+        assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.size >= 2 })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() && it.pointIndex != null && it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() && it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { check -> check.pointIndex != null && check.pointIndex in objective.points.indices }
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+    }
+
+    @Test
+    fun classificationAndDiversityDistractorFeedbackIsSpecificForEveryWrongOption() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-classification")
+        val checks = objectives.flatMap { it.checks }
+
+        assertEquals(10, objectives.size)
+        assertEquals(20, objectives.sumOf { it.points.size })
+        assertEquals(30, checks.size)
+        assertTrue(checks.all { check ->
+            val wrongOptions = check.options.indices.filter { it != check.answer }
+            check.distractorExplanations.keys == wrongOptions.toSet() &&
+                check.distractorExplanations.values.all { feedback ->
+                    feedback.length >= 35 &&
+                        !feedback.contains("is not the correct answer", ignoreCase = true) &&
+                        !feedback.endsWith(check.explanation)
+                } &&
+                check.distractorExplanations.values.distinct().size == wrongOptions.size
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { pointIndex ->
+                objective.checks.any { it.pointIndex == pointIndex }
+            }
+        })
+    }
+
+    @Test
+    fun adaptationUnitCoversJambObjectivesAndIndependentChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-adaptation")
+
+        assertEquals(5, objectives.size)
+        assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.size >= 2 })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertEquals(16, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.pointIndex != null &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { check -> check.pointIndex != null && check.pointIndex in objective.points.indices }
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+    }
+
+
+    @Test
+    fun adaptationDistractorFeedbackIsSpecificAndExplainsEveryWrongOption() {
+        val checks = JambBiologyDeepContent.forTopic("bio-adaptation").flatMap { it.checks }
+        assertEquals(16, checks.size)
+        assertEquals(48, checks.sumOf { it.distractorExplanations.size })
+        checks.forEach { check ->
+            assertEquals(3, check.distractorExplanations.size)
+            assertEquals(check.options.indices.filter { it != check.answer }.toSet(), check.distractorExplanations.keys)
+            assertEquals(3, check.distractorExplanations.values.distinct().size)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback too short for ${check.id} option $optionIndex", feedback.length >= 70)
+                assertFalse("Generic feedback remains for ${check.id}", feedback.contains("is not the correct answer", ignoreCase = true))
+                assertFalse("Feedback merely repeats the answer for ${check.id}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+            }
+        }
+    }
+
+    @Test
+    fun plantAndMammalianStructureUnitCoversFiveObjectivesAndConceptChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-plant-anatomy")
+
+        assertEquals(5, objectives.size)
+        assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.size >= 3 })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertEquals(15, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.pointIndex != null &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { check -> check.pointIndex != null && check.pointIndex in objective.points.indices }
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+    }
+
+    @Test
+    fun nutritionUnitCoversSixObjectivesAndIndependentConceptChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-nutrition")
+
+        assertEquals(6, objectives.size)
+        assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.size >= 3 })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertEquals(18, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.pointIndex != null &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { check -> check.pointIndex != null && check.pointIndex in objective.points.indices }
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+    }
+
+
+    @Test
+    fun nutritionDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
+        val checks = JambBiologyDeepContent.forTopic("bio-nutrition").flatMap { it.checks }
+        assertEquals(18, checks.size)
+        assertEquals(54, checks.sumOf { it.distractorExplanations.size })
+        checks.forEach { check ->
+            assertEquals(3, check.distractorExplanations.size)
+            assertEquals(check.options.indices.filter { it != check.answer }.toSet(), check.distractorExplanations.keys)
+            assertEquals(3, check.distractorExplanations.values.distinct().size)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback too short for ${check.id} option $optionIndex", feedback.length >= 70)
+                assertFalse("Generic feedback remains for ${check.id}", feedback.contains("is not the correct answer", ignoreCase = true))
+                assertFalse("Feedback merely repeats the answer for ${check.id}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+            }
+        }
+    }
+
+    @Test
+    fun transportUnitCoversSevenObjectivesAndIndependentConceptChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-transport")
+
+        assertEquals(7, objectives.size)
+        assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.size >= 3 })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertEquals(21, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.pointIndex != null &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { check -> check.pointIndex != null && check.pointIndex in objective.points.indices }
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+    }
+
+    @Test
+    fun respirationUnitCoversSixObjectivesAndIndependentConceptChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-respiration")
+
+        assertEquals(6, objectives.size)
+        assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.size >= 3 })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertEquals(18, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.pointIndex != null &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { check -> check.pointIndex != null && check.pointIndex in objective.points.indices }
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+    }
+
+    @Test
+    fun excretionUnitCoversFiveSyllabusObjectivesAndIndependentConceptChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-excretion")
+
+        assertEquals(5, objectives.size)
+        assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.size >= 3 })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertEquals(15, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.pointIndex != null &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { check -> check.pointIndex != null && check.pointIndex in objective.points.indices }
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+    }
+
+    @Test
+    fun supportAndMovementUnitCoversNineSyllabusObjectivesAndIndependentChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-support")
+
+        assertEquals(9, objectives.size)
+        assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.size >= 3 })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertEquals(27, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.pointIndex != null &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { check -> check.pointIndex != null && check.pointIndex in objective.points.indices }
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+        assertTrue(objectives.flatMap { it.checks }.all { check ->
+            check.distractorExplanations.size == 3 &&
+                check.distractorExplanations.values.distinct().size == 3 &&
+                check.distractorExplanations.values.all { feedback ->
+                    feedback.length >= 35 &&
+                        !feedback.contains("is not the correct answer") &&
+                        !feedback.endsWith(check.explanation)
+                }
+        })
+    }
+
+    @Test
+    fun supportAndMovementUnitCoversNineObjectivesAndIndependentConceptChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-support")
+
+        assertEquals(9, objectives.size)
+        assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.size >= 3 })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank()
+        })
+    }
+
+    @Test
+    fun reproductionUnitCoversEightObjectivesAndIndependentConceptChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-reproduction")
+
+        assertEquals(8, objectives.size)
+        assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.size >= 3 })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertEquals(28, objectives.sumOf { it.points.size })
+        assertEquals(29, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.pointIndex != null &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { check -> check.pointIndex != null && check.pointIndex in objective.points.indices }
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+    }
+
+    @Test
+    fun reproductionContentRetainsEveryPrimaryJambTopicSevenClause() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-reproduction")
+        val teaching = objectives.flatMap { it.points }.joinToString(" ") {
+            "${it.heading} ${it.teaching} ${it.example} ${it.examFocus}"
+        }.lowercase()
+
+        listOf(
+            "paramecium", "yeast", "natural vegetative propagation", "grafting",
+            "budding", "layering", "flower", "pollination", "fertilisation",
+            "cross-pollination", "placentation", "simple fruit", "aggregate fruit",
+            "multiple and succulent fruits", "succulent", "male reproductive", "female reproductive",
+            "mother", "maternal", "nutrition", "indiscriminate", "drug", "ivf",
+            "in vitro", "birth-control"
+        ).forEach { required ->
+            assertTrue("Missing JAMB Topic 7 clause: $required", teaching.contains(required))
+        }
+    }
+
+    @Test
+    fun growthUnitCoversAllSevenObjectivesAndIndependentConceptChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-growth")
+
+        assertEquals(7, objectives.size)
+        assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.size >= 3 })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertEquals(21, objectives.sumOf { it.points.size })
+        assertEquals(31, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.pointIndex != null &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { check -> check.pointIndex != null && check.pointIndex in objective.points.indices }
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+    }
+
+    @Test
+    fun coordinationUnitCoversJambObjectivesAndWaecPracticalExtension() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-coordination")
+
+        assertEquals(9, objectives.size)
+        assertEquals(34, objectives.sumOf { it.points.size })
+        val teaching = objectives.flatMap { it.points }.joinToString(" ") { it.teaching }.lowercase()
+        listOf(
+            "meissner corpuscles", "pacinian corpuscles", "merkel", "ruffini endings",
+            "olfactory epithelium", "taste buds", "rods", "cones", "myopia",
+            "hypermetropia", "astigmatism", "presbyopia", "cataract", "glaucoma",
+            "organ of corti", "cochlea", "semicircular canals", "insulin", "glucagon",
+            "parathyroid hormone", "aldosterone", "adh", "auxins", "gibberellins",
+            "cytokinins", "ethylene", "negative feedback", "vasodilation",
+            "vasoconstriction", "shivering", "sympathetic", "parasympathetic",
+            "hyposecretion", "hypersecretion", "thyroxine", "metamorphosis",
+            "dorsal root", "ventral root", "ammonia", "urea", "optic nerve", "tympanic membrane", "ossicles", "epidermis", "dermis", "sweat glands", "hair follicles", "ciliary muscles", "suspensory ligaments", "accommodation", "extraocular muscles"
+        ).forEach { term ->
+            assertTrue("Coordination teaching is missing: $term", teaching.contains(term))
+        }
+        assertEquals(40, objectives.sumOf { it.checks.size })
+        assertEquals(40, objectives.flatMap { it.checks }.map { it.id }.toSet().size)
+        assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.isNotEmpty() })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        objectives.flatMap { it.checks }.forEach { check ->
+            assertTrue(
+                "Invalid options, answer, point link or feedback for ${check.id}",
+                check.options.size == 4 && check.options.toSet().size == 4 &&
+                    check.answer in check.options.indices && check.explanation.isNotBlank() &&
+                    check.pointIndex != null && check.pointIndex in 0..4 &&
+                    check.distractorExplanations.keys == check.options.indices.filter { option -> option != check.answer }.toSet() &&
+                    check.distractorExplanations.values.all(String::isNotBlank)
+            )
+        }
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+    }
+
+    @Test
+    fun ecologyDistributionUnitCoversFourObjectivesWithInlineChecksAndSpecificDistractorFeedback() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-ecology-factors")
+        val checks = objectives.flatMap { it.checks }
+
+        assertEquals(4, objectives.size)
+        assertEquals(12, checks.size)
+        assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.size == 3 })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(checks.all {
+            it.options.size == 4 && it.answer in it.options.indices &&
+                it.explanation.isNotBlank() && it.pointIndex != null &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { pointIndex ->
+                objective.checks.any { it.pointIndex == pointIndex }
+            }
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { it.pointIndex != null && it.pointIndex in objective.points.indices }
+        })
+        assertEquals(checks.size, checks.map { it.id }.toSet().size)
+    }
+
+    @Test
+    fun ecologicalInteractionsUnitCoversFourObjectivesAndIndependentConceptChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-interactions")
+        assertEquals(4, objectives.size)
+        assertEquals(20, objectives.sumOf { it.checks.size })
+        assertEquals(listOf(5, 6, 4, 5), objectives.map { it.checks.size })
+        assertTrue(objectives.all { it.points.size >= 3 && it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.pointIndex != null &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        assertTrue(objectives.all { objective -> objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } } })
+        assertTrue(objectives.all { objective -> objective.checks.all { it.pointIndex != null && it.pointIndex in objective.points.indices } })
+    }
+
+    @Test
+    fun naturalHabitatsUnitCoversThreeObjectivesAndThirteenInlineConceptChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-habitats")
+        assertEquals(3, objectives.size)
+        assertEquals(13, objectives.sumOf { it.checks.size })
+        assertEquals(listOf(4, 4, 5), objectives.map { it.checks.size })
+        assertTrue(objectives.all { it.points.size >= 3 && it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.pointIndex != null &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        assertTrue(objectives.all { objective -> objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } } })
+        assertTrue(objectives.all { objective -> objective.checks.all { it.pointIndex != null && it.pointIndex in objective.points.indices } })
+    }
+
+    @Test
+    fun nigerianBiomesUnitCoversSixObjectivesAndTwentySixInlineConceptChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-biomes")
+        assertEquals(6, objectives.size)
+        assertEquals(26, objectives.sumOf { it.checks.size })
+        assertEquals(listOf(4, 4, 4, 6, 4, 4), objectives.map { it.checks.size })
+        assertTrue(objectives.all { it.points.isNotEmpty() && it.traps.isNotEmpty() })
+        assertTrue(objectives.all { objective -> objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } } })
+        assertTrue(objectives.all { objective -> objective.checks.all { it.pointIndex != null && it.pointIndex in objective.points.indices } })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.pointIndex != null && it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+    }
+
+    @Test
+    fun nigerianBiomesTeachingCoversDistinctEcologicalZonesAndFieldEvidence() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-biomes")
+        val teaching = objectives.flatMap { it.points }.joinToString(" ") { it.teaching }.lowercase()
+        listOf("rainforest", "freshwater swamp", "mangrove", "guinea savanna", "sudan savanna", "sahel", "montane", "climograph", "altitude").forEach {
+            assertTrue("Missing biome concept: " + it, it in teaching)
+        }
+        assertTrue(teaching.contains("rainfall"))
+        assertTrue(teaching.contains("seasonality"))
+        assertTrue(teaching.contains("human"))
+        assertTrue(teaching.contains("southern guinea savanna"))
+        assertTrue(teaching.contains("northern guinea savanna"))
+        assertTrue(teaching.contains("desert biome"))
+        assertTrue(teaching.contains("jos plateau"))
+        assertTrue(teaching.contains("mambilla plateau"))
+        assertTrue(teaching.contains("obudu plateau"))
+    }
+
+    @Test
+    fun nigerianBiomesMappingObjectiveDistinguishesRegionalBeltsAndDesertification() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-biomes")
+        val mapping = objectives.last()
+        val teaching = mapping.points.joinToString(" ") { it.teaching }.lowercase()
+        listOf("lake chad", "mambilla plateau", "obudu highlands", "jos plateau", "taraba", "cross river", "state boundaries", "semi-arid sahel", "desertification").forEach {
+            assertTrue("Missing Nigerian biome mapping detail: " + it, it in teaching)
+        }
+        assertEquals(4, mapping.checks.size)
+        assertTrue(mapping.checks.all { it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() })
+    }
+
+    @Test
+    fun ecologyDistributionChecksExplainEveryIncorrectOption() {
+        val checks = JambBiologyDeepContent.forTopic("bio-ecology-factors").flatMap { it.checks }
+        assertEquals(12, checks.size)
+        assertTrue(checks.all {
+            it.options.size == 4 &&
+                it.answer in it.options.indices &&
+                it.explanation.isNotBlank() &&
+                it.pointIndex != null &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        val objectives = JambBiologyDeepContent.forTopic("bio-ecology-factors")
+        assertTrue(objectives.all { objective -> objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } } })
+    }
+
+    @Test
+    fun allBiologyDeepConceptChecksUseUniqueIds() {
+        val ids = listOf("bio-cell", "bio-classification", "bio-adaptation", "bio-plant-anatomy", "bio-nutrition", "bio-transport", "bio-respiration", "bio-excretion", "bio-support", "bio-reproduction", "bio-growth", "bio-coordination", "bio-ecology-factors", "bio-interactions", "bio-habitats", "bio-biomes", "bio-populations", "bio-soil", "bio-environment", "bio-variation", "bio-heredity", "bio-biotechnology", "bio-evolution-theory", "bio-evolution-evidence")
+            .flatMap { JambBiologyDeepContent.forTopic(it) }
+            .flatMap { it.checks }
+            .map { it.id }
+        assertEquals(ids.size, ids.toSet().size)
+    }
+
+    @Test
+    fun evolutionTheoryCoversCoreSyllabusObjectivesAndEveryTeachingPointHasConceptChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-evolution-theory")
+        assertEquals(6, objectives.size)
+        assertEquals(12, objectives.sumOf { it.points.size })
+        assertEquals(24, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { it.pointIndex != null && it.pointIndex in objective.points.indices }
+        })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        val teaching = objectives.joinToString(" ") { it.objective + " " + it.points.joinToString(" ") { point -> point.teaching } }.lowercase()
+        listOf("organic evolution", "inherited characteristics", "lamarck", "use and disuse",
+            "acquired characteristics", "darwin", "natural selection", "heritable variation",
+            "reproductive success", "mutation", "recombination", "gene flow", "genetic drift",
+            "artificial selection", "acclimatisation").forEach { term ->
+            assertTrue("Missing evolution teaching concept: " + term, teaching.contains(term))
+        }
+    }
+
+    @Test
+    fun biotechnologyUnitCoversJambDefinitionAndAllFourApplicationSectors() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-biotechnology")
+        assertEquals(6, objectives.size)
+        assertEquals(12, objectives.sumOf { it.points.size })
+        assertEquals(24, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { it.pointIndex != null && it.pointIndex in objective.points.indices }
+        })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+        val teaching = objectives.joinToString(" ") { it.objective + " " + it.points.joinToString(" ") { point -> point.teaching } }.lowercase()
+        listOf("agriculture","medicine","pharmaceutical","food industry","tissue culture","micropropagation",
+            "rhizobium","bacillus thuringiensis","recombinant dna","insulin","interferon","yeast",
+            "lactic acid bacteria","lactase","pasteurisation","kenkey","tanning","bioleaching","methanogens","biogas","bioethanol","hydrogenase","organic acids","alcoholic drinks","citric acid").forEach { term ->
+            assertTrue("Missing biotechnology concept: " + term, teaching.contains(term))
+        }
+    }
+
+    @Test
+    fun unrelatedTopicsDoNotReceiveBiologyCellContent() {
+        assertTrue(JambBiologyDeepContent.forTopic("chem-atomic-bonding").isEmpty())
+        assertFalse(JambBiologyDeepContent.forTopic("bio-excretion").isEmpty())
+        assertFalse(JambBiologyDeepContent.forTopic("bio-support").isEmpty())
+        assertFalse(JambBiologyDeepContent.forTopic("bio-reproduction").isEmpty())
+        assertFalse(JambBiologyDeepContent.forTopic("bio-growth").isEmpty())
+        assertFalse(JambBiologyDeepContent.forTopic("bio-coordination").isEmpty())
+        assertFalse(JambBiologyDeepContent.forTopic("bio-ecology-factors").isEmpty())
+        assertFalse(JambBiologyDeepContent.forTopic("bio-nutrition").isEmpty())
+        assertFalse(JambBiologyDeepContent.forTopic("bio-transport").isEmpty())
+        assertFalse(JambBiologyDeepContent.forTopic("bio-respiration").isEmpty())
+    }
+
+
+    @Test
+    fun nigerianBiomesQuadratSurveyCalculatesDensityAndFrequencyCorrectly() {
+        val result = summariseQuadratCounts(listOf(12, 15, 0, 9, 14), 1.0)
+        assertEquals(50, result.totalCount)
+        assertEquals(10.0, result.densityPerSquareMetre, 0.0001)
+        assertEquals(80.0, result.frequencyPercent, 0.0001)
+    }
+
+    @Test
+    fun nigerianBiomesQuadratSurveyRejectsInvalidSamplingInputs() {
+        assertInvalidQuadratSurvey { summariseQuadratCounts(emptyList(), 1.0) }
+        assertInvalidQuadratSurvey { summariseQuadratCounts(listOf(2, -1), 1.0) }
+        assertInvalidQuadratSurvey { summariseQuadratCounts(listOf(2, 3), 0.0) }
+    }
+
+    @Test
+    fun energyTransferInvestigationCalculatesEnergyAtEachTrophicLevel() {
+        assertEquals(
+            listOf(3000.0, 300.0, 30.0, 3.0),
+            calculateEnergyTransfer(producerEnergyKj = 3000, efficiencyPercent = 10, consumerTransfers = 3)
+        )
+    }
+
+    @Test
+    fun energyTransferInvestigationRejectsInvalidInputs() {
+        assertInvalidEnergyTransfer { calculateEnergyTransfer(0, 10, 3) }
+        assertInvalidEnergyTransfer { calculateEnergyTransfer(3000, 0, 3) }
+        assertInvalidEnergyTransfer { calculateEnergyTransfer(3000, 101, 3) }
+        assertInvalidEnergyTransfer { calculateEnergyTransfer(3000, 10, 0) }
+        assertInvalidEnergyTransfer { calculateEnergyTransfer(3000, 10, 6) }
+    }
+
+    private fun assertInvalidEnergyTransfer(block: () -> Unit) {
+        var rejected = false
+        try {
+            block()
+        } catch (_: IllegalArgumentException) {
+            rejected = true
+        }
+        assertTrue("Invalid energy-transfer inputs should be rejected", rejected)
+    }
+
+    private fun assertInvalidQuadratSurvey(block: () -> Unit) {
+        var rejected = false
+        try {
+            block()
+        } catch (_: IllegalArgumentException) {
+            rejected = true
+        }
+        assertTrue("Invalid quadrat survey input should be rejected", rejected)
+    }
+
+
+
+    @Test
+    fun climateInterpretationExplainsEveryDistractorForAllSixQuestions() {
+        val explanations = climateQuestionDistractorExplanations()
+        assertEquals(6, explanations.size)
+        assertEquals(
+            listOf(setOf(0, 2, 3), setOf(0, 1, 3), setOf(0, 2, 3), setOf(0, 2, 3), setOf(1, 2, 3), setOf(0, 1, 3)),
+            explanations.map { it.keys }
+        )
+        assertTrue(explanations.all { it.size == 3 && it.values.all(String::isNotBlank) })
+    }
+
+    @Test
+    fun nigerianBiomesClimateSummaryCalculatesRainfallWetMonthsAndTemperatureRange() {
+        val summary = summariseClimateStation(
+            monthlyRainfallMm = listOf(180, 160, 190, 210, 220, 180, 140, 120, 100, 80, 60, 40),
+            monthlyMeanTemperatureC = listOf(27, 27, 28, 28, 27, 26, 25, 25, 26, 27, 27, 27)
+        )
+        assertEquals(1680, summary.annualRainfallMm)
+        assertEquals(11, summary.wetMonths)
+        assertEquals(3, summary.annualTemperatureRangeC)
+    }
+
+    @Test
+    fun nigerianBiomesClimateSummaryRejectsIncompleteOrInvalidMonthlyData() {
+        try {
+            summariseClimateStation(List(11) { 50 }, List(12) { 27 })
+            throw AssertionError("Expected incomplete rainfall data to be rejected")
+        } catch (_: IllegalArgumentException) {
+        }
+        try {
+            summariseClimateStation(List(12) { -1 }, List(12) { 27 })
+            throw AssertionError("Expected negative rainfall to be rejected")
+        } catch (_: IllegalArgumentException) {
+        }
+        try {
+            summariseClimateStation(List(12) { 50 }, List(12) { 27 }, wetMonthThresholdMm = -1)
+            throw AssertionError("Expected negative threshold to be rejected")
+        } catch (_: IllegalArgumentException) {
+        }
+    }
+
+
+    @Test
+    fun variationUnitCoversSixObjectivesAndEveryTeachingPointIsChecked() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-variation")
+        assertEquals(6, objectives.size)
+        assertEquals(12, objectives.sumOf { it.points.size })
+        assertEquals(18, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.all { it.traps.isNotEmpty() && it.points.size == 2 })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 && it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet()
+        })
+        val teaching = objectives.joinToString(" ") { it.objective + " " + it.points.joinToString(" ") { point -> point.teaching } }.lowercase()
+        listOf("continuous variation","discontinuous variation","morphological","physiological","mutation","crossing over",
+            "independent assortment","environmental variation","frequency distribution","histogram","mean","range",
+            "codominant","rhesus","fingerprint","ptc","paternity","dna").forEach { term ->
+            assertTrue("Missing variation teaching concept: $term", teaching.contains(term))
+        }
+    }
+
+
+    @Test
+    fun evolutionEvidenceUnitCoversSixObjectivesTwelveTeachingPointsAndTwentyEightChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-evolution-evidence")
+        assertEquals(6, objectives.size)
+        assertEquals(12, objectives.sumOf { it.points.size })
+        assertEquals(28, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.all { it.traps.isNotEmpty() && it.points.size == 2 && it.checks.size in 4..6 })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 && it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet()
+        })
+        val teaching = objectives.joinToString(" ") { it.objective + " " + it.points.joinToString(" ") { point -> point.teaching } }.lowercase()
+        listOf("trace fossil","superposition","radiometric dating","transitional fossil","homologous","analogous",
+            "vestigial","comparative physiology","pharyngeal arches","ontogeny recapitulates phylogeny",
+            "dna sequence","mutation","recombination","vascular tissue","angiosperms","convergent evolution","serological","cytological","biogeography","adaptive radiation","karyotype","precipitin").forEach { term ->
+            assertTrue("Missing evolution evidence concept: $term", teaching.contains(term))
+        }
+    }
+
+
+    @Test
+    fun reproductionDistractorFeedbackExplainsEachWrongOptionSpecifically() {
+        val checks = JambBiologyDeepContent.forTopic("bio-reproduction").flatMap { it.checks }
+        assertEquals(29, checks.size)
+        assertEquals(87, checks.sumOf { it.distractorExplanations.size })
+        checks.forEach { check ->
+            assertEquals(3, check.distractorExplanations.size)
+            assertEquals(check.options.indices.filter { it != check.answer }.toSet(), check.distractorExplanations.keys)
+            assertEquals(3, check.distractorExplanations.values.distinct().size)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback too short for ${check.id} option $optionIndex", feedback.length >= 70)
+                assertFalse("Generic feedback remains for ${check.id}", feedback.contains("does not satisfy the concept tested", ignoreCase = true))
+                assertFalse("Generic feedback remains for ${check.id}", feedback.contains("is not the correct answer", ignoreCase = true))
+                assertFalse("Feedback merely repeats the answer for ${check.id}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+            }
+        }
+    }
+
+    @Test
+    fun reproductionChecksMapToTheirSpecificTeachingPoints() {
+        val checks = JambBiologyDeepContent.forTopic("bio-reproduction").flatMap { it.checks }.associateBy { it.id }
+        assertEquals(6, checks.getValue("bio-repro-24").pointIndex)
+        assertEquals(6, checks.getValue("bio-repro-25").pointIndex)
+        assertEquals(3, checks.getValue("bio-repro-26").pointIndex)
+        assertEquals(4, checks.getValue("bio-repro-27").pointIndex)
+        assertEquals(5, checks.getValue("bio-repro-28").pointIndex)
+        assertEquals(2, checks.getValue("bio-repro-29").pointIndex)
+    }
+
+
+    @Test
+    fun soilEcologyUnitCoversItsTeachingPointsWithMappedConceptChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-soil")
+
+        assertEquals(6, objectives.size)
+        assertEquals(12, objectives.sumOf { it.points.size })
+        assertEquals(18, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.all { it.points.size == 2 && it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { check ->
+                check.pointIndex != null && check.pointIndex in objective.points.indices
+            } && objective.points.indices.all { point ->
+                objective.checks.any { it.pointIndex == point }
+            }
+        })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices &&
+                it.explanation.isNotBlank() &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet()
+        })
+    }
+
+    @Test
+    fun soilEcologyDistractorFeedbackExplainsEveryIncorrectOption() {
+        val checks = JambBiologyDeepContent.forTopic("bio-soil").flatMap { it.checks }
+
+        assertEquals(18, checks.size)
+        assertEquals(54, checks.sumOf { it.distractorExplanations.size })
+        checks.forEach { check ->
+            assertEquals(3, check.distractorExplanations.size)
+            assertEquals(check.options.indices.filter { it != check.answer }.toSet(), check.distractorExplanations.keys)
+            assertEquals(3, check.distractorExplanations.values.distinct().size)
+            check.distractorExplanations.values.forEach { feedback ->
+                assertTrue("Soil feedback is too short for ${check.id}", feedback.length >= 35)
+                assertFalse("Generic soil feedback remains for ${check.id}", feedback.contains("is not the correct answer", ignoreCase = true))
+            }
+        }
+    }
+
+    @Test
+    fun growthFoundationsDistractorFeedbackExplainsTheSpecificMisconceptionInEachWrongOption() {
+        val checks = JambBiologyGrowthContent.forTopic("bio-growth").first().checks
+        assertEquals(3, checks.size)
+        assertEquals(listOf("bio-growth-01", "bio-growth-02", "bio-growth-03"), checks.map { it.id })
+
+        checks.forEach { check ->
+            assertEquals(3, check.distractorExplanations.size)
+            assertEquals(check.options.indices.filter { it != check.answer }.toSet(), check.distractorExplanations.keys)
+            assertEquals(3, check.distractorExplanations.values.distinct().size)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback too short for ${check.id} option $optionIndex", feedback.length >= 70)
+                assertFalse("Generic feedback remains for ${check.id}", feedback.contains("is not correct", ignoreCase = true))
+                assertFalse("Feedback merely repeats the answer for ${check.id}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+            }
+        }
+
+        assertTrue(checks[0].distractorExplanations.getValue(0).contains("water content"))
+        assertTrue(checks[0].distractorExplanations.getValue(2).contains("stimulus"))
+        assertTrue(checks[0].distractorExplanations.getValue(3).contains("excretion"))
+        assertTrue(checks[1].distractorExplanations.getValue(0).contains("Drying"))
+        assertTrue(checks[1].distractorExplanations.getValue(2).contains("inorganic"))
+        assertTrue(checks[1].distractorExplanations.getValue(3).contains("balance"))
+        assertTrue(checks[2].distractorExplanations.getValue(0).contains("undigested"))
+        assertTrue(checks[2].distractorExplanations.getValue(2).contains("Excretion"))
+        assertTrue(checks[2].distractorExplanations.getValue(3).contains("Pollination"))
+    }
+}

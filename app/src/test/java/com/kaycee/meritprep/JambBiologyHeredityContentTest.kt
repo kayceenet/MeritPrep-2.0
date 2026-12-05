@@ -1,0 +1,60 @@
+package com.kaycee.meritprep
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class JambBiologyHeredityContentTest {
+    @Test
+    fun heredityUnitCoversTenObjectivesAndEveryTeachingPointHasAnInlineCheck() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
+        assertEquals(10, objectives.size)
+        assertEquals(22, objectives.sumOf { it.points.size })
+        assertEquals(23, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point ->
+                objective.checks.any { it.pointIndex == point }
+            }
+        })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices &&
+                it.explanation.isNotBlank() &&
+                it.pointIndex != null && it.pointIndex in 0..2 &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
+                it.distractorExplanations.values.all(String::isNotBlank)
+        })
+    }
+
+    @Test
+    fun heredityTeachingCoversJambSyllabusStatements() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
+        val text = objectives.joinToString(" ") { objective ->
+            objective.objective + " " + objective.points.joinToString(" ") { it.heading + " " + it.teaching }
+        }.lowercase()
+        listOf(
+            "heritable", "non-heritable", "dna", "double helix", "chromosome", "secondary oocyte", "metaphase ii", "second polar body",
+            "meiosis", "segregation", "fertilisation", "probability", "cross-breeding",
+            "inbreeding", "outbreeding", "sickle-cell", "rhesus", "haemophilia",
+            "colour-vision", "genetically modified", "gene therapy", "biosafety",
+            "recombinant dna", "insulin", "interferons", "enzymes", "mendel", "dihybrid", "linkage", "back cross", "gene replication", "root tips", "semi-conservative", "9:3:3:1", "waec", "homozygous", "heterozygous", "genotype", "phenotype", "cross-fertilisation"
+        ).forEach { term -> assertTrue("Missing syllabus concept: $term", text.contains(term)) }
+    }
+
+    @Test
+    fun heredityRouteDoesNotLeakIntoUnrelatedTopics() {
+        assertTrue(JambBiologyHeredityContent.forTopic("bio-variation").isEmpty())
+        assertTrue(JambBiologyHeredityContent.forTopic("chem-organic").isEmpty())
+        assertEquals(10, JambBiologyHeredityContent.forTopic("bio-heredity").size)
+    }
+
+    @Test
+    fun allHeredityConceptChecksHaveUniqueIds() {
+        val checks = JambBiologyHeredityContent.forTopic("bio-heredity").flatMap { it.checks }
+        assertEquals(checks.size, checks.map { it.id }.toSet().size)
+    }
+}

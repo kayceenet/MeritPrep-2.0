@@ -109,12 +109,173 @@ class LearningCatalogTest {
     }
 
     @Test
+    fun growthDeepLessonCoversCellDivisionPlantGrowthAndSeedGermination() {
+        val objectives = JambBiologyGrowthContent.forTopic("bio-growth")
+        assertEquals(7, objectives.size)
+        val checks = objectives.flatMap { it.checks }
+        assertEquals(31, checks.size)
+        assertEquals(checks.size, checks.map { it.id }.toSet().size)
+        assertTrue(objectives.all { objective ->
+            objective.objective.isNotBlank() &&
+                objective.points.isNotEmpty() &&
+                objective.traps.isNotEmpty() &&
+                objective.checks.isNotEmpty() &&
+                objective.points.all { point ->
+                    point.heading.isNotBlank() && point.teaching.isNotBlank() &&
+                        point.example.isNotBlank() && point.examFocus.isNotBlank()
+                }
+        })
+        assertTrue(checks.all { check ->
+            check.question.isNotBlank() && check.options.size == 4 &&
+                check.answer in check.options.indices && check.explanation.isNotBlank()
+        })
+    }
+
+    @Test
     fun biologyLessonKnowledgeCheckAnswersAreBalancedAcrossAllFourPositions() {
         val lessons = LearningCatalog.topics.filter { it.subjectCode == "BIO" }
         val counts = lessons.groupingBy { it.correctOption }.eachCount()
         assertEquals(setOf(0, 1, 2, 3), counts.keys)
         (0..3).forEach { optionIndex ->
             assertEquals("Biology lesson answers should be evenly distributed", 6, counts[optionIndex])
+        }
+    }
+
+    @Test
+    fun populationEcologyDeepLessonCoversAllSixSyllabusObjectives() {
+        val objectives = JambBiologyPopulationContent.forTopic("bio-populations")
+        assertEquals(6, objectives.size)
+        assertTrue(JambBiologyPopulationContent.forTopic("bio-cell").isEmpty())
+        val checks = objectives.flatMap { it.checks }
+        assertEquals(19, checks.size)
+        assertEquals(checks.size, checks.map { it.id }.toSet().size)
+        assertTrue(objectives.all { objective ->
+            objective.objective.isNotBlank() &&
+                objective.points.size == 2 &&
+                objective.traps.isNotEmpty() &&
+                objective.checks.isNotEmpty() &&
+                objective.points.all { point ->
+                    point.heading.isNotBlank() &&
+                        point.teaching.length >= 700 &&
+                        point.example.isNotBlank() &&
+                        point.examFocus.isNotBlank()
+                } &&
+                objective.points.indices.all { pointIndex ->
+                    objective.checks.any { it.pointIndex == pointIndex }
+                }
+        })
+        assertTrue(checks.all { check ->
+            check.question.isNotBlank() &&
+                check.options.size == 4 &&
+                check.options.toSet().size == 4 &&
+                check.answer in check.options.indices &&
+                check.explanation.isNotBlank() &&
+                check.pointIndex != null && check.pointIndex in 0..1 &&
+                check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }.toSet()
+        })
+    }
+
+    @Test
+    fun populationEcologyTeachingIncludesCoreCalculationsAndDistinctions() {
+        val content = JambBiologyPopulationContent.forTopic("bio-populations")
+            .joinToString(" ") { objective ->
+                objective.objective + " " + objective.points.joinToString(" ") { it.teaching }
+            }.lowercase()
+        listOf(
+            "births + immigration", "deaths + emigration", "carrying capacity",
+            "mark–release–recapture", "lincoln–petersen", "frequency",
+            "quadrats", "primary succession", "secondary succession",
+            "density-dependent", "density-independent"
+        ).forEach { term -> assertTrue("Missing population ecology concept: $term", content.contains(term)) }
+    }
+
+    @Test
+    fun soilEcologyDeepLessonCoversSixObjectivesAndAssessesEachTeachingPoint() {
+        val objectives = JambBiologySoilContent.forTopic("bio-soil")
+        assertEquals(6, objectives.size)
+        assertTrue(JambBiologySoilContent.forTopic("bio-cell").isEmpty())
+        val checks = objectives.flatMap { it.checks }
+        assertEquals(18, checks.size)
+        assertEquals(checks.size, checks.map { it.id }.toSet().size)
+        assertTrue(objectives.all { objective ->
+            objective.objective.isNotBlank() && objective.points.size == 2 &&
+                objective.traps.size >= 3 &&
+                objective.points.all { point -> point.heading.isNotBlank() &&
+                    point.teaching.length >= 700 && point.example.isNotBlank() && point.examFocus.isNotBlank()
+                } && objective.checks.isNotEmpty() &&
+                objective.points.indices.all { index -> objective.checks.any { it.pointIndex == index } }
+        })
+        assertTrue(checks.all { check -> check.question.isNotBlank() &&
+            check.options.size == 4 && check.options.toSet().size == 4 &&
+            check.answer in check.options.indices && check.explanation.isNotBlank() &&
+            check.pointIndex != null && check.pointIndex in 0..1 &&
+            check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }.toSet()
+        })
+    }
+
+    @Test
+    fun soilEcologyTeachingCoversCorePropertiesProcessesAndConservation() {
+        val content = JambBiologySoilContent.forTopic("bio-soil").joinToString(" ") { objective ->
+            objective.objective + " " + objective.points.joinToString(" ") { it.teaching }
+        }.lowercase()
+        listOf("porosity", "permeability", "capillarity", "infiltration", "humus",
+            "soil profile", "rhizobium", "nitrogen fixation", "sheet erosion", "rill erosion",
+            "gully erosion", "salinisation", "leaching", "compaction", "fertility can be renewed", "contour farming", "terracing", "windbreaks"
+        ).forEach { term -> assertTrue("Missing soil ecology concept: $term", content.contains(term)) }
+    }
+
+    @Test
+    fun soilWaterModelConservesAddedWaterAndOrdersDrainageByTexture() {
+        val sand = soilWaterModel(300f, "sand")
+        val loam = soilWaterModel(300f, "loam")
+        val clay = soilWaterModel(300f, "clay")
+        assertTrue(sand.first > loam.first && loam.first > clay.first)
+        listOf(sand, loam, clay).forEach { (drained, retained) ->
+            assertTrue(drained >= 0f && retained >= 0f)
+            assertEquals(300f, drained + retained, 0.01f)
+        }
+        assertEquals(0f, soilWaterModel(-20f, "sand").first, 0.01f)
+    }
+
+
+    @Test
+    fun humansHealthEnvironmentDeepLessonCoversSixObjectivesAndAssessesEachTeachingPoint() {
+        val objectives = JambBiologyEnvironmentContent.forTopic("bio-environment")
+        assertEquals(6, objectives.size)
+        assertTrue(JambBiologyEnvironmentContent.forTopic("bio-cell").isEmpty())
+        val checks = objectives.flatMap { it.checks }
+        assertEquals(21, checks.size)
+        assertEquals(checks.size, checks.map { it.id }.toSet().size)
+        assertTrue(objectives.all { objective ->
+            objective.objective.isNotBlank() && objective.points.size == 2 &&
+                objective.traps.size >= 3 && objective.checks.isNotEmpty() &&
+                objective.points.all { point ->
+                    point.heading.isNotBlank() && point.teaching.length >= 700 &&
+                        point.example.isNotBlank() && point.examFocus.isNotBlank()
+                } && objective.points.indices.all { index ->
+                    objective.checks.any { it.pointIndex == index }
+                }
+        })
+        assertTrue(checks.all { check ->
+            check.question.isNotBlank() && check.options.size == 4 &&
+                check.options.toSet().size == 4 && check.answer in check.options.indices &&
+                check.explanation.isNotBlank() && check.pointIndex != null && check.pointIndex in 0..1 &&
+                check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }.toSet()
+        })
+    }
+
+    @Test
+    fun humansHealthEnvironmentTeachingCoversCoreSyllabusAreas() {
+        val content = JambBiologyEnvironmentContent.forTopic("bio-environment").joinToString(" ") { objective ->
+            objective.objective + " " + objective.points.joinToString(" ") { it.teaching }
+        }.lowercase()
+        listOf("communicable", "non-communicable", "protozoan", "faecal–oral",
+            "female anopheles", "vaccination", "antimicrobial resistance",
+            "endemic", "onchocerciasis", "schistosomiasis", "simulium",
+            "sedimentation", "activated-sludge", "biological treatment",
+            "yankari", "okomu", "eutrophication", "bioaccumulation", "biomagnification",
+            "in-situ", "ex-situ", "sustainable").forEach { term ->
+            assertTrue("Missing human/environment concept: $term", content.contains(term))
         }
     }
 

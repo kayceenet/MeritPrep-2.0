@@ -16,13 +16,14 @@ internal val biologySupplementalActivityTopicIds = setOf(
     "bio-classification", "bio-adaptation", "bio-interactions", "bio-plant-anatomy", "bio-respiration", "bio-excretion", "bio-support",
     "bio-reproduction", "bio-coordination", "bio-ecology-factors",
     "bio-habitats", "bio-biomes", "bio-soil", "bio-environment",
-    "bio-variation", "bio-biotechnology", "bio-evolution-evidence"
+    "bio-variation", "bio-biotechnology", "bio-evolution-evidence", "bio-evolution-theory", "bio-nutrition"
 )
 
 @Composable
 fun BiologySupplementalLessonActivity(topicId: String) {
     when (topicId) {
         "bio-classification" -> ClassificationExplorer()
+        "bio-nutrition" -> NutritionFoodTestLab()
         "bio-adaptation" -> AdaptationExplorer()
         "bio-interactions" -> FoodWebExplorer()
         "bio-plant-anatomy" -> TranspirationExplorer()
@@ -30,14 +31,22 @@ fun BiologySupplementalLessonActivity(topicId: String) {
         "bio-excretion" -> NephronExplorer()
         "bio-support" -> MovementLeverExplorer()
         "bio-reproduction" -> FlowerReproductionExplorer()
-        "bio-coordination" -> ReflexArcExplorer()
-        "bio-ecology-factors" -> EcologicalToleranceExplorer()
+        "bio-coordination" -> { ReflexArcExplorer(); CoordinationPracticalRecord() }
+        "bio-ecology-factors" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            EcologicalToleranceExplorer()
+            HabitatDistributionInvestigation()
+            EcologyInstrumentSelectionLab()
+            EcologyQuadratSamplingLab()
+            EcologyFactorsFieldStudyProject()
+            EcologyFactorsWaecPracticalAssessment()
+        }
         "bio-habitats", "bio-biomes" -> HabitatExplorer(topicId)
-        "bio-soil" -> SoilExplorer()
+        "bio-soil" -> SoilWaterMovementLab()
         "bio-environment" -> PollutionExplorer()
         "bio-variation" -> VariationExplorer()
         "bio-biotechnology" -> FermentationExplorer()
         "bio-evolution-evidence" -> EvolutionEvidenceExplorer()
+        "bio-evolution-theory" -> NaturalSelectionLabUi()
     }
 }
 
@@ -265,6 +274,97 @@ private fun ReflexArcExplorer() {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             OutlinedButton(onClick = { step = (step - 1).coerceAtLeast(0) }, enabled = step > 0) { Text("Previous") }
             Button(onClick = { step = (step + 1).coerceAtMost(labels.lastIndex) }, enabled = step < labels.lastIndex) { Text("Trace impulse") }
+        }
+    }
+}
+
+@Composable
+private fun CoordinationPracticalRecord() {
+    var specimen by remember { mutableStateOf("Brain and spinal cord") }
+    var observed by remember(specimen) { mutableStateOf(emptySet<String>()) }
+    var notes by remember(specimen) { mutableStateOf("") }
+    var submitted by remember(specimen) { mutableStateOf(false) }
+    val requirements = when (specimen) {
+        "Brain and spinal cord" -> listOf(
+            "Identify cerebrum, cerebellum and medulla oblongata",
+            "Locate the spinal cord in the vertebral canal",
+            "Distinguish spinal cord from spinal nerves",
+            "Record relative positions and visible features"
+        )
+        "Neurone slide" -> listOf(
+            "Identify the cell body and nucleus where visible",
+            "Identify dendrites and axon where visible",
+            "Distinguish a neurone from a nerve bundle",
+            "Record magnification and visible limitations"
+        )
+        "Eye and ear" -> listOf(
+            "Identify cornea, iris, lens, retina and optic nerve on the eye specimen or model",
+            "Identify tympanic membrane, ossicles and cochlea on the ear specimen or model",
+            "Distinguish visual defects from hearing and balance structures",
+            "Record labels and visible features accurately"
+        )
+        "Mammalian skin" -> listOf(
+            "Distinguish epidermis from dermis",
+            "Identify hair follicle, sweat gland and blood vessels where visible",
+            "Relate sensory endings to touch, pressure, temperature or pain",
+            "Relate sweat and skin blood flow to temperature regulation"
+        )
+        else -> listOf(
+            "State the safe stimulus and obtain consent",
+            "Describe the observed response without exaggeration",
+            "Relate the response to receptor and effector pathways",
+            "Record a limitation or source of variation"
+        )
+    }
+    BiologyModelCard(
+        "WAEC practical observation record",
+        "Choose a specimen or demonstration, record only what you can observe, and complete each evidence item before checking your practical record.",
+        "This is a guided record, not a substitute for supervised specimen work. Never touch the cornea, use a flame or apply painful heat to provoke a reflex."
+    ) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            listOf("Brain and spinal cord", "Neurone slide", "Eye and ear", "Mammalian skin", "Reflex observation").forEach { item ->
+                FilterChip(
+                    selected = specimen == item,
+                    onClick = { specimen = item },
+                    label = { Text(item) }
+                )
+            }
+        }
+        Text("Observation checklist", fontWeight = FontWeight.Bold)
+        requirements.forEach { item ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Checkbox(
+                    checked = item in observed,
+                    onCheckedChange = { checked ->
+                        observed = if (checked) observed + item else observed - item
+                        submitted = false
+                    }
+                )
+                Text(item, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        OutlinedTextField(
+            value = notes,
+            onValueChange = { notes = it; submitted = false },
+            modifier = Modifier.fillMaxWidth(),
+            minLines = 3,
+            label = { Text("Evidence and observation notes") },
+            supportingText = { Text("Record visible features, specimen identity, magnification or response details. Avoid copying an expected answer without observation.") }
+        )
+        Text("Completed: ${observed.size} of ${requirements.size}", fontWeight = FontWeight.SemiBold)
+        Button(
+            onClick = { submitted = true },
+            enabled = observed.size == requirements.size && notes.trim().length >= 40,
+            modifier = Modifier.fillMaxWidth()
+        ) { Text("Check practical record") }
+        if (submitted) {
+            Text(
+                "Checklist complete. Review your labels and written evidence against the specimen or demonstration you actually observed.",
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.SemiBold
+            )
+        } else {
+            Text("Complete every observation item and write at least 40 characters of evidence before checking the record.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
