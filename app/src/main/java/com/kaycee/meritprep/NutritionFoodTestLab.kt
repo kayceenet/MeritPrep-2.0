@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -21,6 +22,7 @@ import androidx.compose.ui.unit.dp
 internal fun NutritionFoodTestLab() {
     var sample by remember { mutableStateOf(FoodTestSample.STARCH) }
     var test by remember { mutableStateOf(FoodTestType.IODINE) }
+    var showMarkingGuide by remember { mutableStateOf(false) }
     val result = BiologyFoodTestEngine.evaluate(sample, test)
 
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -47,6 +49,28 @@ internal fun NutritionFoodTestLab() {
                 Text("Inference", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                 Text(result.inference)
                 Text("In a practical answer, keep the reagent, observation and inference in separate columns. A negative result means the substance was not detected by that test under the conditions used; it does not prove absolute absence.")
+            }
+        }
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("WAEC-STYLE PRACTICAL RECORD", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text("Task: Test each supplied food sample with all four reagents. For every test, record the reagent/procedure, the visible observation and the inference. Do not write the inference in place of the observation.")
+                Text("Suggested practice marking: 1 mark for the correct test procedure or reagent, 1 for the specific observation and 1 for the correct inference. There are 20 sample-test combinations (60 practice marks). This is an instructional rubric, not an official WAEC marking scheme.")
+                Button(onClick = { showMarkingGuide = !showMarkingGuide }, modifier = Modifier.fillMaxWidth()) {
+                    Text(if (showMarkingGuide) "Hide worked result guide" else "Reveal worked result guide")
+                }
+                if (showMarkingGuide) {
+                    Text("Worked result guide", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    FoodTestSample.values().forEach { sampleOption ->
+                        Text(sampleOption.label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        FoodTestType.values().forEach { testOption ->
+                            val worked = BiologyFoodTestEngine.evaluate(sampleOption, testOption)
+                            Text(testOption.label + " — " + worked.observation)
+                            Text("Inference: " + worked.inference, style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                    Text("Marking reminder: accept scientifically equivalent wording. Award the observation mark for what is seen (for example, blue-black colour), not merely for naming the nutrient. Award the inference mark for identifying the food substance indicated by that observation.")
+                }
             }
         }
         Card(Modifier.fillMaxWidth()) {
