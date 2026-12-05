@@ -237,6 +237,116 @@ object BiologyTheoryBank {
             "Pollination is the transfer of pollen from anther to stigma; it is not fertilisation. After compatible pollen lands on the stigma, it can germinate and form a pollen tube that grows down the style towards an ovule. The tube carries two haploid male gametes. One fuses with the haploid egg to form a diploid zygote (2n), which develops into the embryo. The other fuses with the two haploid polar nuclei to form a triploid primary endosperm nucleus (3n); the endosperm nourishes the developing embryo. These two fusion events are called double fertilisation. The ovule develops into a seed, its integuments form the seed coat, and the ovary usually develops into a fruit."
         ),
         BiologyTheoryTask(
+            "theory-reproduction-14", "bio-reproduction", "Mammalian reproductive organs and gametes",
+            "Describe the functions of the principal male and female reproductive organs in mammals. Trace the route of sperm from its site of production and state where fertilisation and implantation normally occur. Add two structural adaptations of the sperm cell.",
+            8,
+            listOf(
+                "The testes contain seminiferous tubules, where sperm are produced by spermatogenesis; the testes also secrete testosterone.",
+                "Sperm mature and are stored in the epididymis.",
+                "The vas deferens transports sperm towards the ejaculatory duct and urethra; accessory glands add seminal fluid.",
+                "The ovaries produce ova and secrete oestrogen and progesterone.",
+                "The oviduct receives the ovulated secondary oocyte; fertilisation commonly occurs in the ampulla.",
+                "The uterus supports embryo and fetal development; the blastocyst normally implants in the endometrium.",
+                "The sperm head contains a haploid nucleus and acrosome; the acrosome helps sperm penetrate egg coverings.",
+                "The midpiece contains many mitochondria for ATP supply, while the flagellum propels the sperm."
+            ),
+            "Sperm are produced in the seminiferous tubules of the testes. They mature and are stored in the epididymis, then pass through the vas deferens and ejaculatory duct into the urethra. Accessory glands add fluids that form semen. The ovaries produce ova and female sex hormones. After ovulation, the secondary oocyte enters the oviduct; fertilisation commonly occurs in its ampulla. The resulting early embryo travels towards the uterus and the blastocyst normally implants in the endometrium. The sperm head carries a haploid nucleus and an acrosome containing enzymes that assist penetration of egg coverings. The mitochondria-rich midpiece supplies ATP, and the flagellum provides movement."
+        ),
+        BiologyTheoryTask(
+            "theory-reproduction-15", "bio-reproduction", "Controlled cross-pollination and double fertilisation",
+            "A plant breeder wants to cross two selected varieties of a flowering plant. Describe how the breeder can prevent unwanted self-pollination, transfer the chosen pollen and confirm the biological events that follow pollination.",
+            7,
+            listOf(
+                "Select a healthy recipient flower before its anthers release pollen (before anther dehiscence).",
+                "Remove the recipient flower's anthers carefully (emasculation) without damaging the stigma or ovary.",
+                "Cover or bag the flower to prevent pollen from unwanted sources reaching the stigma.",
+                "When the stigma is receptive, apply pollen collected from the selected donor plant.",
+                "Rebag and label the flower with the cross, date and parent identities; include a suitable control.",
+                "A compatible pollen grain germinates on the stigma and forms a pollen tube that grows through the style towards an ovule.",
+                "Double fertilisation forms a diploid zygote (2n) and a triploid primary endosperm nucleus (3n); the ovule develops into a seed and the ovary usually into a fruit."
+            ),
+            "Choose a recipient flower before its anthers dehisce. Remove the anthers (emasculation), taking care not to injure the stigma or ovary, and immediately bag the flower to exclude unwanted pollen. When the stigma is receptive, apply pollen from the selected donor and then rebag and label the flower. A control flower should be included to help interpret the result. Pollination is only pollen transfer. A compatible pollen grain germinates and grows a pollen tube down the style. In angiosperms, one male gamete fuses with the egg to form a diploid zygote (2n), while the other fuses with the two polar nuclei to form a triploid primary endosperm nucleus (3n). The ovule becomes a seed and the ovary usually becomes a fruit."
+        ),
+        BiologyTheoryTask(
+            "theory-reproduction-16", "bio-reproduction", "Seed germination investigation",
+            "Plan an experiment to investigate the external conditions required for seed germination. State the variables, describe suitable experimental groups, explain the expected observations and distinguish epigeal from hypogeal germination.",
+            8,
+            listOf(
+                "Aim: determine the effects of water, oxygen and suitable temperature on germination of viable seeds.",
+                "Identify the independent variable for each comparison (one condition changed at a time) and the dependent variable (number or percentage of seeds germinated).",
+                "Keep seed species, viability, number of seeds, container, observation period and other relevant conditions constant.",
+                "A moist, aerated group kept warm provides the favourable comparison; a dry group tests the need for water.",
+                "A waterlogged or oxygen-excluded group tests the need for oxygen; a cool group tests the need for a suitable temperature.",
+                "Expected results: the favourable group germinates; lack of water or oxygen prevents normal germination, while unsuitable low temperature may delay or inhibit it.",
+                "During germination the seed absorbs water (imbibition), metabolism and enzyme activity increase, the radicle usually emerges first and the plumule develops into the shoot.",
+                "Epigeal germination lifts cotyledons above the soil through hypocotyl elongation (e.g. bean); hypogeal germination keeps cotyledons below the soil as the epicotyl elongates (e.g. pea)."
+            ),
+            "Use equal numbers of viable seeds of one species in labelled containers. Keep seed number, container, observation period and other conditions constant. Provide a favourable group with moist but aerated material at a suitable temperature. Compare it with groups lacking water, lacking oxygen (for example, seeds submerged in boiled-and-cooled water under an oil layer) or kept too cold. Change one factor at a time. Record the number germinated daily and calculate percentage germination as (number germinated ÷ total viable seeds) × 100. In germination, the seed absorbs water by imbibition; enzymes and respiration become active; stored food is mobilised; the radicle usually emerges first, followed by the plumule. In epigeal germination, hypocotyl elongation raises the cotyledons above ground, as in bean. In hypogeal germination, the cotyledons remain below ground while the epicotyl elongates, as in pea."
+        ),
+        BiologyTheoryTask(
+            "theory-reproduction-17", "bio-reproduction", "Courtship, housefly metamorphosis and embryo nourishment",
+            "Explain four forms of courtship behaviour in animals. Describe the life history of a housefly and compare the roles of yolk and placenta in nourishment of developing embryos.",
+            8,
+            listOf(
+                "Pairing brings a male and female together before mating.",
+                "Display involves signals or actions that attract a mate; the peacock's tail display is an example.",
+                "Territoriality involves defending an area or resource that may improve access to mates; territorial behaviour occurs in lizards and other animals.",
+                "Seasonal migration brings animals to breeding sites; examples include herrings, eels and migratory birds.",
+                "The housefly undergoes complete metamorphosis: egg, larva (maggot), pupa and adult.",
+                "The larva is the main feeding and growth stage; the pupa is a non-feeding transformation stage from which the adult emerges.",
+                "Yolk supplies stored nutrients to embryos in eggs of fish, toads and birds; bird albumen also supplies water/protein and cushions the embryo.",
+                "In most mammals, the placenta enables exchange of oxygen, nutrients and wastes between maternal and fetal circulations; maternal and fetal blood normally do not mix directly."
+            ),
+            "Courtship may involve pairing, in which a male and female come together; display, such as the peacock's tail display; territoriality, in which an animal defends a breeding area or resource; and seasonal migration to breeding sites, as in herrings, eels and many birds. The housefly undergoes complete metamorphosis: egg → larva (maggot) → pupa → adult. The larva feeds and grows, while the pupa is a non-feeding stage in which adult structures develop. Yolk stored in eggs of fish, toads and birds nourishes the embryo; bird albumen supplies water and proteins and cushions it. In most mammals, the placenta allows oxygen and nutrients to pass to the fetus and wastes to pass to the mother, while maternal and fetal blood normally remain separate."
+        ),
+        BiologyTheoryTask(
+            "theory-reproduction-18", "bio-reproduction", "Comparison of vertebrate reproduction",
+            "Compare reproduction in fish, amphibians, reptiles, birds and mammals. Refer to fertilisation, egg or embryo development, number of offspring and parental care. Include one qualification to avoid overgeneralisation.",
+            7,
+            listOf(
+                "Many bony fish release eggs and sperm into water and commonly have external fertilisation; many produce large numbers of eggs.",
+                "Many amphibians, such as frogs, lay jelly-covered eggs in water and commonly have external fertilisation; development may include a tadpole larva.",
+                "Reptiles have internal fertilisation; many lay leathery-shelled amniotic eggs on land, although some retain eggs or give birth to live young.",
+                "Birds have internal fertilisation and lay hard-shelled amniotic eggs; incubation supports embryonic development.",
+                "Mammals have internal fertilisation; most develop embryos in the uterus and nourish them through a placenta, while monotremes lay eggs.",
+                "Parental care varies: many birds feed or protect young, while the degree and form of care differ widely among fish, amphibians, reptiles and mammals.",
+                "These are broad patterns, not absolute rules; reproductive strategy and parental care vary among species within each vertebrate group."
+            ),
+            "Many bony fish release eggs and sperm into water, so fertilisation is commonly external and large numbers of eggs may be produced. Many amphibians, including frogs, lay jelly-covered eggs in water and also commonly have external fertilisation; their young may develop as aquatic tadpoles. Reptiles have internal fertilisation and many lay leathery-shelled amniotic eggs on land, although live-bearing species occur. Birds have internal fertilisation, lay hard-shelled amniotic eggs and incubate them. Mammals have internal fertilisation; most develop embryos in the uterus and use a placenta, but monotremes lay eggs. Parental care varies among and within these groups. These descriptions are typical patterns rather than universal rules."
+        ),
+        BiologyTheoryTask(
+            "theory-reproduction-19", "bio-reproduction", "Fruit classification and seed dispersal",
+            "Classify mango, tomato, orange, pea pod, maize grain, strawberry and pineapple. Explain how the structure of selected fruits relates to their likely dispersal mechanisms.",
+            8,
+            listOf(
+                "Mango is a simple fleshy drupe with a stony endocarp enclosing one seed.",
+                "Tomato is a simple fleshy berry with a soft pericarp and several seeds.",
+                "Orange is a hesperidium, a specialised berry with a leathery rind and juicy segments.",
+                "Pea pod is a dry dehiscent legume that splits along its sutures at maturity.",
+                "Maize grain is a dry indehiscent caryopsis in which the fruit wall is fused to the seed coat.",
+                "Strawberry is an aggregate accessory fruit; its small achenes are the individual true fruits.",
+                "Pineapple is a multiple fruit formed from the fruits and associated tissues of many flowers in an inflorescence.",
+                "Fleshy fruits may be eaten by animals; coconut can be carried by water; dry pods may scatter seeds explosively; winged or light fruits may be carried by wind."
+            ),
+            "Mango is a drupe with a stony endocarp, tomato is a berry, and orange is a hesperidium. A pea pod is a dry dehiscent legume that splits at maturity, while maize is an indehiscent caryopsis with the fruit wall fused to the seed coat. Strawberry is an aggregate accessory fruit: the achenes are the true fruits. Pineapple is a multiple fruit formed from an inflorescence. Fleshy fruits may be eaten by animals, coconut fruits can float and be carried by water, pea pods can scatter seeds by explosive splitting, and light or winged fruits may be dispersed by wind."
+        ),
+        BiologyTheoryTask(
+            "theory-reproduction-20", "bio-reproduction", "Pollination types and floral adaptations",
+            "Distinguish self-pollination from cross-pollination. Compare the features of insect-pollinated and wind-pollinated flowers, and explain axile, marginal and parietal placentation.",
+            8,
+            listOf(
+                "Self-pollination transfers pollen to the stigma of the same flower or another flower on the same plant; cross-pollination transfers pollen between plants of the same species.",
+                "Insect-pollinated flowers commonly have conspicuous petals, scent and nectar that attract insect visitors.",
+                "Their pollen is often relatively heavy, sticky or spiny, and the stigma is commonly sticky; floral structures may contact visiting insects.",
+                "Wind-pollinated flowers commonly have small inconspicuous petals and little or no scent or nectar.",
+                "They commonly have exposed dangling anthers, abundant small light pollen and large feathery stigmas that trap airborne pollen.",
+                "Axile placentation has ovules attached to a central axis in a multilocular ovary.",
+                "Marginal placentation has ovules attached along the margin of a single carpel; parietal placentation has ovules attached to the inner ovary wall.",
+                "Pollination is pollen transfer; fertilisation occurs later when male and female gamete nuclei fuse."
+            ),
+            "Self-pollination transfers pollen to a stigma in the same flower or another flower on the same plant. Cross-pollination transfers pollen between plants of the same species. Insect-pollinated flowers often attract insects with conspicuous petals, scent and nectar; their pollen is commonly sticky or spiny and the stigma sticky. Wind-pollinated flowers are often inconspicuous, produce abundant light pollen, have exposed dangling anthers and possess large feathery stigmas. In axile placentation, ovules attach to a central axis in a multilocular ovary. In marginal placentation, ovules attach along the margin of one carpel. In parietal placentation, ovules attach to the inner wall of the ovary. Pollination is pollen transfer, whereas fertilisation is the later fusion of gamete nuclei."
+        ),
+        BiologyTheoryTask(
             "theory-variation-14", "bio-variation", "Continuous and discontinuous variation",
             "Differentiate continuous variation from discontinuous variation. Give two examples of each and explain the roles of genes and the environment in producing variation.",
             7,
