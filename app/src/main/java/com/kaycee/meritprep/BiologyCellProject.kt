@@ -107,7 +107,7 @@ internal object BiologyProjectBriefLibrary {
             method = listOf(
                 "Write a testable question, for example: how does water availability affect the percentage germination of bean seeds over seven days?",
                 "State the independent variable, dependent variable and controlled variables before starting. Keep seed species, seed batch, number of seeds, container, medium and observation time the same.",
-                "Set up a control group with the normal recommended condition and at least two treatment groups that differ only in the chosen factor. For an oxygen investigation, compare moist aerated medium with waterlogged medium; do not let the seeds dry out unintentionally.",
+                "Set up a control group with the normal recommended condition and at least two treatment groups that differ only in the chosen factor. For a waterlogging investigation, compare freely drained moist medium with saturated medium. If you intend to test oxygen alone, use a teacher-designed method that changes oxygen availability while keeping moisture constant; do not label a waterlogging comparison as an isolated oxygen test.",
                 "Use equal numbers of seeds in each group and arrange them so that they are not piled on top of one another. Label every container clearly with treatment, date and replicate.",
                 "Observe at the same time each day. Count a seed as germinated only when the radicle has emerged; record the number newly germinated and the cumulative total without counting a seed twice.",
                 "Calculate percentage germination for each group using: (number germinated ÷ total seeds tested) × 100. Show one worked calculation and retain the raw counts.",
@@ -141,7 +141,8 @@ internal object BiologyProjectBriefLibrary {
                 "Seed viability varies even within one batch. A low germination percentage does not by itself prove that the tested condition was unsuitable.",
                 "A radicle emerging is evidence of germination; seedling height measured later is a separate growth outcome and should not be substituted for germination count.",
                 "A small sample or one container may give an unrepresentative result. Replication improves reliability but does not remove every source of variation.",
-                "Temperature, light and dormancy requirements differ among species. State the species and conditions rather than claiming one universal optimum."
+                "Temperature, light and dormancy requirements differ among species. State the species and conditions rather than claiming one universal optimum.",
+                "A waterlogged-versus-drained comparison changes water saturation as well as air-filled pore space. Interpret it as a waterlogging treatment unless moisture is independently controlled in a validated oxygen experiment."
             )
         )
         else -> null
