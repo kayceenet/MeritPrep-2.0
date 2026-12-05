@@ -36,8 +36,8 @@ class WaecReproductionCoverageTest {
         val structures = waecMammalianReproductiveStructures()
         val male = structures.filter { it.system == "Male" }.map { it.structure }.toSet()
         val female = structures.filter { it.system == "Female" }.map { it.structure }.toSet()
-        assertTrue(male.containsAll(setOf("Testis", "Epididymis", "Vas deferens", "Prostate gland", "Penis and urethra")))
-        assertTrue(female.containsAll(setOf("Ovary", "Oviduct", "Uterus", "Endometrium", "Cervix and vagina")))
+        assertTrue(male.containsAll(setOf("Scrotum", "Testis", "Epididymis", "Vas deferens", "Seminal vesicles", "Prostate gland", "Bulbourethral glands", "Urethra", "Penis")))
+        assertTrue(female.containsAll(setOf("Ovary", "Oviduct", "Uterus", "Endometrium", "Cervix", "Vagina", "Vulva")))
         assertTrue(structures.all { it.location.isNotBlank() && it.function.length >= 35 })
         assertTrue(structures.first { it.structure == "Oviduct" }.function.contains("ampulla"))
         assertTrue(structures.first { it.structure == "Endometrium" }.function.contains("implantation"))
@@ -136,6 +136,13 @@ class WaecReproductionCoverageTest {
         assertEquals(listOf("Egg case (ootheca)", "Nymph", "Adult"), cockroach.stages.map { it.first })
         assertTrue(cockroach.stages.none { it.first.contains("pupa", ignoreCase = true) })
         assertTrue(cockroach.stages[1].second.contains("moults"))
+    }
+
+    @Test
+    fun mammalianGameteDrawingLabelsCoverSpermAndOvumAdaptations() {
+        val labels = waecGameteDrawingLabels()
+        assertTrue(labels.getValue("Sperm").containsAll(setOf("Acrosome", "Haploid nucleus", "Mitochondria", "Flagellum")))
+        assertTrue(labels.getValue("Ovum").containsAll(setOf("Haploid nucleus", "Cytoplasm", "Zona pellucida", "Corona radiata")))
     }
 
 }
