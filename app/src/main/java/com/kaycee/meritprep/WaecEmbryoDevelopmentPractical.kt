@@ -11,6 +11,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -159,6 +160,11 @@ internal fun WaecEmbryoDevelopmentPracticalActivity() {
     var correct by remember { mutableIntStateOf(0) }
     var quizComplete by remember { mutableStateOf(false) }
     var checkedCriteria by remember { mutableStateOf(setOf<String>()) }
+    var slideReference by remember { mutableStateOf("") }
+    var slideStageObserved by remember { mutableStateOf("") }
+    var slideFeaturesObserved by remember { mutableStateOf("") }
+    var slideDrawingLabels by remember { mutableStateOf("") }
+    var slideObservationRecorded by remember { mutableStateOf(false) }
 
     val stageModels = if (monocot) WaecEmbryoDevelopmentPractical.monocotStageDetails else WaecEmbryoDevelopmentPractical.dicotStages
     val stages = stageModels.map { it.name }
@@ -194,6 +200,50 @@ internal fun WaecEmbryoDevelopmentPracticalActivity() {
                 Text(stageDetails.diagnosticFeature)
                 Text(stageDetails.biologicalExplanation)
                 Text("Drawing instruction: ${stageDetails.drawingInstruction}", style = MaterialTheme.typography.bodySmall)
+            }
+
+            HorizontalDivider()
+            Text("Prepared-slide observation record", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("Use an actual teacher-provided prepared slide and microscope. The stage explorer is a study aid, not a substitute for observing the slide. Record only structures you can see; if a feature is unclear, say so rather than guessing.")
+            OutlinedTextField(
+                value = slideReference,
+                onValueChange = { slideReference = it; slideObservationRecorded = false },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("Slide or specimen reference") },
+                singleLine = true
+            )
+            OutlinedTextField(
+                value = slideStageObserved,
+                onValueChange = { slideStageObserved = it; slideObservationRecorded = false },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("Stage identified from the slide") },
+                minLines = 1
+            )
+            OutlinedTextField(
+                value = slideFeaturesObserved,
+                onValueChange = { slideFeaturesObserved = it; slideObservationRecorded = false },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("Visible features and evidence") },
+                minLines = 3
+            )
+            OutlinedTextField(
+                value = slideDrawingLabels,
+                onValueChange = { slideDrawingLabels = it; slideObservationRecorded = false },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("Structures labelled in your drawing") },
+                minLines = 2
+            )
+            Button(
+                onClick = { slideObservationRecorded = true },
+                enabled = slideReference.isNotBlank() && slideStageObserved.isNotBlank() &&
+                    slideFeaturesObserved.isNotBlank() && slideDrawingLabels.isNotBlank()
+            ) { Text("Record slide observation") }
+            if (slideObservationRecorded) {
+                Text(
+                    "Observation recorded in this activity session: $slideReference · $slideStageObserved",
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.SemiBold
+                )
             }
 
             HorizontalDivider()
