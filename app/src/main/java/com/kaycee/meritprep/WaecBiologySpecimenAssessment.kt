@@ -37,7 +37,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import java.util.Locale
-import java.util.Base64
 
 internal data class WaecBiologySpecimenTask(
     val id: String,
@@ -70,11 +69,27 @@ internal data class WaecSpecimenEvidenceSubmission(
     ).joinToString("|")
 
     companion object {
-        private fun encode(value: String): String =
-            Base64.getUrlEncoder().withoutPadding().encodeToString(value.toByteArray(Charsets.UTF_8))
+        private fun encode(value: String): String {
+            val hex = "0123456789abcdef"
+            return buildString(value.toByteArray(Charsets.UTF_8).size * 2) {
+                value.toByteArray(Charsets.UTF_8).forEach { byte ->
+                    val unsigned = byte.toInt() and 0xff
+                    append(hex[unsigned ushr 4])
+                    append(hex[unsigned and 0x0f])
+                }
+            }
+        }
 
-        private fun decode(value: String): String =
-            String(Base64.getUrlDecoder().decode(value), Charsets.UTF_8)
+        private fun decode(value: String): String {
+            require(value.length % 2 == 0) { "Corrupt specimen evidence field." }
+            val bytes = ByteArray(value.length / 2) { index ->
+                val high = Character.digit(value[index * 2], 16)
+                val low = Character.digit(value[index * 2 + 1], 16)
+                require(high >= 0 && low >= 0) { "Corrupt specimen evidence encoding." }
+                ((high shl 4) or low).toByte()
+            }
+            return String(bytes, Charsets.UTF_8)
+        }
 
         fun fromStorageString(value: String): WaecSpecimenEvidenceSubmission {
             val parts = value.split("|", limit = 8)
