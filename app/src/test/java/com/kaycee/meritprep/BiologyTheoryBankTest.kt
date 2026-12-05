@@ -95,9 +95,73 @@ class BiologyTheoryBankTest {
     }
 
     @Test
+    fun dihybridCrossAndChromosomeNumberTaskAddressesWaec2023ExaminerGaps() {
+        val task = BiologyTheoryBank.all.single { it.id == "theory-genetics-26" }
+        assertEquals(16, task.marks)
+        assertEquals(16, task.markingPoints.size)
+        val content = (task.instruction + " " + task.markingPoints.joinToString(" ") + " " + task.modelAnswer).lowercase()
+        listOf(
+            "bbtt", "bbtt"
+        ).forEach { term -> assertTrue(content.contains(term)) }
+        listOf(
+            "bbtt", "bbtt", "bt", "bt", "bt", "bt", "bbtt"
+        ).forEach { term -> assertTrue(content.contains(term)) }
+        listOf(
+            "bbtt"
+        ).forEach { term -> assertTrue(content.contains(term)) }
+        listOf(
+            "bbtt"
+        ).forEach { term -> assertTrue(content.contains(term)) }
+        listOf(
+            "bbtt"
+        ).forEach { term -> assertTrue(content.contains(term)) }
+        listOf(
+            "bbtt"
+        ).forEach { term -> assertTrue(content.contains(term)) }
+        listOf(
+            "bbtt"
+        ).forEach { term -> assertTrue(content.contains(term)) }
+        listOf(
+            "bbtt"
+        ).forEach { term -> assertTrue(content.contains(term)) }
+        listOf(
+            "bbtt"
+        ).forEach { term -> assertTrue(content.contains(term)) }
+        listOf(
+            "bbtt"
+        ).forEach { term -> assertTrue(content.contains(term)) }
+        listOf(
+            "bbtt"
+        ).forEach { term -> assertTrue(content.contains(term)) }
+        listOf(
+            "bbtt"
+        ).forEach { term -> assertTrue(content.contains(term)) }
+        listOf(
+            "bbtt"
+        ).forEach { term -> assertTrue(content.contains(term)) }
+        listOf(
+            "bbtt"
+        ).forEach { term -> assertTrue(content.contains(term)) }
+        listOf(
+            "bbtt"
+        ).forEach { term -> assertTrue(content.contains(term)) }
+        listOf(
+            "bbtt"
+        ).forEach { term -> assertTrue(content.contains(term)) }
+        assertTrue(content.contains("16 of 16"))
+        assertTrue(content.contains("n = 10"))
+        assertTrue(content.contains("2n = 20"))
+        assertTrue(content.contains("egg cell"))
+        assertTrue(content.contains("guard cell"))
+        assertTrue(content.contains("root cell"))
+        assertTrue(content.contains("integuments"))
+        assertTrue(content.contains("nucellus"))
+    }
+
+    @Test
     fun theoryTasksHaveUniqueIdsAndValidMarkingGuides() {
         val tasks = BiologyTheoryBank.all
-        assertEquals(34, tasks.size)
+        assertEquals(35, tasks.size)
         assertEquals(tasks.size, tasks.map { it.id }.toSet().size)
         tasks.forEach { task ->
             assertTrue(task.title.isNotBlank())
