@@ -51,19 +51,19 @@ internal object Waec2023ReproductionSpecimenPractice {
         ),
         WaecSpecimenPracticeQuestion(
             "classification-ovary",
-            "Specimen D is a longitudinal section of the ovary of Pride of Barbados, a flowering plant. Which classification is appropriate?",
+            "Which classification correctly identifies the organisms represented by specimens A (catfish eggs), B (domestic fowl egg), C (uterus containing a foetus) and D (Pride of Barbados ovary)?",
             listOf(
-                "Phylum Chordata; class Osteichthyes",
-                "Division Magnoliophyta (angiosperms); class Magnoliopsida (dicots)",
-                "Division Bryophyta; class Musci",
-                "Phylum Arthropoda; class Insecta"
+                "A: Chordata/Osteichthyes; B: Chordata/Aves; C: Chordata/Mammalia; D: Magnoliophyta/Magnoliopsida",
+                "A: Arthropoda/Insecta; B: Chordata/Mammalia; C: Chordata/Aves; D: Bryophyta/Musci",
+                "A: Chordata/Amphibia; B: Chordata/Reptilia; C: Chordata/Pisces; D: Pteridophyta/Filicopsida",
+                "A: Chordata/Aves; B: Chordata/Osteichthyes; C: Chordata/Mammalia; D: Magnoliophyta/Liliopsida"
             ),
-            "Division Magnoliophyta (angiosperms); class Magnoliopsida (dicots)",
-            "Pride of Barbados is a flowering dicot plant. WAEC accepts angiosperm division names such as Angiospermophyta or Magnoliophyta and dicot class names such as Dicotyledonae or Magnoliopsida.",
+            "A: Chordata/Osteichthyes; B: Chordata/Aves; C: Chordata/Mammalia; D: Magnoliophyta/Magnoliopsida",
+            "Catfish is a chordate bony fish (Osteichthyes/Pisces); domestic fowl is a chordate bird (Aves); the foetus is a chordate mammal (Mammalia); Pride of Barbados is a flowering dicot (Magnoliophyta/Magnoliopsida).",
             mapOf(
-                "Phylum Chordata; class Osteichthyes" to "Chordata and Osteichthyes are animal classification terms used for vertebrates such as bony fish, not a flowering plant.",
-                "Division Bryophyta; class Musci" to "Bryophyta includes mosses and liverworts. Pride of Barbados is a flowering plant with an ovary.",
-                "Phylum Arthropoda; class Insecta" to "Arthropoda and Insecta classify insects. Specimen D is a plant ovary."
+                "A: Arthropoda/Insecta; B: Chordata/Mammalia; C: Chordata/Aves; D: Bryophyta/Musci" to "Catfish, birds and mammals are chordates, not arthropods. Pride of Barbados is a flowering plant, not a moss.",
+                "A: Chordata/Amphibia; B: Chordata/Reptilia; C: Chordata/Pisces; D: Pteridophyta/Filicopsida" to "The specimens represent a bony fish, a bird, a mammal and a flowering dicot respectively; the listed classes do not match those organisms.",
+                "A: Chordata/Aves; B: Chordata/Osteichthyes; C: Chordata/Mammalia; D: Magnoliophyta/Liliopsida" to "The first two classes are reversed: catfish is a bony fish and domestic fowl is a bird. Pride of Barbados is a dicot, not a monocot (Liliopsida)."
             )
         ),
         WaecSpecimenPracticeQuestion(
