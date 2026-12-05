@@ -706,15 +706,27 @@ fun WaecBiologySpecimenAssessmentActivity() {
             }
             Text("These reference ranges apply to the named species and stated source conditions. Do not generalise them to every butterfly or cockroach.", style = MaterialTheme.typography.bodySmall)
             Text("Butterfly cohort observations (simulated)", fontWeight = FontWeight.SemiBold)
-            Text("Day | Eggs | Larvae | Pupae | Adults", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+            Text("Each row records the number observed in each stage on that day.", style = MaterialTheme.typography.bodySmall)
             WaecMetamorphosisDataPractice.butterflyObservations.forEach { row ->
-                Text("${row.day} | ${row.eggs} | ${row.larvaeOrNymphs} | ${row.pupae} | ${row.adults}", style = MaterialTheme.typography.bodyMedium)
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text("Day ${row.day}", fontWeight = FontWeight.SemiBold)
+                        Text("Eggs: ${row.eggs}   Larvae: ${row.larvaeOrNymphs}")
+                        Text("Pupae: ${row.pupae}   Adults: ${row.adults}")
+                    }
+                }
             }
             HorizontalDivider()
-            Text("Cockroach cohort observations", fontWeight = FontWeight.SemiBold)
-            Text("Day | Eggs | Nymphs | Pupae | Adults", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+            Text("Cockroach cohort observations (simulated)", fontWeight = FontWeight.SemiBold)
+            Text("Cockroaches develop through eggs in an ootheca, nymphs and adults. They do not have larval or pupal stages.", style = MaterialTheme.typography.bodySmall)
             WaecMetamorphosisDataPractice.cockroachObservations.forEach { row ->
-                Text("${row.day} | ${row.eggs} | ${row.larvaeOrNymphs} | ${row.pupae} | ${row.adults}", style = MaterialTheme.typography.bodyMedium)
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text("Day ${row.day}", fontWeight = FontWeight.SemiBold)
+                        Text("Eggs in ootheca: ${row.eggs}   Nymphs: ${row.larvaeOrNymphs}")
+                        Text("Adults: ${row.adults}")
+                    }
+                }
             }
             Text("Interpretation guide", fontWeight = FontWeight.SemiBold)
             Text("For a percentage, state the numerator and denominator before multiplying by 100. Use the total individuals actually observed when the question specifies that denominator. Do not infer the fate of unobserved organisms without evidence.")
