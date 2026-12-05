@@ -175,7 +175,7 @@ class WaecReproductionCoverageTest {
         assertTrue(ovary.requiredLabels.containsAll(setOf("Ovary wall", "Locule", "Placenta", "Ovules")))
         assertTrue(ovary.interpretationPrompt.contains("ovules develop into seeds"))
         val femaleSystem = tasks.getValue("female-reproductive-system")
-        assertTrue(femaleSystem.requiredLabels.containsAll(setOf("Ovary", "Oviduct / fallopian tube", "Uterus", "Cervix", "Vagina", "Vulva")))
+        assertTrue(femaleSystem.requiredLabels.containsAll(setOf("Two ovaries", "Two oviducts / fallopian tubes", "Fallopian funnels / fimbriae", "Uterus", "Cervix", "Vagina", "Vulva")))
         assertTrue(femaleSystem.interpretationPrompt.contains("site of fertilisation"))
         assertTrue(femaleSystem.markingPoints.any { it.contains("Fimbriae") })
         listOf(catfish, birdEgg, uterus, ovary, femaleSystem).forEach { task ->
