@@ -903,4 +903,32 @@ class JambBiologyDeepContentTest {
             }
         }
     }
+
+    @Test
+    fun growthFoundationsDistractorFeedbackExplainsTheSpecificMisconceptionInEachWrongOption() {
+        val checks = JambBiologyGrowthContent.forTopic("bio-growth").first().checks
+        assertEquals(3, checks.size)
+        assertEquals(listOf("bio-growth-01", "bio-growth-02", "bio-growth-03"), checks.map { it.id })
+
+        checks.forEach { check ->
+            assertEquals(3, check.distractorExplanations.size)
+            assertEquals(check.options.indices.filter { it != check.answer }.toSet(), check.distractorExplanations.keys)
+            assertEquals(3, check.distractorExplanations.values.distinct().size)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback too short for ${check.id} option $optionIndex", feedback.length >= 70)
+                assertFalse("Generic feedback remains for ${check.id}", feedback.contains("is not correct", ignoreCase = true))
+                assertFalse("Feedback merely repeats the answer for ${check.id}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+            }
+        }
+
+        assertTrue(checks[0].distractorExplanations.getValue(0).contains("water content"))
+        assertTrue(checks[0].distractorExplanations.getValue(2).contains("stimulus"))
+        assertTrue(checks[0].distractorExplanations.getValue(3).contains("excretion"))
+        assertTrue(checks[1].distractorExplanations.getValue(0).contains("Drying"))
+        assertTrue(checks[1].distractorExplanations.getValue(2).contains("inorganic"))
+        assertTrue(checks[1].distractorExplanations.getValue(3).contains("balance"))
+        assertTrue(checks[2].distractorExplanations.getValue(0).contains("undigested"))
+        assertTrue(checks[2].distractorExplanations.getValue(2).contains("Excretion"))
+        assertTrue(checks[2].distractorExplanations.getValue(3).contains("Pollination"))
+    }
 }
