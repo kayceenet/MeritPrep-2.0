@@ -234,4 +234,49 @@ class WaecBiologySpecimenAssessmentTest {
         assertFalse(tasks.containsKey("fruit"))
     }
 
+
+    @Test
+    fun metamorphosisPercentagesUseObservedDenominatorsAndRejectInvalidCounts() {
+        assertEquals(40.0, WaecMetamorphosisDataPractice.percentage(8, 20)!!, 0.0001)
+        assertEquals(0.0, WaecMetamorphosisDataPractice.percentage(0, 20)!!, 0.0001)
+        assertEquals(100.0, WaecMetamorphosisDataPractice.percentage(20, 20)!!, 0.0001)
+        assertEquals(null, WaecMetamorphosisDataPractice.percentage(-1, 20))
+        assertEquals(null, WaecMetamorphosisDataPractice.percentage(21, 20))
+        assertEquals(null, WaecMetamorphosisDataPractice.percentage(1, 0))
+        assertEquals(null, WaecMetamorphosisDataPractice.percentage(0, -1))
+    }
+
+    @Test
+    fun metamorphosisQuestionsHaveUniqueOptionsAndSpecificFeedbackForEveryDistractor() {
+        val questions = WaecMetamorphosisDataPractice.questions
+        assertEquals(questions.size, questions.map { it.id }.toSet().size)
+        questions.forEach { question ->
+            assertTrue(question.options.contains(question.correctOption))
+            assertEquals(question.options.size, question.options.toSet().size)
+            assertEquals(
+                question.options.toSet() - question.correctOption,
+                question.distractorExplanations.keys
+            )
+            assertTrue(question.explanation.isNotBlank())
+            assertTrue(question.distractorExplanations.values.all { it.isNotBlank() })
+        }
+    }
+
+    @Test
+    fun metamorphosisObservationTablesHaveOrderedDaysAndValidObservedCounts() {
+        listOf(
+            WaecMetamorphosisDataPractice.butterflyObservations,
+            WaecMetamorphosisDataPractice.cockroachObservations
+        ).forEach { observations ->
+            assertTrue(observations.isNotEmpty())
+            assertTrue(observations.all { it.day >= 0 && it.observedTotal > 0 })
+            assertTrue(observations.all {
+                it.eggs >= 0 && it.larvaeOrNymphs >= 0 && it.pupae >= 0 && it.adults >= 0
+            })
+            assertTrue(observations.zipWithNext().all { (first, second) -> second.day > first.day })
+        }
+        assertTrue(WaecMetamorphosisDataPractice.butterflyObservations.any { it.pupae > 0 })
+        assertTrue(WaecMetamorphosisDataPractice.cockroachObservations.all { it.pupae == 0 })
+    }
+
 }
