@@ -25,6 +25,13 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Locale
 
+data class TopicConceptCheck(
+    val prompt: String,
+    val options: List<String>,
+    val correctOption: Int,
+    val explanation: String
+)
+
 data class LearningTopic(
     val id: String,
     val title: String,
@@ -36,7 +43,8 @@ data class LearningTopic(
     val checkOptions: List<String>,
     val correctOption: Int,
     val explanation: String,
-    val isSyllabusOutline: Boolean = false
+    val isSyllabusOutline: Boolean = false,
+    val conceptChecks: List<TopicConceptCheck> = emptyList()
 )
 
 object LearningCatalog {
@@ -57,7 +65,17 @@ object LearningCatalog {
                 "Common misconceptions to avoid" to "The cell wall is not the same as the cell membrane: the wall provides support, while the membrane controls exchange. Not every plant cell contains chloroplasts; root cells usually lack them because they are not exposed to light for photosynthesis. Mitochondria are not the only place where energy-related reactions occur, but they are the main site of aerobic respiration in most eukaryotic cells. Cells are not all identical in shape or function; their structures are specialised for their roles."
             ),
             "Which structure is the main site of aerobic respiration in most eukaryotic cells?",listOf("Mitochondrion", "Ribosome", "Cell wall", "Golgi apparatus"),0,
-            "Mitochondria contain the machinery for most stages of aerobic respiration and ATP production in eukaryotic cells."
+            "Mitochondria contain the machinery for most stages of aerobic respiration and ATP production in eukaryotic cells.",
+            conceptChecks = listOf(
+                TopicConceptCheck("Which statement is part of cell theory?", listOf("All cells have a cell wall", "All living organisms are made of one or more cells", "All cells contain chloroplasts", "Cells arise spontaneously from non-living matter"), 1, "Cell theory states that organisms consist of cells, the cell is the basic unit of life, and cells arise from pre-existing cells."),
+                TopicConceptCheck("Which structure controls the movement of many substances into and out of a cell?", listOf("Cell wall", "Cell-surface membrane", "Nucleolus", "Ribosome"), 1, "The selectively permeable cell-surface membrane regulates exchange between the cell and its surroundings."),
+                TopicConceptCheck("Which organelle is the main site of aerobic respiration in most eukaryotic cells?", listOf("Mitochondrion", "Ribosome", "Golgi apparatus", "Chloroplast"), 0, "Mitochondria contain the machinery for most stages of aerobic respiration and ATP production in eukaryotic cells."),
+                TopicConceptCheck("Which feature is characteristic of a typical plant cell but absent from an animal cell?", listOf("Cell membrane", "Cytoplasm", "Cellulose cell wall", "Ribosomes"), 2, "A typical plant cell has a cellulose cell wall; both plant and animal cells have membranes, cytoplasm and ribosomes."),
+                TopicConceptCheck("Where is the DNA of a typical bacterium mainly located?", listOf("Inside a membrane-bound nucleus", "In a nucleoid region", "Inside mitochondria", "Inside a chloroplast"), 1, "Bacteria are prokaryotes. Their DNA is located in a nucleoid region rather than a membrane-bound nucleus."),
+                TopicConceptCheck("Which structure is directly involved in assembling polypeptides during protein synthesis?", listOf("Ribosome", "Lysosome", "Vacuole", "Cell wall"), 0, "Ribosomes translate messenger RNA and assemble amino acids into polypeptide chains."),
+                TopicConceptCheck("Which sequence shows increasing levels of organisation in a multicellular animal?", listOf("Organ → cell → tissue → system", "Cell → tissue → organ → organ system", "Tissue → cell → organism → organ", "Cell → organ system → tissue → organ"), 1, "Specialised cells form tissues; tissues form organs; organs cooperate in organ systems."),
+                TopicConceptCheck("Which practice produces a clear biological drawing?", listOf("Shade every structure heavily", "Use sketchy multiple lines", "Draw accurate outlines and straight, non-crossing label lines", "Add structures that are not visible in the specimen"), 2, "Biological drawings should be clear and proportional, with clean outlines and accurate labels; do not invent unseen structures.")
+            )
         ),
         LearningTopic(
             "bio-classification", "Classification and diversity of organisms", "BIO",
@@ -1250,39 +1268,57 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
 
 @Composable
 private fun TopicConceptQuickCheck(topic: LearningTopic, onPassed: (Boolean) -> Unit) {
-    var selected by remember(topic.id) { mutableIntStateOf(-1) }
-    var checked by remember(topic.id) { mutableStateOf(false) }
+    val checks = remember(topic.id) {
+        topic.conceptChecks.ifEmpty {
+            listOf(TopicConceptCheck(topic.checkQuestion, topic.checkOptions, topic.correctOption, topic.explanation))
+        }
+    }
+    var selections by remember(topic.id) { mutableStateOf<Map<Int, Int>>(emptyMap()) }
+    var submitted by remember(topic.id) { mutableStateOf(false) }
+    val score = checks.indices.count { selections[it] == checks[it].correctOption }
+    val passed = submitted && score == checks.size
     Card(
         Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.28f))
     ) {
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("QUICK CONCEPT CHECK", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-            ScientificContent(topic.checkQuestion, style = MaterialTheme.typography.titleMedium)
-            topic.checkOptions.forEachIndexed { index, option ->
-                OutlinedButton(
-                    onClick = { if (!checked) selected = index },
-                    enabled = !checked,
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.outlinedButtonColors(containerColor = if (selected == index) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface),
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
-                ) {
-                    ScientificText(('A' + index).toString() + ". " + option, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyMedium)
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("CONCEPT CHECKPOINTS", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+            Text("Check each key idea before completing the Concepts pillar. These questions are mapped to the lesson sections.", style = MaterialTheme.typography.bodyMedium)
+            checks.forEachIndexed { questionIndex, check ->
+                Text("Checkpoint ${questionIndex + 1} of ${checks.size}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                ScientificContent(check.prompt, style = MaterialTheme.typography.titleMedium)
+                check.options.forEachIndexed { optionIndex, option ->
+                    val selected = selections[questionIndex] == optionIndex
+                    OutlinedButton(
+                        onClick = { if (!submitted) selections = selections + (questionIndex to optionIndex) },
+                        enabled = !submitted,
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.outlinedButtonColors(containerColor = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+                    ) {
+                        ScientificText(('A' + optionIndex).toString() + ". " + option, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyMedium)
+                    }
                 }
+                if (submitted) {
+                    Text(
+                        (if (selections[questionIndex] == check.correctOption) "Correct. " else "Incorrect. Correct answer: ${check.options[check.correctOption]}. ") + check.explanation,
+                        color = if (selections[questionIndex] == check.correctOption) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+                if (questionIndex != checks.lastIndex) HorizontalDivider()
             }
-            if (checked) {
-                Text(
-                    if (selected == topic.correctOption) "Correct. " + topic.explanation else "Not quite. " + topic.explanation,
-                    color = if (selected == topic.correctOption) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodyMedium
-                )
-                TextButton(onClick = { selected = -1; checked = false; onPassed(false) }) { Text("Try again") }
-            } else {
+            if (!submitted) {
                 Button(
-                    onClick = { checked = true; onPassed(selected == topic.correctOption) },
-                    enabled = selected >= 0,
+                    onClick = { submitted = true; onPassed(passed = selections.size == checks.size && score == checks.size) },
+                    enabled = selections.size == checks.size,
                     modifier = Modifier.fillMaxWidth()
-                ) { Text("Check answer") }
+                ) { Text("Submit concept checkpoints") }
+            } else if (!passed) {
+                Text("Score: $score/${checks.size}. Review the explanations and retry.", color = MaterialTheme.colorScheme.error)
+                TextButton(onClick = { selections = emptyMap(); submitted = false; onPassed(false) }) { Text("Retry checkpoints") }
+            } else {
+                Text("All ${checks.size} concept checkpoints passed.", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
             }
         }
     }
