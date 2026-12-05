@@ -50,6 +50,26 @@ class JambBiologyReproductionContentTest {
     }
 
     @Test
+    fun syllabusSpecificMaternalHealthIvfAndBirthControlAreExplicitlyTaughtAndAssessed() {
+        val objectives = JambBiologyReproductionContent.forTopic("bio-reproduction")
+        val teaching = objectives.flatMap { it.points }.joinToString(" ") { it.teaching }.lowercase()
+        val checks = objectives.flatMap { it.checks }
+        val assessmentText = checks.joinToString(" ") {
+            it.question + " " + it.explanation + " " + it.distractorExplanations.values.joinToString(" ")
+        }.lowercase()
+
+        assertTrue(teaching.contains("in vitro fertilisation (ivf)"))
+        assertTrue(teaching.contains("fertilised with sperm in a laboratory"))
+        assertTrue(teaching.contains("maternal nutrition"))
+        assertTrue(teaching.contains("folate"))
+        assertTrue(teaching.contains("indiscriminate drug use"))
+        assertTrue(teaching.contains("birth-control methods"))
+        assertTrue(assessmentText.contains("in vitro fertilisation"))
+        assertTrue(assessmentText.contains("antenatal care"))
+        assertTrue(assessmentText.contains("folate"))
+    }
+
+    @Test
     fun unrelatedTopicDoesNotReturnReproductionObjectives() {
         assertTrue(JambBiologyReproductionContent.forTopic("bio-transport").isEmpty())
     }
