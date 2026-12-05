@@ -142,3 +142,14 @@ The reproduction requirements were checked against a reproduced WAEC Biology syl
 - Add persistent storage and an actual-image review/marking workflow for uploaded embryo-development charts or prepared-slide drawings. The new observation fields currently last only for the activity session; the existing specimen photo records remain local and require human review. No automatic image marking or teacher portal is implemented.
 
 **Status:** Reproduction now has thirteen WAEC-style theory tasks plus topic-specific activities for animal comparisons, mammalian anatomy, floral adaptations, fruit classification, germination and Nigeria-specific reproduction. It remains provisional and is not certified as WAEC-complete until primary-source verification and the remaining specimen/practical assessments are closed.
+
+## WAEC examiner-feedback response — Biology theory practice
+
+The WAEC 2023 Biology Paper 2 Chief Examiner observations are used as a quality signal for practice design, not as a substitute for syllabus verification. The report highlighted weak responses involving somatic and reproductive cells, comparison of toad and bird eggs, and classification of organisms. MeritPrep's original WAEC-style theory tasks now address these points directly:
+
+- `theory-growth-16`: distinguishes mitosis in somatic cells from meiosis in animal germ-line cells, explains chromosome behaviour and asks learners to track chromosome number through both processes.
+- `theory-reproduction-25`: compares toad and domestic fowl eggs by coverings, habitat, fertilisation, development, yolk, albumen and specialised egg structures; it qualifies general amphibian patterns rather than treating every species as identical.
+- `theory-classification-09`: teaches the purpose of classification, diagnostic features, dichotomous keys, taxonomic ranks and binomial naming conventions.
+- `theory-reproduction-14` and `theory-reproduction-21`: consistently distinguish the human ovulated secondary oocyte from the ovum formed after completion of meiosis II following sperm entry.
+
+Regression tests check the key distinctions and the presence of the expected marking points. These are original WAEC-style practice tasks, not official past questions or an official WAEC marking scheme. The WAEC syllabus crosswalk remains provisional until the primary syllabus document is verified.
