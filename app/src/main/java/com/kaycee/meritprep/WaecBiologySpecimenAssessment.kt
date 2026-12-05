@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.weight
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
@@ -137,7 +136,7 @@ fun WaecBiologySpecimenAssessmentActivity() {
                             if (checked) checkedCriteria.add(criterion.id) else checkedCriteria.remove(criterion.id)
                         }
                     )
-                    Column(Modifier.weight(1f)) {
+                    Column(Modifier.fillMaxWidth()) {
                         Text("${criterion.title} (${criterion.points} ${if (criterion.points == 1) "mark" else "marks"})", fontWeight = FontWeight.Medium)
                         Text(criterion.rationale, style = MaterialTheme.typography.bodySmall)
                     }
