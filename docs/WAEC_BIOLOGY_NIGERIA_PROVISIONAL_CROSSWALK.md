@@ -83,3 +83,29 @@ The activity design is informed by WAEC e-learning Biology Paper 2 resources: [2
 - Obtain independent Biology academic sign-off.
 
 **Release decision:** the Nigerian Section C learning activities are now present, but WAEC Biology is not yet certified syllabus-complete.
+
+
+## Reproduction — detailed WAEC evidence and gap record
+
+The reproduction requirements were checked against a reproduced WAEC Biology syllabus document and the Nigeria-specific Section C outline. The reproduction material specifies mammalian reproductive organs and gametes; fertilisation, embryo development and birth; birth control; metamorphosis; vertebrate reproductive comparisons; flowering-plant reproduction; fruit structure/classification and dispersal. The Nigeria-specific section includes courtship (pairing, display, territoriality and seasonal migration), housefly life history, embryo nourishment by yolk and placenta, and seed germination. The reproduced syllabus gives practical guidance on observing and drawing reproductive structures, pollen germination and embryo development, and fruit specimens. This is a working content cross-check, not direct verification of a current official WAEC PDF.
+
+### Implemented in this branch
+
+- JAMB reproduction: 8 objectives, 25 teaching points and 25 linked concept checks. All 75 distractor explanations have been rewritten to explain the biological distinction for the corresponding wrong option; a dedicated unit test now rejects generic feedback.
+- Applied Context: controlled hibiscus cross-pollination, with emasculation, bagging, donor pollen transfer, rebagging/tagging and a clear distinction between pollination and fertilisation.
+- Project: a five-part evidence portfolio covering flower dissection/drawing, experimental cross-pollination design, vegetative propagation, double fertilisation/ploidy, and contraception/STI reasoning. It is connected to the topic's project gate and requires saved notes plus all five evidence tasks and a four-question reasoning check.
+- Existing topic-aligned labs: flower structure/pollination and fertilisation/development sequence.
+- WAEC Nigeria activity: housefly complete metamorphosis, courtship behaviour, pairing/display/territoriality and seasonal migration examples; yolk and placenta in embryo nourishment.
+- Comparative vertebrate activity: fish, amphibians, reptiles, birds and mammals, with qualified statements about fertilisation, eggs/embryo nourishment and parental care.
+- Fruit practical activity: mango, tomato, orange, pea pod, maize grain, coconut, strawberry and pineapple; classification includes drupe, berry, hesperidium, legume, caryopsis, aggregate and multiple fruit, with dispersal mechanisms.
+- Seed practical activity: water, oxygen and temperature requirements; imbibition, enzyme activation, radicle/plumule emergence, epigeal/hypogeal germination, fair-test variables and percentage-germination calculation.
+
+### Still open before WAEC reproduction sign-off
+
+- Verify every Section A and Section C clause directly against the official WAEC PDF and record exact syllabus wording/page references.
+- Add and assess a full practical drawing/identification task for male and female mammalian reproductive systems and sperm/ovum specimens; the current mammalian anatomy teaching and general flower labs are not a substitute for that complete practical task.
+- Add explicit labelled examination practice for insect-pollinated versus wind-pollinated flowers, fruit internal structure, and the seed/embryo development sequence.
+- Review the housefly and courtship activity against species-specific expected observations and add an assessable evidence record, rather than treating the selectors alone as practical completion.
+- Verify the whole unit's WAEC theory bank and marking points against the required topic scope.
+
+**Status:** Reproduction is improved but remains provisional and is not certified as WAEC-complete. No full WAEC coverage claim should be made until the primary-source and practical gaps above are closed.
