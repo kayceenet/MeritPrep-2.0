@@ -1287,7 +1287,8 @@ private fun TopicConceptQuickCheck(topic: LearningTopic, onPassed: (Boolean) -> 
             Text("CONCEPT CHECKPOINTS", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             Text("Check each key idea before completing the Concepts pillar. These questions are mapped to the lesson sections.", style = MaterialTheme.typography.bodyMedium)
             checks.forEachIndexed { questionIndex, check ->
-                Text("Checkpoint ${questionIndex + 1} of ${checks.size}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                Text(check.sectionTitle.ifBlank { "Checkpoint ${questionIndex + 1}" }, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                Text("Checkpoint ${questionIndex + 1} of ${checks.size}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 ScientificContent(check.prompt, style = MaterialTheme.typography.titleMedium)
                 check.options.forEachIndexed { optionIndex, option ->
                     val selected = selections[questionIndex] == optionIndex
