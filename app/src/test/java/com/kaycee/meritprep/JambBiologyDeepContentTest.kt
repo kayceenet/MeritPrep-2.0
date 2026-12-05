@@ -418,6 +418,27 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun growthGerminationFeedbackDistinguishesTheThreeCoreRequirements() {
+        val checks = JambBiologyGrowthContent.forTopic("bio-growth").flatMap { it.checks }
+        val byId = checks.associateBy { it.id }
+
+        val water = requireNotNull(byId["bio-growth-04"])
+        assertTrue(water.distractorExplanations.getValue(0).contains("imbibition", ignoreCase = true))
+        assertTrue(water.distractorExplanations.getValue(2).contains("embryo", ignoreCase = true))
+        assertTrue(water.distractorExplanations.getValue(3).contains("respiration", ignoreCase = true))
+
+        val oxygen = requireNotNull(byId["bio-growth-05"])
+        assertTrue(oxygen.distractorExplanations.getValue(0).contains("soil pores", ignoreCase = true))
+        assertTrue(oxygen.distractorExplanations.getValue(2).contains("stored food", ignoreCase = true))
+        assertTrue(oxygen.distractorExplanations.getValue(3).contains("plumule", ignoreCase = true))
+
+        val light = requireNotNull(byId["bio-growth-06"])
+        assertTrue(light.distractorExplanations.getValue(0).contains("darkness", ignoreCase = true))
+        assertTrue(light.distractorExplanations.getValue(1).contains("species", ignoreCase = true))
+        assertTrue(light.distractorExplanations.getValue(3).contains("oxygen", ignoreCase = true))
+    }
+
+    @Test
     fun coordinationUnitCoversJambObjectivesAndWaecPracticalExtension() {
         val objectives = JambBiologyDeepContent.forTopic("bio-coordination")
 
