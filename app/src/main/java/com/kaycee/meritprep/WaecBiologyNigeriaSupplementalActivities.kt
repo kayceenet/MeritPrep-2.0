@@ -120,15 +120,16 @@ private fun WaecReproductionExtensionActivity() {
         else -> "The adult emerges, disperses and reproduces. The cycle begins again when eggs are laid."
     }
     val courtship = when (behaviour) {
-        "Pairing" -> "Individuals come together as a pair before mating."
-        "Display" -> "Visual or behavioural displays, such as feather display by birds, may attract mates."
-        "Territoriality" -> "An individual defends an area or resource that increases access to mates."
-        else -> "Seasonal movement may bring mature individuals together at breeding sites."
+        "Pairing" -> "A male and female come together before mating. Pair bonds may be temporary or persist through breeding or parental care, depending on the species."
+        "Display" -> "A male peacock spreads its conspicuous tail feathers and performs courtship movements; displays can signal condition and attract a mate."
+        "Territoriality" -> "An animal, such as a male lizard, defends a breeding territory or resource. The territory may provide access to mates, nesting sites or food."
+        else -> "Seasonal migration brings animals to breeding areas. Herrings move towards spawning grounds; eels migrate between feeding waters and oceanic spawning areas; many birds migrate to seasonal breeding sites."
     }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("WAEC Nigeria focus: housefly life history and courtship", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text("Housefly complete metamorphosis")
+            Text("Housefly and butterfly undergo complete metamorphosis: egg → larva → pupa → adult. Cockroaches undergo incomplete metamorphosis: egg → nymph → adult, with no pupal stage.")
+
             Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 stages.forEachIndexed { index, name -> FilterChip(stage == index, { stage = index }, { Text(name) }) }
             }
@@ -139,7 +140,7 @@ private fun WaecReproductionExtensionActivity() {
                 FilterChip(behaviour == it, { behaviour = it }, { Text(it) })
             }
             Text(courtship)
-            Text("Embryo nourishment differs among animals: yolk supplies nutrients in many eggs; the mammalian placenta supports exchange between maternal and fetal circulations without normally mixing their blood directly.", style = MaterialTheme.typography.bodySmall)
+            Text("Embryo nourishment: yolk in fish, toad and bird eggs supplies food to the developing embryo. A bird's egg also has albumen, which supplies water and proteins and cushions the embryo. In most mammals, the placenta enables exchange of oxygen, nutrients and wastes between maternal and fetal blood without their blood normally mixing directly. The placenta is not a storage yolk.", style = MaterialTheme.typography.bodySmall)
         }
     }
 }
