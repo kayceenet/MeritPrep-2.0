@@ -26,7 +26,7 @@
 - [x] Biology classification lesson has nine concept checkpoints explicitly mapped in order to all nine teaching sections; exact-commit CI passed in run [47572422476](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47572422476).
 - [~] Project completion evidence is gated; audit the quality and persistence of project checks across all lessons.
 - [~] Lesson depth and assessment quality require topic-by-topic academic review.
-- [~] Roll out granular concept checks to the remaining lessons, mapped to individual examinable concepts, with explanations for correct and incorrect options; seven Biology lessons now have full section-level checkpoint sets in source; cell, classification, adaptation and plant-anatomy exact-commit CI passed. Nutrition, transport, respiration and excretion test/build verification is pending.
+- [~] Roll out granular concept checks to the remaining lessons, mapped to individual examinable concepts, with explanations for correct and incorrect options; eight Biology lessons now have full section-level checkpoint sets in source; cell, classification, adaptation and plant-anatomy exact-commit CI passed. Nutrition, transport, respiration and excretion test/build verification is pending.
 - [ ] Verify remediation, fresh reassessment and skill-level mastery across recall, explanation, application and practical/data skills.
 
 ## 3. Syllabus and course coverage
@@ -50,7 +50,7 @@
 - [x] Biology CBT, mistake notebook and study-planner foundations are implemented.
 - [~] Biology practical prototypes and native simulations exist; they are not yet a complete practical examination system.
 - [~] Independent academic approval is pending for Biology lessons, questions and marking guidance.
-- [~] Seven Biology lessons now have section-level concept checks in source; exact CI is confirmed for cell, classification, adaptation and plant anatomy. Nutrition, transport, respiration and excretion exact-commit verification and independent academic review remain outstanding.
+- [~] Eight Biology lessons now have section-level concept checks in source; exact CI is confirmed for cell, classification, adaptation and plant anatomy. Nutrition, transport, respiration and excretion exact-commit verification and independent academic review remain outstanding.
 
 ## 5. Chemistry, Physics and other subjects
 
