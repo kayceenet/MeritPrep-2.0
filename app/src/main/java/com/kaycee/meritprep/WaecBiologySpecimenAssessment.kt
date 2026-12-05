@@ -171,6 +171,24 @@ internal data class MetamorphosisDataQuestion(
     val distractorExplanations: Map<String, String>
 )
 
+internal data class InsectStageDurationRange(
+    val stage: String,
+    val minimumDays: Int,
+    val maximumDays: Int
+)
+
+internal data class InsectDevelopmentReference(
+    val species: String,
+    val scientificName: String,
+    val stages: List<InsectStageDurationRange>,
+    val conditions: String,
+    val sourceName: String,
+    val sourceUrl: String
+) {
+    val minimumEggToAdultDays: Int get() = stages.sumOf { it.minimumDays }
+    val maximumEggToAdultDays: Int get() = stages.sumOf { it.maximumDays }
+}
+
 internal object WaecMetamorphosisDataPractice {
     // Deliberately simulated teaching data. These are not published species-development times.
     val butterflyObservations = listOf(
@@ -194,6 +212,32 @@ internal object WaecMetamorphosisDataPractice {
 
     fun percentage(part: Int, total: Int): Double? =
         if (part < 0 || total <= 0 || part > total) null else part.toDouble() * 100.0 / total
+
+    val sourcedDevelopmentReferences = listOf(
+        InsectDevelopmentReference(
+            species = "Monarch butterfly",
+            scientificName = "Danaus plexippus",
+            stages = listOf(
+                InsectStageDurationRange("Egg", 2, 5),
+                InsectStageDurationRange("Larva", 9, 18),
+                InsectStageDurationRange("Chrysalis (pupa)", 6, 14)
+            ),
+            conditions = "U.S. Fish and Wildlife Service reports these stage ranges for development at approximately 22–32°C. They are not universal values for all butterfly species.",
+            sourceName = "U.S. Fish and Wildlife Service, monarch species status assessment",
+            sourceUrl = "https://www.fws.gov/sites/default/files/documents/2025-01/ssa_monarch-butterfly_2024.pdf"
+        ),
+        InsectDevelopmentReference(
+            species = "German cockroach",
+            scientificName = "Blattella germanica",
+            stages = listOf(
+                InsectStageDurationRange("Oothecal incubation", 20, 30),
+                InsectStageDurationRange("Nymphal development", 40, 60)
+            ),
+            conditions = "North Carolina State Extension gives these approximate phase ranges; temperature, humidity and other conditions affect development. They are not universal values for all cockroach species.",
+            sourceName = "NC State Extension, Biology and Behavior of the German Cockroach",
+            sourceUrl = "https://content.ces.ncsu.edu/biology-behavior-of-the-german-cockroach"
+        )
+    )
 
     val questions = listOf(
         MetamorphosisDataQuestion(
@@ -514,8 +558,21 @@ fun WaecBiologySpecimenAssessmentActivity() {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Metamorphosis: examination data interpretation", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text("The following is a simulated classroom dataset created for practice. It is not a published measurement of the normal development time of either insect. Actual development varies with species and environmental conditions.")
-            Text("Butterfly cohort observations", fontWeight = FontWeight.SemiBold)
+            Text("The following cohort tables are simulated classroom data created for practice. They are not published measurements of the normal development time of either insect.")
+            Text("Species-specific reference durations", fontWeight = FontWeight.SemiBold)
+            WaecMetamorphosisDataPractice.sourcedDevelopmentReferences.forEach { reference ->
+                Text(
+                    "${reference.species} (${reference.scientificName}): ${reference.minimumEggToAdultDays}–${reference.maximumEggToAdultDays} days from egg to adult, calculated by adding the stage ranges below.",
+                    fontWeight = FontWeight.SemiBold
+                )
+                reference.stages.forEach { stage ->
+                    Text("• ${stage.stage}: ${stage.minimumDays}–${stage.maximumDays} days")
+                }
+                Text(reference.conditions, style = MaterialTheme.typography.bodySmall)
+                Text("Source: ${reference.sourceName}", style = MaterialTheme.typography.bodySmall)
+            }
+            Text("These reference ranges apply to the named species and stated source conditions. Do not generalise them to every butterfly or cockroach.", style = MaterialTheme.typography.bodySmall)
+            Text("Butterfly cohort observations (simulated)", fontWeight = FontWeight.SemiBold)
             Text("Day | Eggs | Larvae | Pupae | Adults", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
             WaecMetamorphosisDataPractice.butterflyObservations.forEach { row ->
                 Text("${row.day} | ${row.eggs} | ${row.larvaeOrNymphs} | ${row.pupae} | ${row.adults}", style = MaterialTheme.typography.bodyMedium)
