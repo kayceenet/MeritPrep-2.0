@@ -702,12 +702,27 @@ internal enum class LessonStage(val label: String, val subtitle: String, val sho
 }
 
 /**
- * Lesson pillars are open for exploration and revision. Completion evidence is
- * still recorded independently; project verification and mastery assessment
- * remain the gates for their own outcomes, not for accessing learning content.
+ * A learner may always revisit a completed pillar. New pillars unlock in order:
+ * the preceding pillar must have completion evidence first.
  */
-@Suppress("UNUSED_PARAMETER")
-internal fun isLessonStageUnlocked(target: LessonStage, completed: Set<LessonStage>): Boolean = true
+internal fun isLessonStageUnlocked(target: LessonStage, completed: Set<LessonStage>): Boolean {
+    val stages = LessonStage.entries
+    val index = stages.indexOf(target)
+    if (index < 0) return false
+    return stages.take(index).all { it in completed }
+}
+
+internal fun canCompleteLessonStage(
+    stage: LessonStage,
+    conceptCheckPassed: Boolean,
+    projectChecksPassed: Boolean,
+    quizPassed: Boolean
+): Boolean = when (stage) {
+    LessonStage.CONCEPT -> conceptCheckPassed
+    LessonStage.PROJECT -> projectChecksPassed
+    LessonStage.QUIZ -> quizPassed
+    else -> true
+}
 
 @Composable
 fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: () -> Unit = {}) {
@@ -792,6 +807,9 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                 }
             }
         )
+    }
+    var conceptCheckPassed by remember(topicId) {
+        mutableStateOf(LessonStage.CONCEPT in completedStages)
     }
     LaunchedEffect(topicId, stage, completedStages) {
         val saved = JSONArray()
@@ -983,7 +1001,10 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                                         }
                                     ) { Text(if (speechReady) "Listen to this section" else "Prepare audio") }
                                 }
-                                if (index == 0) { TopicEquationPanel(topicId); TopicConceptQuickCheck(topic) }
+                                if (index == 0) {
+                                    TopicEquationPanel(topicId)
+                                    TopicConceptQuickCheck(topic, onPassed = { conceptCheckPassed = it })
+                                }
                                 TopicConceptInlineVisual(topicId, index, section.first)
                             }
                         }
@@ -1190,7 +1211,12 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     ) { Text("← Prev", maxLines = 1) }
                     Button(
                         onClick = { markStageComplete(stage) },
-                        enabled = stage !in completedStages && (stage != LessonStage.PROJECT || projectChecksPassed),
+                        enabled = stage !in completedStages && canCompleteLessonStage(
+                            stage = stage,
+                            conceptCheckPassed = conceptCheckPassed,
+                            projectChecksPassed = projectChecksPassed,
+                            quizPassed = exerciseComplete && exercisePercent >= 80
+                        ),
                         modifier = Modifier.weight(1.35f).heightIn(min = 48.dp),
                         contentPadding = PaddingValues(horizontal = 8.dp)
                     ) {
@@ -1223,7 +1249,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
 
 
 @Composable
-private fun TopicConceptQuickCheck(topic: LearningTopic) {
+private fun TopicConceptQuickCheck(topic: LearningTopic, onPassed: (Boolean) -> Unit) {
     var selected by remember(topic.id) { mutableIntStateOf(-1) }
     var checked by remember(topic.id) { mutableStateOf(false) }
     Card(
@@ -1250,9 +1276,13 @@ private fun TopicConceptQuickCheck(topic: LearningTopic) {
                     color = if (selected == topic.correctOption) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodyMedium
                 )
-                TextButton(onClick = { selected = -1; checked = false }) { Text("Try again") }
+                TextButton(onClick = { selected = -1; checked = false; onPassed(false) }) { Text("Try again") }
             } else {
-                Button(onClick = { checked = true }, enabled = selected >= 0, modifier = Modifier.fillMaxWidth()) { Text("Check answer") }
+                Button(
+                    onClick = { checked = true; onPassed(selected == topic.correctOption) },
+                    enabled = selected >= 0,
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text("Check answer") }
             }
         }
     }
