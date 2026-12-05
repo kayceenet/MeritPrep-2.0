@@ -860,4 +860,47 @@ class JambBiologyDeepContentTest {
         assertEquals(2, checks.getValue("bio-repro-29").pointIndex)
     }
 
+
+    @Test
+    fun soilEcologyUnitCoversItsTeachingPointsWithMappedConceptChecks() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-soil")
+
+        assertEquals(6, objectives.size)
+        assertEquals(12, objectives.sumOf { it.points.size })
+        assertEquals(18, objectives.sumOf { it.checks.size })
+        assertTrue(objectives.all { it.points.size == 2 && it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.all { objective ->
+            objective.checks.all { check ->
+                check.pointIndex != null && check.pointIndex in objective.points.indices
+            } && objective.points.indices.all { point ->
+                objective.checks.any { it.pointIndex == point }
+            }
+        })
+        assertTrue(objectives.flatMap { it.checks }.all {
+            it.options.size == 4 && it.answer in it.options.indices &&
+                it.explanation.isNotBlank() &&
+                it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet()
+        })
+    }
+
+    @Test
+    fun soilEcologyDistractorFeedbackExplainsEveryIncorrectOption() {
+        val checks = JambBiologyDeepContent.forTopic("bio-soil").flatMap { it.checks }
+
+        assertEquals(18, checks.size)
+        assertEquals(54, checks.sumOf { it.distractorExplanations.size })
+        checks.forEach { check ->
+            assertEquals(3, check.distractorExplanations.size)
+            assertEquals(check.options.indices.filter { it != check.answer }.toSet(), check.distractorExplanations.keys)
+            assertEquals(3, check.distractorExplanations.values.distinct().size)
+            check.distractorExplanations.values.forEach { feedback ->
+                assertTrue("Soil feedback is too short for ${check.id}", feedback.length >= 35)
+                assertFalse("Generic soil feedback remains for ${check.id}", feedback.contains("is not the correct answer", ignoreCase = true))
+            }
+        }
+    }
 }
