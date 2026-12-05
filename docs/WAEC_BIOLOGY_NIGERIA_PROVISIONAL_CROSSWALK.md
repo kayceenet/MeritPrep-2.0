@@ -164,3 +164,18 @@ The official WAEC Biology Paper 2, May–June 2023, Question 4 is used as an exa
 - Terminology is deliberately precise: an ovule is a multicellular structure. Its embryo sac (female gametophyte) is haploid, while the integuments and nucellus are diploid sporophytic tissues. WAEC's 2023 examiner page lists 10 chromosomes for "ovule"; the teaching note explains that this expected value refers to the haploid reproductive component, not every cell in the ovule. Where an examination question uses the shorthand "ovule", candidates should follow the question's expected convention while understanding the biological distinction.
 
 The exercise is original MeritPrep practice aligned to the official WAEC question and examiner comments; it is not presented as an official past-question reproduction or marking scheme. Its regression test checks gamete orientation, the all-`BbTt` outcome, the phenotype count, ploidy and the ovule terminology distinction.
+
+## Reproduction practical station corrections
+
+The specimen-practical bank now has separate, marked stations for butterfly complete metamorphosis and cockroach incomplete metamorphosis. The guides distinguish larva, pupa and nymph, explain moulting, and warn against treating a cocoon as the pupa.
+
+The bird-egg station distinguishes shell membranes from the vitelline membrane anatomically while preserving the combined wording used in the WAEC 2023 Paper 3 marking context. The female reproductive-system station now identifies the ovarian follicle/oocyte sequence and the secondary oocyte released at ovulation; it no longer says that the ovary releases a completed ovum.
+
+The placental-connection station now has a marking guide covering exchange across the placental barrier, separation of maternal and fetal circulations, and the directions of the umbilical vessels.
+
+The former generic fruit section has been replaced by three specimen-specific practicals:
+- Orange transverse section: hesperidium, flavedo, albedo, juice vesicles and segments.
+- Coconut longitudinal section: fibrous drupe, exocarp, fibrous mesocarp, hard endocarp, solid and liquid endosperm, and embryo position.
+- Chilli longitudinal section: berry, pericarp, placenta and attached seeds.
+
+These are original teaching and assessment guides. Learners must draw and describe the actual specimen supplied; they must not invent structures or assume all cultivars have identical features. Regression tests check the station IDs, core labels and marking-guide distinctions. This work does not establish full WAEC syllabus coverage; the crosswalk remains provisional pending primary syllabus verification and wider topic-by-topic academic review.
