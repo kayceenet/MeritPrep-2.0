@@ -244,7 +244,7 @@ object BiologyTheoryBank {
                 "The testes contain seminiferous tubules, where sperm are produced by spermatogenesis; the testes also secrete testosterone.",
                 "Sperm mature and are stored in the epididymis.",
                 "The vas deferens transports sperm towards the ejaculatory duct and urethra; accessory glands add seminal fluid.",
-                "The ovaries produce ova and secrete oestrogen and progesterone.",
+                "The ovaries contain developing oocytes and follicles and secrete oestrogen and progesterone; the ovulated cell in humans is normally a secondary oocyte, not a completed ovum.",
                 "The oviduct receives the ovulated secondary oocyte; fertilisation commonly occurs in the ampulla.",
                 "The uterus supports embryo and fetal development; the blastocyst normally implants in the endometrium.",
                 "The sperm head contains a haploid nucleus and acrosome; the acrosome helps sperm penetrate egg coverings.",
@@ -354,7 +354,7 @@ object BiologyTheoryBank {
             8,
             listOf(
                 "Spermatogenesis occurs in the seminiferous tubules; diploid germ cells undergo meiosis and differentiation to form haploid sperm cells.",
-                "Oogenesis occurs in the ovaries; meiosis produces a large ovum/ootid and small polar bodies, with completion of meiosis II normally following fertilisation in humans.",
+                "In human oogenesis, a primary oocyte completes meiosis I to form a large haploid secondary oocyte and a small first polar body; the secondary oocyte is ovulated while arrested in metaphase II, and completes meiosis II only after sperm entry, producing the ovum and a second polar body.",
                 "FSH from the anterior pituitary stimulates ovarian follicle development and supports oestrogen secretion.",
                 "Oestrogen from developing follicles promotes repair and thickening of the endometrium; sustained high oestrogen contributes to the LH surge.",
                 "The LH surge triggers ovulation, the release of the secondary oocyte from the mature follicle.",
@@ -362,7 +362,7 @@ object BiologyTheoryBank {
                 "Progesterone maintains a thick, secretory endometrium suitable for possible implantation and exerts negative feedback on pituitary gonadotrophins.",
                 "If pregnancy does not occur, the corpus luteum degenerates, progesterone and oestrogen levels fall, and the endometrium is shed during menstruation."
             ),
-            "Spermatogenesis occurs in the seminiferous tubules of the testes. Diploid spermatogenic cells undergo meiosis and differentiation to form haploid spermatozoa. Oogenesis occurs in the ovaries and produces a large female gamete and polar bodies; in humans, meiosis II is normally completed only after fertilisation. During the menstrual cycle, FSH stimulates follicle development. The developing follicle secretes oestrogen, which repairs and thickens the endometrium. Sustained high oestrogen contributes to an LH surge, which triggers ovulation. The ruptured follicle becomes the corpus luteum and secretes progesterone. Progesterone maintains the endometrium in a secretory state. If pregnancy does not occur, the corpus luteum degenerates, ovarian hormone levels fall and menstruation occurs."
+            "Spermatogenesis occurs in the seminiferous tubules of the testes. Diploid spermatogenic cells undergo meiosis and differentiation to form haploid spermatozoa. In human oogenesis, a primary oocyte completes meiosis I to form a secondary oocyte and a first polar body. The secondary oocyte is ovulated while arrested in metaphase II; sperm entry triggers completion of meiosis II, producing the ovum and a second polar body. During the menstrual cycle, FSH stimulates follicle development. The developing follicle secretes oestrogen, which repairs and thickens the endometrium. Sustained high oestrogen contributes to an LH surge, which triggers ovulation. The ruptured follicle becomes the corpus luteum and secretes progesterone. Progesterone maintains the endometrium in a secretory state. If pregnancy does not occur, the corpus luteum degenerates, ovarian hormone levels fall and menstruation occurs."
         ),
         BiologyTheoryTask(
             "theory-reproduction-22", "bio-reproduction", "Implantation, placenta, birth and reproductive health",
