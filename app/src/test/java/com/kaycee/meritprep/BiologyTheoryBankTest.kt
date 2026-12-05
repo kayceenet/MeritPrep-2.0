@@ -100,20 +100,20 @@ class BiologyTheoryBankTest {
         assertEquals(16, task.marks)
         assertEquals(16, task.markingPoints.size)
         assertTrue(task.instruction.contains("BBtt × bbTT"))
-        val content = (task.instruction + " " + task.markingPoints.joinToString(" ") + " " + task.modelAnswer).lowercase()
-        listOf(
-            "bbtt × bbtt", "bt gametes", "bbtt", "bbt", "black fur",
-            "long tail", "16 of 16", "horizontal", "vertical",
-            "haploid", "diploid", "integuments", "nucellus"
-        ).forEach { term ->
-            assertTrue("Dihybrid/chromosome task is missing: $term", content.contains(term))
-        }
-        assertTrue(task.markingPoints.any { it.contains("pollen grain is haploid (n = 10)") })
-        assertTrue(task.markingPoints.any { it.contains("guard cell is diploid (2n = 20)") })
-        assertTrue(task.markingPoints.any { it.contains("egg cell inside the embryo sac") && it.contains("n = 10") })
-        assertTrue(task.markingPoints.any { it.contains("root cell is diploid (2n = 20)") })
-        assertTrue(content.contains("ovule itself is a structure"))
-        assertTrue(content.contains("9:3:3:1 ratio does not apply"))
+        assertTrue(task.markingPoints[1].contains("Bt gametes"))
+        assertTrue(task.markingPoints[1].contains("bT gametes"))
+        assertTrue(task.markingPoints[3].contains("BbTt"))
+        assertTrue(task.markingPoints[4].contains("9:3:3:1 ratio does not apply"))
+        assertTrue(task.markingPoints[5].contains("0 of 16"))
+        assertTrue(task.markingPoints[6].contains("0 of 16"))
+        assertTrue(task.markingPoints[7].contains("16 of 16"))
+        assertTrue(task.markingPoints[8].contains("0 of 16"))
+        assertTrue(task.markingPoints[9].contains("pollen grain is haploid (n = 10)"))
+        assertTrue(task.markingPoints[10].contains("guard cell is diploid (2n = 20)"))
+        assertTrue(task.markingPoints[11].contains("egg cell inside the embryo sac") && task.markingPoints[11].contains("n = 10"))
+        assertTrue(task.markingPoints[12].contains("root cell is diploid (2n = 20)"))
+        assertTrue(task.markingPoints[11].contains("ovule itself is a structure"))
+        assertTrue(task.modelAnswer.contains("integuments and nucellus"))
     }
 
     @Test
