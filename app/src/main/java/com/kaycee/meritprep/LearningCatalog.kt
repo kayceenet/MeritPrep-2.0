@@ -1055,6 +1055,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                             }
                         }
                     }
+                    if (topicId == "bio-growth") GrowthSyllabusScopeCard()
                     if (deepObjectives.isNotEmpty()) {
                         JambBiologyDeepLessonPanel(topicId = topic.id, completedCheckIds = completedConceptCheckIds) { checkId ->
                             completedConceptCheckIds = completedConceptCheckIds + checkId
