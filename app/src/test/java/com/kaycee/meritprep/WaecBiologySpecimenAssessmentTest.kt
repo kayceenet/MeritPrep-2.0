@@ -251,6 +251,7 @@ class WaecBiologySpecimenAssessmentTest {
         val questions = WaecMetamorphosisDataPractice.questions
         assertEquals(questions.size, questions.map { it.id }.toSet().size)
         questions.forEach { question ->
+            assertEquals(4, question.options.size)
             assertTrue(question.options.contains(question.correctOption))
             assertEquals(question.options.size, question.options.toSet().size)
             assertEquals(
