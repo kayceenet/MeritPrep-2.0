@@ -403,6 +403,12 @@ class JambBiologyDeepContentTest {
         })
         assertEquals(21, objectives.sumOf { it.points.size })
         assertEquals(31, objectives.sumOf { it.checks.size })
+        val growthTeaching = objectives.flatMap { it.points }.joinToString(" ") { it.teaching }
+        assertTrue(growthTeaching.contains("secondary xylem", ignoreCase = true))
+        assertTrue(growthTeaching.contains("secondary phloem", ignoreCase = true))
+        assertTrue(growthTeaching.contains("cork cambium", ignoreCase = true))
+        assertTrue(growthTeaching.contains("adventitious-root", ignoreCase = true))
+        assertTrue(growthTeaching.contains("abscission zone", ignoreCase = true))
         assertTrue(objectives.flatMap { it.checks }.all {
             it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
                 it.pointIndex != null &&
