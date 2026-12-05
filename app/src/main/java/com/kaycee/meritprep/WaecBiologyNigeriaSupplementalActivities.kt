@@ -534,6 +534,18 @@ private fun WaecCourtshipAndHouseflyObservationActivity() {
     }
 }
 
+internal data class PollenGerminationRecord(
+    val solution: String,
+    val concentration: String,
+    val totalGrains: String = "",
+    val germinatedGrains: String = ""
+)
+
+internal fun pollenGerminationPercentage(germinated: Int, total: Int): Double? {
+    if (total <= 0 || germinated < 0 || germinated > total) return null
+    return germinated.toDouble() * 100.0 / total.toDouble()
+}
+
 internal fun waecPollenTubeLabStages(): List<Pair<String, String>> = listOf(
     "Pollen deposition" to "Pollination has occurred when a pollen grain is transferred from anther to stigma. This transfer alone is not fertilisation.",
     "Pollen germination" to "If the pollen is compatible and the stigma is receptive, the pollen grain hydrates and germinates, producing a pollen tube.",
@@ -566,6 +578,16 @@ internal fun waecFlowerEmbryoDevelopmentStages(): List<Pair<String, String>> = l
 
 @Composable
 private fun WaecPollenTubePathVirtualLab() {
+    var observations by remember {
+        mutableStateOf(listOf(
+            PollenGerminationRecord("A", "Enter concentration"),
+            PollenGerminationRecord("B", "Enter concentration"),
+            PollenGerminationRecord("C", "Enter concentration")
+        ))
+    }
+    fun updateObservation(index: Int, update: (PollenGerminationRecord) -> PollenGerminationRecord) {
+        observations = observations.toMutableList().also { it[index] = update(it[index]) }
+    }
     var compatible by remember { mutableStateOf(true) }
     var receptive by remember { mutableStateOf(true) }
     var stageIndex by remember { mutableIntStateOf(0) }
@@ -605,6 +627,48 @@ private fun WaecPollenTubePathVirtualLab() {
             waecPollenGerminationPracticalSteps().forEachIndexed { index, step ->
                 Text("${index + 1}. $step")
             }
+            HorizontalDivider()
+            Text("Record your microscope observations", fontWeight = FontWeight.Bold)
+            Text("Enter the sucrose concentration and counts from each slide. Use the same pollen species and observation time for all solutions. These are your experimental results, not preset or simulated data.")
+            observations.forEachIndexed { index, record ->
+                Text("Solution ${record.solution}", fontWeight = FontWeight.SemiBold)
+                OutlinedTextField(
+                    value = record.concentration,
+                    onValueChange = { value -> updateObservation(index) { it.copy(concentration = value) } },
+                    label = { Text("Sucrose concentration") },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = record.totalGrains,
+                        onValueChange = { value -> updateObservation(index) { it.copy(totalGrains = value.filter(Char::isDigit)) } },
+                        label = { Text("Total grains") },
+                        modifier = Modifier.weight(1f),
+                        singleLine = true
+                    )
+                    OutlinedTextField(
+                        value = record.germinatedGrains,
+                        onValueChange = { value -> updateObservation(index) { it.copy(germinatedGrains = value.filter(Char::isDigit)) } },
+                        label = { Text("Germinated") },
+                        modifier = Modifier.weight(1f),
+                        singleLine = true
+                    )
+                }
+                val total = record.totalGrains.toIntOrNull()
+                val germinated = record.germinatedGrains.toIntOrNull()
+                val percentage = if (total != null && germinated != null) pollenGerminationPercentage(germinated, total) else null
+                Text(
+                    when {
+                        record.totalGrains.isBlank() || record.germinatedGrains.isBlank() -> "Enter both counts to calculate percentage germination."
+                        percentage == null -> "Check the counts: total must be greater than zero and germinated cannot exceed total."
+                        else -> "Percentage germination: ${"%.1f".format(java.util.Locale.ROOT, percentage)}%"
+                    },
+                    color = if (record.totalGrains.isNotBlank() && record.germinatedGrains.isNotBlank() && percentage == null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Text("Compare the percentages only after checking that sampling effort, pollen source, temperature, pH and observation time were controlled. A higher percentage in one solution does not by itself establish a universal optimum.", style = MaterialTheme.typography.bodySmall)
+            HorizontalDivider()
             Text("Embryo development in flowering plants", fontWeight = FontWeight.Bold)
             waecFlowerEmbryoDevelopmentStages().forEach { embryo ->
                 FilterChip(embryoStage == embryo.first, { embryoStage = embryo.first }, { Text(embryo.first) })
