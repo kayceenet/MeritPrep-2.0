@@ -311,6 +311,25 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun reproductionContentRetainsEveryPrimaryJambTopicSevenClause() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-reproduction")
+        val teaching = objectives.flatMap { it.points }.joinToString(" ") {
+            "${it.heading} ${it.teaching} ${it.example} ${it.examFocus}"
+        }.lowercase()
+
+        listOf(
+            "paramecium", "yeast", "natural vegetative propagation", "grafting",
+            "budding", "layering", "floral", "pollination", "fertilisation",
+            "cross-pollination", "placentation", "simple fruit", "aggregate fruit",
+            "multiple fruit", "succulent", "male reproductive", "female reproductive",
+            "mother", "maternal", "nutrition", "indiscriminate", "drug", "ivf",
+            "in vitro", "birth-control"
+        ).forEach { required ->
+            assertTrue("Missing JAMB Topic 7 clause: $required", teaching.contains(required))
+        }
+    }
+
+    @Test
     fun growthUnitCoversAllSevenObjectivesAndIndependentConceptChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-growth")
 
