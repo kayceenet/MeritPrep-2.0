@@ -737,4 +737,23 @@ class JambBiologyDeepContentTest {
     }
 
 
+    @Test
+    fun reproductionDistractorFeedbackExplainsEachWrongOptionSpecifically() {
+        val checks = JambBiologyDeepContent.forTopic("bio-reproduction").flatMap { it.checks }
+        assertEquals(25, checks.size)
+        assertEquals(75, checks.sumOf { it.distractorExplanations.size })
+        checks.forEach { check ->
+            assertEquals(3, check.distractorExplanations.size)
+            assertEquals(check.options.indices.filter { it != check.answer }.toSet(), check.distractorExplanations.keys)
+            assertEquals(3, check.distractorExplanations.values.distinct().size)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback too short for ${check.id} option $optionIndex", feedback.length >= 70)
+                assertFalse("Generic feedback remains for ${check.id}", feedback.contains("does not satisfy the concept tested", ignoreCase = true))
+                assertFalse("Generic feedback remains for ${check.id}", feedback.contains("is not the correct answer", ignoreCase = true))
+                assertFalse("Feedback merely repeats the answer for ${check.id}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+                assertTrue("Feedback must identify the distractor for ${check.id}", feedback.contains(check.options[optionIndex], ignoreCase = true))
+            }
+        }
+    }
+
 }
