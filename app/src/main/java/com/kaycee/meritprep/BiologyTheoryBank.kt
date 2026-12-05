@@ -529,6 +529,34 @@ object BiologyTheoryBank {
             ),
             "Puberty is the period when hormonal changes bring the reproductive system towards maturity and secondary sexual characteristics appear. FSH and LH from the pituitary regulate gonadal activity. Testosterone contributes to facial and body hair growth, deepening of the voice and increased muscle development in boys. Oestrogens contribute to breast development, pelvic widening and changes in fat distribution in girls. Pubic and axillary hair growth and a growth spurt occur in both sexes. Primary sexual characteristics are reproductive organs; secondary sexual characteristics are features that develop at puberty but are not themselves gamete-producing organs. Antenatal care is planned monitoring and support during pregnancy. It assesses maternal and fetal wellbeing, identifies risks early and provides counselling on nutrition, medicine safety, harmful exposures, warning signs and birth preparedness. Monitoring may include blood pressure, weight, fetal growth and appropriate blood and urine tests. Antenatal care reduces some preventable risks but cannot guarantee a complication-free birth. Labour has three stages: cervical dilation, delivery of the baby and delivery of the placenta. Oxytocin stimulates uterine contractions and participates in a positive-feedback cycle; prostaglandins also contribute to cervical ripening and contractions. After birth, prolactin stimulates milk production, while oxytocin causes milk ejection."
         ),
+        BiologyTheoryTask(
+            "theory-reproduction-24", "bio-reproduction", "Reproduction, reproductive differences and the female flower",
+            "Answer all parts. (a) Define reproduction. (b) State six differences between asexual and sexual reproduction. (c) Give three advantages of sexual reproduction. (d) Describe the female reproductive structure of a flowering plant. (e) State two external conditions necessary for seed germination.",
+            20,
+            listOf(
+                "Reproduction is the biological process by which living organisms produce new individuals or offspring.",
+                "Reproduction ensures continuity or perpetuation of a species from one generation to the next.",
+                "Asexual reproduction involves one parent; sexual reproduction involves fusion of gametes, which may be produced by one or two individuals.",
+                "Asexual reproduction does not involve gametes; sexual reproduction involves male and female gametes.",
+                "Asexual reproduction has no fertilisation or zygote formation; sexual reproduction involves fertilisation and formation of a zygote.",
+                "Asexual reproduction normally relies on mitosis; sexual life cycles include meiosis to reduce chromosome number and restore diploidy at fertilisation.",
+                "Asexual offspring are usually genetically very similar or identical to the parent; sexual offspring show genetic variation.",
+                "Asexual reproduction is often faster and can produce many offspring rapidly; sexual reproduction often requires more time for gamete formation, transfer and fertilisation.",
+                "Sexual reproduction creates new combinations of alleles through meiosis and fertilisation, increasing genetic variation.",
+                "Genetic variation means some offspring may be better suited to survive environmental change or disease; it does not guarantee that every offspring is better adapted.",
+                "Variation provides the raw material for natural selection and long-term evolutionary change.",
+                "The female reproductive part of a flower is the gynoecium or pistil, made of one or more carpels; a typical carpel has stigma, style and ovary.",
+                "The stigma receives compatible pollen and commonly has a surface that retains pollen grains.",
+                "The style connects the stigma to the ovary and provides a route through which the pollen tube grows.",
+                "The ovary encloses one or more ovules; the ovules are attached to the placenta within the ovary.",
+                "Each ovule contains an embryo sac with an egg cell and polar nuclei; integuments surround and protect it.",
+                "The pollen tube commonly enters the ovule through the micropyle and releases two male gametes.",
+                "Double fertilisation forms a diploid zygote and a primary endosperm nucleus; the ovule develops into a seed and the ovary usually develops into a fruit.",
+                "Water is required for imbibition, enzyme activation and the metabolic processes that restart in the germinating seed.",
+                "Oxygen is required for aerobic respiration, which releases energy for growth of the embryo; a suitable temperature is also needed for enzyme activity."
+            ),
+            "Reproduction is the biological process by which organisms produce offspring and ensure continuity of their species. Asexual reproduction involves one parent, no gamete fusion and no fertilisation; it normally relies on mitosis and produces offspring that are genetically very similar to the parent. It is often rapid. Sexual reproduction involves the fusion of gametes, formation of a zygote and meiosis within the sexual life cycle; it produces genetic variation and often takes longer. Sexual reproduction creates new allele combinations, which may help some individuals survive environmental change or disease and provide variation on which natural selection acts. The female reproductive organ of a flower is the gynoecium or pistil, consisting of one or more carpels. A typical carpel has a stigma that receives pollen, a style through which the pollen tube grows, and an ovary containing ovules attached to the placenta. Each ovule contains an embryo sac with an egg cell and polar nuclei and is surrounded by integuments. A pollen tube usually enters through the micropyle and releases two male gametes. Double fertilisation forms a diploid zygote and a primary endosperm nucleus; the ovule develops into a seed and the ovary usually into a fruit. Water is needed for imbibition and metabolic activation, oxygen for aerobic respiration, and a suitable temperature for enzyme-controlled reactions."
+        ),
 
     )
 }
