@@ -1,6 +1,7 @@
 package com.kaycee.meritprep
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -63,12 +64,20 @@ class WaecBiologySpecimenAssessmentTest {
     fun timedPracticalContainsDistinctReproductionSpecimenStations() {
         val tasks = WaecBiologySpecimenAssessment.tasks.associateBy { it.id }
         assertEquals(
-            setOf("butterfly", "cockroach", "catfish-eggs", "bird-egg", "uterus-fetus", "placenta", "flower", "flower-ovary", "female-reproductive-system", "fruit"),
+            setOf("butterfly", "cockroach", "catfish-eggs", "bird-egg", "uterus-fetus", "placenta", "flower", "flower-ovary", "female-reproductive-system", "orange", "coconut", "chilli"),
             tasks.keys
         )
         assertTrue(tasks.getValue("butterfly").requiredLabels.containsAll(listOf("Egg", "Larva (caterpillar)", "Pupa (chrysalis)", "Adult")))
         assertTrue(tasks.getValue("cockroach").requiredLabels.containsAll(listOf("Ootheca (egg case)", "Nymph", "Adult")))
         assertTrue(tasks.getValue("cockroach").requiredLabels.none { it.contains("pupa", ignoreCase = true) })
+        assertTrue(tasks.getValue("butterfly").markingPoints.any { it.contains("complete metamorphosis") })
+        assertTrue(tasks.getValue("cockroach").markingPoints.any { it.contains("no pupal stage") })
+        assertTrue(tasks.getValue("placenta").markingPoints.any { it.contains("placental barrier") })
+        assertTrue(tasks.getValue("placenta").markingPoints.any { it.contains("umbilical arteries") })
+        assertTrue(tasks.getValue("placenta").markingPoints.any { it.contains("umbilical vein") })
+        assertTrue(tasks.getValue("orange").markingPoints.any { it.contains("hesperidium") })
+        assertTrue(tasks.getValue("coconut").markingPoints.any { it.contains("fibrous drupe") })
+        assertTrue(tasks.getValue("chilli").markingPoints.any { it.contains("berry") })
         assertTrue(tasks.getValue("catfish-eggs").requiredLabels.contains("Egg cluster"))
         assertTrue(tasks.getValue("bird-egg").requiredLabels.containsAll(listOf("Albumen", "Yolk", "Germinal disc", "Chalaza")))
         assertTrue(tasks.getValue("uterus-fetus").requiredLabels.containsAll(listOf("Uterus", "Foetus", "Placenta", "Umbilical cord")))
@@ -92,6 +101,10 @@ class WaecBiologySpecimenAssessmentTest {
         assertTrue(birdEgg.contains("albumen"))
         assertTrue(birdEgg.contains("chalaza"))
         assertTrue(birdEgg.contains("vitelline membrane"))
+        assertTrue(birdEgg.contains("shell membranes lie just inside the shell"))
+        assertTrue(birdEgg.contains("vitelline membrane surrounds the yolk"))
+        assertTrue(birdEgg.contains("do not label them as the same structure"))
+        assertTrue(birdEgg.contains("unfertilised egg"))
         assertTrue(uterus.contains("mammalia"))
         assertTrue(uterus.contains("viviparity"))
         assertTrue(ovary.contains("angiospermophyta"))
@@ -142,6 +155,9 @@ class WaecBiologySpecimenAssessmentTest {
         assertTrue(task.markingPoints.any { it.contains("funnel-shaped ends") })
         assertTrue(task.markingPoints.any { it.contains("ruled label lines") })
         assertTrue(task.markingPoints.any { it.contains("urinary/urinogenital-system") })
+        assertTrue(task.markingPoints.any { it.contains("developing oocytes within follicles") })
+        assertTrue(task.markingPoints.any { it.contains("secondary oocyte") })
+        assertFalse(task.markingPoints.any { it.contains("Ovaries produce ova") })
     }
 
     @Test
