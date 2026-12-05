@@ -16,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
 import com.kaycee.meritprep.data.AssessmentQuestion
+import com.kaycee.meritprep.data.CbtTimerPolicy
 import com.kaycee.meritprep.data.AssessmentEngine
 import com.kaycee.meritprep.data.CbtResult
 import com.kaycee.meritprep.data.CbtSessionEngine
@@ -110,11 +111,12 @@ fun CbtScreen(mode: CbtMode = CbtMode.JAMB_UTME, questionPool: List<AssessmentQu
                 currentIndex = snapshot.currentIndex.coerceIn(0, restoredQuestions.lastIndex)
                 endsAtMillis = snapshot.endsAt
                 paused = snapshot.status == "PAUSED"
-                remainingSeconds = if (paused) {
-                    snapshot.remainingSeconds ?: 0
-                } else {
-                    ((snapshot.endsAt - System.currentTimeMillis()) / 1000L).toInt().coerceAtLeast(0)
-                }
+                remainingSeconds = CbtTimerPolicy.restoredRemainingSeconds(
+                    status = snapshot.status,
+                    persistedRemainingSeconds = snapshot.remainingSeconds,
+                    endsAtMillis = snapshot.endsAt,
+                    nowMillis = System.currentTimeMillis()
+                )
                 started = true
             } else {
                 database.abandonCbtSession(snapshot.sessionId)
