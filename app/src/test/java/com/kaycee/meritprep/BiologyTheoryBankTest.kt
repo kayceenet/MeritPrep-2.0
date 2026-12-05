@@ -115,7 +115,7 @@ class BiologyTheoryBankTest {
             "hesperidium", "caryopsis", "aggregate", "multiple fruit",
             "feathery stigmas", "axile", "marginal", "parietal",
             "spermatogenesis", "oogenesis", "lh surge", "corpus luteum", "menstruation",
-            "morula", "blastocyst", "endometrium", "oxytocin", "positive-feedback", "prostaglandins", "cervical mucus", "secondary sexual characteristics", "antenatal care", "oxytocin", "prolactin", "cervical dilation", "afterbirth"
+            "morula", "blastocyst", "endometrium", "oxytocin", "positive-feedback", "prostaglandins", "cervical mucus", "abstinence", "withdrawal", "vasectomy", "tubal ligation", "diaphragm", "spermicides", "safe-period", "secondary sexual characteristics", "antenatal care", "oxytocin", "prolactin", "cervical dilation", "afterbirth"
         ).forEach { term ->
             assertTrue("Reproduction theory bank is missing: $term", content.contains(term))
         }
