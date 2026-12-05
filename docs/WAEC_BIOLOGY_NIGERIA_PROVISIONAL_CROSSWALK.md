@@ -95,19 +95,20 @@ The reproduction requirements were checked against a reproduced WAEC Biology syl
 - Applied Context: controlled hibiscus cross-pollination, with emasculation, bagging, donor pollen transfer, rebagging/tagging and a clear distinction between pollination and fertilisation.
 - Project: a five-part evidence portfolio covering flower dissection/drawing, experimental cross-pollination design, vegetative propagation, double fertilisation/ploidy, and contraception/STI reasoning. It is connected to the topic's project gate and requires saved notes plus all five evidence tasks and a four-question reasoning check.
 - Existing topic-aligned labs: flower structure/pollination and fertilisation/development sequence.
-- WAEC Nigeria activity: housefly complete metamorphosis, courtship behaviour, pairing/display/territoriality and seasonal migration examples; yolk and placenta in embryo nourishment.
+- WAEC Nigeria activity: housefly complete metamorphosis with egg/larva/pupa/adult stage notes; a structured courtship observation record for pairing, display, territoriality and seasonal migration; egg-content and placenta/umbilical-cord/amnion practical selectors; oviparity and viviparity comparison.
 - Comparative vertebrate activity: fish, amphibians, reptiles, birds and mammals, with qualified statements about fertilisation, eggs/embryo nourishment and parental care.
 - Mammalian reproductive anatomy activity: interactive male/female organ identification, locations and functions; sperm and ovum drawing guidance.
 - Flower-pollination adaptation activity: insect- versus wind-pollinated flower structures, self- versus cross-pollination and named examples.
 - Fruit practical activity: mango, tomato, orange, pea pod, maize grain, coconut, strawberry and pineapple; classification includes drupe, berry, hesperidium, legume, caryopsis, aggregate and multiple fruit, with dispersal mechanisms.
 - Seed practical activity: water, oxygen and temperature requirements; imbibition, enzyme activation, radicle/plumule emergence, epigeal/hypogeal germination, fair-test variables and percentage-germination calculation.
+- Practical evidence tests now cover the animal reproductive comparison, mammalian anatomy, fruit classification/dispersal, bird egg contents, placental connection, reproductive modes, housefly stages and courtship prompts.
 
-### Still open before WAEC reproduction sign-off
+### Remaining evidence and verification work
 
-- Verify every Section A and Section C clause directly against the official WAEC PDF and record exact syllabus wording/page references.
-- The new mammalian anatomy selector and gamete drawing guide are learning aids, not a substitute for a full observed specimen/dissection drawing assessment. Add an assessable labelled drawing task and specimen-identification mark scheme.
-- Add actual specimen-based internal fruit drawing and pollen-germination slide/diagram tasks; the new fruit and flower selectors currently teach classification and adaptation but do not collect or mark a student's biological drawing.
-- Review the housefly and courtship activity against species-specific expected observations and add an assessable evidence record, rather than treating the selectors alone as practical completion.
-- The theory bank now contains ten original WAEC-style reproduction tasks (including anatomy, controlled pollination, germination, courtship/housefly, vertebrate comparison, fruit classification, floral adaptations, gametogenesis, the menstrual cycle, implantation, placenta and labour). Independently review each mark point and model answer before sign-off.
+- Verify every Section A and Section C clause directly against the official WAEC Biology syllabus PDF and record exact syllabus wording/page references. The current cross-check uses accessible reproduced syllabus copies and is not primary-source verification.
+- The in-app specimen selectors and observation records guide practical work, but they do not yet grade uploaded biological drawings or photographs against a full examiner-style rubric. Add a complete assessed specimen portfolio with labelled drawing criteria, identification marks, magnification/scale conventions and observation-versus-inference marking.
+- Add a practical slide/diagram task for pollen germination and pollen-tube growth, including a labelled drawing and interpretation of a prepared specimen or micrograph.
+- Add explicit timed examination practice on the developmental stages of butterfly and cockroach, including labelled drawings and comparison of complete and incomplete metamorphosis.
+- Independently review every theory marking point and model answer against the syllabus and expected WAEC response depth.
 
 **Status:** Reproduction now has ten WAEC-style theory tasks plus topic-specific activities for animal comparisons, mammalian anatomy, floral adaptations, fruit classification, germination and Nigeria-specific reproduction. It remains provisional and is not certified as WAEC-complete until primary-source verification and the remaining specimen/practical assessments are closed.
