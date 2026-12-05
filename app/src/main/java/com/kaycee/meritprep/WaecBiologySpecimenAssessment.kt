@@ -138,10 +138,11 @@ fun WaecBiologySpecimenAssessmentActivity() {
     var selectedTaskId by remember { mutableStateOf(WaecBiologySpecimenAssessment.tasks.first().id) }
     val task = WaecBiologySpecimenAssessment.tasks.first { it.id == selectedTaskId }
     val context = LocalContext.current
+    val evidenceDatabase = remember(context) { MeritDatabase(context) }
     val evidenceNoteId = "waec-specimen-evidence-${task.id}"
     val savedEvidence = remember(selectedTaskId) {
         runCatching {
-            MeritDatabase(context).getNoteBody(evidenceNoteId)?.let(::JSONObject)
+            evidenceDatabase.getNoteBody(evidenceNoteId)?.let(::JSONObject)
                 ?.let(WaecSpecimenEvidenceSubmission::fromJson)
         }.getOrNull() ?: WaecSpecimenEvidenceSubmission("", "", "", "", false, emptyList(), 0L)
     }
@@ -307,7 +308,7 @@ fun WaecBiologySpecimenAssessmentActivity() {
                         checkedCriteria = checkedCriteria.toList(),
                         savedAt = System.currentTimeMillis()
                     )
-                    MeritDatabase(context).saveNote(
+                    evidenceDatabase.saveNote(
                         evidenceNoteId,
                         "bio-reproduction",
                         "Specimen evidence: ${task.title}",
@@ -350,6 +351,7 @@ fun WaecBiologySpecimenAssessmentActivity() {
                             checked = criterion.id in checkedCriteria,
                             onCheckedChange = { checked ->
                                 if (checked) checkedCriteria.add(criterion.id) else checkedCriteria.remove(criterion.id)
+                                evidenceSubmitted = false
                             }
                         )
                         Text("${criterion.title} (${criterion.points} ${if (criterion.points == 1) "mark" else "marks"})", fontWeight = FontWeight.Medium)
