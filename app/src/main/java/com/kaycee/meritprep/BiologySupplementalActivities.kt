@@ -33,7 +33,11 @@ fun BiologySupplementalLessonActivity(topicId: String) {
         "bio-coordination" -> { ReflexArcExplorer(); CoordinationPracticalRecord() }
         "bio-ecology-factors" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             EcologicalToleranceExplorer()
+            HabitatDistributionInvestigation()
+            EcologyInstrumentSelectionLab()
             EcologyQuadratSamplingLab()
+            EcologyFactorsFieldStudyProject()
+            EcologyFactorsWaecPracticalAssessment()
         }
         "bio-habitats", "bio-biomes" -> HabitatExplorer(topicId)
         "bio-soil" -> SoilExplorer()
