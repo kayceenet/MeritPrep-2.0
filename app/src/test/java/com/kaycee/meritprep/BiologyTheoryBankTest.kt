@@ -121,4 +121,21 @@ class BiologyTheoryBankTest {
         }
     }
 
+    @Test
+    fun humanOogenesisDistinguishesOvulatedSecondaryOocyteFromOvum() {
+        val gametogenesis = BiologyTheoryBank.all.single { it.id == "theory-reproduction-21" }
+        val mammalian = BiologyTheoryBank.all.single { it.id == "theory-reproduction-14" }
+        val oogenesisGuide = (gametogenesis.markingPoints.joinToString(" ") + " " + gametogenesis.modelAnswer).lowercase()
+        val mammalianGuide = mammalian.markingPoints.joinToString(" ").lowercase()
+
+        assertTrue(oogenesisGuide.contains("primary oocyte"))
+        assertTrue(oogenesisGuide.contains("meiosis i"))
+        assertTrue(oogenesisGuide.contains("secondary oocyte"))
+        assertTrue(oogenesisGuide.contains("metaphase ii"))
+        assertTrue(oogenesisGuide.contains("sperm entry"))
+        assertTrue(oogenesisGuide.contains("second polar body"))
+        assertTrue(mammalianGuide.contains("ovulated cell in humans is normally a secondary oocyte"))
+        assertFalse(gametogenesis.markingPoints[1].contains("meiosis produces a large ovum/ootid"))
+    }
+
 }
