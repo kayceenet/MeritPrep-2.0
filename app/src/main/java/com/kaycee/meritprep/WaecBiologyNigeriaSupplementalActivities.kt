@@ -48,7 +48,6 @@ fun WaecBiologyNigeriaSupplementalActivity(topicId: String) {
             WaecPollenTubePathVirtualLab()
             WaecEmbryoDevelopmentPracticalActivity()
             WaecFruitClassificationAndDispersalActivity()
-            WaecSeedGerminationActivity()
         }
         "bio-interactions" -> {
             WaecEnergyFlowActivity()
