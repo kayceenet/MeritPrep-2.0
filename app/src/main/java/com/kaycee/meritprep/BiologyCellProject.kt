@@ -94,6 +94,56 @@ internal object BiologyProjectBriefLibrary {
                 "Cell dimensions vary with species, tissue, developmental stage and preparation; do not treat one measured cell as a universal size."
             )
         )
+        "bio-growth" -> BiologyProjectBrief(
+            title = "Investigate the conditions for seed germination and early seedling growth",
+            purpose = "Plan and carry out a controlled investigation into how water, oxygen or temperature affects germination in one named seed species. Use a separate fair test for each factor, quantify germination, and distinguish germination from later seedling growth. Your report must be based on recorded observations rather than assumed results.",
+            materials = listOf(
+                "One named seed species from a single fresh seed batch; at least 20 seeds per treatment where practical",
+                "Identical transparent containers or Petri dishes, labels and a measuring cylinder or pipette",
+                "Clean cotton wool, paper towels or an appropriate germination medium",
+                "Water, a balance or thermometer as required by the selected variable",
+                "A ruler, data table, graph paper or spreadsheet, and a camera for dated records"
+            ),
+            method = listOf(
+                "Write a testable question, for example: how does water availability affect the percentage germination of bean seeds over seven days?",
+                "State the independent variable, dependent variable and controlled variables before starting. Keep seed species, seed batch, number of seeds, container, medium and observation time the same.",
+                "Set up a control group with the normal recommended condition and at least two treatment groups that differ only in the chosen factor. For an oxygen investigation, compare moist aerated medium with waterlogged medium; do not let the seeds dry out unintentionally.",
+                "Use equal numbers of seeds in each group and arrange them so that they are not piled on top of one another. Label every container clearly with treatment, date and replicate.",
+                "Observe at the same time each day. Count a seed as germinated only when the radicle has emerged; record the number newly germinated and the cumulative total without counting a seed twice.",
+                "Calculate percentage germination for each group using: (number germinated ÷ total seeds tested) × 100. Show one worked calculation and retain the raw counts.",
+                "Plot percentage germination against time, or compare final percentage germination between treatments. Describe the pattern before explaining it using imbibition, respiration and enzyme activity.",
+                "Repeat the investigation or use replicate containers where possible. Report unexpected results, contamination, mould, damaged seeds and any departure from the planned method."
+            ),
+            deliverables = listOf(
+                "A title, biological rationale and testable hypothesis that predicts the effect of the chosen factor",
+                "A labelled apparatus diagram and a method detailed enough for another student to repeat",
+                "A variables table identifying the independent, dependent and controlled variables",
+                "A dated raw-results table showing daily counts for every treatment and replicate",
+                "A worked percentage-germination calculation with correct units or percentage notation",
+                "A suitable graph with labelled axes, scale and title, plus a description of the trend",
+                "A conclusion linked to the results and biological explanation, followed by limitations and specific improvements"
+            ),
+            rubric = listOf(
+                BiologyProjectRubricItem("Question, hypothesis and biological rationale", 4),
+                BiologyProjectRubricItem("Fair-test design, variables and controls", 5),
+                BiologyProjectRubricItem("Accurate method, observations and raw data", 5),
+                BiologyProjectRubricItem("Percentage calculation, table and graph", 5),
+                BiologyProjectRubricItem("Conclusion, biological explanation and evaluation", 5),
+                BiologyProjectRubricItem("Scientific communication and safe practice", 2)
+            ),
+            safety = listOf(
+                "Use clean seeds and containers; do not eat seeds used in the investigation.",
+                "Wash hands after handling damp germination media and discard mouldy material safely.",
+                "Do not use hot water, electrical heating devices or sealed containers that could create unsafe pressure.",
+                "Keep water away from electrical equipment and clean spills promptly."
+            ),
+            scientificLimitations = listOf(
+                "Seed viability varies even within one batch. A low germination percentage does not by itself prove that the tested condition was unsuitable.",
+                "A radicle emerging is evidence of germination; seedling height measured later is a separate growth outcome and should not be substituted for germination count.",
+                "A small sample or one container may give an unrepresentative result. Replication improves reliability but does not remove every source of variation.",
+                "Temperature, light and dormancy requirements differ among species. State the species and conditions rather than claiming one universal optimum."
+            )
+        )
         else -> null
     }
 }
