@@ -97,4 +97,18 @@ class WaecReproductionCoverageTest {
         }
     }
 
+    @Test
+    fun pollenTubeVirtualLabSeparatesPollinationFromDoubleFertilisation() {
+        val stages = waecPollenTubeLabStages()
+        assertEquals(listOf("Pollen deposition", "Pollen germination", "Tube growth", "Ovule entry", "Double fertilisation"), stages.map { it.first })
+        assertTrue(stages.first().second.contains("not fertilisation"))
+        val doubleFertilisation = stages.last().second
+        assertTrue(doubleFertilisation.contains("2n"))
+        assertTrue(doubleFertilisation.contains("3n"))
+        assertTrue(waecPollenTubeCanProgress(true, true))
+        assertTrue(!waecPollenTubeCanProgress(false, true))
+        assertTrue(!waecPollenTubeCanProgress(true, false))
+        assertTrue(!waecPollenTubeCanProgress(false, false))
+    }
+
 }
