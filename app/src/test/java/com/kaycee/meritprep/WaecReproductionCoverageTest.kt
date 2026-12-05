@@ -174,6 +174,14 @@ class WaecReproductionCoverageTest {
         val ovary = tasks.getValue("flower-ovary")
         assertTrue(ovary.requiredLabels.containsAll(setOf("Ovary wall", "Locule", "Placenta", "Ovules")))
         assertTrue(ovary.interpretationPrompt.contains("ovules develop into seeds"))
+        listOf(catfish, birdEgg, uterus, ovary).forEach { task ->
+            assertTrue("${task.id} is missing marking guidance", task.markingPoints.size >= 4)
+            assertTrue(task.markingPoints.all { it.length >= 35 })
+        }
+        assertTrue(catfish.markingPoints.any { it.contains("external fertilisation") })
+        assertTrue(birdEgg.markingPoints.any { it.contains("Germinal disc") })
+        assertTrue(uterus.markingPoints.any { it.contains("umbilical vein") })
+        assertTrue(ovary.markingPoints.any { it.contains("pericarp") })
     }
 
     @Test
