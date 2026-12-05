@@ -83,4 +83,18 @@ class WaecReproductionCoverageTest {
         assertTrue(prompts.all { it.second.contains("observ", ignoreCase = true) })
     }
 
+    @Test
+    fun flowerPollinationProfilesContrastAdaptationsAndNamedExamples() {
+        val profiles = waecFlowerPollinationProfiles().toMap()
+        assertEquals(setOf("Insect-pollinated", "Wind-pollinated"), profiles.keys)
+        val insect = profiles.getValue("Insect-pollinated")
+        val wind = profiles.getValue("Wind-pollinated")
+        listOf("conspicuous petals", "nectar", "sticky", "hibiscus").forEach {
+            assertTrue("Insect-pollinated profile is missing $it", insect.contains(it, ignoreCase = true))
+        }
+        listOf("dangling anthers", "light pollen", "feathery stigma", "maize").forEach {
+            assertTrue("Wind-pollinated profile is missing $it", wind.contains(it, ignoreCase = true))
+        }
+    }
+
 }
