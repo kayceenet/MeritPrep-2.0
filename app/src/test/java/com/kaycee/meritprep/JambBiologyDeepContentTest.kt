@@ -402,7 +402,7 @@ class JambBiologyDeepContentTest {
                 it.example.isNotBlank() && it.examFocus.isNotBlank()
         })
         assertEquals(21, objectives.sumOf { it.points.size })
-        assertEquals(31, objectives.sumOf { it.checks.size })
+        assertEquals(34, objectives.sumOf { it.checks.size })
         val growthTeaching = objectives.flatMap { it.points }.joinToString(" ") { it.teaching }
         assertTrue(growthTeaching.contains("secondary xylem", ignoreCase = true))
         assertTrue(growthTeaching.contains("secondary phloem", ignoreCase = true))
@@ -421,6 +421,17 @@ class JambBiologyDeepContentTest {
         assertTrue(objectives.all { objective ->
             objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
         })
+    }
+
+    @Test
+    fun growthSecondaryGrowthAndAuxinChecksTestDistinctMechanisms() {
+        val checks = JambBiologyGrowthContent.forTopic("bio-growth").flatMap { it.checks }
+        val byId = checks.associateBy { it.id }
+        assertTrue(requireNotNull(byId["bio-growth-32"]).explanation.contains("secondary xylem", ignoreCase = true))
+        assertTrue(requireNotNull(byId["bio-growth-33"]).explanation.contains("phelloderm", ignoreCase = true))
+        val auxin = requireNotNull(byId["bio-growth-34"])
+        assertTrue(auxin.explanation.contains("apical dominance", ignoreCase = true))
+        assertEquals(setOf(0, 2, 3), auxin.distractorExplanations.keys)
     }
 
     @Test
