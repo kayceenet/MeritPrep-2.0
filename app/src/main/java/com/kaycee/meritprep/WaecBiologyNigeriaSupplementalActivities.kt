@@ -37,6 +37,7 @@ fun WaecBiologyNigeriaSupplementalActivity(topicId: String) {
         "bio-plant-anatomy" -> WaecPlantTissueActivity()
         "bio-reproduction" -> {
             WaecReproductionExtensionActivity()
+            WaecBiologySpecimenAssessmentActivity()
             WaecCourtshipAndHouseflyObservationActivity()
             WaecDevelopingAnimalAdaptationsActivity()
             WaecAnimalReproductionComparisonActivity()
