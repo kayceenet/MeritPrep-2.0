@@ -29,7 +29,8 @@ data class TopicConceptCheck(
     val prompt: String,
     val options: List<String>,
     val correctOption: Int,
-    val explanation: String
+    val explanation: String,
+    val sectionTitle: String = ""
 )
 
 data class LearningTopic(
