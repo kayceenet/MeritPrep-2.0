@@ -82,6 +82,17 @@ class BiologyTheoryBankTest {
     }
 
     @Test
+    fun classificationTheoryTaskCoversTaxonomyAndScientificNaming() {
+        val task = BiologyTheoryBank.all.single { it.id == "theory-classification-09" }
+        assertEquals(8, task.marks)
+        assertEquals(8, task.markingPoints.size)
+        val content = (task.instruction + " " + task.markingPoints.joinToString(" ") + " " + task.modelAnswer).lowercase()
+        listOf("kingdom", "phylum", "class", "order", "family", "genus", "species", "binomial nomenclature", "italicised", "dichotomous key").forEach { term ->
+            assertTrue("Classification theory task is missing: $term", content.contains(term))
+        }
+    }
+
+    @Test
     fun theoryTasksHaveUniqueIdsAndValidMarkingGuides() {
         val tasks = BiologyTheoryBank.all
         assertEquals(34, tasks.size)
