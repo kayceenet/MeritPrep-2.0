@@ -40,6 +40,18 @@ class LessonStageProgressionTest {
     }
 
     @Test
+    fun conceptProjectAndQuizRequireTheirOwnEvidenceBeforeCompletion() {
+        assertFalse(canCompleteLessonStage(LessonStage.CONCEPT, false, false, false))
+        assertTrue(canCompleteLessonStage(LessonStage.CONCEPT, true, false, false))
+
+        assertFalse(canCompleteLessonStage(LessonStage.PROJECT, true, false, true))
+        assertTrue(canCompleteLessonStage(LessonStage.PROJECT, true, true, false))
+
+        assertFalse(canCompleteLessonStage(LessonStage.QUIZ, true, true, false))
+        assertTrue(canCompleteLessonStage(LessonStage.QUIZ, true, true, true))
+    }
+
+    @Test
     fun aSavedLaterPillarCannotSkipAnEarlierIncompletePillar() {
         val inconsistentLegacyState = setOf(LessonStage.EXAMPLES)
         assertTrue(isLessonStageUnlocked(LessonStage.EXAMPLES, inconsistentLegacyState))
