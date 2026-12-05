@@ -87,6 +87,25 @@ class WaecBiologySpecimenAssessmentTest {
     }
 
     @Test
+    fun everySpecimenStationHasUniqueIdentityAndAUsableMarkingGuide() {
+        val tasks = WaecBiologySpecimenAssessment.tasks
+
+        assertTrue(tasks.isNotEmpty())
+        assertEquals(tasks.size, tasks.map { it.id }.toSet().size)
+        tasks.forEach { task ->
+            assertTrue(task.id.isNotBlank())
+            assertTrue(task.title.isNotBlank())
+            assertTrue(task.instruction.isNotBlank())
+            assertTrue(task.interpretationPrompt.isNotBlank())
+            assertTrue(task.requiredLabels.isNotEmpty())
+            assertEquals(task.requiredLabels.size, task.requiredLabels.toSet().size)
+            assertTrue(task.requiredLabels.all { it.isNotBlank() })
+            assertTrue(task.markingPoints.isNotEmpty())
+            assertTrue(task.markingPoints.all { it.isNotBlank() })
+        }
+    }
+
+    @Test
     fun waec2023PaperThreeMarkingPointsCoverClassificationReproductiveModesAndObservation() {
         val tasks = WaecBiologySpecimenAssessment.tasks.associateBy { it.id }
         val catfish = tasks.getValue("catfish-eggs").markingPoints.joinToString(" ").lowercase()
