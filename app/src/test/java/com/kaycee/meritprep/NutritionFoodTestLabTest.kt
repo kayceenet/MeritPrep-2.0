@@ -7,55 +7,61 @@ import org.junit.Test
 
 class NutritionFoodTestLabTest {
     @Test
-    fun eachFoodReagentDetectsItsTargetNutrient() {
+    fun knownSamplesGiveExpectedResultsForTheirTargetFoodTests() {
         val cases = listOf(
-            FoodTestReagent.IODINE to FoodTestSample("starch", containsStarch = true),
-            FoodTestReagent.BIURET to FoodTestSample("protein", containsProtein = true),
-            FoodTestReagent.BENEDICT to FoodTestSample("glucose", reducingSugarLevel = 2),
-            FoodTestReagent.ETHANOL to FoodTestSample("oil", containsLipid = true)
+            FoodTestSample.STARCH to FoodTestType.IODINE,
+            FoodTestSample.GLUCOSE to FoodTestType.BENEDICT,
+            FoodTestSample.ALBUMEN to FoodTestType.BIURET,
+            FoodTestSample.OIL to FoodTestType.EMULSION,
+            FoodTestSample.MILK to FoodTestType.BENEDICT,
+            FoodTestSample.MILK to FoodTestType.BIURET,
+            FoodTestSample.MILK to FoodTestType.EMULSION
         )
-        cases.forEach { (reagent, sample) ->
-            val result = FoodTestAnalysis.interpret(sample, reagent)
-            assertTrue(reagent.label + " should detect its target", result.positive)
+        cases.forEach { (sample, test) ->
+            val result = BiologyFoodTestEngine.evaluate(sample, test)
+            assertTrue("${sample.label} should test positive with ${test.label}", result.positive)
+            assertTrue(result.procedure.isNotBlank())
             assertTrue(result.observation.isNotBlank())
             assertTrue(result.inference.isNotBlank())
         }
     }
 
     @Test
-    fun negativeResultsDoNotClaimNutrientPresence() {
-        FoodTestReagent.values().forEach { reagent ->
-            val result = FoodTestAnalysis.interpret(FoodTestSample("water"), reagent)
-            assertFalse(reagent.label + " should be negative for water", result.positive)
+    fun knownSamplesGiveNegativeResultsForNonTargetTests() {
+        val cases = listOf(
+            FoodTestSample.STARCH to FoodTestType.BENEDICT,
+            FoodTestSample.STARCH to FoodTestType.BIURET,
+            FoodTestSample.STARCH to FoodTestType.EMULSION,
+            FoodTestSample.GLUCOSE to FoodTestType.IODINE,
+            FoodTestSample.GLUCOSE to FoodTestType.BIURET,
+            FoodTestSample.GLUCOSE to FoodTestType.EMULSION,
+            FoodTestSample.ALBUMEN to FoodTestType.IODINE,
+            FoodTestSample.ALBUMEN to FoodTestType.BENEDICT,
+            FoodTestSample.ALBUMEN to FoodTestType.EMULSION,
+            FoodTestSample.OIL to FoodTestType.IODINE,
+            FoodTestSample.OIL to FoodTestType.BENEDICT,
+            FoodTestSample.OIL to FoodTestType.BIURET
+        )
+        cases.forEach { (sample, test) ->
+            val result = BiologyFoodTestEngine.evaluate(sample, test)
+            assertFalse("${sample.label} should test negative with ${test.label}", result.positive)
             assertTrue(result.observation.isNotBlank())
-            assertTrue(result.inference.contains("not detected", ignoreCase = true))
         }
     }
 
     @Test
-    fun benedictsObservationReflectsTheTeachingModelConcentrationBands() {
-        val low = FoodTestAnalysis.interpret(FoodTestSample("low", reducingSugarLevel = 1), FoodTestReagent.BENEDICT)
-        val medium = FoodTestAnalysis.interpret(FoodTestSample("medium", reducingSugarLevel = 2), FoodTestReagent.BENEDICT)
-        val high = FoodTestAnalysis.interpret(FoodTestSample("high", reducingSugarLevel = 3), FoodTestReagent.BENEDICT)
-        assertEquals("Green precipitate", low.observation)
-        assertEquals("Yellow to orange precipitate", medium.observation)
-        assertEquals("Orange to brick-red precipitate", high.observation)
+    fun milkDemonstratesThatOneFoodCanContainSeveralDetectableNutrients() {
+        assertTrue(BiologyFoodTestEngine.evaluate(FoodTestSample.MILK, FoodTestType.BENEDICT).positive)
+        assertTrue(BiologyFoodTestEngine.evaluate(FoodTestSample.MILK, FoodTestType.BIURET).positive)
+        assertTrue(BiologyFoodTestEngine.evaluate(FoodTestSample.MILK, FoodTestType.EMULSION).positive)
+        assertFalse(BiologyFoodTestEngine.evaluate(FoodTestSample.MILK, FoodTestType.IODINE).positive)
     }
 
     @Test
-    fun mixedFoodSampleCanGiveDifferentResultsAcrossTests() {
-        val milk = FoodTestAnalysis.samples.first { it.name == "Milk" }
-        assertFalse(FoodTestAnalysis.interpret(milk, FoodTestReagent.IODINE).positive)
-        assertTrue(FoodTestAnalysis.interpret(milk, FoodTestReagent.BIURET).positive)
-        assertTrue(FoodTestAnalysis.interpret(milk, FoodTestReagent.BENEDICT).positive)
-        assertTrue(FoodTestAnalysis.interpret(milk, FoodTestReagent.ETHANOL).positive)
-    }
-
-    @Test
-    fun zeroAndNegativeSugarLevelsAreNotTreatedAsPositive() {
-        listOf(-1, 0).forEach { level ->
-            val result = FoodTestAnalysis.interpret(FoodTestSample("control", reducingSugarLevel = level), FoodTestReagent.BENEDICT)
-            assertFalse(result.positive)
-        }
+    fun positiveAndNegativeResultsUseDistinctObservationLanguage() {
+        val positive = BiologyFoodTestEngine.evaluate(FoodTestSample.STARCH, FoodTestType.IODINE)
+        val negative = BiologyFoodTestEngine.evaluate(FoodTestSample.GLUCOSE, FoodTestType.IODINE)
+        assertTrue(positive.observation.contains("blue-black", ignoreCase = true))
+        assertTrue(negative.observation.contains("remains yellow-brown", ignoreCase = true))
     }
 }
