@@ -497,12 +497,32 @@ internal fun waecPollenTubeLabStages(): List<Pair<String, String>> = listOf(
 internal fun waecPollenTubeCanProgress(compatiblePollen: Boolean, receptiveStigma: Boolean): Boolean =
     compatiblePollen && receptiveStigma
 
+internal fun waecPollenGerminationPracticalSteps(): List<String> = listOf(
+    "Prepare and label sucrose solutions of different concentrations. Keep the pH, temperature and observation period controlled; include a suitable comparison such as a water-only preparation.",
+    "Place the same volume of each solution on separate clean slides and add approximately equal amounts of fresh pollen from the same plant species.",
+    "Apply a coverslip carefully and keep the preparations in a moist chamber so they do not dry out. Use the same incubation conditions for each slide.",
+    "Observe at regular intervals under a microscope, beginning with low power and then using higher power to examine pollen tubes.",
+    "Count a pollen grain as germinated only when a pollen tube has emerged. Count the total and germinated grains in several fields of view.",
+    "Calculate percentage germination = (number of germinated pollen grains ÷ total pollen grains counted) × 100. Compare tube growth while keeping observation time constant.",
+    "Draw a representative ungerminated grain and a germinated grain with its pollen tube. Add a title, clear label lines and magnification or a scale bar where known."
+)
+
+internal fun waecFlowerEmbryoDevelopmentStages(): List<Pair<String, String>> = listOf(
+    "Zygote" to "The diploid zygote forms after fusion of a male gamete and the egg. It divides mitotically to begin embryo development.",
+    "Proembryo" to "Early divisions form a multicellular proembryo. In a typical dicot, an apical cell lineage contributes to the embryo proper and a basal lineage contributes to the suspensor.",
+    "Globular stage" to "The embryo becomes roughly spherical as cell division and differentiation continue.",
+    "Heart-shaped stage" to "In many dicot embryos, the two cotyledon primordia become visible, giving the embryo a heart-like outline.",
+    "Torpedo stage" to "The embryo elongates; cotyledons and the embryonic axis become more distinct.",
+    "Mature embryo" to "A mature dicot embryo has two cotyledons, plumule, hypocotyl and radicle. Monocot embryos differ, commonly having one cotyledon called the scutellum."
+)
+
 @Composable
 private fun WaecPollenTubePathVirtualLab() {
     var compatible by remember { mutableStateOf(true) }
     var receptive by remember { mutableStateOf(true) }
     var stageIndex by remember { mutableIntStateOf(0) }
     var revealed by remember { mutableStateOf(false) }
+    var embryoStage by remember { mutableStateOf("Zygote") }
     val stages = waecPollenTubeLabStages()
     val canGrow = waecPollenTubeCanProgress(compatible, receptive)
     val stage = stages[stageIndex]
@@ -532,6 +552,16 @@ private fun WaecPollenTubePathVirtualLab() {
             Text("At which stage has pollination occurred?")
             OutlinedButton(onClick = { revealed = true }) { Text("Reveal answer") }
             if (revealed) Text("At Stage 1, pollen deposition: transfer from anther to stigma is pollination. Fertilisation occurs only later, when male gametes fuse with the egg and polar nuclei.", color = MaterialTheme.colorScheme.primary)
+            HorizontalDivider()
+            Text("Practical protocol: germinating pollen in sucrose solution", fontWeight = FontWeight.Bold)
+            waecPollenGerminationPracticalSteps().forEachIndexed { index, step ->
+                Text("${index + 1}. $step")
+            }
+            Text("Embryo development in flowering plants", fontWeight = FontWeight.Bold)
+            waecFlowerEmbryoDevelopmentStages().forEach { embryo ->
+                FilterChip(embryoStage == embryo.first, { embryoStage = embryo.first }, { Text(embryo.first) })
+            }
+            Text(waecFlowerEmbryoDevelopmentStages().first { it.first == embryoStage }.second)
         }
     }
 }
