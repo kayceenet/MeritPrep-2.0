@@ -4,7 +4,7 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `fix/lesson-crash-diagnostics`  
-**Last recorded commit:** `5751b3339b2797a3a5625f7bac910ea2de0cdbb6`  
+**Last recorded commit:** `7942f36c1bc731c2865cfa41c3661e444e6c24f1`  
 **Status key:** [x] verified complete for the stated scope · [~] partly implemented / evidence incomplete · [ ] not complete · [!] release blocker
 
 ## 1. Platform and engineering
@@ -26,7 +26,7 @@
 - [x] Biology classification lesson has nine concept checkpoints explicitly mapped in order to all nine teaching sections; exact-commit CI passed in run [47572422476](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47572422476).
 - [~] Project completion evidence is gated; audit the quality and persistence of project checks across all lessons.
 - [~] Lesson depth and assessment quality require topic-by-topic academic review.
-- [~] Roll out granular concept checks to the remaining lessons, mapped to individual examinable concepts, with explanations for correct and incorrect options; eight Biology lessons now have full section-level checkpoint sets in source; cell, classification, adaptation and plant-anatomy exact-commit CI passed. Nutrition, transport, respiration and excretion test/build verification is pending.
+- [~] Roll out granular concept checks to the remaining lessons, mapped to individual examinable concepts, with explanations for correct and incorrect options; ten Biology lessons now have full section-level checkpoint sets in source; eight (cell, classification, adaptation, plant anatomy, nutrition, transport, respiration and excretion) have passed exact-commit CI. Support and movement and reproduction have been added with section-mapping tests; their exact-commit CI runs are pending.
 - [ ] Verify remediation, fresh reassessment and skill-level mastery across recall, explanation, application and practical/data skills.
 
 ## 3. Syllabus and course coverage
@@ -50,7 +50,7 @@
 - [x] Biology CBT, mistake notebook and study-planner foundations are implemented.
 - [~] Biology practical prototypes and native simulations exist; they are not yet a complete practical examination system.
 - [~] Independent academic approval is pending for Biology lessons, questions and marking guidance.
-- [~] Eight Biology lessons now have section-level concept checks in source; exact CI is confirmed for cell, classification, adaptation and plant anatomy. Nutrition, transport, respiration and excretion exact-commit verification and independent academic review remain outstanding.
+- [~] Ten Biology lessons now have section-level concept checks in source; eight have passed exact-commit CI. Support and movement and reproduction are awaiting exact-commit CI. Independent academic review remains outstanding.
 
 ## 5. Chemistry, Physics and other subjects
 
@@ -84,7 +84,7 @@
 
 1. [ ] Recheck CI run [47555379628](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47555379628) and record exact result/artifact.
 2. [ ] Inspect lesson progress persistence; fix only if a defect is confirmed.
-3. [~] Roll out section-mapped concept checks beyond the four CI-verified Biology lessons; nutrition, transport, respiration and excretion now have section-mapped checks and exact mapping tests, with CI pending.
+3. [~] Roll out section-mapped concept checks beyond the eight CI-verified Biology lessons; support and movement and reproduction now have section-mapped checks and exact mapping tests, with CI pending.
 4. [ ] Complete and academically review one Biology lesson end-to-end as the quality benchmark, then apply the proven template in batches.
 5. [ ] Verify official WAEC syllabus sources and update provisional crosswalk statuses.
 6. [ ] Expand subject coverage in priority batches, with syllabus evidence and tests attached to each batch.
@@ -112,3 +112,8 @@ undefined
 
 
 - **2026-12-05 —** Added eight section-mapped checkpoints each to Biology nutrition and respiration, nine to transport and nine to excretion. Added exact section-order and answer-quality tests for all four. Earlier exact CI runs now confirm adaptation [47573270832](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573270832) and plant anatomy [47573316086](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573316086). Nutrition [47573654314](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573654314), transport [47573674130](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573674130), respiration [47573740067](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573740067) and excretion [47573780963](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573780963) were still running when recorded. Latest source/test commit: `5751b3339b2797a3a5625f7bac910ea2de0cdbb6`; no APK for this combined batch is confirmed.
+
+
+- **2026-12-05 —** Nutrition, transport, respiration and excretion section-mapped concept-check sets and exact section-order tests passed exact-commit CI: nutrition [47573654314](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573654314), transport [47573674130](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573674130), combined test [47573685575](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573685575), respiration [47573740067](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573740067), excretion [47573780963](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573780963), latest combined test [47573796911](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47573796911). All completed successfully.
+- **2026-12-05 —** Added eight section-mapped concept checks to Support and Movement and a test asserting one valid checkpoint per teaching section in exact order. Source commit [0e3d5b6](https://github.com/kayceenet/MeritPrep-2.0/commit/0e3d5b6e342a611d97321877577e92b2fa6d8181); test commit [c0b89f9](https://github.com/kayceenet/MeritPrep-2.0/commit/c0b89f9aacd158db91b74c4cbfb5d51efb8bb6d9). Exact-commit CI run [47574889134](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47574889134) is still in progress at tracker update.
+- **2026-12-05 —** Added nine section-mapped concept checks to Reproduction and an exact section-order/validity test. Source commit [32e4cad](https://github.com/kayceenet/MeritPrep-2.0/commit/32e4cad7457a1df4a44894c0932caa62bbab1bbc); test commit [7942f36](https://github.com/kayceenet/MeritPrep-2.0/commit/7942f36c1bc731c2865cfa41c3661e444e6c24f1). Exact-commit CI is queued; no pass or APK is claimed for these latest changes.
