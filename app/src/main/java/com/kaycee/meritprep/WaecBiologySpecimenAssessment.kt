@@ -92,6 +92,7 @@ fun WaecBiologySpecimenAssessmentActivity() {
     var isRunning by remember(selectedTaskId) { mutableStateOf(false) }
     var imageSizeMm by remember(selectedTaskId) { mutableStateOf("") }
     var actualSizeMm by remember(selectedTaskId) { mutableStateOf("") }
+    var magnificationAnswer by remember(selectedTaskId) { mutableStateOf<String?>(null) }
     val magnification = WaecBiologySpecimenAssessment.calculateMagnification(
         imageSizeMm.toDoubleOrNull() ?: Double.NaN,
         actualSizeMm.toDoubleOrNull() ?: Double.NaN
@@ -149,6 +150,27 @@ fun WaecBiologySpecimenAssessmentActivity() {
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.SemiBold
             )
+            Text("Quick concept check", fontWeight = FontWeight.SemiBold)
+            Text("A drawing measures 30 mm while the actual specimen measures 10 mm. What is the magnification?")
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("2×", "3×", "0.33×").forEach { choice ->
+                    FilterChip(
+                        selected = magnificationAnswer == choice,
+                        onClick = { magnificationAnswer = choice },
+                        label = { Text(choice) }
+                    )
+                }
+            }
+            magnificationAnswer?.let { answer ->
+                Text(
+                    if (answer == "3×") {
+                        "Correct. 30 mm ÷ 10 mm = 3. Magnification is a ratio and has no unit."
+                    } else {
+                        "Not quite. Divide image size by actual size: 30 ÷ 10 = 3. The ratio has no unit; 0.33 reverses the division."
+                    },
+                    color = if (answer == "3×") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
+                )
+            }
             Text("Interpretation question", fontWeight = FontWeight.SemiBold)
             Text(task.interpretationPrompt)
             HorizontalDivider()
