@@ -4,7 +4,7 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `fix/lesson-crash-diagnostics`  
-**Last recorded implementation commit:** `47eb31dcedeb5acf3dfaaf1748856355ccb4745b`  
+**Last recorded implementation commit:** `f8f8b1f6ea451ec14ac4e0eb4e507e2fb52d0ecb`  
 **Status key:** [x] verified complete for the stated scope · [~] partly implemented / evidence incomplete · [ ] not complete · [!] release blocker
 
 ## 1. Platform and engineering
@@ -50,7 +50,7 @@
 - [x] Biology CBT, mistake notebook and study-planner foundations are implemented.
 - [~] Biology practical prototypes and native simulations exist; they are not yet a complete practical examination system.
 - [~] Independent academic approval is pending for Biology lessons, questions and marking guidance.
-- [~] Sixteen Biology lessons now have section-level concept checks in source; 15 have passed exact-commit CI. Soil ecology and conservation has eight section-mapped checks and a matching exact-order/validity test; its exact-commit CI is pending. Independent academic review remains outstanding.
+- [~] Seventeen Biology lessons now have section-level concept checks in source; 15 have passed exact-commit CI. Soil ecology and conservation has eight section-mapped checks and Humans, Health and the Environment has nine; both have matching exact-order/validity tests and await exact-commit CI. Independent academic review remains outstanding.
 
 ## 5. Chemistry, Physics and other subjects
 
@@ -84,7 +84,7 @@
 
 1. [ ] Recheck CI run [47555379628](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47555379628) and record exact result/artifact.
 2. [ ] Inspect lesson progress persistence; fix only if a defect is confirmed.
-3. [~] Continue the section-mapped concept-check rollout beyond the 15 CI-verified Biology lessons; Soil Ecology and Conservation is implemented with eight checks and an exact mapping/validity test, pending CI.
+3. [~] Continue the section-mapped concept-check rollout beyond the 15 CI-verified Biology lessons; Soil Ecology (8 checks) and Humans, Health and the Environment (9 checks) have exact mapping/validity tests, pending CI.
 4. [ ] Complete and academically review one Biology lesson end-to-end as the quality benchmark, then apply the proven template in batches.
 5. [ ] Verify official WAEC syllabus sources and update provisional crosswalk statuses.
 6. [ ] Expand subject coverage in priority batches, with syllabus evidence and tests attached to each batch.
@@ -134,3 +134,5 @@ undefined
 - **2026-12-05 —** Added eight section-mapped concept checks to Population Ecology and Succession with exact section-order and validity tests. Source [2237683](https://github.com/kayceenet/MeritPrep-2.0/commit/2237683059743dcb631f078ef94da172a1713c0b); tests [937caee](https://github.com/kayceenet/MeritPrep-2.0/commit/937caee3b44dfb6bc5f0586757df541a31d0dc5a). CI pending; no pass is claimed.
 
 - **2026-12-05 —** Reconciled the three previously pending ecology checkpoint batches: Habitats [47576546495](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47576546495), Nigerian Biomes [47576605418](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47576605418) and Population Ecology [47576654574](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47576654574) all passed exact-commit Android CI. A subsequent branch-head CI run [47576670157](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47576670157) also passed. Added eight section-mapped checks to Soil Ecology and Conservation (source commit [515729e](https://github.com/kayceenet/MeritPrep-2.0/commit/515729ea723737b09b8e0f32f757d5e891cdf8a6)) and an exact-order/validity test (test commit [47eb31d](https://github.com/kayceenet/MeritPrep-2.0/commit/47eb31dcedeb5acf3dfaaf1748856355ccb4745b)). Soil CI is pending; no APK artifact is claimed for this newest change.
+
+- **2026-12-05 —** Continued the Biology rollout: Soil Ecology and Conservation has eight section-mapped checks (source `515729ea723737b09b8e0f32f757d5e891cdf8a6`; test `47eb31dcedeb5acf3dfaaf1748856355ccb4745b`). Humans, Health and the Environment has nine section-mapped checks (source `014a38541b33485ebb34fc2ebd84fb79ba8710df`; test `f8f8b1f6ea451ec14ac4e0eb4e507e2fb52d0ecb`). Exact-commit CI for these two units is pending; neither is marked verified.
