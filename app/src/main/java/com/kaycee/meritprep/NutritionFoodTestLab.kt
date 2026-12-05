@@ -17,95 +17,43 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
-internal enum class FoodTestReagent(val label: String, val procedure: String, val positive: String, val negative: String) {
-    IODINE("Iodine test", "Add a few drops of iodine solution to the food sample.", "A blue-black colour indicates starch.", "The iodine remains yellow-brown; starch was not detected."),
-    BIURET("Biuret test", "Add sodium hydroxide, then a few drops of dilute copper(II) sulfate solution; mix gently.", "A lilac or violet colour indicates peptide bonds in proteins.", "The mixture remains blue; protein was not detected."),
-    BENEDICT("Benedict's test", "Add Benedict's solution and heat the mixture in a hot-water bath.", "A green, yellow, orange or brick-red precipitate indicates reducing sugar; stronger colour generally suggests more sugar.", "The solution remains blue; reducing sugar was not detected."),
-    ETHANOL("Ethanol emulsion test", "Shake the sample with ethanol, then add the ethanol extract to water.", "A cloudy white emulsion indicates lipid.", "The mixture remains clear; lipid was not detected.")
-}
-
-internal data class FoodTestSample(
-    val name: String,
-    val containsStarch: Boolean = false,
-    val containsProtein: Boolean = false,
-    val reducingSugarLevel: Int = 0,
-    val containsLipid: Boolean = false
-)
-
-internal data class FoodTestOutcome(val positive: Boolean, val observation: String, val inference: String)
-
-internal object FoodTestAnalysis {
-    val samples = listOf(
-        FoodTestSample("Starch suspension", containsStarch = true),
-        FoodTestSample("Glucose solution", reducingSugarLevel = 3),
-        FoodTestSample("Egg albumen", containsProtein = true),
-        FoodTestSample("Vegetable oil", containsLipid = true),
-        FoodTestSample("Milk", containsProtein = true, reducingSugarLevel = 2, containsLipid = true),
-        FoodTestSample("Distilled water")
-    )
-
-    fun interpret(sample: FoodTestSample, reagent: FoodTestReagent): FoodTestOutcome {
-        val positive = when (reagent) {
-            FoodTestReagent.IODINE -> sample.containsStarch
-            FoodTestReagent.BIURET -> sample.containsProtein
-            FoodTestReagent.BENEDICT -> sample.reducingSugarLevel > 0
-            FoodTestReagent.ETHANOL -> sample.containsLipid
-        }
-        val observation = if (reagent == FoodTestReagent.BENEDICT && positive) {
-            when (sample.reducingSugarLevel) {
-                1 -> "Green precipitate"
-                2 -> "Yellow to orange precipitate"
-                else -> "Orange to brick-red precipitate"
-            }
-        } else if (positive) reagent.positive else reagent.negative
-        val nutrient = when (reagent) {
-            FoodTestReagent.IODINE -> "starch"
-            FoodTestReagent.BIURET -> "protein"
-            FoodTestReagent.BENEDICT -> "reducing sugar"
-            FoodTestReagent.ETHANOL -> "lipid"
-        }
-        val inference = if (positive) "$nutrient is present in the tested sample." else "$nutrient was not detected by this test."
-        return FoodTestOutcome(positive, observation, inference)
-    }
-}
-
 @Composable
 internal fun NutritionFoodTestLab() {
-    var sampleName by remember { mutableStateOf(FoodTestAnalysis.samples.first().name) }
-    var reagent by remember { mutableStateOf(FoodTestReagent.IODINE) }
-    val sample = FoodTestAnalysis.samples.first { it.name == sampleName }
-    val outcome = FoodTestAnalysis.interpret(sample, reagent)
+    var sample by remember { mutableStateOf(FoodTestSample.STARCH) }
+    var test by remember { mutableStateOf(FoodTestType.IODINE) }
+    val result = BiologyFoodTestEngine.evaluate(sample, test)
 
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("FOOD TEST VIRTUAL LAB", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-                Text("Select a prepared sample and reagent. Compare the simulated observation with the nutrient being tested.")
+                Text("Choose a prepared food sample and a chemical test. Read the procedure before revealing the simulated observation.")
                 Text("Food sample", fontWeight = FontWeight.SemiBold)
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    FoodTestAnalysis.samples.forEach { option ->
-                        FilterChip(selected = sampleName == option.name, onClick = { sampleName = option.name }, label = { Text(option.name) })
+                    FoodTestSample.values().forEach { option ->
+                        FilterChip(selected = sample == option, onClick = { sample = option }, label = { Text(option.label) })
                     }
                 }
                 Text("Test reagent", fontWeight = FontWeight.SemiBold)
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    FoodTestReagent.values().forEach { option ->
-                        FilterChip(selected = reagent == option, onClick = { reagent = option }, label = { Text(option.label) })
+                    FoodTestType.values().forEach { option ->
+                        FilterChip(selected = test == option, onClick = { test = option }, label = { Text(option.label) })
                     }
                 }
                 Text("Procedure", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                Text(reagent.procedure)
+                Text(result.procedure)
                 Text("Simulated observation", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                Text(outcome.observation, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
-                Text("Inference: " + outcome.inference)
-                Text("Record the reagent, observation and inference separately. A negative result means the nutrient was not detected under these test conditions; it does not prove absolute absence.")
+                Text(result.observation, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+                Text("Inference", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(result.inference)
+                Text("In a practical answer, keep the reagent, observation and inference in separate columns. A negative result means the substance was not detected by that test under the conditions used; it does not prove absolute absence.")
             }
         }
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("Practical controls and safety", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                Text("Use clean, labelled test tubes and equal sample volumes. Use a water bath for Benedict's test; do not heat ethanol over a naked flame because it is flammable. Wear eye protection and follow the teacher's instructions for handling iodine, alkali and copper(II) sulfate.")
-                Text("This is a deterministic learning simulation, not a real chemical reaction or a substitute for supervised laboratory observation.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Use clean, labelled test tubes and equal sample volumes. Heat Benedict's test in a hot-water bath, never directly over a flame. Ethanol is flammable and must be kept away from ignition sources. Wear eye protection and follow teacher instructions when handling iodine, alkali and copper(II) sulfate.")
+                Text("This activity uses the app's shared food-test model to simulate expected outcomes. It is not a real chemical reaction or a substitute for supervised laboratory observation.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
