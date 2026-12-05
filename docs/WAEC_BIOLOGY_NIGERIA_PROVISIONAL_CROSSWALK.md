@@ -97,15 +97,17 @@ The reproduction requirements were checked against a reproduced WAEC Biology syl
 - Existing topic-aligned labs: flower structure/pollination and fertilisation/development sequence.
 - WAEC Nigeria activity: housefly complete metamorphosis, courtship behaviour, pairing/display/territoriality and seasonal migration examples; yolk and placenta in embryo nourishment.
 - Comparative vertebrate activity: fish, amphibians, reptiles, birds and mammals, with qualified statements about fertilisation, eggs/embryo nourishment and parental care.
+- Mammalian reproductive anatomy activity: interactive male/female organ identification, locations and functions; sperm and ovum drawing guidance.
+- Flower-pollination adaptation activity: insect- versus wind-pollinated flower structures, self- versus cross-pollination and named examples.
 - Fruit practical activity: mango, tomato, orange, pea pod, maize grain, coconut, strawberry and pineapple; classification includes drupe, berry, hesperidium, legume, caryopsis, aggregate and multiple fruit, with dispersal mechanisms.
 - Seed practical activity: water, oxygen and temperature requirements; imbibition, enzyme activation, radicle/plumule emergence, epigeal/hypogeal germination, fair-test variables and percentage-germination calculation.
 
 ### Still open before WAEC reproduction sign-off
 
 - Verify every Section A and Section C clause directly against the official WAEC PDF and record exact syllabus wording/page references.
-- Add and assess a full practical drawing/identification task for male and female mammalian reproductive systems and sperm/ovum specimens; the current mammalian anatomy teaching and general flower labs are not a substitute for that complete practical task.
-- Add explicit labelled examination practice for insect-pollinated versus wind-pollinated flowers, fruit internal structure, and the seed/embryo development sequence.
+- The new mammalian anatomy selector and gamete drawing guide are learning aids, not a substitute for a full observed specimen/dissection drawing assessment. Add an assessable labelled drawing task and specimen-identification mark scheme.
+- Add actual specimen-based internal fruit drawing and pollen-germination slide/diagram tasks; the new fruit and flower selectors currently teach classification and adaptation but do not collect or mark a student's biological drawing.
 - Review the housefly and courtship activity against species-specific expected observations and add an assessable evidence record, rather than treating the selectors alone as practical completion.
-- Verify the whole unit's WAEC theory bank and marking points against the required topic scope.
+- The theory bank now contains eight original WAEC-style reproduction tasks (including anatomy, controlled pollination, germination, courtship/housefly, vertebrate comparison, fruit classification and floral adaptations). Independently review each mark point and model answer before sign-off.
 
-**Status:** Reproduction is improved but remains provisional and is not certified as WAEC-complete. No full WAEC coverage claim should be made until the primary-source and practical gaps above are closed.
+**Status:** Reproduction now has eight WAEC-style theory tasks plus topic-specific activities for animal comparisons, mammalian anatomy, floral adaptations, fruit classification, germination and Nigeria-specific reproduction. It remains provisional and is not certified as WAEC-complete until primary-source verification and the remaining specimen/practical assessments are closed.
