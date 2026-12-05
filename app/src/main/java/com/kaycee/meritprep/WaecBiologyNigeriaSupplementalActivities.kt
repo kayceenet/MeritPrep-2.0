@@ -544,7 +544,7 @@ internal fun waecPollenTubeCanProgress(compatiblePollen: Boolean, receptiveStigm
 
 internal fun waecPollenGerminationPracticalSteps(): List<String> = listOf(
     "Prepare and label sucrose solutions of different concentrations. Keep the pH, temperature and observation period controlled; include a suitable comparison such as a water-only preparation.",
-    "Place the same volume of each solution on separate clean slides and add approximately equal amounts of fresh pollen from the same plant species.",
+    "Place the same volume of each solution on separate clean slides and add approximately equal amounts of fresh pollen from the same species, using one plant type for every slide.",
     "Apply a coverslip carefully and keep the preparations in a moist chamber so they do not dry out. Use the same incubation conditions for each slide.",
     "Observe at regular intervals under a microscope, beginning with low power and then using higher power to examine pollen tubes.",
     "Count a pollen grain as germinated only when a pollen tube has emerged. Count the total and germinated grains in several fields of view.",
