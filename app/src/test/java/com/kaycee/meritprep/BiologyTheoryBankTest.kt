@@ -53,7 +53,7 @@ class BiologyTheoryBankTest {
     @Test
     fun theoryTasksHaveUniqueIdsAndValidMarkingGuides() {
         val tasks = BiologyTheoryBank.all
-        assertEquals(31, tasks.size)
+        assertEquals(32, tasks.size)
         assertEquals(tasks.size, tasks.map { it.id }.toSet().size)
         tasks.forEach { task ->
             assertTrue(task.title.isNotBlank())
@@ -68,7 +68,7 @@ class BiologyTheoryBankTest {
     @Test
     fun reproductionTheoryBankCoversMammalianAnatomyPollinationGerminationAndWaecNigeriaContent() {
         val tasks = BiologyTheoryBank.all.filter { it.topicId == "bio-reproduction" }
-        assertEquals(10, tasks.size)
+        assertEquals(11, tasks.size)
         assertTrue(tasks.all { it.marks == it.markingPoints.size && it.modelAnswer.isNotBlank() })
         val content = tasks.joinToString(" ") { it.title + " " + it.instruction + " " + it.markingPoints.joinToString(" ") + " " + it.modelAnswer }.lowercase()
         listOf(
@@ -80,7 +80,7 @@ class BiologyTheoryBankTest {
             "hesperidium", "caryopsis", "aggregate", "multiple fruit",
             "feathery stigmas", "axile", "marginal", "parietal",
             "spermatogenesis", "oogenesis", "lh surge", "corpus luteum", "menstruation",
-            "morula", "blastocyst", "endometrium", "oxytocin", "positive-feedback", "prostaglandins", "cervical mucus"
+            "morula", "blastocyst", "endometrium", "oxytocin", "positive-feedback", "prostaglandins", "cervical mucus", "secondary sexual characteristics", "antenatal care", "oxytocin", "prolactin", "cervical dilation", "afterbirth"
         ).forEach { term ->
             assertTrue("Reproduction theory bank is missing: $term", content.contains(term))
         }
