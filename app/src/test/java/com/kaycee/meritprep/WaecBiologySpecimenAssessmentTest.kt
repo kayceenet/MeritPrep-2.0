@@ -18,6 +18,17 @@ class WaecBiologySpecimenAssessmentTest {
     }
 
     @Test
+    fun magnificationUsesImageSizeDividedByActualSizeAndRejectsInvalidMeasurements() {
+        assertEquals(4.0, WaecBiologySpecimenAssessment.calculateMagnification(20.0, 5.0)!!, 0.0001)
+        assertEquals(0.5, WaecBiologySpecimenAssessment.calculateMagnification(5.0, 10.0)!!, 0.0001)
+        assertEquals(null, WaecBiologySpecimenAssessment.calculateMagnification(0.0, 5.0))
+        assertEquals(null, WaecBiologySpecimenAssessment.calculateMagnification(5.0, 0.0))
+        assertEquals(null, WaecBiologySpecimenAssessment.calculateMagnification(-1.0, 5.0))
+        assertEquals(null, WaecBiologySpecimenAssessment.calculateMagnification(Double.NaN, 5.0))
+        assertEquals(null, WaecBiologySpecimenAssessment.calculateMagnification(5.0, Double.POSITIVE_INFINITY))
+    }
+
+    @Test
     fun selfMarkingRubricHasUniqueCriteriaAndTransparentTenPointTotal() {
         val criteria = WaecBiologySpecimenAssessment.criteria
         assertEquals(criteria.size, criteria.map { it.id }.toSet().size)
