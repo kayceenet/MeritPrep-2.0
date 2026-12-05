@@ -90,6 +90,22 @@ internal object GrowthWaecTheoryBank {
 }
 
 @Composable
+fun GrowthSyllabusScopeCard() {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Syllabus scope: JAMB and WAEC", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("JAMB UTME — Growth (Topic 8)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text("Core requirements: meaning of growth; seed germination and the conditions necessary for germination; applying germination conditions to plant growth; and distinguishing epigeal from hypogeal germination.")
+            Text("WAEC WASSCE — Growth and Development", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text("The working WAEC syllabus copy also specifies cell division (mitosis), enlargement and differentiation; increase in dry weight, size/length and cell number; fastest-growing regions in plants; growth hormones and auxins; tropisms; and development. It calls for root/shoot-tip observation and microscopic study of growth regions.")
+            Text("Cross-topic placement", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text("Meiosis belongs with reproduction/heredity rather than being counted as a JAMB Growth objective. JAMB also places tropic movements under Support and Movement and plant hormones under Coordination and Control. These links are taught here where they clarify growth, then mapped to their proper syllabus entries.")
+            Text("WAEC mapping status: provisional until the current primary WAEC syllabus document is obtained and checked. JAMB mapping is based on the official IBASS Biology PDF.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
 fun GrowthWaecTheoryPractice() {
     var revealed by remember { mutableStateOf(emptySet<String>()) }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
