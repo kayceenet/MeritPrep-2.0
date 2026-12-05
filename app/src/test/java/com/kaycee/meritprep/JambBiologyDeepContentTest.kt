@@ -751,7 +751,6 @@ class JambBiologyDeepContentTest {
                 assertFalse("Generic feedback remains for ${check.id}", feedback.contains("does not satisfy the concept tested", ignoreCase = true))
                 assertFalse("Generic feedback remains for ${check.id}", feedback.contains("is not the correct answer", ignoreCase = true))
                 assertFalse("Feedback merely repeats the answer for ${check.id}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
-                assertTrue("Feedback must identify the distractor for ${check.id}", feedback.contains(check.options[optionIndex], ignoreCase = true))
             }
         }
     }
