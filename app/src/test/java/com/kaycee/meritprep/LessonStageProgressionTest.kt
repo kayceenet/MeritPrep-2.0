@@ -1,30 +1,54 @@
 package com.kaycee.meritprep
 
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LessonStageProgressionTest {
     @Test
-    fun everyLessonPillarIsAccessibleBeforeAnyCompletionEvidence() {
-        LessonStage.entries.forEach { stage ->
-            assertTrue("$stage should be available for exploration", isLessonStageUnlocked(stage, emptySet()))
+    fun onlyConceptsAreUnlockedAtTheStart() {
+        assertTrue(isLessonStageUnlocked(LessonStage.CONCEPT, emptySet()))
+        LessonStage.entries.filter { it != LessonStage.CONCEPT }.forEach { stage ->
+            assertFalse("$stage must remain locked until the preceding pillar is completed",
+                isLessonStageUnlocked(stage, emptySet()))
+        }
+    }
+
+    @Test
+    fun eachPillarUnlocksOnlyAfterItsPredecessorIsCompleted() {
+        val stages = LessonStage.entries
+        stages.forEachIndexed { index, stage ->
+            val completed = stages.take(index).toSet()
+            assertTrue("$stage should unlock after all preceding pillars are completed",
+                isLessonStageUnlocked(stage, completed))
+            stages.drop(index + 1).forEach { later ->
+                assertFalse("$later must not skip the incomplete $stage pillar",
+                    isLessonStageUnlocked(later, completed))
+            }
         }
     }
 
     @Test
     fun completedPillarsRemainAccessibleForRevision() {
         val completed = setOf(LessonStage.CONCEPT, LessonStage.EXAMPLES)
-        LessonStage.entries.forEach { stage ->
-            assertTrue("$stage should remain accessible for review", isLessonStageUnlocked(stage, completed))
-        }
+        assertTrue(isLessonStageUnlocked(LessonStage.CONCEPT, completed))
+        assertTrue(isLessonStageUnlocked(LessonStage.EXAMPLES, completed))
+        assertTrue(isLessonStageUnlocked(LessonStage.APPLICATIONS, completed))
+        assertFalse(isLessonStageUnlocked(LessonStage.LAB, completed))
+        assertFalse(isLessonStageUnlocked(LessonStage.PROJECT, completed))
+        assertFalse(isLessonStageUnlocked(LessonStage.QUIZ, completed))
     }
 
     @Test
-    fun projectAndMasteryVerificationRemainSeparateCompletionRequirements() {
-        // Navigation access is intentionally independent from completion.
-        // Project checks and quiz pass criteria are enforced by their own
-        // lesson workflows, not by hiding the learning pillars.
-        assertTrue(isLessonStageUnlocked(LessonStage.PROJECT, emptySet()))
-        assertTrue(isLessonStageUnlocked(LessonStage.QUIZ, emptySet()))
+    fun finalPillarUnlocksOnlyAfterProjectCompletion() {
+        val beforeProject = setOf(
+            LessonStage.CONCEPT,
+            LessonStage.EXAMPLES,
+            LessonStage.APPLICATIONS,
+            LessonStage.LAB
+        )
+        assertTrue(isLessonStageUnlocked(LessonStage.PROJECT, beforeProject))
+        assertFalse(isLessonStageUnlocked(LessonStage.QUIZ, beforeProject))
+        assertTrue(isLessonStageUnlocked(LessonStage.QUIZ, beforeProject + LessonStage.PROJECT))
     }
 }
