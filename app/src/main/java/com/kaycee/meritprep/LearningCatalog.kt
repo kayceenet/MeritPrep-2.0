@@ -1165,6 +1165,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                 }
 
                 LessonStage.QUIZ -> {
+                    if (topicId == "bio-growth") GrowthWaecTheoryPractice()
                     if (topicId == "bio-evolution-evidence") EvolutionEvidenceWaecTheoryPractice()
                     if (topicId == "bio-ecology-factors") EcologyFactorsWaecPracticalAssessment()
                     if (topicId == "bio-interactions") EcologicalInteractionsWaecTheoryPractice()
