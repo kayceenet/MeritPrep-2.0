@@ -50,7 +50,7 @@
 - [x] Biology CBT, mistake notebook and study-planner foundations are implemented.
 - [~] Biology practical prototypes and native simulations exist; they are not yet a complete practical examination system.
 - [~] Independent academic approval is pending for Biology lessons, questions and marking guidance.
-- [~] Fifteen Biology lessons now have section-level concept checks in source; ten have passed exact-commit CI. Growth and development, coordination/homeostasis, ecology factors and ecological relationships/energy flow have new section-mapped checks and tests; their exact-commit CI is pending. Independent academic review remains outstanding.
+- [~] Fourteen Biology lessons now have section-level concept checks in source; ten have passed exact-commit CI. Growth and development, coordination/homeostasis, ecology factors and ecological relationships/energy flow have new section-mapped checks and tests; their exact-commit CI is pending. Independent academic review remains outstanding.
 
 ## 5. Chemistry, Physics and other subjects
 
