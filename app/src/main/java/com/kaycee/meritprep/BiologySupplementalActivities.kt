@@ -41,7 +41,7 @@ fun BiologySupplementalLessonActivity(topicId: String) {
             EcologyFactorsWaecPracticalAssessment()
         }
         "bio-habitats", "bio-biomes" -> HabitatExplorer(topicId)
-        "bio-soil" -> SoilExplorer()
+        "bio-soil" -> SoilWaterMovementLab()
         "bio-environment" -> PollutionExplorer()
         "bio-variation" -> VariationExplorer()
         "bio-biotechnology" -> FermentationExplorer()
