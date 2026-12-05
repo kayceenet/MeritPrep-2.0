@@ -101,61 +101,15 @@ class BiologyTheoryBankTest {
         assertEquals(16, task.markingPoints.size)
         val content = (task.instruction + " " + task.markingPoints.joinToString(" ") + " " + task.modelAnswer).lowercase()
         listOf(
-            "bbtt", "bbtt"
-        ).forEach { term -> assertTrue(content.contains(term)) }
-        listOf(
-            "bbtt", "bbtt", "bt", "bt", "bt", "bt", "bbtt"
-        ).forEach { term -> assertTrue(content.contains(term)) }
-        listOf(
-            "bbtt"
-        ).forEach { term -> assertTrue(content.contains(term)) }
-        listOf(
-            "bbtt"
-        ).forEach { term -> assertTrue(content.contains(term)) }
-        listOf(
-            "bbtt"
-        ).forEach { term -> assertTrue(content.contains(term)) }
-        listOf(
-            "bbtt"
-        ).forEach { term -> assertTrue(content.contains(term)) }
-        listOf(
-            "bbtt"
-        ).forEach { term -> assertTrue(content.contains(term)) }
-        listOf(
-            "bbtt"
-        ).forEach { term -> assertTrue(content.contains(term)) }
-        listOf(
-            "bbtt"
-        ).forEach { term -> assertTrue(content.contains(term)) }
-        listOf(
-            "bbtt"
-        ).forEach { term -> assertTrue(content.contains(term)) }
-        listOf(
-            "bbtt"
-        ).forEach { term -> assertTrue(content.contains(term)) }
-        listOf(
-            "bbtt"
-        ).forEach { term -> assertTrue(content.contains(term)) }
-        listOf(
-            "bbtt"
-        ).forEach { term -> assertTrue(content.contains(term)) }
-        listOf(
-            "bbtt"
-        ).forEach { term -> assertTrue(content.contains(term)) }
-        listOf(
-            "bbtt"
-        ).forEach { term -> assertTrue(content.contains(term)) }
-        listOf(
-            "bbtt"
-        ).forEach { term -> assertTrue(content.contains(term)) }
-        assertTrue(content.contains("16 of 16"))
-        assertTrue(content.contains("n = 10"))
-        assertTrue(content.contains("2n = 20"))
-        assertTrue(content.contains("egg cell"))
-        assertTrue(content.contains("guard cell"))
-        assertTrue(content.contains("root cell"))
-        assertTrue(content.contains("integuments"))
-        assertTrue(content.contains("nucellus"))
+            "bbtt × bbtt", "bbtt", "bbtt", "bt", "bt", "bbtt", "black fur",
+            "long tail", "16 of 16", "n = 10", "2n = 20", "pollen grain",
+            "guard cell", "egg cell", "root cell", "integuments", "nucellus",
+            "haploid", "diploid", "horizontal", "vertical"
+        ).forEach { term ->
+            assertTrue("Dihybrid/chromosome task is missing: $term", content.contains(term))
+        }
+        assertTrue(content.contains("bbtt × bbtt"))
+        assertTrue(content.contains("ovule itself is a structure"))
     }
 
     @Test
