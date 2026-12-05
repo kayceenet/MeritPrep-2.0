@@ -117,6 +117,14 @@ class WaecBiologySpecimenAssessmentTest {
         assertTrue(points.contains("waec biology paper 3, aug–sept 2021"))
         assertTrue(points.contains("marginal placentation"))
         assertTrue(points.contains("explosive fruit dispersal"))
+        assertTrue(points.contains("standard petal attracts"))
+        assertTrue(points.contains("hairy stigma"))
+        assertTrue(points.contains("long filament"))
+        assertTrue(points.contains("ovary develops into the pod"))
+        assertTrue(points.contains("pericarp or fruit wall"))
+        assertTrue(points.contains("delonix"))
+        assertTrue(points.contains("moringa"))
+        assertTrue(points.contains("explosive mechanism"))
     }
 
     @Test
