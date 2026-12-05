@@ -125,4 +125,17 @@ class WaecReproductionCoverageTest {
         assertTrue(stages.first().second.contains("diploid"))
     }
 
+    @Test
+    fun butterflyAndCockroachMetamorphosisStagesAreDistinguished() {
+        val profiles = waecInsectMetamorphosisProfiles().associateBy { it.insect }
+        val butterfly = profiles.getValue("Butterfly")
+        val cockroach = profiles.getValue("Cockroach")
+        assertEquals("Complete metamorphosis", butterfly.type)
+        assertEquals(listOf("Egg", "Larva (caterpillar)", "Pupa (chrysalis)", "Adult"), butterfly.stages.map { it.first })
+        assertEquals("Incomplete metamorphosis", cockroach.type)
+        assertEquals(listOf("Egg case (ootheca)", "Nymph", "Adult"), cockroach.stages.map { it.first })
+        assertTrue(cockroach.stages.none { it.first.contains("pupa", ignoreCase = true) })
+        assertTrue(cockroach.stages[1].second.contains("moults"))
+    }
+
 }
