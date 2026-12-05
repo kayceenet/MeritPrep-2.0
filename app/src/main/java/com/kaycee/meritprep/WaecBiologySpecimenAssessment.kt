@@ -225,7 +225,7 @@ internal object WaecMetamorphosisDataPractice {
             "33.3%",
             "The observed total is 6 + 12 = 18. Adult percentage = (6 ÷ 18) × 100 ≈ 33.3%. The denominator is the individuals observed on that day, not the original 20.",
             mapOf(
-                "25%" to "This divides 6 by the original cohort of 24, which is not the stated total or the original cohort.",
+                "25%" to "This uses an unsupported denominator of 24. The table reports 18 individuals observed on that day, so the correct calculation is 6 ÷ 18.",
                 "50%" to "This would require equal adult and nymph counts; the data show 6 adults and 12 nymphs."
             )
         ),
@@ -501,6 +501,16 @@ fun WaecBiologySpecimenAssessmentActivity() {
     var metamorphosisAnswers by remember {
         mutableStateOf<Map<String, String>>(emptyMap())
     }
+    var dataPracticeSeconds by remember { mutableIntStateOf(10 * 60) }
+    var dataPracticeRunning by remember { mutableStateOf(false) }
+    LaunchedEffect(dataPracticeRunning, dataPracticeSeconds) {
+        if (dataPracticeRunning && dataPracticeSeconds > 0) {
+            delay(1_000)
+            dataPracticeSeconds -= 1
+        } else if (dataPracticeSeconds == 0) {
+            dataPracticeRunning = false
+        }
+    }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Metamorphosis: examination data interpretation", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
@@ -518,6 +528,21 @@ fun WaecBiologySpecimenAssessmentActivity() {
             }
             Text("Interpretation guide", fontWeight = FontWeight.SemiBold)
             Text("For a percentage, state the numerator and denominator before multiplying by 100. Use the total individuals actually observed when the question specifies that denominator. Do not infer the fate of unobserved organisms without evidence.")
+            Text("MeritPrep timed practice: %02d:%02d".format(dataPracticeSeconds / 60, dataPracticeSeconds % 60), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("The 10-minute limit is a practice setting, not an official WAEC time allocation.")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { dataPracticeRunning = !dataPracticeRunning }, enabled = dataPracticeSeconds > 0) {
+                    Text(if (dataPracticeRunning) "Pause" else "Start")
+                }
+                OutlinedButton(onClick = {
+                    dataPracticeRunning = false
+                    dataPracticeSeconds = 10 * 60
+                    metamorphosisAnswers = emptyMap()
+                }) { Text("Reset") }
+            }
+            if (dataPracticeSeconds == 0) {
+                Text("Practice time is up. Review the explanations and repeat the questions.", color = MaterialTheme.colorScheme.error)
+            }
             HorizontalDivider()
             WaecMetamorphosisDataPractice.questions.forEachIndexed { index, question ->
                 Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
