@@ -803,6 +803,13 @@ internal data class WaecFruitProfile(
     val dispersal: String
 )
 
+internal fun waecFruitInternalStructureLabels(): Map<String, List<String>> = mapOf(
+    "Pea pod" to listOf("Pericarp (pod wall)", "Dorsal and ventral sutures", "Seeds", "Funicle", "Placenta"),
+    "Orange" to listOf("Epicarp (flavedo)", "Mesocarp (white albedo)", "Endocarp segments", "Juice vesicles", "Seeds", "Central axis"),
+    "Maize grain" to listOf("Pericarp fused to seed coat", "Endosperm", "Embryo", "Scutellum", "Plumule", "Radicle"),
+    "Tomato" to listOf("Pericarp", "Locules", "Placenta", "Seeds", "Fleshy fruit wall")
+)
+
 internal fun waecFruitProfiles(): List<WaecFruitProfile> = listOf(
     WaecFruitProfile("Mango", "Simple fleshy drupe; one seed enclosed by a hard stony endocarp.", "Animals eat the fleshy part and may disperse the seed; humans also disperse mango by cultivation."),
     WaecFruitProfile("Tomato", "Simple fleshy berry; the pericarp remains soft and contains several seeds.", "Animals may disperse seeds after eating the fruit; human cultivation is also important."),
@@ -828,6 +835,11 @@ private fun WaecFruitClassificationAndDispersalActivity() {
             Text(profile.specimen, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
             Text(profile.classification)
             Text(profile.dispersal)
+            val internalLabels = waecFruitInternalStructureLabels()[profile.specimen]
+            if (internalLabels != null) {
+                Text("Internal specimen drawing: identify these structures where visible", fontWeight = FontWeight.Bold)
+                Text(internalLabels.joinToString(" • "))
+            }
             Text("Practical response: make a labelled longitudinal or transverse drawing where appropriate; identify the pericarp, seed(s), and any specialised structures you can actually observe. Do not call the strawberry's fleshy receptacle the true fruit: its achenes are the individual fruits.", style = MaterialTheme.typography.bodySmall)
         }
     }
