@@ -37,7 +37,7 @@ class JambBiologyHeredityContentTest {
             objective.objective + " " + objective.points.joinToString(" ") { it.heading + " " + it.teaching }
         }.lowercase()
         listOf(
-            "heritable", "non-heritable", "dna", "double helix", "chromosome",
+            "heritable", "non-heritable", "dna", "double helix", "chromosome", "secondary oocyte", "metaphase ii", "second polar body",
             "meiosis", "segregation", "fertilisation", "probability", "cross-breeding",
             "inbreeding", "outbreeding", "sickle-cell", "rhesus", "haemophilia",
             "colour-vision", "genetically modified", "gene therapy", "biosafety",
