@@ -9,7 +9,7 @@ class WaecScienceActivityRoutingTest {
     fun biologyNigeriaSectionCRoutesAreDeclared() {
         val expected = setOf(
             "bio-cell", "bio-classification", "bio-nutrition", "bio-plant-anatomy",
-            "bio-reproduction", "bio-interactions", "bio-ecology-factors", "bio-habitats",
+            "bio-reproduction", "bio-growth", "bio-interactions", "bio-ecology-factors", "bio-habitats",
             "bio-populations", "bio-environment", "bio-variation", "bio-adaptation",
             "bio-soil", "bio-excretion", "bio-support", "bio-coordination", "bio-biomes", "bio-biotechnology"
         )
