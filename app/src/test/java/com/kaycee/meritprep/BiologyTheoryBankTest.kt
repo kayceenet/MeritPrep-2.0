@@ -135,6 +135,9 @@ class BiologyTheoryBankTest {
         assertTrue(oogenesisGuide.contains("sperm entry"))
         assertTrue(oogenesisGuide.contains("second polar body"))
         assertTrue(mammalianGuide.contains("ovulated cell in humans is normally a secondary oocyte"))
+        assertTrue(mammalian.modelAnswer.contains("developing oocytes"))
+        assertTrue(mammalian.modelAnswer.contains("secondary oocyte is released"))
+        assertFalse(mammalian.modelAnswer.contains("ovaries produce ova"))
         assertFalse(gametogenesis.markingPoints[1].contains("meiosis produces a large ovum/ootid"))
     }
 
