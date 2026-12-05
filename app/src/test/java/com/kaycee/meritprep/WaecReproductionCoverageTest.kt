@@ -126,6 +126,16 @@ class WaecReproductionCoverageTest {
     }
 
     @Test
+    fun pollenGerminationPercentageCalculatesValidCountsAndRejectsInvalidObservations() {
+        assertEquals(75.0, pollenGerminationPercentage(15, 20)!!, 0.0001)
+        assertEquals(0.0, pollenGerminationPercentage(0, 20)!!, 0.0001)
+        assertEquals(100.0, pollenGerminationPercentage(20, 20)!!, 0.0001)
+        assertEquals(null, pollenGerminationPercentage(1, 0))
+        assertEquals(null, pollenGerminationPercentage(-1, 10))
+        assertEquals(null, pollenGerminationPercentage(11, 10))
+    }
+
+    @Test
     fun butterflyAndCockroachMetamorphosisStagesAreDistinguished() {
         val profiles = waecInsectMetamorphosisProfiles().associateBy { it.insect }
         val butterfly = profiles.getValue("Butterfly")
