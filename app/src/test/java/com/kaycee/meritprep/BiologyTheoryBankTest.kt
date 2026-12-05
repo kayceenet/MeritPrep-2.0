@@ -15,6 +15,8 @@ class BiologyTheoryBankTest {
         assertTrue(task.title.contains("meiosis", ignoreCase = true))
         assertTrue(task.modelAnswer.contains("crossing over", ignoreCase = true))
         assertTrue(task.modelAnswer.contains("three chromosomes", ignoreCase = true))
+        assertTrue(task.modelAnswer.contains("somatic (body) cells", ignoreCase = true))
+        assertTrue(task.modelAnswer.contains("germ-line cells", ignoreCase = true))
     }
 
     @Test
