@@ -77,6 +77,31 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun classificationAndDiversityDistractorFeedbackIsSpecificForEveryWrongOption() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-classification")
+        val checks = objectives.flatMap { it.checks }
+
+        assertEquals(10, objectives.size)
+        assertEquals(20, objectives.sumOf { it.points.size })
+        assertEquals(30, checks.size)
+        assertTrue(checks.all { check ->
+            val wrongOptions = check.options.indices.filter { it != check.answer }
+            check.distractorExplanations.keys == wrongOptions.toSet() &&
+                check.distractorExplanations.values.all { feedback ->
+                    feedback.length >= 35 &&
+                        !feedback.contains("is not the correct answer", ignoreCase = true) &&
+                        !feedback.endsWith(check.explanation)
+                } &&
+                check.distractorExplanations.values.distinct().size == wrongOptions.size
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { pointIndex ->
+                objective.checks.any { it.pointIndex == pointIndex }
+            }
+        })
+    }
+
+    @Test
     fun adaptationUnitCoversJambObjectivesAndIndependentChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-adaptation")
 
