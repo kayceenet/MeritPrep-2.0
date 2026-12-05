@@ -38,6 +38,7 @@ fun WaecBiologyNigeriaSupplementalActivity(topicId: String) {
         "bio-reproduction" -> {
             WaecReproductionExtensionActivity()
             WaecAnimalReproductionComparisonActivity()
+            WaecFruitClassificationAndDispersalActivity()
             WaecSeedGerminationActivity()
         }
         "bio-interactions" -> {
@@ -454,6 +455,42 @@ private fun WaecAnimalReproductionComparisonActivity() {
             val detail = comparisons.first { it.first == selected }.second
             Text(detail)
             Text("Do not treat these patterns as universal rules for every species. There are important exceptions within each vertebrate group.", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+internal data class WaecFruitProfile(
+    val specimen: String,
+    val classification: String,
+    val dispersal: String
+)
+
+internal fun waecFruitProfiles(): List<WaecFruitProfile> = listOf(
+    WaecFruitProfile("Mango", "Simple fleshy drupe; one seed enclosed by a hard stony endocarp.", "Animals eat the fleshy part and may disperse the seed; humans also disperse mango by cultivation."),
+    WaecFruitProfile("Tomato", "Simple fleshy berry; the pericarp remains soft and contains several seeds.", "Animals may disperse seeds after eating the fruit; human cultivation is also important."),
+    WaecFruitProfile("Orange", "Hesperidium, a specialised berry with a leathery rind and juicy segments.", "Animals and people disperse seeds; many cultivated oranges are seedless or have few viable seeds."),
+    WaecFruitProfile("Pea pod", "Dry dehiscent legume formed from one carpel; it splits along sutures at maturity.", "The dry pod may split suddenly and scatter seeds by an explosive mechanism."),
+    WaecFruitProfile("Maize grain", "Dry indehiscent caryopsis; the fruit wall is fused to the seed coat.", "The grain is dispersed by animals and people; cultivated maize is mainly spread through planting."),
+    WaecFruitProfile("Coconut", "Fibrous, one-seeded drupe with a buoyant fibrous mesocarp.", "Water can carry the floating fruit to another shore."),
+    WaecFruitProfile("Strawberry", "Aggregate accessory fruit formed from several free carpels; the small achenes are the true fruits.", "Animals may eat the fleshy receptacle and disperse achenes; runners provide vegetative spread."),
+    WaecFruitProfile("Pineapple", "Multiple fruit formed from the fruits and associated tissues of many flowers in an inflorescence.", "Animals and people can disperse seeds or vegetative propagules; cultivated pineapple is often propagated vegetatively.")
+)
+
+@Composable
+private fun WaecFruitClassificationAndDispersalActivity() {
+    var selected by remember { mutableStateOf("Mango") }
+    val profile = waecFruitProfiles().first { it.specimen == selected }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("WAEC practical skill: classify fruits and explain seed dispersal", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Select a specimen. State the fruit type from its origin and structure, then connect its features to a plausible dispersal mechanism.")
+            waecFruitProfiles().forEach { item ->
+                FilterChip(selected == item.specimen, { selected = item.specimen }, { Text(item.specimen) })
+            }
+            Text(profile.specimen, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            Text(profile.classification)
+            Text(profile.dispersal)
+            Text("Practical response: make a labelled longitudinal or transverse drawing where appropriate; identify the pericarp, seed(s), and any specialised structures you can actually observe. Do not call the strawberry's fleshy receptacle the true fruit: its achenes are the individual fruits.", style = MaterialTheme.typography.bodySmall)
         }
     }
 }
