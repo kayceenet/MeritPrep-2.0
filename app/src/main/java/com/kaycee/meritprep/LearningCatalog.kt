@@ -744,9 +744,9 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
     var exerciseComplete by remember(topicId) { mutableStateOf(false) }
     var projectChecksPassed by remember(topicId) { mutableStateOf(false) }
     var projectReasoningPassed by remember(topicId) { mutableStateOf(false) }
-    var supportProjectPassed by remember(topicId) { mutableStateOf(topicId != "bio-support") }
-    LaunchedEffect(projectReasoningPassed, supportProjectPassed) {
-        projectChecksPassed = projectReasoningPassed && supportProjectPassed
+    var topicSpecificProjectPassed by remember(topicId) { mutableStateOf(topicId != "bio-support" && topicId != "bio-reproduction") }
+    LaunchedEffect(projectReasoningPassed, topicSpecificProjectPassed) {
+        projectChecksPassed = projectReasoningPassed && topicSpecificProjectPassed
     }
     var stage by remember(topicId) {
         mutableStateOf(
@@ -1156,7 +1156,10 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     if (topicId == "bio-ecology-factors") EcologyFactorsFieldStudyProject()
                     if (topicId == "bio-interactions") EcologicalInteractionsProjectBrief()
                     if (topicId == "bio-support") {
-                        SupportMovementProjectBrief(noteText, noteSaved) { supportProjectPassed = it }
+                        SupportMovementProjectBrief(noteText, noteSaved) { topicSpecificProjectPassed = it }
+                    }
+                    if (topicId == "bio-reproduction") {
+                        ReproductionProjectBrief(noteText, noteSaved) { topicSpecificProjectPassed = it }
                     }
                     TopicMasteryProjectVerification(topicId, onVerified = { projectReasoningPassed = it })
                 }
@@ -1381,9 +1384,10 @@ private fun TopicConceptQuickCheck(topic: LearningTopic, alreadyCompleted: Boole
 @Composable
 private fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Unit) {
     val questions = remember(topicId) {
-        if (topicId == "bio-support") {
-            supportMovementProjectVerificationQuestions()
-        } else {
+        when (topicId) {
+            "bio-support" -> supportMovementProjectVerificationQuestions()
+            "bio-reproduction" -> reproductionProjectVerificationQuestions()
+            else ->
             listOf(
                 Triple("A scientific claim is strongest when it is:", listOf("Supported by a relevant principle and evidence", "Repeated several times", "Based only on personal opinion", "Presented without qualification"), 0),
                 Triple("To investigate the effect of one factor on a result, you should:", listOf("Change every factor together", "Change the independent variable and control relevant factors", "Ignore measurement units", "Record only expected outcomes"), 1),
