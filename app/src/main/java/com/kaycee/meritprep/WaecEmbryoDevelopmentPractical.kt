@@ -137,6 +137,7 @@ internal fun WaecEmbryoDevelopmentPracticalActivity() {
     var selectedAnswer by remember { mutableStateOf<String?>(null) }
     var answered by remember { mutableIntStateOf(0) }
     var correct by remember { mutableIntStateOf(0) }
+    var quizComplete by remember { mutableStateOf(false) }
     var checkedCriteria by remember { mutableStateOf(setOf<String>()) }
 
     val stages = if (monocot) WaecEmbryoDevelopmentPractical.monocotStages else WaecEmbryoDevelopmentPractical.dicotStages.map { it.name }
@@ -175,22 +176,38 @@ internal fun WaecEmbryoDevelopmentPracticalActivity() {
             }
 
             HorizontalDivider()
-            Text("Chart interpretation checkpoint ${questionIndex + 1} of ${questions.size}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Text(question.prompt)
-            question.options.forEach { option ->
-                FilterChip(selectedAnswer == option, { if (selectedAnswer == null) selectedAnswer = option }, { Text(option) }, enabled = selectedAnswer == null)
-            }
-            if (selectedAnswer != null) {
-                val isCorrect = selectedAnswer == question.answer
-                Text(if (isCorrect) "Correct. ${question.explanation}"
-                    else "Not quite. ${question.distractorExplanations[selectedAnswer] ?: question.explanation}",
-                    color = if (isCorrect) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
+            if (!quizComplete) {
+                Text("Chart interpretation checkpoint ${questionIndex + 1} of ${questions.size}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(question.prompt)
+                question.options.forEach { option ->
+                    FilterChip(selectedAnswer == option, { if (selectedAnswer == null) selectedAnswer = option }, { Text(option) }, enabled = selectedAnswer == null)
+                }
+                if (selectedAnswer != null) {
+                    val isCorrect = selectedAnswer == question.answer
+                    Text(if (isCorrect) "Correct. ${question.explanation}"
+                        else "Not quite. ${question.distractorExplanations[selectedAnswer] ?: question.explanation}",
+                        color = if (isCorrect) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
+                    Button(onClick = {
+                        answered += 1
+                        if (isCorrect) correct += 1
+                        if (questionIndex < questions.lastIndex) {
+                            questionIndex += 1
+                            selectedAnswer = null
+                        } else {
+                            quizComplete = true
+                        }
+                    }) { Text(if (questionIndex == questions.lastIndex) "Complete checkpoints" else "Next checkpoint") }
+                }
+            } else {
+                Text("Checkpoint set complete", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text("You answered $answered questions correctly on $correct occasions. Review any explanations shown, then retry to practise again.")
                 Button(onClick = {
-                    answered += 1
-                    if (isCorrect) correct += 1
-                    if (questionIndex < questions.lastIndex) questionIndex += 1 else questionIndex = 0
+                    questionIndex = 0
                     selectedAnswer = null
-                }) { Text(if (questionIndex == questions.lastIndex) "Finish and review" else "Next checkpoint") }
+                    answered = 0
+                    correct = 0
+                    quizComplete = false
+                }) { Text("Retry all checkpoints") }
             }
             Text("Answered: $answered · Correct: $correct", style = MaterialTheme.typography.bodySmall)
 
