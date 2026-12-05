@@ -53,7 +53,7 @@ class BiologyTheoryBankTest {
     @Test
     fun theoryTasksHaveUniqueIdsAndValidMarkingGuides() {
         val tasks = BiologyTheoryBank.all
-        assertEquals(22, tasks.size)
+        assertEquals(29, tasks.size)
         assertEquals(tasks.size, tasks.map { it.id }.toSet().size)
         tasks.forEach { task ->
             assertTrue(task.title.isNotBlank())
@@ -65,4 +65,23 @@ class BiologyTheoryBankTest {
             assertTrue(BiologyCurriculum.units.any { it.lessonId == task.topicId })
         }
     }
+    @Test
+    fun reproductionTheoryBankCoversMammalianAnatomyPollinationGerminationAndWaecNigeriaContent() {
+        val tasks = BiologyTheoryBank.all.filter { it.topicId == "bio-reproduction" }
+        assertEquals(8, tasks.size)
+        assertTrue(tasks.all { it.marks == it.markingPoints.size && it.modelAnswer.isNotBlank() })
+        val content = tasks.joinToString(" ") { it.title + " " + it.instruction + " " + it.markingPoints.joinToString(" ") + " " + it.modelAnswer }.lowercase()
+        listOf(
+            "seminiferous tubules", "epididymis", "ampulla", "acrosome", "flagellum",
+            "emasculation", "receptive", "double fertilisation", "triploid",
+            "imbibition", "radicle", "plumule", "epigeal", "hypogeal",
+            "territoriality", "seasonal migration", "housefly", "maggot", "pupa",
+            "yolk", "placenta", "tadpole", "leathery-shelled", "monotremes",
+            "hesperidium", "caryopsis", "aggregate", "multiple fruit",
+            "feathery stigmas", "axile", "marginal", "parietal"
+        ).forEach { term ->
+            assertTrue("Reproduction theory bank is missing: $term", content.contains(term))
+        }
+    }
+
 }
