@@ -638,7 +638,8 @@ fun WaecBiologySpecimenAssessmentActivity() {
                     isRunning = false
                     remainingSeconds = WaecBiologySpecimenAssessment.practiceDurationSeconds
                     checkedCriteria.clear()
-                }) { Text("Reset station") }
+                    evidenceSubmitted = false
+                }) { Text("Reset timer and rubric") }
             }
             if (remainingSeconds == 0) {
                 Text("Time is up. Complete the self-assessment, then repeat the station to improve your score.", color = MaterialTheme.colorScheme.error)
