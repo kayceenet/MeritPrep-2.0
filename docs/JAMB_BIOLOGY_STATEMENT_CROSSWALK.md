@@ -75,3 +75,13 @@ The following figures describe the current deep-content implementation on the co
 - Academic subject-matter sign-off: pending.
 
 Do not mark Biology 100% syllabus-complete until each listed statement has linked lesson and assessment evidence and has passed academic review.
+
+## Heredity — meiosis and human oogenesis terminology audit
+
+The JAMB heredity lesson's meiosis overview was revised so its summary agrees with the detailed human reproductive sequence:
+
+- In human males, meiosis produces haploid spermatids, which differentiate into spermatozoa.
+- In human females, meiosis I produces a secondary oocyte and first polar body. The secondary oocyte is ovulated while arrested in metaphase II; sperm entry triggers completion of meiosis II, producing the ovum and second polar body.
+- The lesson's concept-coverage test now explicitly checks for the secondary oocyte, metaphase II arrest and second polar body terminology.
+
+This correction prevents a short summary from implying that the ovary releases a completed ovum at ovulation. It does not change the heredity unit's existing objective/teaching-point/check totals, and it is not a claim that the full heredity syllabus has been independently signed off.
