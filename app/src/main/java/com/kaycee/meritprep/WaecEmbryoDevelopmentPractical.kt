@@ -203,10 +203,11 @@ internal fun WaecEmbryoDevelopmentPracticalActivity() {
                 question.options.forEach { option ->
                     FilterChip(selectedAnswer == option, { if (selectedAnswer == null) selectedAnswer = option }, { Text(option) }, enabled = selectedAnswer == null)
                 }
-                if (selectedAnswer != null) {
-                    val isCorrect = selectedAnswer == question.answer
+                val answer = selectedAnswer
+                if (answer != null) {
+                    val isCorrect = answer == question.answer
                     Text(if (isCorrect) "Correct. ${question.explanation}"
-                        else "Not quite. ${question.distractorExplanations[selectedAnswer] ?: question.explanation}",
+                        else "Not quite. ${question.distractorExplanations[answer] ?: question.explanation}",
                         color = if (isCorrect) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
                     Button(onClick = {
                         answered += 1
