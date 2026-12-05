@@ -284,9 +284,9 @@ object BiologyTheoryBank {
             "Use equal numbers of viable seeds of one species in labelled containers. Keep seed number, container, observation period and other conditions constant. Provide a favourable group with moist but aerated material at a suitable temperature. Compare it with groups lacking water, lacking oxygen (for example, seeds submerged in boiled-and-cooled water under an oil layer) or kept too cold. Change one factor at a time. Record the number germinated daily and calculate percentage germination as (number germinated ÷ total viable seeds) × 100. In germination, the seed absorbs water by imbibition; enzymes and respiration become active; stored food is mobilised; the radicle usually emerges first, followed by the plumule. In epigeal germination, hypocotyl elongation raises the cotyledons above ground, as in bean. In hypogeal germination, the cotyledons remain below ground while the epicotyl elongates, as in pea."
         ),
         BiologyTheoryTask(
-            "theory-reproduction-17", "bio-reproduction", "Courtship, housefly metamorphosis and embryo nourishment",
-            "Explain four forms of courtship behaviour in animals. Describe the life history of a housefly and compare the roles of yolk and placenta in nourishment of developing embryos.",
-            8,
+            "theory-reproduction-17", "bio-reproduction", "Courtship, insect metamorphosis and embryo nourishment",
+            "Explain four forms of courtship behaviour in animals. Describe the life history of a housefly, compare complete metamorphosis in a butterfly with incomplete metamorphosis in a cockroach, and compare yolk and placenta in embryo nourishment.",
+            10,
             listOf(
                 "Pairing brings a male and female together before mating.",
                 "Display involves signals or actions that attract a mate; the peacock's tail display is an example.",
@@ -295,9 +295,11 @@ object BiologyTheoryBank {
                 "The housefly undergoes complete metamorphosis: egg, larva (maggot), pupa and adult.",
                 "The larva is the main feeding and growth stage; the pupa is a non-feeding transformation stage from which the adult emerges.",
                 "Yolk supplies stored nutrients to embryos in eggs of fish, toads and birds; bird albumen also supplies water/protein and cushions the embryo.",
-                "In most mammals, the placenta enables exchange of oxygen, nutrients and wastes between maternal and fetal circulations; maternal and fetal blood normally do not mix directly."
+                "In most mammals, the placenta enables exchange of oxygen, nutrients and wastes between maternal and fetal circulations; maternal and fetal blood normally do not mix directly.",
+                "A butterfly undergoes complete metamorphosis: egg, larva (caterpillar), pupa (chrysalis) and adult.",
+                "A cockroach undergoes incomplete metamorphosis: egg case (ootheca), nymph and adult; there is no pupal stage."
             ),
-            "Courtship may involve pairing, in which a male and female come together; display, such as the peacock's tail display; territoriality, in which an animal defends a breeding area or resource; and seasonal migration to breeding sites, as in herrings, eels and many birds. The housefly undergoes complete metamorphosis: egg → larva (maggot) → pupa → adult. The larva feeds and grows, while the pupa is a non-feeding stage in which adult structures develop. Yolk stored in eggs of fish, toads and birds nourishes the embryo; bird albumen supplies water and proteins and cushions it. In most mammals, the placenta allows oxygen and nutrients to pass to the fetus and wastes to pass to the mother, while maternal and fetal blood normally remain separate."
+            "Courtship may involve pairing, in which a male and female come together; display, such as the peacock's tail display; territoriality, in which an animal defends a breeding area or resource; and seasonal migration to breeding sites, as in herrings, eels and many birds. The housefly undergoes complete metamorphosis: egg → larva (maggot) → pupa → adult. The larva feeds and grows, while the pupa is a non-feeding stage in which adult structures develop. A butterfly also undergoes complete metamorphosis through egg, caterpillar, chrysalis and adult stages. A cockroach undergoes incomplete metamorphosis through an egg case (ootheca), nymph and adult; it has no pupal stage. Yolk stored in eggs of fish, toads and birds nourishes the embryo; bird albumen supplies water and proteins and cushions it. In most mammals, the placenta allows oxygen and nutrients to pass to the fetus and wastes to pass to the mother, while maternal and fetal blood normally remain separate."
         ),
         BiologyTheoryTask(
             "theory-reproduction-18", "bio-reproduction", "Comparison of vertebrate reproduction",
