@@ -99,6 +99,19 @@ class WaecBiologySpecimenAssessmentTest {
     }
 
     @Test
+    fun femaleReproductiveDiagramStationMatchesWaecFrontViewRequirements() {
+        val task = WaecBiologySpecimenAssessment.tasks.first { it.id == "female-reproductive-system" }
+        assertTrue(task.requiredLabels.containsAll(listOf(
+            "Two ovaries", "Two oviducts / fallopian tubes", "Fallopian funnels / fimbriae",
+            "Uterus", "Endometrium / uterine lining", "Cervix", "Vagina", "Vulva"
+        )))
+        assertTrue(task.instruction.contains("both ovaries"))
+        assertTrue(task.instruction.contains("8–10 cm"))
+        assertTrue(task.instruction.contains("ruled label lines"))
+        assertTrue(task.instruction.contains("Do not include kidneys"))
+    }
+
+    @Test
     fun magnificationUsesImageSizeDividedByActualSizeAndRejectsInvalidMeasurements() {
         assertEquals(4.0, WaecBiologySpecimenAssessment.calculateMagnification(20.0, 5.0)!!, 0.0001)
         assertEquals(0.5, WaecBiologySpecimenAssessment.calculateMagnification(5.0, 10.0)!!, 0.0001)
