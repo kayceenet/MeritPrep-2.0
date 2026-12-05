@@ -95,13 +95,13 @@ The reproduction requirements were checked against a reproduced WAEC Biology syl
 - Applied Context: controlled hibiscus cross-pollination, with emasculation, bagging, donor pollen transfer, rebagging/tagging and a clear distinction between pollination and fertilisation.
 - Project: a five-part evidence portfolio covering flower dissection/drawing, experimental cross-pollination design, vegetative propagation, double fertilisation/ploidy, and contraception/STI reasoning. It is connected to the topic's project gate and requires saved notes plus all five evidence tasks and a four-question reasoning check.
 - Existing topic-aligned labs: flower structure/pollination and fertilisation/development sequence.
-- WAEC Nigeria activity: housefly complete metamorphosis with egg/larva/pupa/adult stage notes; a structured courtship observation record for pairing, display, territoriality and seasonal migration; egg-content and placenta/umbilical-cord/amnion practical selectors; oviparity and viviparity comparison.
+- WAEC Nigeria activity: housefly complete metamorphosis with egg/larva/pupa/adult stage notes; a structured courtship observation record for pairing, display, territoriality and seasonal migration; bird-egg content and placenta/umbilical-cord/amnion practical selectors; oviparity and viviparity comparison. The record explicitly separates observed evidence from inference.
 - Comparative vertebrate activity: fish, amphibians, reptiles, birds and mammals, with qualified statements about fertilisation, eggs/embryo nourishment and parental care.
 - Mammalian reproductive anatomy activity: interactive male/female organ identification, locations and functions; sperm and ovum drawing guidance.
-- Flower-pollination adaptation activity: insect- versus wind-pollinated flower structures, self- versus cross-pollination and named examples.
+- Flower-pollination adaptation activity: insect- versus wind-pollinated flower structures, self- versus cross-pollination and named examples; testable profiles now cover conspicuous petals, nectar, sticky pollen/stigma, dangling anthers, light pollen and feathery stigmas.
 - Fruit practical activity: mango, tomato, orange, pea pod, maize grain, coconut, strawberry and pineapple; classification includes drupe, berry, hesperidium, legume, caryopsis, aggregate and multiple fruit, with dispersal mechanisms.
 - Seed practical activity: water, oxygen and temperature requirements; imbibition, enzyme activation, radicle/plumule emergence, epigeal/hypogeal germination, fair-test variables and percentage-germination calculation.
-- Practical evidence tests now cover the animal reproductive comparison, mammalian anatomy, fruit classification/dispersal, bird egg contents, placental connection, reproductive modes, housefly stages and courtship prompts.
+- Practical evidence tests now cover the animal reproductive comparison, mammalian anatomy, fruit classification/dispersal, bird egg contents, placental connection, reproductive modes, housefly stages, courtship prompts and insect/wind-pollination adaptations.
 
 ### Remaining evidence and verification work
 
