@@ -4,6 +4,23 @@
 **Source status:** Secondary reproduction of WAEC syllabus text; direct primary-source PDF verification remains pending. The accessible syllabus PDF is hosted by a third-party syllabus site rather than a WAEC domain. Its reproduction requirements for butterfly/cockroach life histories, egg-to-adult development period and labelled life-cycle drawings were checked on PDF page 11; this is not treated as proof of primary-source verification.  
 **Candidate scope:** Section A (common) plus Section C (Nigeria, Sierra Leone, The Gambia and Liberia). Do not teach Section B as Nigerian WAEC content; that section is identified as Ghana-only in the working reference.
 
+## JAMB UTME Biology — primary-source reproduction crosswalk
+
+**Primary source verified:** [JAMB IBASS Biology syllabus PDF](https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf), Topic 7, *Reproduction*, PDF page 32 (printed page 32), extracted lines 572–627. The syllabus specifies asexual reproduction (Paramecium fission, yeast budding, natural and artificial vegetative propagation); sexual reproduction in flowering plants (floral parts, pollination, fertilisation and products); and reproduction in mammals (male/female reproductive organs, fertilisation and development). Its candidate objectives explicitly include maternal health, nutrition, indiscriminate drug use during embryo development up to birth, IVF and birth control. This is a direct JAMB-hosted primary document, unlike the provisional WAEC syllabus reproduction above.
+
+| JAMB Topic 7 syllabus clause | MeritPrep 2.0 objective / content mapping | Assessment evidence |
+|---|---|---|
+| Differentiate asexual and sexual reproduction | Objective 1: defining distinction by gamete fusion, offspring variation and reproductive strategy | Concept checks bio-repro-01 to bio-repro-03 |
+| Fission in Paramecium and budding in yeast | Objective 2: transverse binary fission, nuclear division, budding sequence, unequal initial daughter size and microscopic identification | Concept checks bio-repro-04 to bio-repro-06 |
+| Natural vegetative propagation and crop multiplication | Objective 3: tubers, rhizomes, bulbs, corms, runners, suckers and leaf plantlets; crop use, clonal uniformity, disease transmission and limitations | Concept checks bio-repro-07 to bio-repro-09 |
+| Artificial vegetative propagation; grafting, budding and layering | Objective 4: cuttings, simple/air layering, scion/rootstock, cambial alignment, graft union and propagation-method selection | Objective-specific concept checks and applied examples |
+| Floral parts, pollination and fertilisation | Objective 5: floral structure/function, pollination pathways, pollen germination/tube growth, double fertilisation and products | Objective-specific concept checks; flower dissection and pollen-tube activities |
+| Cross-pollination advantages; placentation and fruit types | Objective 6: variation/quality advantages, ovule arrangement and placentation, simple/aggregate/multiple/succulent fruit development | Objective-specific concept checks; fruit classification and internal-structure practical |
+| Male/female mammalian reproductive organs and their functions | Objective 7: reproductive anatomy, gamete production and hormonal control | Objective-specific concept checks; mammalian reproductive specimen activity |
+| Gamete fusion, embryo development, maternal influences, IVF and birth control | Objective 8: fertilisation, cleavage/implantation, embryo/fetal development, maternal health and nutrition, harmful drug exposure, assisted reproduction and contraception | Objective-specific concept checks; mammalian development model and reproductive-health project |
+
+**Automated coverage guard:** JambBiologyDeepContentTest.reproductionUnitCoversEightObjectivesAndIndependentConceptChecks currently checks eight objectives, 28 teaching points, 29 concept checks, point-to-check traceability, four-option questions and explanations for every distractor. The additional source-term guard checks the JAMB-specific clauses that must remain present. This establishes implementation traceability, not a claim that the whole JAMB Biology syllabus or WAEC Biology syllabus is complete.
+
 ## Section A — common syllabus
 
 | WAEC topic | Required content to evidence | Existing lesson mapping |
