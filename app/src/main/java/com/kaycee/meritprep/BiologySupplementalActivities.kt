@@ -31,7 +31,10 @@ fun BiologySupplementalLessonActivity(topicId: String) {
         "bio-support" -> MovementLeverExplorer()
         "bio-reproduction" -> FlowerReproductionExplorer()
         "bio-coordination" -> { ReflexArcExplorer(); CoordinationPracticalRecord() }
-        "bio-ecology-factors" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            EcologicalToleranceExplorer()\n            EcologyQuadratSamplingLab()\n        }
+        "bio-ecology-factors" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            EcologicalToleranceExplorer()
+            EcologyQuadratSamplingLab()
+        }
         "bio-habitats", "bio-biomes" -> HabitatExplorer(topicId)
         "bio-soil" -> SoilExplorer()
         "bio-environment" -> PollutionExplorer()
