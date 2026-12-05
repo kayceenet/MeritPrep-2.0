@@ -63,7 +63,7 @@ class WaecBiologySpecimenAssessmentTest {
     fun timedPracticalContainsDistinctReproductionSpecimenStations() {
         val tasks = WaecBiologySpecimenAssessment.tasks.associateBy { it.id }
         assertEquals(
-            setOf("butterfly", "cockroach", "catfish-eggs", "bird-egg", "uterus-fetus", "placenta", "flower", "flower-ovary", "fruit"),
+            setOf("butterfly", "cockroach", "catfish-eggs", "bird-egg", "uterus-fetus", "placenta", "flower", "flower-ovary", "female-reproductive-system", "fruit"),
             tasks.keys
         )
         assertTrue(tasks.getValue("butterfly").requiredLabels.containsAll(listOf("Egg", "Larva (caterpillar)", "Pupa (chrysalis)", "Adult")))
