@@ -51,9 +51,25 @@ class BiologyTheoryBankTest {
     }
 
     @Test
+    fun reproductionTheoryTaskMatchesWaecDefinitionComparisonAndFlowerStructureRequirements() {
+        val task = BiologyTheoryBank.all.single { it.id == "theory-reproduction-24" }
+        assertEquals(20, task.marks)
+        assertEquals(20, task.markingPoints.size)
+        val content = (task.instruction + " " + task.markingPoints.joinToString(" ") + " " + task.modelAnswer).lowercase()
+        listOf(
+            "define reproduction", "six differences", "three advantages", "gynoecium",
+            "stigma", "style", "ovary", "ovule", "micropyle", "double fertilisation",
+            "water", "oxygen", "suitable temperature", "natural selection"
+        ).forEach { term ->
+            assertTrue("Reproduction theory task is missing: $term", content.contains(term))
+        }
+        assertTrue(task.markingPoints.all { it.isNotBlank() })
+    }
+
+    @Test
     fun theoryTasksHaveUniqueIdsAndValidMarkingGuides() {
         val tasks = BiologyTheoryBank.all
-        assertEquals(32, tasks.size)
+        assertEquals(33, tasks.size)
         assertEquals(tasks.size, tasks.map { it.id }.toSet().size)
         tasks.forEach { task ->
             assertTrue(task.title.isNotBlank())
@@ -68,7 +84,7 @@ class BiologyTheoryBankTest {
     @Test
     fun reproductionTheoryBankCoversMammalianAnatomyPollinationGerminationAndWaecNigeriaContent() {
         val tasks = BiologyTheoryBank.all.filter { it.topicId == "bio-reproduction" }
-        assertEquals(11, tasks.size)
+        assertEquals(12, tasks.size)
         val insectTask = tasks.single { it.id == "theory-reproduction-17" }
         assertEquals(10, insectTask.marks)
         assertTrue(insectTask.modelAnswer.contains("ootheca"))
