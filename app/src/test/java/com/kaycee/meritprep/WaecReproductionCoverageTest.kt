@@ -1,0 +1,34 @@
+package com.kaycee.meritprep
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class WaecReproductionCoverageTest {
+    @Test
+    fun vertebrateComparisonIncludesAllFiveRequiredGroupsAndDistinguishingFeatures() {
+        val profiles = waecAnimalReproductionProfiles()
+        assertEquals(listOf("Fish", "Amphibians", "Reptiles", "Birds", "Mammals"), profiles.map { it.first })
+        val fish = profiles.first { it.first == "Fish" }.second
+        val amphibian = profiles.first { it.first == "Amphibians" }.second
+        val reptile = profiles.first { it.first == "Reptiles" }.second
+        val bird = profiles.first { it.first == "Birds" }.second
+        val mammal = profiles.first { it.first == "Mammals" }.second
+        assertTrue(fish.contains("external", ignoreCase = true))
+        assertTrue(amphibian.contains("tadpole", ignoreCase = true))
+        assertTrue(reptile.contains("leathery", ignoreCase = true))
+        assertTrue(bird.contains("incubation", ignoreCase = true))
+        assertTrue(mammal.contains("placenta", ignoreCase = true))
+        assertTrue(mammal.contains("Monotremes", ignoreCase = true))
+    }
+
+    @Test
+    fun fruitProfilesCoverDryFleshyAggregateMultipleAndDispersalExamples() {
+        val profiles = waecFruitProfiles()
+        assertTrue(profiles.size >= 8)
+        val all = profiles.joinToString(" ") { "${it.specimen} ${it.classification} ${it.dispersal}" }
+        listOf("drupe", "berry", "hesperidium", "legume", "caryopsis", "aggregate", "multiple fruit", "explosive", "water").forEach {
+            assertTrue("Missing fruit or dispersal concept: $it", all.contains(it, ignoreCase = true))
+        }
+    }
+}
