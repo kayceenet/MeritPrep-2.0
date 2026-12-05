@@ -42,6 +42,7 @@ fun WaecBiologyNigeriaSupplementalActivity(topicId: String) {
             WaecAnimalReproductionComparisonActivity()
             WaecMammalianReproductionSpecimenActivity()
             WaecFlowerPollinationAdaptationActivity()
+            WaecPollenTubePathVirtualLab()
             WaecFruitClassificationAndDispersalActivity()
             WaecSeedGerminationActivity()
         }
@@ -481,6 +482,56 @@ private fun WaecCourtshipAndHouseflyObservationActivity() {
             OutlinedTextField(observation, { observation = it }, label = { Text("What did you actually observe?") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
             OutlinedTextField(inference, { inference = it }, label = { Text("What biological inference can you make?") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
             Text("Evidence quality: an observation describes visible evidence; an inference explains what it may mean. If you used a video or diagram rather than a live animal, state that source. Do not invent a field observation.", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+internal fun waecPollenTubeLabStages(): List<Pair<String, String>> = listOf(
+    "Pollen deposition" to "Pollination has occurred when a pollen grain is transferred from anther to stigma. This transfer alone is not fertilisation.",
+    "Pollen germination" to "If the pollen is compatible and the stigma is receptive, the pollen grain hydrates and germinates, producing a pollen tube.",
+    "Tube growth" to "The pollen tube grows through the stigma and style towards the ovary. The male gametes travel within the tube.",
+    "Ovule entry" to "The pollen tube reaches an ovule, commonly entering through the micropyle, and releases the male gametes into the embryo sac.",
+    "Double fertilisation" to "One male gamete fuses with the egg to form a diploid zygote (2n). The other fuses with the two polar nuclei to form the triploid primary endosperm nucleus (3n)."
+)
+
+internal fun waecPollenTubeCanProgress(compatiblePollen: Boolean, receptiveStigma: Boolean): Boolean =
+    compatiblePollen && receptiveStigma
+
+@Composable
+private fun WaecPollenTubePathVirtualLab() {
+    var compatible by remember { mutableStateOf(true) }
+    var receptive by remember { mutableStateOf(true) }
+    var stageIndex by remember { mutableIntStateOf(0) }
+    var revealed by remember { mutableStateOf(false) }
+    val stages = waecPollenTubeLabStages()
+    val canGrow = waecPollenTubeCanProgress(compatible, receptive)
+    val stage = stages[stageIndex]
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Virtual lab: investigate pollen germination and tube growth", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Change the two biological conditions and advance the model. This is a qualitative teaching simulation, not measured growth-rate data; real compatibility and receptivity depend on plant species and developmental timing.")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(compatible, { compatible = it; stageIndex = 0 }, { Text("Compatible pollen") })
+                FilterChip(receptive, { receptive = it; stageIndex = 0 }, { Text("Receptive stigma") })
+            }
+            Text(
+                if (canGrow) "Conditions permit the modelled pollen tube sequence."
+                else "The model predicts no successful pollen-tube growth: check compatibility and stigma receptivity.",
+                color = if (canGrow) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                fontWeight = FontWeight.SemiBold
+            )
+            Text("Stage ${stageIndex + 1} of ${stages.size}: ${stage.first}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(stage.second)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = { stageIndex = (stageIndex - 1).coerceAtLeast(0); revealed = false }, enabled = stageIndex > 0) { Text("Previous") }
+                Button(onClick = { if (canGrow) stageIndex = (stageIndex + 1).coerceAtMost(stages.lastIndex); revealed = false }, enabled = canGrow && stageIndex < stages.lastIndex) { Text("Advance process") }
+                OutlinedButton(onClick = { stageIndex = 0; revealed = false }) { Text("Reset") }
+            }
+            HorizontalDivider()
+            Text("Check your interpretation", fontWeight = FontWeight.Bold)
+            Text("At which stage has pollination occurred?")
+            OutlinedButton(onClick = { revealed = true }) { Text("Reveal answer") }
+            if (revealed) Text("At Stage 1, pollen deposition: transfer from anther to stigma is pollination. Fertilisation occurs only later, when male gametes fuse with the egg and polar nuclei.", color = MaterialTheme.colorScheme.primary)
         }
     }
 }
