@@ -1310,7 +1310,7 @@ private fun TopicConceptQuickCheck(topic: LearningTopic, onPassed: (Boolean) -> 
             }
             if (!submitted) {
                 Button(
-                    onClick = { submitted = true; onPassed(passed = selections.size == checks.size && score == checks.size) },
+                    onClick = { submitted = true; onPassed(selections.size == checks.size && score == checks.size) },
                     enabled = selections.size == checks.size,
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("Submit concept checkpoints") }
