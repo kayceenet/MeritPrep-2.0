@@ -11,7 +11,10 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -63,6 +66,11 @@ internal object WaecBiologySpecimenAssessment {
         BiologyDrawingAssessmentCriterion("title", "Provides a specific title and magnification or scale when supplied", 1, "Identify the specimen and view; calculate and disclose magnification or scale when image and actual dimensions are provided.")
     )
 
+    fun calculateMagnification(imageSizeMm: Double, actualSizeMm: Double): Double? =
+        if (imageSizeMm.isFinite() && actualSizeMm.isFinite() && imageSizeMm > 0.0 && actualSizeMm > 0.0) {
+            imageSizeMm / actualSizeMm
+        } else null
+
     fun score(selectedCriterionIds: Set<String>): Int =
         criteria.filter { it.id in selectedCriterionIds }.sumOf { it.points }
 
@@ -81,6 +89,12 @@ fun WaecBiologySpecimenAssessmentActivity() {
     val checkedCriteria = remember(selectedTaskId) { androidx.compose.runtime.mutableStateListOf<String>() }
     var remainingSeconds by remember(selectedTaskId) { mutableIntStateOf(WaecBiologySpecimenAssessment.practiceDurationSeconds) }
     var isRunning by remember(selectedTaskId) { mutableStateOf(false) }
+    var imageSizeMm by remember(selectedTaskId) { mutableStateOf("") }
+    var actualSizeMm by remember(selectedTaskId) { mutableStateOf("") }
+    val magnification = WaecBiologySpecimenAssessment.calculateMagnification(
+        imageSizeMm.toDoubleOrNull() ?: Double.NaN,
+        actualSizeMm.toDoubleOrNull() ?: Double.NaN
+    )
 
     LaunchedEffect(isRunning, remainingSeconds) {
         if (isRunning && remainingSeconds > 0) {
@@ -108,6 +122,32 @@ fun WaecBiologySpecimenAssessmentActivity() {
             Text(task.instruction)
             Text("Required labels to check", fontWeight = FontWeight.SemiBold)
             Text(task.requiredLabels.joinToString(" • "))
+            Text("Biological drawing magnification", fontWeight = FontWeight.SemiBold)
+            Text("When the image size and actual specimen size are supplied, convert both measurements to millimetres before calculating: magnification = image size ÷ actual size. Do not invent a scale when no measurement is provided.", style = MaterialTheme.typography.bodySmall)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = imageSizeMm,
+                    onValueChange = { imageSizeMm = it.filter { ch -> ch.isDigit() || ch == '.' } },
+                    modifier = Modifier.weight(1f),
+                    label = { Text("Image size (mm)") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    singleLine = true
+                )
+                OutlinedTextField(
+                    value = actualSizeMm,
+                    onValueChange = { actualSizeMm = it.filter { ch -> ch.isDigit() || ch == '.' } },
+                    modifier = Modifier.weight(1f),
+                    label = { Text("Actual size (mm)") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    singleLine = true
+                )
+            }
+            Text(
+                magnification?.let { "Calculated magnification: %.2f×".format(it) }
+                    ?: "Enter two positive measurements to calculate magnification.",
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.SemiBold
+            )
             Text("Interpretation question", fontWeight = FontWeight.SemiBold)
             Text(task.interpretationPrompt)
             HorizontalDivider()
