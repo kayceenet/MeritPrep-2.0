@@ -160,7 +160,7 @@ class WaecReproductionCoverageTest {
     fun practicalStationsIncludeWaec2023ReproductiveSpecimenTypes() {
         val tasks = WaecBiologySpecimenAssessment.tasks.associateBy { it.id }
         assertTrue(tasks.keys.containsAll(setOf(
-            "catfish-eggs", "bird-egg", "uterus-fetus", "flower-ovary", "placenta"
+            "catfish-eggs", "bird-egg", "uterus-fetus", "flower-ovary", "female-reproductive-system", "placenta"
         )))
         val catfish = tasks.getValue("catfish-eggs")
         assertTrue(catfish.title.contains("Catfish"))
@@ -174,7 +174,11 @@ class WaecReproductionCoverageTest {
         val ovary = tasks.getValue("flower-ovary")
         assertTrue(ovary.requiredLabels.containsAll(setOf("Ovary wall", "Locule", "Placenta", "Ovules")))
         assertTrue(ovary.interpretationPrompt.contains("ovules develop into seeds"))
-        listOf(catfish, birdEgg, uterus, ovary).forEach { task ->
+        val femaleSystem = tasks.getValue("female-reproductive-system")
+        assertTrue(femaleSystem.requiredLabels.containsAll(setOf("Ovary", "Oviduct / fallopian tube", "Uterus", "Cervix", "Vagina", "Vulva")))
+        assertTrue(femaleSystem.interpretationPrompt.contains("site of fertilisation"))
+        assertTrue(femaleSystem.markingPoints.any { it.contains("Fimbriae") })
+        listOf(catfish, birdEgg, uterus, ovary, femaleSystem).forEach { task ->
             assertTrue("${task.id} is missing marking guidance", task.markingPoints.size >= 4)
             assertTrue(task.markingPoints.all { it.length >= 35 })
         }
