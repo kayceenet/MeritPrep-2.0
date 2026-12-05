@@ -35,7 +35,7 @@ class TopicScenarioActivitiesTest {
         requireNotNull(scenario)
         assertEquals(3, scenario.options.size)
         assertEquals(0, scenario.answer)
-        listOf("emasculation", "bagging", "receptive stigma", "rebagged", "tagged", "pollen tube", "fertilisation").forEach { term ->
+        listOf("emasculation", "bagging", "receptive stigma", "rebagged", "tagging", "pollen tube", "fertilisation").forEach { term ->
             assertTrue("Reproduction context is missing: $term", scenario.explanation.contains(term, ignoreCase = true))
         }
         assertTrue(scenario.setting.contains("hibiscus", ignoreCase = true))
