@@ -146,18 +146,20 @@ object BiologyTheoryBank {
             "The cross is Tt × Tt. Each parent produces T and t gametes. The offspring combinations are TT, Tt, Tt and tt. The genotype ratio is 1 TT : 2 Tt : 1 tt. If T shows complete dominance, TT and Tt are tall while tt is short, giving a phenotype ratio of 3 tall : 1 short. These are expected probabilities, not guaranteed outcomes in a small sample."
         ),
         BiologyTheoryTask(
-            "theory-classification-09", "bio-classification", "Using a dichotomous key",
-            "Explain how a dichotomous key is used to identify an unfamiliar organism. State two rules that make a key reliable and explain why observable features should be used.",
-            6,
+            "theory-classification-09", "bio-classification", "Classification and use of a dichotomous key",
+            "Explain why organisms are classified and how a dichotomous key identifies an unfamiliar specimen. State the main taxonomic ranks in order, give the rules for writing a scientific name, and explain why observable diagnostic features are used.",
+            8,
             listOf(
-                "A dichotomous key presents a sequence of paired alternative statements.",
-                "Choose the statement that best matches the specimen and follow its direction or number.",
-                "Continue until an identification is reached.",
-                "Each pair should contain clear, mutually exclusive alternatives.",
-                "Use observable and relatively stable features; avoid vague or subjective descriptions.",
-                "Observable features allow another person to check and repeat the identification."
+                "Classification groups organisms according to shared characteristics and evolutionary relationships, helping identification and systematic study.",
+                "A dichotomous key presents a sequence of paired alternative statements (couplets).",
+                "At each couplet, choose the statement that best matches the specimen and follow its direction or number until an identification is reached.",
+                "Each pair should contain clear, mutually exclusive alternatives based on diagnostic characters.",
+                "Use observable and relatively stable features; avoid vague, subjective or environmentally changeable descriptions where possible.",
+                "The principal taxonomic ranks are kingdom, phylum (division in plants), class, order, family, genus and species.",
+                "In binomial nomenclature, the genus name begins with a capital letter and the specific epithet with a lowercase letter; both are italicised when printed (or separately underlined when handwritten).",
+                "Observable diagnostic features make identification repeatable and allow another person to check the classification."
             ),
-            "A dichotomous key uses a sequence of paired contrasting statements. At each step, select the statement that matches the specimen and follow the instruction to the next pair or identification. A reliable key uses clear, mutually exclusive alternatives and features that can be observed consistently. Observable features make the identification repeatable and open to checking by another person."
+            "Classification groups organisms using shared characteristics and evidence of evolutionary relationships, making identification and systematic study easier. A dichotomous key presents paired contrasting statements called couplets. At each step, select the statement that matches the specimen and follow its direction until an identification is reached. The alternatives should be clear, mutually exclusive and based on observable diagnostic features. The principal taxonomic ranks, from broad to specific, are kingdom, phylum (division in plants), class, order, family, genus and species. Scientific names use binomial nomenclature: the genus begins with a capital letter and the specific epithet with a lowercase letter; both are italicised in print or separately underlined when handwritten."
         ),
         BiologyTheoryTask(
             "theory-adaptation-10", "bio-adaptation", "Adaptations in contrasting habitats",
