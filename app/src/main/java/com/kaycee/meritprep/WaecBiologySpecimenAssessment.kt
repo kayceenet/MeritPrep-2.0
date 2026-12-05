@@ -19,6 +19,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -59,7 +60,7 @@ internal object WaecBiologySpecimenAssessment {
         BiologyDrawingAssessmentCriterion("lines", "Uses clear, continuous single lines", 1, "Avoid sketching, repeated outlines and broken decorative strokes."),
         BiologyDrawingAssessmentCriterion("no-shading", "Avoids shading and unnecessary colouring", 1, "Use outlines and relevant internal boundaries rather than artistic effects."),
         BiologyDrawingAssessmentCriterion("label-lines", "Label lines are ruled, neat and do not cross", 1, "Each line should terminate clearly at the structure being named."),
-        BiologyDrawingAssessmentCriterion("title", "Provides a specific, accurate title", 1, "Identify the specimen and view, such as a longitudinal section.")
+        BiologyDrawingAssessmentCriterion("title", "Provides a specific title and magnification or scale when supplied", 1, "Identify the specimen and view; calculate and disclose magnification or scale when image and actual dimensions are provided.")
     )
 
     fun score(selectedCriterionIds: Set<String>): Int =
@@ -129,17 +130,17 @@ fun WaecBiologySpecimenAssessmentActivity() {
             Text("Self-marking rubric", fontWeight = FontWeight.Bold)
             Text("Tick a criterion only after checking your completed paper drawing. This is guided self-assessment; the app does not inspect or automatically mark an uploaded drawing.")
             WaecBiologySpecimenAssessment.criteria.forEach { criterion ->
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Checkbox(
-                        checked = criterion.id in checkedCriteria,
-                        onCheckedChange = { checked ->
-                            if (checked) checkedCriteria.add(criterion.id) else checkedCriteria.remove(criterion.id)
-                        }
-                    )
-                    Column(Modifier.fillMaxWidth()) {
+                Column(Modifier.fillMaxWidth()) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(
+                            checked = criterion.id in checkedCriteria,
+                            onCheckedChange = { checked ->
+                                if (checked) checkedCriteria.add(criterion.id) else checkedCriteria.remove(criterion.id)
+                            }
+                        )
                         Text("${criterion.title} (${criterion.points} ${if (criterion.points == 1) "mark" else "marks"})", fontWeight = FontWeight.Medium)
-                        Text(criterion.rationale, style = MaterialTheme.typography.bodySmall)
                     }
+                    Text(criterion.rationale, style = MaterialTheme.typography.bodySmall)
                 }
             }
             HorizontalDivider()
