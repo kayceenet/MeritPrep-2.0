@@ -215,6 +215,24 @@ class BiologyLearningCatalogTest {
     }
 
     @Test
+    fun growthLessonHasAValidCheckpointForEveryTeachingSection() {
+        val topic = LearningCatalog.find("bio-growth") ?: error("Growth and development lesson must exist")
+        assertEquals("Each growth section must have its own concept checkpoint.", topic.sections.size, topic.conceptChecks.size)
+        assertEquals(
+            "Every growth teaching section must be mapped explicitly and in lesson order.",
+            topic.sections.map { it.first },
+            topic.conceptChecks.map { it.sectionTitle }
+        )
+        topic.conceptChecks.forEachIndexed { index, check ->
+            assertTrue("Checkpoint ${index + 1} prompt is required", check.prompt.isNotBlank())
+            assertTrue("Checkpoint ${index + 1} needs plausible answer options", check.options.size >= 4)
+            assertTrue("Checkpoint ${index + 1} options must not be blank", check.options.all { it.isNotBlank() })
+            assertTrue("Checkpoint ${index + 1} answer index must be valid", check.correctOption in check.options.indices)
+            assertTrue("Checkpoint ${index + 1} must explain the answer", check.explanation.isNotBlank())
+        }
+    }
+
+    @Test
     fun syllabusUnitsHaveLearningOutcomesAndPracticalLinks() {
         BiologyCurriculum.units.forEach { unit ->
             assertTrue("${unit.id}: title is required", unit.title.isNotBlank())
