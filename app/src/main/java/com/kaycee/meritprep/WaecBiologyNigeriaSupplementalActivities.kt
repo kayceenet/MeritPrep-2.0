@@ -37,6 +37,7 @@ fun WaecBiologyNigeriaSupplementalActivity(topicId: String) {
         "bio-plant-anatomy" -> WaecPlantTissueActivity()
         "bio-reproduction" -> {
             WaecReproductionExtensionActivity()
+            WaecCourtshipAndHouseflyObservationActivity()
             WaecDevelopingAnimalAdaptationsActivity()
             WaecAnimalReproductionComparisonActivity()
             WaecMammalianReproductionSpecimenActivity()
@@ -435,6 +436,51 @@ private fun WaecPlantTissueActivity() {
             }
             Text(detail)
             Text("When drawing a transverse section, orient the specimen correctly, draw only structures visible at the given magnification and label xylem, phloem and tissues only where they are actually present.", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+internal fun waecCourtshipObservationPrompts(): List<Pair<String, String>> = listOf(
+    "Pairing" to "Record the visible approach, recognition, following or association of a male and female before mating. State what you observed and avoid assuming mating occurred unless it was seen.",
+    "Display" to "Describe a courtship signal such as the peacock's tail display. Identify the displaying sex where known and explain how the signal may influence mate choice.",
+    "Territoriality" to "Record a lizard's defence of a defined area, including threat displays or chasing of rivals. Distinguish direct observation from the inference that the area provides access to mates or resources.",
+    "Seasonal migration" to "Describe movement to a breeding area, using herrings, eels or migratory birds as examples. State the evidence linking the movement to reproduction."
+)
+
+internal fun waecHouseflyLifeStages(): List<Pair<String, String>> = listOf(
+    "Egg" to "The female deposits eggs, commonly in moist decaying organic matter. Embryonic development occurs before hatching.",
+    "Larva (maggot)" to "The legless larva feeds actively, grows and moults through larval instars. It is the main feeding and growth stage.",
+    "Pupa" to "The larva forms a puparium from its hardened final larval skin. Internal reorganisation produces the adult; the pupa is not a feeding stage.",
+    "Adult" to "The winged adult emerges, disperses, feeds and reproduces. The female lays eggs and the life cycle repeats."
+)
+
+@Composable
+private fun WaecCourtshipAndHouseflyObservationActivity() {
+    var selectedBehaviour by remember { mutableStateOf("Pairing") }
+    var selectedStage by remember { mutableStateOf("Larva (maggot)") }
+    var observation by remember { mutableStateOf("") }
+    var inference by remember { mutableStateOf("") }
+    val behaviour = waecCourtshipObservationPrompts().first { it.first == selectedBehaviour }
+    val stage = waecHouseflyLifeStages().first { it.first == selectedStage }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("WAEC practical record: courtship behaviour and housefly life history", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Use a safely prepared specimen, teacher-approved video or labelled sequence. Do not handle live houseflies or decaying material.")
+            Text("Housefly complete metamorphosis", fontWeight = FontWeight.Bold)
+            waecHouseflyLifeStages().forEach { item ->
+                FilterChip(selectedStage == item.first, { selectedStage = item.first }, { Text(item.first) })
+            }
+            Text(stage.second)
+            Text("Draw and label the four stages in sequence: egg → larva → pupa (puparium) → adult. Add arrows and a short note describing the change at each transition.")
+            HorizontalDivider()
+            Text("Courtship observation", fontWeight = FontWeight.Bold)
+            waecCourtshipObservationPrompts().forEach { item ->
+                FilterChip(selectedBehaviour == item.first, { selectedBehaviour = item.first }, { Text(item.first) })
+            }
+            Text(behaviour.second)
+            OutlinedTextField(observation, { observation = it }, label = { Text("What did you actually observe?") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
+            OutlinedTextField(inference, { inference = it }, label = { Text("What biological inference can you make?") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
+            Text("Evidence quality: an observation describes visible evidence; an inference explains what it may mean. If you used a video or diagram rather than a live animal, state that source. Do not invent a field observation.", style = MaterialTheme.typography.bodySmall)
         }
     }
 }
