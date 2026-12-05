@@ -78,7 +78,7 @@ class WaecBiologySpecimenAssessmentTest {
     }
 
     @Test
-    fun 2023WaecPaperThreeMarkingPointsCoverClassificationReproductiveModesAndObservation() {
+    fun waec2023PaperThreeMarkingPointsCoverClassificationReproductiveModesAndObservation() {
         val tasks = WaecBiologySpecimenAssessment.tasks.associateBy { it.id }
         val catfish = tasks.getValue("catfish-eggs").markingPoints.joinToString(" ").lowercase()
         val birdEgg = tasks.getValue("bird-egg").markingPoints.joinToString(" ").lowercase()
