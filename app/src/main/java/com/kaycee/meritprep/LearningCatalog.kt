@@ -706,10 +706,11 @@ internal enum class LessonStage(val label: String, val subtitle: String, val sho
  * the preceding pillar must have completion evidence first.
  */
 internal fun isLessonStageUnlocked(target: LessonStage, completed: Set<LessonStage>): Boolean {
+    val stages = LessonStage.entries
+    val index = stages.indexOf(target)
+    if (index < 0) return false
     if (target in completed) return true
-    val index = LessonStage.entries.indexOf(target)
-    if (index <= 0) return true
-    return LessonStage.entries[index - 1] in completed
+    return stages.take(index).all { it in completed }
 }
 
 @Composable
