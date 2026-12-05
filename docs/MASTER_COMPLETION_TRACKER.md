@@ -22,10 +22,10 @@
 
 - [x] Six lesson pillars are represented in the lesson flow.
 - [x] Quiz gate requires at least 80% before the next lesson is unlocked.
-- [~] Concept check currently uses a broad topic-level question in at least the inspected Biology cell lesson; it does not yet demonstrate a check for every examinable idea.
+- [~] Biology cell lesson now has eight section-mapped concept checkpoints with four options and explanatory feedback; this is a first benchmark lesson, not yet a course-wide rollout.
 - [~] Project completion evidence is gated; audit the quality and persistence of project checks across all lessons.
 - [~] Lesson depth and assessment quality require topic-by-topic academic review.
-- [ ] Add granular concept checks mapped to individual examinable concepts, with explanations for correct and incorrect options.
+- [~] Add granular concept checks to the remaining lessons, mapped to individual examinable concepts, with explanations for correct and incorrect options.
 - [ ] Verify remediation, fresh reassessment and skill-level mastery across recall, explanation, application and practical/data skills.
 
 ## 3. Syllabus and course coverage
@@ -83,7 +83,7 @@
 
 1. [ ] Recheck CI run [47555379628](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47555379628) and record exact result/artifact.
 2. [ ] Inspect lesson progress persistence; fix only if a defect is confirmed.
-3. [ ] Replace the single broad concept check with concept-level checks for the inspected lesson, mapped to each examinable idea; add tests.
+3. [~] Roll out the new section-mapped concept-check pattern beyond Biology cell; its eight-check coverage test is committed, and exact-commit CI is pending.
 4. [ ] Complete and academically review one Biology lesson end-to-end as the quality benchmark, then apply the proven template in batches.
 5. [ ] Verify official WAEC syllabus sources and update provisional crosswalk statuses.
 6. [ ] Expand subject coverage in priority batches, with syllabus evidence and tests attached to each batch.
@@ -101,4 +101,5 @@
 
 ## 10. Latest work log
 
-- **2026-12-05 —** Sequential lesson-stage gating and regression tests committed through `b927abfa84b1a48e125c1c6706b73a47de00497d`. Unit tests passed. CI run 47555379628 was still in progress at last observation; do not infer APK success until rechecked.
+- **2026-12-05 —** Sequential lesson-stage gating and regression tests committed through `b927abfa84b1a48e125c1c6706b73a47de00497d`. Exact-commit CI run [47555379628](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47555379628) succeeded and produced the `MeritPrep-debug-apk` artifact (19,242,680 bytes; SHA-256 `2616cfdb3ef3e8ab4cf50bc64a67906f645573e818013d75239da8a18e9f3e93`; expires 19 December 2026).
+- **2026-12-05 —** Biology cell lesson upgraded to eight section-mapped concept checkpoints; checkpoint-coverage unit test added. Commits: `60672b68ddd89d7394a86ab12dd67426b0b38bf1`, `261dbbdd9c07d41f8059afd36cc270b7122598f7`, `d1c6046e760c36ab06c01cc9b744ed1a3109361d`. Exact-commit CI run [47568859531](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47568859531) was still in progress at last check; unit-test/build/artifact success is not yet confirmed.
