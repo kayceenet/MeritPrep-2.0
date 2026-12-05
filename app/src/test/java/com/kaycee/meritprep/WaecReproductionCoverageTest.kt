@@ -111,4 +111,18 @@ class WaecReproductionCoverageTest {
         assertTrue(!waecPollenTubeCanProgress(false, false))
     }
 
+    @Test
+    fun pollenGerminationPracticalAndEmbryoDevelopmentHaveObservableAssessmentSteps() {
+        val steps = waecPollenGerminationPracticalSteps()
+        assertTrue(steps.size >= 7)
+        val method = steps.joinToString(" ").lowercase()
+        listOf("sucrose", "same species", "moist chamber", "microscope", "pollen tube", "percentage germination", "draw").forEach {
+            assertTrue("Pollen practical is missing $it", method.contains(it))
+        }
+        val stages = waecFlowerEmbryoDevelopmentStages()
+        assertEquals(listOf("Zygote", "Proembryo", "Globular stage", "Heart-shaped stage", "Torpedo stage", "Mature embryo"), stages.map { it.first })
+        assertTrue(stages.last().second.contains("scutellum"))
+        assertTrue(stages.first().second.contains("diploid"))
+    }
+
 }
