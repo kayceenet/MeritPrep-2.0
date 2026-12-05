@@ -195,4 +195,43 @@ class WaecBiologySpecimenAssessmentTest {
     fun practiceTimerIsClearlyConfiguredAsMeritprepPracticeTime() {
         assertEquals(1_200, WaecBiologySpecimenAssessment.practiceDurationSeconds)
     }
+
+    @Test
+    fun fruitStationsTeachDistinctPericarpStructuresAndAvoidGenericFruitAssumptions() {
+        val tasks = WaecBiologySpecimenAssessment.tasks.associateBy { it.id }
+        val orange = tasks.getValue("orange")
+        val coconut = tasks.getValue("coconut")
+        val chilli = tasks.getValue("chilli")
+        val orangeGuide = orange.markingPoints.joinToString(" ").lowercase()
+        val coconutGuide = coconut.markingPoints.joinToString(" ").lowercase()
+        val chilliGuide = chilli.markingPoints.joinToString(" ").lowercase()
+
+        assertTrue(orange.instruction.contains("transverse section"))
+        assertTrue(orange.requiredLabels.containsAll(listOf(
+            "Exocarp / flavedo", "Albedo / spongy mesocarp",
+            "Endocarp / juice vesicles", "Segment wall"
+        )))
+        assertTrue(orangeGuide.contains("oil glands"))
+        assertTrue(orangeGuide.contains("membranous septa"))
+        assertTrue(orangeGuide.contains("not a drupe"))
+
+        assertTrue(coconut.instruction.contains("longitudinal section"))
+        assertTrue(coconut.requiredLabels.containsAll(listOf(
+            "Fibrous mesocarp / husk", "Hard endocarp / shell",
+            "Solid endosperm / kernel", "Liquid endosperm"
+        )))
+        assertTrue(coconutGuide.contains("coconut water"))
+        assertTrue(coconutGuide.contains("seed coat lies inside it"))
+        assertTrue(coconutGuide.contains("fibrous drupe"))
+
+        assertTrue(chilli.instruction.contains("longitudinal section"))
+        assertTrue(chilli.requiredLabels.containsAll(listOf(
+            "Exocarp", "Mesocarp", "Endocarp", "Placenta", "Attached seeds"
+        )))
+        assertTrue(chilliGuide.contains("ovary wall"))
+        assertTrue(chilliGuide.contains("ovules develop into seeds"))
+        assertTrue(chilliGuide.contains("locule number or seed distribution"))
+        assertFalse(tasks.containsKey("fruit"))
+    }
+
 }
