@@ -181,13 +181,11 @@ internal data class InsectDevelopmentReference(
     val species: String,
     val scientificName: String,
     val stages: List<InsectStageDurationRange>,
+    val reportedDuration: String,
     val conditions: String,
     val sourceName: String,
     val sourceUrl: String
-) {
-    val minimumEggToAdultDays: Int get() = stages.sumOf { it.minimumDays }
-    val maximumEggToAdultDays: Int get() = stages.sumOf { it.maximumDays }
-}
+)
 
 internal object WaecMetamorphosisDataPractice {
     // Deliberately simulated teaching data. These are not published species-development times.
@@ -222,7 +220,8 @@ internal object WaecMetamorphosisDataPractice {
                 InsectStageDurationRange("Larva", 9, 18),
                 InsectStageDurationRange("Chrysalis (pupa)", 6, 14)
             ),
-            conditions = "U.S. Fish and Wildlife Service reports these stage ranges for development at approximately 22–32°C. They are not universal values for all butterfly species.",
+            reportedDuration = "17–37 days from egg to adult, calculated by adding the reported egg, larval and chrysalis stage ranges.",
+            conditions = "The U.S. Fish and Wildlife Service figure states that these stage-duration estimates were calculated at approximately 22–32°C. They are not universal values for all butterfly species.",
             sourceName = "U.S. Fish and Wildlife Service, monarch species status assessment",
             sourceUrl = "https://www.fws.gov/sites/default/files/documents/2025-01/ssa_monarch-butterfly_2024.pdf"
         ),
@@ -233,7 +232,8 @@ internal object WaecMetamorphosisDataPractice {
                 InsectStageDurationRange("Oothecal incubation", 20, 30),
                 InsectStageDurationRange("Nymphal development", 40, 60)
             ),
-            conditions = "North Carolina State Extension gives these approximate phase ranges; temperature, humidity and other conditions affect development. They are not universal values for all cockroach species.",
+            reportedDuration = "Approximately 70–100 days to adulthood, as reported by NC State Extension.",
+            conditions = "NC State Extension separately reports 20–30 days of oothecal incubation, 40–60 days of nymphal development and a further 6–10 days for mating and egg production. These are approximate species-specific figures; do not re-sum the phases as an exact universal duration. Temperature, humidity and social conditions affect development.",
             sourceName = "NC State Extension, Biology and Behavior of the German Cockroach",
             sourceUrl = "https://content.ces.ncsu.edu/biology-behavior-of-the-german-cockroach"
         )
@@ -562,7 +562,7 @@ fun WaecBiologySpecimenAssessmentActivity() {
             Text("Species-specific reference durations", fontWeight = FontWeight.SemiBold)
             WaecMetamorphosisDataPractice.sourcedDevelopmentReferences.forEach { reference ->
                 Text(
-                    "${reference.species} (${reference.scientificName}): ${reference.minimumEggToAdultDays}–${reference.maximumEggToAdultDays} days from egg to adult, calculated by adding the stage ranges below.",
+                    "${reference.species} (${reference.scientificName}): ${reference.reportedDuration}",
                     fontWeight = FontWeight.SemiBold
                 )
                 reference.stages.forEach { stage ->
