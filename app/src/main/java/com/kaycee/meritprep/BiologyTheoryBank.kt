@@ -575,6 +575,30 @@ object BiologyTheoryBank {
             ),
             "Many toads lay numerous eggs in water, often in jelly-like strings or clusters, whereas a domestic fowl usually lays one egg at a time. Toad eggs are soft and have a gelatinous covering rather than a hard calcareous shell. The bird egg has a hard shell and shell membranes; its shell is porous, allowing gaseous exchange while reducing water loss. Fertilisation is commonly external in toads and many amphibians but internal in birds before the egg is laid. A toad embryo develops in water and commonly hatches as a tadpole, while a chick develops within the shelled egg and hatches as a young bird. Both organisms are oviparous and their eggs contain an embryo and yolk as a stored food reserve. Bird albumen provides water and proteins and cushions the embryo; the toad's jelly covering protects the eggs and helps retain moisture but is not albumen. Chalazae and an air space are specialised features of a typical bird egg, not a toad egg. These are common patterns; amphibian reproductive strategies vary among species."
         ),
+        BiologyTheoryTask(
+            "theory-genetics-26", "bio-heredity", "Dihybrid inheritance and chromosome number",
+            "A pure-breeding black-furred, short-tailed rat (BBtt) is crossed with a pure-breeding brown-furred, long-tailed rat (bbTT). Black fur (B) is dominant to brown fur (b), and long tail (T) is dominant to short tail (t). (a) State the parental genotypes and gametes. (b) Set out the parental gametes in a genetic cross and give the F1 genotype. (c) State the number of F1 offspring expected to show each of the four possible phenotype combinations in a sample of 16. (d) A plant has 2n = 20. State the chromosome number in a pollen grain, a guard cell, the egg cell within an ovule, and a root cell.",
+            16,
+            listOf(
+                "Parental genotypes: BBtt × bbTT.",
+                "The BBtt parent can form only Bt gametes; the bbTT parent can form only bT gametes.",
+                "Place the Bt gamete from one parent across the top (horizontal) and the bT gamete from the other parent down the side (vertical); parental gamete placement must be clear.",
+                "Every fertilisation combines B with b and t with T, producing BbTt offspring.",
+                "All F1 offspring have black fur and long tails because B and T are dominant.",
+                "Expected black fur with short tail: 0 of 16.",
+                "Expected brown fur with long tail: 0 of 16.",
+                "Expected black fur with long tail: 16 of 16.",
+                "Expected brown fur with short tail: 0 of 16.",
+                "A pollen grain is haploid (n = 10) because it develops from a haploid microspore after meiosis.",
+                "A guard cell is diploid (2n = 20), like other ordinary cells of the plant sporophyte.",
+                "The egg cell inside the embryo sac of the ovule is haploid (n = 10); the ovule itself is a structure containing diploid tissues as well as the haploid female gametophyte.",
+                "A root cell is diploid (2n = 20), because it is a somatic cell of the plant sporophyte.",
+                "Haploid cells contain one chromosome set; diploid somatic cells contain two sets.",
+                "Meiosis halves chromosome number during spore formation; fertilisation restores diploidy in the zygote.",
+                "Do not describe the entire ovule as a single haploid cell: distinguish the haploid egg cell/embryo sac from diploid ovule tissues."
+            ),
+            "The cross is BBtt × bbTT. The first parent forms only Bt gametes and the second forms only bT gametes. Put Bt horizontally and bT vertically in the cross. Every offspring receives B and b for fur colour and t and T for tail length, so all F1 offspring are BbTt. Since black fur and long tail are dominant, all 16 expected offspring have black fur and long tails; the other three phenotype combinations each have an expected count of zero. For a plant with 2n = 20, a pollen grain has n = 10 chromosomes, a guard cell has 2n = 20, the egg cell within the embryo sac of an ovule has n = 10, and a root cell has 2n = 20. Pollen and egg cells are haploid; guard and root cells are diploid sporophyte cells. The ovule is not itself one haploid cell: it contains the haploid female gametophyte and diploid sporophytic tissues such as the integuments and nucellus."
+        ),
 
     )
 }
