@@ -45,37 +45,46 @@ internal fun NaturalSelectionLabUi() {
             SelectionControl("Generations", generations, 1f..20f, "") { generations = it }
 
             Text("Trait frequency across generations", fontWeight = FontWeight.SemiBold)
-            Canvas(Modifier.fillMaxWidth().height(180.dp)) {
-                val left = 8f
-                val right = size.width - 8f
-                val top = 8f
-                val bottom = size.height - 12f
-                val graphWidth = right - left
-                val graphHeight = bottom - top
-                drawLine(Color.Gray, Offset(left, bottom), Offset(right, bottom), 2f)
-                drawLine(Color.Gray, Offset(left, top), Offset(left, bottom), 2f)
-                for (tick in 0..4) {
-                    val y = bottom - graphHeight * tick / 4f
-                    drawLine(Color.LightGray, Offset(left, y), Offset(right, y), 1f)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(
+                    Modifier.height(180.dp).padding(vertical = 2.dp),
+                    verticalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text("100%", style = MaterialTheme.typography.labelSmall)
+                    Text("50%", style = MaterialTheme.typography.labelSmall)
+                    Text("0%", style = MaterialTheme.typography.labelSmall)
                 }
-                val lastGeneration = generations.roundToInt().coerceAtLeast(1)
-                val lightPoints = result.generations.map { row ->
-                    Offset(left + graphWidth * row.generation / lastGeneration, bottom - graphHeight * (row.lightTraitFrequencyPercent / 100.0).toFloat())
+                Canvas(Modifier.weight(1f).height(180.dp)) {
+                    val left = 8f
+                    val right = size.width - 8f
+                    val top = 8f
+                    val bottom = size.height - 12f
+                    val graphWidth = right - left
+                    val graphHeight = bottom - top
+                    drawLine(Color.Gray, Offset(left, bottom), Offset(right, bottom), 2f)
+                    drawLine(Color.Gray, Offset(left, top), Offset(left, bottom), 2f)
+                    for (tick in 0..4) {
+                        val y = bottom - graphHeight * tick / 4f
+                        drawLine(Color.LightGray, Offset(left, y), Offset(right, y), 1f)
+                    }
+                    val lastGeneration = generations.roundToInt().coerceAtLeast(1)
+                    val lightPoints = result.generations.map { row ->
+                        Offset(left + graphWidth * row.generation / lastGeneration, bottom - graphHeight * (row.lightTraitFrequencyPercent / 100.0).toFloat())
+                    }
+                    val darkPoints = result.generations.map { row ->
+                        Offset(left + graphWidth * row.generation / lastGeneration, bottom - graphHeight * (row.darkTraitFrequencyPercent / 100.0).toFloat())
+                    }
+                    for (index in 0 until lightPoints.lastIndex) {
+                        drawLine(Color(0xFF64748B), lightPoints[index], lightPoints[index + 1], 4f)
+                        drawLine(Color(0xFF0F766E), darkPoints[index], darkPoints[index + 1], 4f)
+                    }
+                    lightPoints.forEach { drawCircle(Color(0xFF64748B), 4f, it) }
+                    darkPoints.forEach { drawCircle(Color(0xFF0F766E), 4f, it) }
                 }
-                val darkPoints = result.generations.map { row ->
-                    Offset(left + graphWidth * row.generation / lastGeneration, bottom - graphHeight * (row.darkTraitFrequencyPercent / 100.0).toFloat())
-                }
-                for (index in 0 until lightPoints.lastIndex) {
-                    drawLine(Color(0xFF64748B), lightPoints[index], lightPoints[index + 1], 4f)
-                    drawLine(Color(0xFF0F766E), darkPoints[index], darkPoints[index + 1], 4f)
-                }
-                lightPoints.forEach { drawCircle(Color(0xFF64748B), 4f, it) }
-                darkPoints.forEach { drawCircle(Color(0xFF0F766E), 4f, it) }
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text("0%", style = MaterialTheme.typography.labelSmall)
-                Text("50%", style = MaterialTheme.typography.labelSmall)
-                Text("100%", style = MaterialTheme.typography.labelSmall)
+            Row(Modifier.fillMaxWidth().padding(start = 44.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("Generation 0", style = MaterialTheme.typography.labelSmall)
+                Text("Generation ${generations.roundToInt()}", style = MaterialTheme.typography.labelSmall)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text("● Light", color = Color(0xFF64748B), fontWeight = FontWeight.SemiBold)
