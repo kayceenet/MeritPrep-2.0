@@ -109,6 +109,10 @@ class WaecBiologySpecimenAssessmentTest {
         assertTrue(task.instruction.contains("8–10 cm"))
         assertTrue(task.instruction.contains("ruled label lines"))
         assertTrue(task.instruction.contains("Do not include kidneys"))
+        assertTrue(task.markingPoints.any { it.contains("8–10 cm") })
+        assertTrue(task.markingPoints.any { it.contains("funnel-shaped ends") })
+        assertTrue(task.markingPoints.any { it.contains("ruled label lines") })
+        assertTrue(task.markingPoints.any { it.contains("urinary/urinogenital-system") })
     }
 
     @Test
