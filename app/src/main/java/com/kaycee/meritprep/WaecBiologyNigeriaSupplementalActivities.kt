@@ -441,10 +441,10 @@ private fun WaecPlantTissueActivity() {
 }
 
 internal fun waecCourtshipObservationPrompts(): List<Pair<String, String>> = listOf(
-    "Pairing" to "Record the visible approach, recognition, following or association of a male and female before mating. State what you observed and avoid assuming mating occurred unless it was seen.",
-    "Display" to "Describe a courtship signal such as the peacock's tail display. Identify the displaying sex where known and explain how the signal may influence mate choice.",
-    "Territoriality" to "Record a lizard's defence of a defined area, including threat displays or chasing of rivals. Distinguish direct observation from the inference that the area provides access to mates or resources.",
-    "Seasonal migration" to "Describe movement to a breeding area, using herrings, eels or migratory birds as examples. State the evidence linking the movement to reproduction."
+    "Pairing" to "Observation: record the visible approach, recognition, following or association of a male and female before mating. State what you observed and avoid assuming mating occurred unless it was seen.",
+    "Display" to "Observation: describe a courtship signal such as the peacock's tail display. Identify the displaying sex where known and explain how the signal may influence mate choice.",
+    "Territoriality" to "Observation: record a lizard's defence of a defined area, including threat displays or chasing of rivals. Distinguish direct observation from the inference that the area provides access to mates or resources.",
+    "Seasonal migration" to "Observation: describe movement to a breeding area, using herrings, eels or migratory birds as examples. State the evidence linking the movement to reproduction."
 )
 
 internal fun waecHouseflyLifeStages(): List<Pair<String, String>> = listOf(
