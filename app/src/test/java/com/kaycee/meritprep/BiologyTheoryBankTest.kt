@@ -99,16 +99,16 @@ class BiologyTheoryBankTest {
         val task = BiologyTheoryBank.all.single { it.id == "theory-genetics-26" }
         assertEquals(16, task.marks)
         assertEquals(16, task.markingPoints.size)
+        assertTrue(task.instruction.contains("BBtt × bbTT"))
         val content = (task.instruction + " " + task.markingPoints.joinToString(" ") + " " + task.modelAnswer).lowercase()
         listOf(
-            "bbtt × bbtt", "bbtt", "bbtt", "bt", "bt", "bbtt", "black fur",
-            "long tail", "16 of 16", "n = 10", "2n = 20", "pollen grain",
-            "guard cell", "egg cell", "root cell", "integuments", "nucellus",
-            "haploid", "diploid", "horizontal", "vertical"
+            "bt gametes", "btt", "bbtt", "black fur", "long tail",
+            "16 of 16", "n = 10", "2n = 20", "pollen grain",
+            "guard cell", "egg cell", "root cell", "integuments",
+            "nucellus", "haploid", "diploid", "horizontal", "vertical"
         ).forEach { term ->
             assertTrue("Dihybrid/chromosome task is missing: $term", content.contains(term))
         }
-        assertTrue(content.contains("bbtt × bbtt"))
         assertTrue(content.contains("ovule itself is a structure"))
     }
 
