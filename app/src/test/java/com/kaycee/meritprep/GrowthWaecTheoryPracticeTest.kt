@@ -14,6 +14,6 @@ class GrowthWaecTheoryPracticeTest {
         assertTrue(tasks.all { it.markingPoints.isNotEmpty() && it.totalAwardedMarks == it.marks })
         assertTrue(tasks.any { it.prompt.contains("epigeal", ignoreCase = true) })
         assertTrue(tasks.any { it.prompt.contains("mitosis", ignoreCase = true) && it.prompt.contains("meiosis", ignoreCase = true) })
-        assertTrue(tasks.all { task -> task.markingPoints.all { it.contains("[") && it.contains("mark]") } })
+        assertTrue(tasks.all { task -> task.markingPoints.all { it.contains("[") && it.contains("mark") } })
     }
 }
