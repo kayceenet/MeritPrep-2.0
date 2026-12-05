@@ -69,6 +69,17 @@ internal object TopicScenarioLibrary {
             0,
             "Gravity is the stimulus. The root grows towards gravity and shows positive gravitropism; the shoot grows away from gravity and shows negative gravitropism. These are tropisms because they involve directional growth of plant organs. Taxis is directional locomotion of a whole motile cell or organism. The dark box removes directional light as the explanation for the bending."
         )
+        "bio-reproduction" -> TopicScenario(
+            "A horticulture student is crossing two hibiscus plants to combine a desirable flower colour from one parent with disease tolerance from another. The selected recipient flower is bisexual and has not yet shed its pollen.",
+            "Which sequence best prevents unwanted self-pollination and helps ensure that pollen from the chosen donor is used?",
+            listOf(
+                "Remove the anthers before they shed pollen, cover the flower, apply donor pollen to the receptive stigma, then cover and label it again.",
+                "Remove the stigma, leave the anthers in place, and pour water over the flower after it opens.",
+                "Transfer pollen to the ovary before the flower opens and leave the stigma uncovered."
+            ),
+            0,
+            "The correct sequence is emasculation, bagging, controlled pollination, rebagging and tagging. Emasculation removes the recipient flower's anthers before dehiscence; bagging prevents foreign pollen from reaching the stigma. When the stigma is receptive, pollen from the selected donor is applied, then the flower is rebagged and labelled. Pollination is pollen transfer, not fertilisation: compatible pollen must still germinate, form a pollen tube and deliver male gametes to the ovule. A suitable control flower can be left unpollinated or allowed to self-pollinate, depending on the investigation."
+        )
         "bio-heredity" -> TopicScenario(
             "Two heterozygous tall pea plants (Tt) are crossed. Tallness is dominant over shortness in this simplified single-gene model.",
             "What phenotypic ratio is expected among a large number of offspring?",
