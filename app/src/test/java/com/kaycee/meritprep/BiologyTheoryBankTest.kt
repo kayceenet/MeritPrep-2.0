@@ -69,13 +69,17 @@ class BiologyTheoryBankTest {
     fun reproductionTheoryBankCoversMammalianAnatomyPollinationGerminationAndWaecNigeriaContent() {
         val tasks = BiologyTheoryBank.all.filter { it.topicId == "bio-reproduction" }
         assertEquals(11, tasks.size)
+        val insectTask = tasks.single { it.id == "theory-reproduction-17" }
+        assertEquals(10, insectTask.marks)
+        assertTrue(insectTask.modelAnswer.contains("ootheca"))
+        assertTrue(insectTask.modelAnswer.contains("no pupal stage"))
         assertTrue(tasks.all { it.marks == it.markingPoints.size && it.modelAnswer.isNotBlank() })
         val content = tasks.joinToString(" ") { it.title + " " + it.instruction + " " + it.markingPoints.joinToString(" ") + " " + it.modelAnswer }.lowercase()
         listOf(
             "seminiferous tubules", "epididymis", "ampulla", "acrosome", "flagellum",
             "emasculation", "receptive", "double fertilisation", "triploid",
             "imbibition", "radicle", "plumule", "epigeal", "hypogeal",
-            "territoriality", "seasonal migration", "housefly", "maggot", "pupa",
+            "territoriality", "seasonal migration", "housefly", "maggot", "pupa", "butterfly", "cockroach", "ootheca", "nymph",
             "yolk", "placenta", "tadpole", "leathery-shelled", "monotremes",
             "hesperidium", "caryopsis", "aggregate", "multiple fruit",
             "feathery stigmas", "axile", "marginal", "parietal",
