@@ -50,7 +50,7 @@ internal object Waec2023ReproductionSpecimenPractice {
             )
         ),
         WaecSpecimenPracticeQuestion(
-            "classification-ovary",
+            "classification-specimens",
             "Which classification correctly identifies the organisms represented by specimens A (catfish eggs), B (domestic fowl egg), C (uterus containing a foetus) and D (Pride of Barbados ovary)?",
             listOf(
                 "A: Chordata/Osteichthyes; B: Chordata/Aves; C: Chordata/Mammalia; D: Magnoliophyta/Magnoliopsida",
