@@ -7,7 +7,6 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import coil3.compose.AsyncImage
 import androidx.compose.ui.layout.ContentScale
-import org.json.JSONObject
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -38,6 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import java.util.Locale
+import java.util.Base64
 
 internal data class WaecBiologySpecimenTask(
     val id: String,
@@ -63,32 +63,34 @@ internal data class WaecSpecimenEvidenceSubmission(
     val checkedCriteria: List<String>,
     val savedAt: Long
 ) {
-    fun toJson(): JSONObject = JSONObject()
-        .put("photoUri", photoUri)
-        .put("observation", observation)
-        .put("inference", inference)
-        .put("feedback", feedback)
-        .put("submitted", submitted)
-        .put("checkedCriteria", org.json.JSONArray(checkedCriteria))
-        .put("savedAt", savedAt)
+    fun toStorageString(): String = listOf(
+        "S1", encode(photoUri), encode(observation), encode(inference),
+        encode(feedback), submitted.toString(), savedAt.toString(),
+        checkedCriteria.joinToString(",") { encode(it) }
+    ).joinToString("|")
 
     companion object {
-        fun fromJson(json: JSONObject): WaecSpecimenEvidenceSubmission {
-            val criteria = json.optJSONArray("checkedCriteria")
-            val checked = buildList {
-                if (criteria != null) for (index in 0 until criteria.length()) {
-                    val value = criteria.optString(index)
-                    if (value.isNotBlank()) add(value)
-                }
-            }
+        private fun encode(value: String): String =
+            Base64.getUrlEncoder().withoutPadding().encodeToString(value.toByteArray(Charsets.UTF_8))
+
+        private fun decode(value: String): String =
+            String(Base64.getUrlDecoder().decode(value), Charsets.UTF_8)
+
+        fun fromStorageString(value: String): WaecSpecimenEvidenceSubmission {
+            val parts = value.split("|", limit = 8)
+            require(parts.size == 8 && parts[0] == "S1") { "Unsupported specimen evidence record." }
+            val criteria = parts[7].takeIf { it.isNotEmpty() }
+                ?.split(",")
+                ?.map(::decode)
+                .orEmpty()
             return WaecSpecimenEvidenceSubmission(
-                photoUri = json.optString("photoUri"),
-                observation = json.optString("observation"),
-                inference = json.optString("inference"),
-                feedback = json.optString("feedback"),
-                submitted = json.optBoolean("submitted", false),
-                checkedCriteria = checked,
-                savedAt = json.optLong("savedAt", 0L)
+                photoUri = decode(parts[1]),
+                observation = decode(parts[2]),
+                inference = decode(parts[3]),
+                feedback = decode(parts[4]),
+                submitted = parts[5].toBooleanStrictOrNull() ?: false,
+                checkedCriteria = criteria,
+                savedAt = parts[6].toLongOrNull() ?: 0L
             )
         }
     }
@@ -142,8 +144,8 @@ fun WaecBiologySpecimenAssessmentActivity() {
     val evidenceNoteId = "waec-specimen-evidence-${task.id}"
     val savedEvidence = remember(selectedTaskId) {
         runCatching {
-            evidenceDatabase.getNoteBody(evidenceNoteId)?.let(::JSONObject)
-                ?.let(WaecSpecimenEvidenceSubmission::fromJson)
+            evidenceDatabase.getNoteBody(evidenceNoteId)
+                ?.let(WaecSpecimenEvidenceSubmission::fromStorageString)
         }.getOrNull() ?: WaecSpecimenEvidenceSubmission("", "", "", "", false, emptyList(), 0L)
     }
     var selectedPhotoUri by remember(selectedTaskId) {
@@ -312,7 +314,7 @@ fun WaecBiologySpecimenAssessmentActivity() {
                         evidenceNoteId,
                         "bio-reproduction",
                         "Specimen evidence: ${task.title}",
-                        evidence.toJson().toString()
+                        evidence.toStorageString()
                     )
                     evidenceSubmitted = true
                 },
