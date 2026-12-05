@@ -347,6 +347,38 @@ object BiologyTheoryBank {
             "Self-pollination transfers pollen to a stigma in the same flower or another flower on the same plant. Cross-pollination transfers pollen between plants of the same species. Insect-pollinated flowers often attract insects with conspicuous petals, scent and nectar; their pollen is commonly sticky or spiny and the stigma sticky. Wind-pollinated flowers are often inconspicuous, produce abundant light pollen, have exposed dangling anthers and possess large feathery stigmas. In axile placentation, ovules attach to a central axis in a multilocular ovary. In marginal placentation, ovules attach along the margin of one carpel. In parietal placentation, ovules attach to the inner wall of the ovary. Pollination is pollen transfer, whereas fertilisation is the later fusion of gamete nuclei."
         ),
         BiologyTheoryTask(
+            "theory-reproduction-21", "bio-reproduction", "Gametogenesis and the menstrual cycle",
+            "Explain spermatogenesis and oogenesis, then describe the main hormonal events of a typical menstrual cycle. State the roles of FSH, LH, oestrogen and progesterone.",
+            8,
+            listOf(
+                "Spermatogenesis occurs in the seminiferous tubules; diploid germ cells undergo meiosis and differentiation to form haploid sperm cells.",
+                "Oogenesis occurs in the ovaries; meiosis produces a large ovum/ootid and small polar bodies, with completion of meiosis II normally following fertilisation in humans.",
+                "FSH from the anterior pituitary stimulates ovarian follicle development and supports oestrogen secretion.",
+                "Oestrogen from developing follicles promotes repair and thickening of the endometrium; sustained high oestrogen contributes to the LH surge.",
+                "The LH surge triggers ovulation, the release of the secondary oocyte from the mature follicle.",
+                "The ruptured follicle forms the corpus luteum, which secretes progesterone and some oestrogen.",
+                "Progesterone maintains a thick, secretory endometrium suitable for possible implantation and exerts negative feedback on pituitary gonadotrophins.",
+                "If pregnancy does not occur, the corpus luteum degenerates, progesterone and oestrogen levels fall, and the endometrium is shed during menstruation."
+            ),
+            "Spermatogenesis occurs in the seminiferous tubules of the testes. Diploid spermatogenic cells undergo meiosis and differentiation to form haploid spermatozoa. Oogenesis occurs in the ovaries and produces a large female gamete and polar bodies; in humans, meiosis II is normally completed only after fertilisation. During the menstrual cycle, FSH stimulates follicle development. The developing follicle secretes oestrogen, which repairs and thickens the endometrium. Sustained high oestrogen contributes to an LH surge, which triggers ovulation. The ruptured follicle becomes the corpus luteum and secretes progesterone. Progesterone maintains the endometrium in a secretory state. If pregnancy does not occur, the corpus luteum degenerates, ovarian hormone levels fall and menstruation occurs."
+        ),
+        BiologyTheoryTask(
+            "theory-reproduction-22", "bio-reproduction", "Implantation, placenta, birth and reproductive health",
+            "Trace early human development from fertilisation to implantation. Explain the functions of the placenta and describe the hormonal basis of labour. Compare two contraceptive methods and explain why condoms are also relevant to STI prevention.",
+            8,
+            listOf(
+                "Fertilisation normally occurs in the ampulla of the oviduct and produces a diploid zygote.",
+                "The zygote undergoes cleavage divisions to form a morula and then a blastocyst as it moves towards the uterus.",
+                "The blastocyst attaches to and implants in the endometrium; implantation is not the same as fertilisation.",
+                "The placenta allows exchange of oxygen, nutrients and fetal wastes between maternal and fetal circulations without their blood normally mixing directly.",
+                "The placenta also has endocrine functions, including secretion of hormones that help maintain pregnancy; the umbilical cord connects fetus and placenta.",
+                "Near term, hormonal and local signals increase uterine responsiveness; oxytocin and prostaglandins promote uterine contractions in a positive-feedback process during labour.",
+                "A hormonal method such as an implant mainly prevents ovulation and/or thickens cervical mucus; a copper IUD impairs fertilisation through local effects in the uterus and oviduct.",
+                "Condoms provide a physical barrier that reduces pregnancy and many STI risks, but protection is not absolute; most other contraceptive methods do not protect against STIs."
+            ),
+            "Fertilisation normally occurs in the ampulla of the oviduct and forms a diploid zygote. The zygote divides by cleavage to form a morula and then a blastocyst, which travels to the uterus and implants in the endometrium. The placenta enables exchange of oxygen and nutrients from the mother to the fetus and removal of fetal wastes; maternal and fetal blood normally do not mix directly. The placenta also secretes hormones that support pregnancy, and the umbilical cord connects the fetus to it. At term, hormonal and local signals prepare the uterus for labour. Oxytocin and prostaglandins promote contractions, and contractions stimulate further oxytocin release in a positive-feedback process. A hormonal implant prevents pregnancy mainly through hormonal effects, while a copper IUD creates a local environment that impairs fertilisation. Condoms act as a physical barrier and reduce the risk of pregnancy and many STIs, although they do not eliminate risk; other contraceptives do not protect against STIs."
+        ),
+        BiologyTheoryTask(
             "theory-variation-14", "bio-variation", "Continuous and discontinuous variation",
             "Differentiate continuous variation from discontinuous variation. Give two examples of each and explain the roles of genes and the environment in producing variation.",
             7,
