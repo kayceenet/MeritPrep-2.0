@@ -117,6 +117,9 @@ private fun WaecFeedingModesActivity() {
 private fun WaecReproductionExtensionActivity() {
     var stage by remember { mutableIntStateOf(0) }
     var behaviour by remember { mutableStateOf("Display") }
+    var insect by remember { mutableStateOf("Butterfly") }
+    var insectStage by remember { mutableIntStateOf(0) }
+    val metamorphosis = waecInsectMetamorphosisProfiles().first { it.insect == insect }
     val stages = listOf("Egg", "Larva (maggot)", "Pupa", "Adult")
     val explanation = when (stage) {
         0 -> "The egg is laid by the adult female. Development proceeds within the egg before hatching."
@@ -140,6 +143,20 @@ private fun WaecReproductionExtensionActivity() {
             }
             Text(stages[stage], style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
             Text(explanation)
+            HorizontalDivider()
+            Text("Compare butterfly and cockroach metamorphosis", fontWeight = FontWeight.Bold)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(insect == "Butterfly", { insect = "Butterfly"; insectStage = 0 }, { Text("Butterfly") })
+                FilterChip(insect == "Cockroach", { insect = "Cockroach"; insectStage = 0 }, { Text("Cockroach") })
+            }
+            Text(metamorphosis.type, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+            Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                metamorphosis.stages.forEachIndexed { index, item ->
+                    FilterChip(insectStage == index, { insectStage = index }, { Text(item.first) })
+                }
+            }
+            Text(metamorphosis.stages[insectStage].second)
+            Text("Butterfly: egg → larva → pupa → adult. Cockroach: egg case → nymph → adult. The time from egg to adult varies with species and environmental conditions; record the observed period rather than assuming one fixed duration.", style = MaterialTheme.typography.bodySmall)
             Text("Courtship behaviour")
             listOf("Pairing", "Display", "Territoriality", "Seasonal migration").forEach {
                 FilterChip(behaviour == it, { behaviour = it }, { Text(it) })
@@ -440,6 +457,34 @@ private fun WaecPlantTissueActivity() {
         }
     }
 }
+
+internal data class WaecMetamorphosisProfile(
+    val insect: String,
+    val type: String,
+    val stages: List<Pair<String, String>>
+)
+
+internal fun waecInsectMetamorphosisProfiles(): List<WaecMetamorphosisProfile> = listOf(
+    WaecMetamorphosisProfile(
+        "Butterfly",
+        "Complete metamorphosis",
+        listOf(
+            "Egg" to "The embryo develops inside the egg before hatching.",
+            "Larva (caterpillar)" to "The caterpillar feeds actively, grows and moults through larval instars.",
+            "Pupa (chrysalis)" to "The pupa is a non-feeding stage in which larval tissues are reorganised as adult structures develop.",
+            "Adult" to "The adult butterfly emerges, expands and hardens its wings, feeds and reproduces."
+        )
+    ),
+    WaecMetamorphosisProfile(
+        "Cockroach",
+        "Incomplete metamorphosis",
+        listOf(
+            "Egg case (ootheca)" to "The female produces an ootheca containing eggs; embryos develop inside it.",
+            "Nymph" to "The nymph resembles a small, wingless adult. It grows through successive moults; wings and reproductive maturity develop gradually.",
+            "Adult" to "The adult has fully developed wings in winged species and functional reproductive organs. There is no pupal stage."
+        )
+    )
+)
 
 internal fun waecCourtshipObservationPrompts(): List<Pair<String, String>> = listOf(
     "Pairing" to "Observation: record the visible approach, recognition, following or association of a male and female before mating. State what you observed and avoid assuming mating occurred unless it was seen.",
