@@ -37,6 +37,7 @@ fun WaecBiologyNigeriaSupplementalActivity(topicId: String) {
         "bio-plant-anatomy" -> WaecPlantTissueActivity()
         "bio-reproduction" -> {
             WaecReproductionExtensionActivity()
+            WaecDevelopingAnimalAdaptationsActivity()
             WaecAnimalReproductionComparisonActivity()
             WaecMammalianReproductionSpecimenActivity()
             WaecFlowerPollinationAdaptationActivity()
@@ -434,6 +435,82 @@ private fun WaecPlantTissueActivity() {
             }
             Text(detail)
             Text("When drawing a transverse section, orient the specimen correctly, draw only structures visible at the given magnification and label xylem, phloem and tissues only where they are actually present.", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+internal data class WaecEggPart(val part: String, val function: String)
+internal data class WaecPlacentalPart(val part: String, val function: String)
+internal data class WaecReproductiveMode(val mode: String, val description: String, val example: String)
+
+internal fun waecBirdEggParts(): List<WaecEggPart> = listOf(
+    WaecEggPart("Shell", "A hard, porous protective covering that reduces water loss while allowing gas exchange."),
+    WaecEggPart("Shell membranes", "Inner and outer membranes provide protective barriers; an air space commonly forms at the broad end."),
+    WaecEggPart("Albumen", "The egg white supplies water and proteins and cushions the developing embryo."),
+    WaecEggPart("Yolk", "The yolk is a nutrient store, especially rich in lipid and protein, used by the developing embryo."),
+    WaecEggPart("Chalazae", "Twisted strands of albumen help keep the yolk and embryo positioned within the egg."),
+    WaecEggPart("Germinal disc", "The blastodisc on the yolk is the site where embryonic development begins after fertilisation.")
+)
+
+internal fun waecPlacentalConnectionParts(): List<WaecPlacentalPart> = listOf(
+    WaecPlacentalPart("Placenta", "A temporary exchange organ formed from fetal chorionic tissue and maternal uterine tissue. It enables oxygen and nutrient uptake and carbon dioxide and waste removal; maternal and fetal blood normally remain in separate circulations."),
+    WaecPlacentalPart("Umbilical cord", "Connects the fetus to the placenta. It normally contains two umbilical arteries carrying fetal blood towards the placenta and one umbilical vein returning oxygenated, nutrient-rich blood to the fetus."),
+    WaecPlacentalPart("Amnion", "A membrane enclosing the amniotic cavity. Amniotic fluid cushions the fetus, permits movement and helps maintain a relatively stable environment."),
+    WaecPlacentalPart("Amniotic fluid", "Surrounds the fetus, absorbs mechanical shocks, allows movement and helps prevent adhesion of fetal tissues to the amnion.")
+)
+
+internal fun waecReproductiveModes(): List<WaecReproductiveMode> = listOf(
+    WaecReproductiveMode("Oviparity", "The female lays eggs; embryonic development occurs outside the mother's body and the embryo obtains nourishment mainly from yolk.", "Most birds, many fish, amphibians and reptiles."),
+    WaecReproductiveMode("Viviparity", "The embryo develops inside the mother's reproductive tract and the young are born alive. In placental mammals, exchange with the mother occurs through the placenta.", "Humans and most other placental mammals.")
+)
+
+@Composable
+private fun WaecDevelopingAnimalAdaptationsActivity() {
+    var specimen by remember { mutableStateOf("Bird egg") }
+    var selectedEggPart by remember { mutableStateOf("Yolk") }
+    var selectedPlacentalPart by remember { mutableStateOf("Placenta") }
+    var mode by remember { mutableStateOf("Oviparity") }
+    val eggPart = waecBirdEggParts().first { it.part == selectedEggPart }
+    val placentalPart = waecPlacentalConnectionParts().first { it.part == selectedPlacentalPart }
+    val reproductiveMode = waecReproductiveModes().first { it.mode == mode }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("WAEC practical: egg contents, placenta and embryonic adaptations", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(specimen == "Bird egg", { specimen = "Bird egg" }, { Text("Bird egg") })
+                FilterChip(specimen == "Mammalian connection", { specimen = "Mammalian connection" }, { Text("Placenta") })
+                FilterChip(specimen == "Reproductive modes", { specimen = "Reproductive modes" }, { Text("Modes") })
+            }
+            when (specimen) {
+                "Bird egg" -> {
+                    Text("Select an egg structure and state its function. In a practical examination, observe a boiled or otherwise safely prepared egg and distinguish visible structures from structures that require a fertilised incubated egg.")
+                    waecBirdEggParts().forEach { part ->
+                        FilterChip(selectedEggPart == part.part, { selectedEggPart = part.part }, { Text(part.part) })
+                    }
+                    Text(eggPart.part, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                    Text(eggPart.function)
+                    Text("Practical record: draw and label the shell, shell membranes where visible, albumen, yolk and chalazae. A germinal disc may be visible as a small pale spot on an unfertilised or non-incubated egg; do not claim to observe an embryo unless one is actually present.")
+                }
+                "Mammalian connection" -> {
+                    Text("Study the connection between a fetus and its mother. A dissected pregnant mammal or a clear approved diagram may be used; identify each structure and explain exchange or protection.")
+                    waecPlacentalConnectionParts().forEach { part ->
+                        FilterChip(selectedPlacentalPart == part.part, { selectedPlacentalPart = part.part }, { Text(part.part) })
+                    }
+                    Text(placentalPart.part, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                    Text(placentalPart.function)
+                    Text("Practical record: draw the placenta, umbilical cord, amnion and fetus as observed. Label the two umbilical arteries and one umbilical vein only where the specimen or diagram makes them identifiable.")
+                }
+                else -> {
+                    Text("Compare the two reproductive modes.")
+                    waecReproductiveModes().forEach { item ->
+                        FilterChip(mode == item.mode, { mode = item.mode }, { Text(item.mode) })
+                    }
+                    Text(reproductiveMode.mode, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                    Text(reproductiveMode.description)
+                    Text("Examples: ${reproductiveMode.example}")
+                    Text("Do not equate viviparity exclusively with placental mammals: some non-mammalian animals also give birth to live young, and reproductive patterns vary among species.")
+                }
+            }
         }
     }
 }
