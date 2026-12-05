@@ -70,6 +70,26 @@ internal object WaecEmbryoDevelopmentPractical {
     )
 
     val monocotStages = listOf("Zygote", "Proembryo", "Globular stage", "Scutellar stage", "Coleoptilar stage", "Mature monocot embryo")
+    val monocotStageDetails = listOf(
+        WaecEmbryoStage("mono-zygote", "Zygote", "A diploid cell formed after fertilisation.",
+            "The zygote is the first cell of the new sporophyte generation. It divides mitotically to establish the early embryo.",
+            "Show one diploid cell; do not label a scutellum or protective sheath at this stage."),
+        WaecEmbryoStage("mono-proembryo", "Proembryo", "An early multicellular embryo produced by mitotic divisions.",
+            "The apical region contributes to the embryo proper. Basal-cell derivatives may form a suspensor, although its organisation is less conspicuous than in many dicot examples.",
+            "Draw the early multicellular form shown in the chart and label only structures that are visible."),
+        WaecEmbryoStage("mono-globular", "Globular stage", "The young embryo has a rounded outline.",
+            "Cell division and tissue differentiation continue. The embryo axis begins to become organised; this stage precedes the specialised monocot cotyledon and protective sheath features.",
+            "Use a rounded outline and retain the orientation shown by the reference chart."),
+        WaecEmbryoStage("scutellar", "Scutellar stage", "The single cotyledon differentiates as the scutellum.",
+            "The scutellum is the monocot cotyledon. In maize it functions in absorption and transfer of stored endosperm nutrients to the developing embryo during germination.",
+            "Show the scutellum as one cotyledon, not as a pair of dicot cotyledons."),
+        WaecEmbryoStage("coleoptilar", "Coleoptilar stage", "The shoot and root regions and their protective sheaths become distinct.",
+            "The coleoptile encloses and protects the plumule; the coleorhiza surrounds and protects the radicle. These structures assist emergence during germination.",
+            "Label coleoptile around the plumule and coleorhiza around the radicle where the chart shows them."),
+        WaecEmbryoStage("mono-mature", "Mature monocot embryo", "One scutellum is associated with a differentiated embryo axis.",
+            "A mature maize embryo includes the scutellum, plumule, radicle, coleoptile and coleorhiza. The endosperm commonly remains as a major food reserve in the maize grain.",
+            "Label scutellum, plumule, radicle, coleoptile and coleorhiza only where each is visible.")
+    )
 
     val questions = listOf(
         WaecEmbryoSequenceQuestion("sequence-1", "In the typical dicot sequence, which stage follows the zygote?",
@@ -140,10 +160,11 @@ internal fun WaecEmbryoDevelopmentPracticalActivity() {
     var quizComplete by remember { mutableStateOf(false) }
     var checkedCriteria by remember { mutableStateOf(setOf<String>()) }
 
-    val stages = if (monocot) WaecEmbryoDevelopmentPractical.monocotStages else WaecEmbryoDevelopmentPractical.dicotStages.map { it.name }
+    val stageModels = if (monocot) WaecEmbryoDevelopmentPractical.monocotStageDetails else WaecEmbryoDevelopmentPractical.dicotStages
+    val stages = stageModels.map { it.name }
     val questions = WaecEmbryoDevelopmentPractical.questions
     val question = questions[questionIndex]
-    val stageDetails = WaecEmbryoDevelopmentPractical.dicotStages.getOrNull(selectedStage)
+    val stageDetails = stageModels.getOrNull(selectedStage)
 
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -161,11 +182,11 @@ internal fun WaecEmbryoDevelopmentPracticalActivity() {
             Text("Developmental sequence", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             stages.forEachIndexed { index, name -> Text("${index + 1}. $name", style = MaterialTheme.typography.bodyLarge) }
 
-            if (!monocot && stageDetails != null) {
+            if (stageDetails != null) {
                 HorizontalDivider()
                 Text("Stage explorer", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    WaecEmbryoDevelopmentPractical.dicotStages.forEachIndexed { index, stage ->
+                    stageModels.forEachIndexed { index, _ ->
                         FilterChip(selectedStage == index, { selectedStage = index }, { Text("${index + 1}") })
                     }
                 }
