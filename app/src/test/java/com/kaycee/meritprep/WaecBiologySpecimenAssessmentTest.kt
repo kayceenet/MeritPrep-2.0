@@ -266,6 +266,30 @@ class WaecBiologySpecimenAssessmentTest {
     }
 
     @Test
+    fun speciesDevelopmentReferencesHaveValidRangesAndDirectSourceLinks() {
+        val references = WaecMetamorphosisDataPractice.sourcedDevelopmentReferences
+
+        assertEquals(2, references.size)
+        assertEquals(
+            setOf("Danaus plexippus", "Blattella germanica"),
+            references.map { it.scientificName }.toSet()
+        )
+        references.forEach { reference ->
+            assertTrue(reference.species.isNotBlank())
+            assertTrue(reference.reportedDuration.isNotBlank())
+            assertTrue(reference.conditions.isNotBlank())
+            assertTrue(reference.sourceName.isNotBlank())
+            assertTrue(reference.sourceUrl.startsWith("https://"))
+            assertTrue(reference.stages.isNotEmpty())
+            reference.stages.forEach { stage ->
+                assertTrue(stage.stage.isNotBlank())
+                assertTrue(stage.minimumDays >= 0)
+                assertTrue(stage.maximumDays >= stage.minimumDays)
+            }
+        }
+    }
+
+    @Test
     fun metamorphosisQuestionsHaveUniqueOptionsAndSpecificFeedbackForEveryDistractor() {
         val questions = WaecMetamorphosisDataPractice.questions
         assertEquals(questions.size, questions.map { it.id }.toSet().size)
