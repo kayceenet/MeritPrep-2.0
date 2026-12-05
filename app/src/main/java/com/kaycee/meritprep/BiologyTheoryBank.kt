@@ -557,6 +557,22 @@ object BiologyTheoryBank {
             ),
             "Reproduction is the biological process by which organisms produce offspring and ensure continuity of their species. Asexual reproduction involves one parent, no gamete fusion and no fertilisation; it normally relies on mitosis and produces offspring that are genetically very similar to the parent. It is often rapid. Sexual reproduction involves the fusion of gametes, formation of a zygote and meiosis within the sexual life cycle; it produces genetic variation and often takes longer. Sexual reproduction creates new allele combinations, which may help some individuals survive environmental change or disease and provide variation on which natural selection acts. The female reproductive organ of a flower is the gynoecium or pistil, consisting of one or more carpels. A typical carpel has a stigma that receives pollen, a style through which the pollen tube grows, and an ovary containing ovules attached to the placenta. Each ovule contains an embryo sac with an egg cell and polar nuclei and is surrounded by integuments. A pollen tube usually enters through the micropyle and releases two male gametes. Double fertilisation forms a diploid zygote and a primary endosperm nucleus; the ovule develops into a seed and the ovary usually into a fruit. Water is needed for imbibition and metabolic activation, oxygen for aerobic respiration, and a suitable temperature for enzyme-controlled reactions."
         ),
+        BiologyTheoryTask(
+            "theory-reproduction-25", "bio-reproduction", "Comparing toad and bird eggs",
+            "Compare the eggs of a toad and a domestic fowl. Include their coverings, usual habitat, fertilisation, embryonic development and food reserves. State two similarities.",
+            8,
+            listOf(
+                "Many toads lay numerous eggs in water, often in gelatinous strings or clusters; a domestic fowl egg is normally laid singly.",
+                "Toad eggs are soft and surrounded by a jelly-like covering; a fowl egg has a hard calcareous shell and shell membranes.",
+                "Toad eggs are adapted to an aquatic environment; the bird egg is laid on land and its shell reduces water loss while remaining porous for gaseous exchange.",
+                "Fertilisation is commonly external in toads and many other amphibians; fertilisation is internal in birds before the egg is laid.",
+                "A toad embryo develops in water and commonly hatches as a tadpole larva; a chick develops inside the shelled egg and hatches as a young bird.",
+                "Both are oviparous and each egg contains a developing embryo and yolk that supplies stored nutrients.",
+                "Bird albumen supplies water and proteins and cushions the embryo; the toad's jelly covering protects the eggs and helps keep them moist but is not albumen.",
+                "A typical bird egg has specialised structures such as chalazae and an air space between shell membranes; these are not features of a toad egg."
+            ),
+            "Many toads lay numerous eggs in water, often in jelly-like strings or clusters, whereas a domestic fowl usually lays one egg at a time. Toad eggs are soft and have a gelatinous covering rather than a hard calcareous shell. The bird egg has a hard shell and shell membranes; its shell is porous, allowing gaseous exchange while reducing water loss. Fertilisation is commonly external in toads and many amphibians but internal in birds before the egg is laid. A toad embryo develops in water and commonly hatches as a tadpole, while a chick develops within the shelled egg and hatches as a young bird. Both organisms are oviparous and their eggs contain an embryo and yolk as a stored food reserve. Bird albumen provides water and proteins and cushions the embryo; the toad's jelly covering protects the eggs and helps retain moisture but is not albumen. Chalazae and an air space are specialised features of a typical bird egg, not a toad egg. These are common patterns; amphibian reproductive strategies vary among species."
+        ),
 
     )
 }
