@@ -99,7 +99,9 @@ class BiologyTheoryBankTest {
         val task = BiologyTheoryBank.all.single { it.id == "theory-genetics-26" }
         assertEquals(16, task.marks)
         assertEquals(16, task.markingPoints.size)
-        assertTrue(task.instruction.contains("BBtt × bbTT"))
+        assertTrue(task.markingPoints[0].contains("BBtt × bbTT"))
+        assertTrue(task.instruction.contains("(BBtt)"))
+        assertTrue(task.instruction.contains("(bbTT)"))
         assertTrue(task.markingPoints[1].contains("Bt gametes"))
         assertTrue(task.markingPoints[1].contains("bT gametes"))
         assertTrue(task.markingPoints[3].contains("BbTt"))
