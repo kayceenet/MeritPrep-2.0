@@ -318,3 +318,26 @@ A topic may not be labelled complete if any applicable critical item above is FA
 - [ ] Add score trend history, per-subject CBT attempt history, target-course goal editor and admission cut-off data with current authoritative sources.
 - [ ] Add a proper persisted XP/reward ledger before displaying gamification points.
 - [ ] Verify latest main-branch CI for the complete Exam Lab and virtual-lab workspace changes.
+
+
+---
+
+## Run record — 5 December 2026 — sequential classroom progression
+
+- Date: 5 December 2026.
+- Run objective: enforce the six-pillar prerequisite sequence and require evidence before completing the Concepts, Project and Mastery Quiz pillars.
+- Starting commit: `124abc67de4ee4692324872d5d0b1036a3a7157e`.
+- Resulting code commit: `48b91d5262dc9269eaf29000ae38b0634a2d7df0`.
+- Subject/topic IDs: cross-subject classroom progression; no lesson prose or syllabus statements changed.
+- Syllabus mapping: N/A for this engineering-only change. The academic standard, source register and Biology JAMB/WAEC crosswalks were read; no syllabus-coverage claim is made.
+- Files changed: `app/src/main/java/com/kaycee/meritprep/LearningCatalog.kt`; `app/src/test/java/com/kaycee/meritprep/LessonStageProgressionTest.kt`.
+- Implementation: later pillars require all preceding pillars to be complete; the Concepts pillar requires a correct topic-level concept check; Project requires its verification checks; Quiz requires at least 80%.
+- Tests added: initial access, ordered unlocking, revision access, out-of-order legacy progress, and concept/project/quiz completion requirements.
+- Unit test result: **PENDING** — latest workflow for code commit `48b91d5` is running: https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47555461389
+- Android build result: **PENDING** — part of the same workflow.
+- APK artifact: **NOT YET VERIFIED** for this change.
+- Academic reviewer/evidence: no new academic content changed; no subject-review claim.
+- Physical-device testing: NOT DONE.
+- Remaining gaps: the current concept checkpoint is still one topic-level question for most lessons, not a checkpoint after every examinable idea; progression between separate syllabus lessons is not yet gated by the 80% result; lesson content depth and all six pillars remain subject to topic-by-topic academic audit.
+- Next implementation target: implement section-level concept checkpoints beginning with Biology `bio-cell`, then extend the checkpoint model across the remaining subjects and enforce the next-lesson mastery gate.
+- Run decision: **PARTIAL** pending the exact-commit CI result and further academic/interaction work.
