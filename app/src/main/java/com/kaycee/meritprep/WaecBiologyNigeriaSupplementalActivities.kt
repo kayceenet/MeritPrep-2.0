@@ -724,6 +724,7 @@ private fun WaecMammalianReproductionSpecimenActivity() {
     var selected by remember { mutableStateOf("Testis") }
     val structures = waecMammalianReproductiveStructures().filter { it.system == system }
     val item = structures.firstOrNull { it.structure == selected } ?: structures.first()
+    val gameteLabels = waecGameteDrawingLabels()
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("WAEC practical skill: mammalian reproductive anatomy", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
@@ -740,8 +741,10 @@ private fun WaecMammalianReproductionSpecimenActivity() {
             Text("Function: ${item.function}")
             HorizontalDivider()
             Text("Gamete drawing guide", fontWeight = FontWeight.Bold)
-            Text("Sperm: label the haploid nucleus and acrosome in the head, mitochondria-rich midpiece and flagellum (tail). Relate the acrosome to penetration of egg coverings, mitochondria to ATP supply and the tail to propulsion.")
-            Text("Ovum: show the haploid nucleus, abundant cytoplasm and protective coverings such as the zona pellucida; in a mammalian ovum, the corona radiata is an outer layer of follicle cells.")
+            Text("Sperm labels: " + gameteLabels.getValue("Sperm").joinToString(", "))
+            Text("The sperm head contains the haploid nucleus and acrosome; the mitochondria-rich midpiece supplies ATP and the flagellum provides propulsion.")
+            Text("Ovum labels: " + gameteLabels.getValue("Ovum").joinToString(", "))
+            Text("The ovum has abundant cytoplasm; the zona pellucida is a protective glycoprotein layer and the corona radiata consists of surrounding follicle cells.")
             Text("Practical drawing: use a large clear outline, single ruled label lines that do not cross, a title and magnification where supplied. Draw only structures visible in the specimen or image.")
         }
     }
