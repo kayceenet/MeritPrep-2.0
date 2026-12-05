@@ -350,67 +350,73 @@ internal object WaecMetamorphosisDataPractice {
         MetamorphosisDataQuestion(
             "sequence",
             "Which sequence correctly describes complete metamorphosis in a butterfly?",
-            listOf("Egg → larva → pupa → adult", "Egg → nymph → adult", "Egg → pupa → nymph → adult"),
+            listOf("Egg → larva → pupa → adult", "Egg → nymph → adult", "Egg → pupa → nymph → adult", "Egg → larva → adult"),
             "Egg → larva → pupa → adult",
             "A butterfly passes through an egg, a feeding larva (caterpillar), a pupa (chrysalis) and an adult. The pupa is a distinct stage of complete metamorphosis.",
             mapOf(
                 "Egg → nymph → adult" to "This is the general sequence for incomplete metamorphosis, not a butterfly.",
-                "Egg → pupa → nymph → adult" to "A butterfly has a larval stage before the pupa; it does not have a nymph stage."
+                "Egg → pupa → nymph → adult" to "A butterfly has a larval stage before the pupa; it does not have a nymph stage.",
+                "Egg → larva → adult" to "This omits the distinct pupal stage. A butterfly develops through egg, larva, pupa and adult."
             )
         ),
         MetamorphosisDataQuestion(
             "butterfly-percentage",
             "On day 12, 8 of the 20 butterflies in the simulated cohort were adults. What percentage were adults?",
-            listOf("8%", "40%", "60%"),
+            listOf("8%", "40%", "60%", "20%"),
             "40%",
             "Percentage = (number of adults ÷ total cohort) × 100 = (8 ÷ 20) × 100 = 40%.",
             mapOf(
                 "8%" to "This reports the number 8 as a percentage without dividing by the cohort size.",
-                "60%" to "This is not supported by 8 adults out of 20; 12/20, not 8/20, would give 60%."
+                "60%" to "This is not supported by 8 adults out of 20; 12/20, not 8/20, would give 60%.",
+                "20%" to "The adult fraction is 8/20, which is 0.4 or 40%, not 20%."
             )
         ),
         MetamorphosisDataQuestion(
             "cockroach-percentage",
             "On day 15, 6 cockroaches were adults and 12 were nymphs. Using only the 18 individuals observed that day, what percentage were adults?",
-            listOf("25%", "33.3%", "50%"),
+            listOf("25%", "33.3%", "50%", "66.7%"),
             "33.3%",
             "The observed total is 6 + 12 = 18. Adult percentage = (6 ÷ 18) × 100 ≈ 33.3%. The denominator is the individuals observed on that day, not the original 20.",
             mapOf(
                 "25%" to "This uses an unsupported denominator of 24. The table reports 18 individuals observed on that day, so the correct calculation is 6 ÷ 18.",
-                "50%" to "This would require equal adult and nymph counts; the data show 6 adults and 12 nymphs."
+                "50%" to "This would require equal adult and nymph counts; the data show 6 adults and 12 nymphs.",
+                "66.7%" to "This uses the 12 nymphs as the numerator. The question asks for adults: 6/18 × 100 ≈ 33.3%."
             )
         ),
         MetamorphosisDataQuestion(
             "cockroach-stage",
             "Which observation supports classifying cockroach development as incomplete metamorphosis?",
-            listOf("A pupa occurs between nymph and adult", "The nymph resembles a smaller adult and there is no pupal stage", "The adult develops directly from the egg without moulting"),
+            listOf("A pupa occurs between nymph and adult", "The nymph resembles a smaller adult and there is no pupal stage", "The adult develops directly from the egg without moulting", "The egg develops into a larva that forms a chrysalis"),
             "The nymph resembles a smaller adult and there is no pupal stage",
             "Cockroach nymphs generally resemble smaller, wingless versions of the adult and become adult through successive moults. There is no pupal stage.",
             mapOf(
                 "A pupa occurs between nymph and adult" to "A distinct pupal stage is characteristic of complete metamorphosis, not cockroaches.",
-                "The adult develops directly from the egg without moulting" to "Cockroach nymphs undergo repeated moults before reaching adulthood."
+                "The adult develops directly from the egg without moulting" to "Cockroach nymphs undergo repeated moults before reaching adulthood.",
+                "The egg develops into a larva that forms a chrysalis" to "Cockroaches have nymphs rather than larvae and do not form a chrysalis or pupal stage."
             )
         ),
         MetamorphosisDataQuestion(
             "missing-individuals",
             "The simulated cockroach record began with 20 eggs but only 18 adults were observed on day 30. Which conclusion is scientifically justified?",
-            listOf("Exactly two died", "Two were not accounted for; the record alone cannot establish why", "All 20 completed development"),
+            listOf("Exactly two died", "Two were not accounted for; the record alone cannot establish why", "All 20 completed development", "The two missing individuals definitely escaped"),
             "Two were not accounted for; the record alone cannot establish why",
             "The observation establishes that 18 adults were recorded. Without tracking the other two, one cannot decide whether they died, escaped, were missed or had another outcome.",
             mapOf(
                 "Exactly two died" to "Death is only one possible explanation. The observations do not record the fate of the two missing individuals.",
-                "All 20 completed development" to "Only 18 adults were observed; the data do not show that the other two reached adulthood."
+                "All 20 completed development" to "Only 18 adults were observed; the data do not show that the other two reached adulthood.",
+                "The two missing individuals definitely escaped" to "Escape is possible, but the record does not identify what happened to the two unobserved individuals."
             )
         ),
         MetamorphosisDataQuestion(
             "timing",
             "Why should the day numbers in this practice dataset not be treated as fixed development times for every butterfly or cockroach?",
-            listOf("Development is affected by species and environmental conditions", "All insects develop at exactly the same rate", "Only the number of eggs affects development"),
+            listOf("Development is affected by species and environmental conditions", "All insects develop at exactly the same rate", "Only the number of eggs affects development", "Food availability has no effect on development"),
             "Development is affected by species and environmental conditions",
             "Development rate varies with species and can be affected by temperature, food availability, humidity and other conditions. The day values here are simulated for practising data interpretation.",
             mapOf(
                 "All insects develop at exactly the same rate" to "Insect development is not identical across species or environmental conditions.",
-                "Only the number of eggs affects development" to "Egg number does not alone determine developmental rate; species and environmental conditions matter."
+                "Only the number of eggs affects development" to "Egg number does not alone determine developmental rate; species and environmental conditions matter.",
+                "Food availability has no effect on development" to "Food availability can affect growth and developmental rate; it is not correct to dismiss it."
             )
         )
     )
