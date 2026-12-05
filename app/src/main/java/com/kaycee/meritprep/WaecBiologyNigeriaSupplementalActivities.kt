@@ -610,14 +610,15 @@ private fun WaecMammalianReproductionSpecimenActivity() {
     }
 }
 
+internal fun waecFlowerPollinationProfiles(): List<Pair<String, String>> = listOf(
+    "Insect-pollinated" to "Common features include conspicuous petals, scent and nectar rewards; pollen may be relatively heavy, sticky or spiny; anthers and stigma are often positioned so visiting insects contact them. The stigma is commonly sticky. Hibiscus is a familiar example.",
+    "Wind-pollinated" to "Common features include small inconspicuous petals, little or no scent or nectar, exposed dangling anthers, abundant small light pollen and a large feathery stigma that traps pollen from air currents. Maize and many grasses are familiar examples."
+)
+
 @Composable
 private fun WaecFlowerPollinationAdaptationActivity() {
     var flowerType by remember { mutableStateOf("Insect-pollinated") }
-    val detail = if (flowerType == "Insect-pollinated") {
-        "Common features include conspicuous petals, scent and nectar rewards; pollen may be relatively heavy, sticky or spiny; anthers and stigma are often positioned so visiting insects contact them. The stigma is commonly sticky."
-    } else {
-        "Common features include small inconspicuous petals, little or no scent or nectar, exposed dangling anthers, abundant small light pollen and a large feathery stigma that traps pollen from air currents."
-    }
+    val detail = waecFlowerPollinationProfiles().first { it.first == flowerType }.second
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("WAEC practical skill: compare insect- and wind-pollinated flowers", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
@@ -626,7 +627,7 @@ private fun WaecFlowerPollinationAdaptationActivity() {
                 FilterChip(flowerType == "Wind-pollinated", { flowerType = "Wind-pollinated" }, { Text("Wind-pollinated") })
             }
             Text(detail)
-            Text("Use named examples such as hibiscus for insect pollination and maize or grasses for wind pollination. Pollination is pollen transfer; fertilisation is the later fusion of gamete nuclei. Self-pollination occurs within the same flower or plant; cross-pollination transfers pollen between plants of the same species.", style = MaterialTheme.typography.bodySmall)
+            Text("Pollination is pollen transfer; fertilisation is the later fusion of gamete nuclei. Self-pollination occurs within the same flower or plant; cross-pollination transfers pollen between plants of the same species.", style = MaterialTheme.typography.bodySmall)
         }
     }
 }
