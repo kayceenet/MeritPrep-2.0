@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import java.util.Locale
 
 internal data class WaecBiologySpecimenTask(
     val id: String,
@@ -124,11 +125,11 @@ fun WaecBiologySpecimenAssessmentActivity() {
             Text(task.requiredLabels.joinToString(" • "))
             Text("Biological drawing magnification", fontWeight = FontWeight.SemiBold)
             Text("When the image size and actual specimen size are supplied, convert both measurements to millimetres before calculating: magnification = image size ÷ actual size. Do not invent a scale when no measurement is provided.", style = MaterialTheme.typography.bodySmall)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = imageSizeMm,
                     onValueChange = { imageSizeMm = it.filter { ch -> ch.isDigit() || ch == '.' } },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.fillMaxWidth(),
                     label = { Text("Image size (mm)") },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true
@@ -136,14 +137,14 @@ fun WaecBiologySpecimenAssessmentActivity() {
                 OutlinedTextField(
                     value = actualSizeMm,
                     onValueChange = { actualSizeMm = it.filter { ch -> ch.isDigit() || ch == '.' } },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.fillMaxWidth(),
                     label = { Text("Actual size (mm)") },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true
                 )
             }
             Text(
-                magnification?.let { "Calculated magnification: %.2f×".format(it) }
+                magnification?.let { "Calculated magnification: %.2f×".format(Locale.US, it) }
                     ?: "Enter two positive measurements to calculate magnification.",
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.SemiBold
