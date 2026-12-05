@@ -211,7 +211,7 @@ internal object WaecBiologySpecimenAssessment {
             "The juicy sacs or juice vesicles arise from the endocarp and contain juice; the segments are separated by membranous septa.",
             "Seeds, when present, develop from fertilised ovules; seed number varies among cultivars and fruits.",
             "The fruit develops from a superior ovary; the fleshy pericarp is differentiated into rind and juice-bearing internal regions.",
-            "Do not call the orange a drupe: a drupe has a stony inner layer enclosing a seed, as in coconut."
+            "Orange is not a drupe: a drupe has a stony inner layer enclosing a seed, as in coconut."
         )),
         WaecBiologySpecimenTask("coconut", "Coconut: longitudinal section", "Study a mature coconut and draw a longitudinal section. Distinguish the fibrous husk, hard shell, white kernel and central cavity; use the supplied specimen to identify liquid endosperm where present.", listOf("Exocarp", "Fibrous mesocarp / husk", "Hard endocarp / shell", "Solid endosperm / kernel", "Liquid endosperm", "Embryo / germination pore"), "Classify the coconut fruit and relate the visible layers to the pericarp and seed.", listOf(
             "Coconut is a fibrous drupe, not a nut in the strict botanical sense.",
