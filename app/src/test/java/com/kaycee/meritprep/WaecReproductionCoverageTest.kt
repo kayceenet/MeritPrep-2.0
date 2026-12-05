@@ -174,6 +174,25 @@ class WaecReproductionCoverageTest {
     }
 
     @Test
+    fun sourcedMetamorphosisDurationRangesAreSpeciesSpecificAndAddCorrectly() {
+        val references = WaecMetamorphosisDataPractice.sourcedDevelopmentReferences.associateBy { it.species }
+        val monarch = references.getValue("Monarch butterfly")
+        val germanCockroach = references.getValue("German cockroach")
+        assertEquals("Danaus plexippus", monarch.scientificName)
+        assertEquals(17, monarch.minimumEggToAdultDays)
+        assertEquals(37, monarch.maximumEggToAdultDays)
+        assertEquals(60, germanCockroach.minimumEggToAdultDays)
+        assertEquals(90, germanCockroach.maximumEggToAdultDays)
+        assertTrue(monarch.conditions.contains("22–32°C"))
+        assertTrue(monarch.sourceUrl.startsWith("https://www.fws.gov/"))
+        assertTrue(germanCockroach.sourceUrl.startsWith("https://content.ces.ncsu.edu/"))
+        assertTrue(references.values.all { profile ->
+            profile.stages.isNotEmpty() &&
+                profile.stages.all { it.minimumDays > 0 && it.maximumDays >= it.minimumDays }
+        })
+    }
+
+    @Test
     fun metamorphosisDataPracticeCalculatesPercentagesUsingValidDenominators() {
         assertEquals(40.0, WaecMetamorphosisDataPractice.percentage(8, 20)!!, 0.0001)
         assertEquals(33.3333, WaecMetamorphosisDataPractice.percentage(6, 18)!!, 0.001)
