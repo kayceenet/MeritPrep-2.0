@@ -73,4 +73,17 @@ class JambBiologyReproductionContentTest {
     fun unrelatedTopicDoesNotReturnReproductionObjectives() {
         assertTrue(JambBiologyReproductionContent.forTopic("bio-transport").isEmpty())
     }
+    @Test
+    fun humanFertilisationAccountsForCompletionOfOocyteMeiosisBeforePronuclearUnion() {
+        val teaching = JambBiologyReproductionContent.forTopic("bio-reproduction")
+            .flatMap { it.points }
+            .joinToString(" ") { it.teaching }
+            .lowercase()
+
+        assertTrue(teaching.contains("secondary oocyte, which is arrested in metaphase ii"))
+        assertTrue(teaching.contains("sperm entry triggers completion of meiosis ii"))
+        assertTrue(teaching.contains("male and female pronuclei"))
+        assertTrue(teaching.contains("restoring the diploid chromosome number"))
+    }
+
 }
