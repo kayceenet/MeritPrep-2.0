@@ -161,6 +161,7 @@ internal fun Waec2023ReproductionSpecimenPracticeActivity() {
                             if (selectedAnswer == null) selectedAnswer = option
                         },
                         enabled = selectedAnswer == null,
+                        modifier = Modifier.fillMaxWidth(),
                         label = { Text(option) }
                     )
                 }
