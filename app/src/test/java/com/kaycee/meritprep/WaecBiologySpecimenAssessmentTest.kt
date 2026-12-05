@@ -99,6 +99,27 @@ class WaecBiologySpecimenAssessmentTest {
     }
 
     @Test
+    fun flowerStationTeachesDoubleFertilisationAndFruitDevelopmentWithWaecEvidence() {
+        val task = WaecBiologySpecimenAssessment.tasks.first { it.id == "flower" }
+        val points = task.markingPoints.joinToString(" ").lowercase()
+
+        assertTrue(task.requiredLabels.containsAll(listOf(
+            "Stigma", "Style", "Ovary", "Ovule", "Anther", "Filament"
+        )))
+        assertTrue(task.instruction.contains("papilionaceous"))
+        assertTrue(points.contains("pollen tube"))
+        assertTrue(points.contains("two male gametes"))
+        assertTrue(points.contains("double fertilisation"))
+        assertTrue(points.contains("primary endosperm nucleus"))
+        assertTrue(points.contains("zygote develops into the embryo"))
+        assertTrue(points.contains("ovule develops into a seed"))
+        assertTrue(points.contains("ovary develops into the fruit"))
+        assertTrue(points.contains("waec biology paper 3, aug–sept 2021"))
+        assertTrue(points.contains("marginal placentation"))
+        assertTrue(points.contains("explosive fruit dispersal"))
+    }
+
+    @Test
     fun femaleReproductiveDiagramStationMatchesWaecFrontViewRequirements() {
         val task = WaecBiologySpecimenAssessment.tasks.first { it.id == "female-reproductive-system" }
         assertTrue(task.requiredLabels.containsAll(listOf(
