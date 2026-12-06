@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -19,10 +20,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import java.util.Locale
+import com.kaycee.meritprep.data.MeritDatabase
 
 internal data class GrowthRegionInfo(
     val name: String,
@@ -31,7 +34,31 @@ internal data class GrowthRegionInfo(
     val identifyingFeatures: String
 )
 
+internal data class GrowthMeasurementRecord(
+    val slideReference: String,
+    val objectiveMagnification: String,
+    val divisionValues: List<String>,
+    val elongationValues: List<String>
+)
+
 internal object GrowthRegionPracticalModel {
+    fun encodeRecord(record: GrowthMeasurementRecord): String =
+        listOf(
+            record.slideReference.replace("\\n", " ").trim(),
+            record.objectiveMagnification.replace("\\n", " ").trim(),
+            record.divisionValues.joinToString(","),
+            record.elongationValues.joinToString(",")
+        ).joinToString("\\n")
+
+    fun decodeRecord(payload: String): GrowthMeasurementRecord? {
+        val lines = payload.split("\\n")
+        if (lines.size != 4) return null
+        val division = lines[2].split(",")
+        val elongation = lines[3].split(",")
+        if (division.size != 3 || elongation.size != 3) return null
+        return GrowthMeasurementRecord(lines[0], lines[1], division, elongation)
+    }
+
     fun regions(specimen: String): List<GrowthRegionInfo> = when (specimen) {
         "Root" -> listOf(
             GrowthRegionInfo("Root cap", "At the extreme tip", "Protects the delicate apical meristem as the root pushes through soil; cells are continually replaced.", "A protective cap of cells; mucilage may be present."),
@@ -61,10 +88,17 @@ internal object GrowthRegionPracticalModel {
 
 @Composable
 fun GrowthRegionsMicroscopyLab() {
+    val context = LocalContext.current
+    val database = remember(context) { MeritDatabase(context) }
     var specimen by remember { mutableStateOf("Root") }
+    val noteId = "waec-growth-microscopy-${specimen.lowercase()}"
+    val restoredRecord = remember(noteId) { GrowthRegionPracticalModel.decodeRecord(database.getNoteBody(noteId).orEmpty()) }
     var selectedRegion by remember(specimen) { mutableStateOf(0) }
-    var divisionValues by remember(specimen) { mutableStateOf(listOf("", "", "")) }
-    var elongationValues by remember(specimen) { mutableStateOf(listOf("", "", "")) }
+    var slideReference by remember(specimen) { mutableStateOf(restoredRecord?.slideReference.orEmpty()) }
+    var objectiveMagnification by remember(specimen) { mutableStateOf(restoredRecord?.objectiveMagnification.orEmpty()) }
+    var divisionValues by remember(specimen) { mutableStateOf(restoredRecord?.divisionValues ?: listOf("", "", "")) }
+    var elongationValues by remember(specimen) { mutableStateOf(restoredRecord?.elongationValues ?: listOf("", "", "")) }
+    var saved by remember(specimen) { mutableStateOf(restoredRecord != null) }
     val regions = remember(specimen) { GrowthRegionPracticalModel.regions(specimen) }
     val divisionMean = GrowthRegionPracticalModel.meanPositive(divisionValues)
     val elongationMean = GrowthRegionPracticalModel.meanPositive(elongationValues)
@@ -108,12 +142,28 @@ fun GrowthRegionsMicroscopyLab() {
                 "Record actual observations. If the section is damaged, poorly stained or incorrectly oriented, state that limitation rather than inventing labels."
             ).forEachIndexed { index, step -> Text("${index + 1}. $step", style = MaterialTheme.typography.bodyMedium) }
 
+            Text("Specimen record", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            OutlinedTextField(
+                value = slideReference,
+                onValueChange = { slideReference = it; saved = false },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                label = { Text("Specimen / slide reference") }
+            )
+            OutlinedTextField(
+                value = objectiveMagnification,
+                onValueChange = { objectiveMagnification = it; saved = false },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                label = { Text("Objective magnification and calibration") },
+                placeholder = { Text("e.g. 10× objective; graticule calibrated with stage micrometer") }
+            )
             Text("Your cell-length record (µm)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text("Enter three cell lengths measured in the division/meristem region and three in the elongation region. Use the same calibrated objective and units for all six measurements.", style = MaterialTheme.typography.bodySmall)
             Text("Division / meristem region", fontWeight = FontWeight.SemiBold)
-            GrowthMeasurementInputs(divisionValues) { divisionValues = it }
+            GrowthMeasurementInputs(divisionValues) { divisionValues = it; saved = false }
             Text("Elongation region", fontWeight = FontWeight.SemiBold)
-            GrowthMeasurementInputs(elongationValues) { elongationValues = it }
+            GrowthMeasurementInputs(elongationValues) { elongationValues = it; saved = false }
             if (divisionMean != null && elongationMean != null) {
                 Text("Mean meristem cell length: ${String.format(Locale.ROOT, "%.2f", divisionMean)} µm")
                 Text("Mean elongation-zone cell length: ${String.format(Locale.ROOT, "%.2f", elongationMean)} µm")
@@ -126,6 +176,18 @@ fun GrowthRegionsMicroscopyLab() {
             } else {
                 Text("Enter six positive measurements to calculate the two means and compare the regions.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            Button(
+                onClick = {
+                    val record = GrowthMeasurementRecord(slideReference, objectiveMagnification, divisionValues, elongationValues)
+                    database.saveNote(noteId, "bio-growth", "WAEC practical · ${specimen} growth-region measurements", GrowthRegionPracticalModel.encodeRecord(record))
+                    saved = true
+                },
+                enabled = slideReference.isNotBlank() && objectiveMagnification.isNotBlank() && divisionMean != null && elongationMean != null,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Save ${specimen.lowercase()} measurements")
+            }
+            if (saved) Text("Measurements and slide details saved on this device", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
             Text("Evaluation limits", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text("Cell size varies with species, developmental stage, section orientation, fixation and microscope calibration. A few cells do not represent the whole organ. The ratio is calculated only from your entered measurements; it is not a universal biological constant.", style = MaterialTheme.typography.bodySmall)
         }
