@@ -291,8 +291,7 @@ object LearningCatalog {
             "A seed becomes a seedling, a child becomes an adult, and a young shoot grows towards light. Growth increases size or dry mass; development involves changes in form and function as an organism matures. This lesson explains how cells divide, enlarge and specialise, and how seeds begin a new plant.",
             listOf(
                 "Define growth and distinguish it from development",
-                "Explain the cell cycle and the roles of G1, S and G2 phases",
-                "Describe the stages, products and significance of mitosis",
+                "Explain the cell cycle, including G1, S and G2 phases, and describe the stages, products and significance of mitosis",
                 "Explain meiosis, homologous chromosome pairing, crossing over and chromosome reduction",
                 "Explain the conditions necessary for seed germination and relate them to seedling growth",
                 "Differentiate epigeal and hypogeal germination using cotyledon position and embryonic-axis growth",
