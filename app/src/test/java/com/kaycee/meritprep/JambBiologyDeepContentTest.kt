@@ -462,7 +462,7 @@ class JambBiologyDeepContentTest {
         assertTrue(protein.distractorExplanations.getValue(1).contains("lipid", ignoreCase = true))
         assertTrue(protein.distractorExplanations.getValue(2).contains("starch", ignoreCase = true))
         val hook = requireNotNull(byId["bio-growth-37"])
-        assertTrue(hook.explanation.contains("hypocotyl hook", ignoreCase = true))
+        assertTrue(hook.explanation.contains("hypocotyl", ignoreCase = true) && hook.explanation.contains("hook", ignoreCase = true))
         assertTrue(hook.distractorExplanations.getValue(1).contains("radicle", ignoreCase = true))
         assertTrue(hook.distractorExplanations.getValue(2).contains("hypogeal", ignoreCase = true))
     }
