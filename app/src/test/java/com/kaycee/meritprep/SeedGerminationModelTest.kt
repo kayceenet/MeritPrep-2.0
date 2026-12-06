@@ -88,4 +88,13 @@ class SeedGerminationModelTest {
         assertEquals(listOf("Embryo is no longer viable"), result.limitingFactors)
         assertTrue(result.explanation.contains("cannot germinate", ignoreCase = true))
     }
+    @Test
+    fun predictionMustMatchTheDominantModelOutcome() {
+        val favourable = SeedGerminationModel.assess(SeedGerminationConditions(65f, 70f, 25f, true))
+        val oxygenLimited = SeedGerminationModel.assess(SeedGerminationConditions(65f, 10f, 25f, true))
+        assertTrue(SeedGerminationModel.predictionMatches(GerminationReadiness.FAVOURABLE, favourable))
+        assertFalse(SeedGerminationModel.predictionMatches(GerminationReadiness.WATER_LIMITED, favourable))
+        assertTrue(SeedGerminationModel.predictionMatches(GerminationReadiness.OXYGEN_LIMITED, oxygenLimited))
+    }
+
 }

@@ -4,8 +4,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
@@ -41,6 +45,9 @@ internal data class GerminationAssessment(
 
 internal object SeedGerminationModel {
     // Deliberately illustrative thresholds for a generic teaching model, not species-specific optima.
+    fun predictionMatches(prediction: GerminationReadiness, assessment: GerminationAssessment): Boolean =
+        prediction == assessment.readiness
+
     fun assess(conditions: SeedGerminationConditions): GerminationAssessment {
         val limits = buildList {
             if (!conditions.viable) {
@@ -96,10 +103,24 @@ fun SeedGerminationInquiryActivity() {
     val assessment = remember(water, oxygen, temperature, dormancyBroken, viable) {
         SeedGerminationModel.assess(SeedGerminationConditions(water, oxygen, temperature, dormancyBroken, viable))
     }
+    var prediction by remember(water, oxygen, temperature, dormancyBroken, viable) {
+        mutableStateOf<GerminationReadiness?>(null)
+    }
+    var revealed by remember(water, oxygen, temperature, dormancyBroken, viable) {
+        mutableStateOf(false)
+    }
+    val predictionOptions = listOf(
+        GerminationReadiness.FAVOURABLE to "Favourable",
+        GerminationReadiness.WATER_LIMITED to "Water limited",
+        GerminationReadiness.OXYGEN_LIMITED to "Oxygen limited",
+        GerminationReadiness.TEMPERATURE_UNSUITABLE to "Temperature unsuitable",
+        GerminationReadiness.DORMANT to "Dormant",
+        GerminationReadiness.NON_VIABLE to "Non-viable"
+    )
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
             Text("Virtual lab: investigate seed germination", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text("Change one condition at a time. Predict what will limit germination, observe the model response, then explain the result using imbibition, respiration and enzyme activity.")
+            Text("Change one condition at a time. Before revealing the model, predict the main outcome. Then compare your prediction with the explanation and sequence.")
             Text("Water availability: ${water.toInt()} / 100", fontWeight = FontWeight.SemiBold)
             Slider(value = water, onValueChange = { water = it }, valueRange = 0f..100f)
             Text("Oxygen availability: ${oxygen.toInt()} / 100", fontWeight = FontWeight.SemiBold)
@@ -120,19 +141,49 @@ fun SeedGerminationInquiryActivity() {
                 }
                 Switch(checked = viable, onCheckedChange = { viable = it })
             }
-            Text(
-                if (assessment.readiness == GerminationReadiness.FAVOURABLE) "Model outcome: conditions favourable" else "Model outcome: germination limited",
-                style = MaterialTheme.typography.titleMedium,
-                color = if (assessment.readiness == GerminationReadiness.FAVOURABLE) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                fontWeight = FontWeight.Bold
-            )
-            if (assessment.limitingFactors.isNotEmpty()) {
-                Text("Limiting factor(s)", fontWeight = FontWeight.SemiBold)
-                assessment.limitingFactors.forEach { Text("• $it") }
+            Text("Your prediction", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Row(
+                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                predictionOptions.forEach { (readiness, label) ->
+                    FilterChip(
+                        selected = prediction == readiness,
+                        onClick = { prediction = readiness; revealed = false },
+                        label = { Text(label) }
+                    )
+                }
             }
-            Text(assessment.explanation, style = MaterialTheme.typography.bodyMedium)
-            Text("Sequence and interpretation", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            assessment.sequence.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
+            Button(
+                onClick = { revealed = true },
+                enabled = prediction != null,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Reveal model outcome")
+            }
+            if (revealed && prediction != null) {
+                val matched = SeedGerminationModel.predictionMatches(prediction!!, assessment)
+                Text(
+                    if (matched) "Prediction matched the model." else "Prediction not matched. Compare your reasoning with the limiting factor below.",
+                    color = if (matched) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    if (assessment.readiness == GerminationReadiness.FAVOURABLE) "Model outcome: conditions favourable" else "Model outcome: germination limited",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = if (assessment.readiness == GerminationReadiness.FAVOURABLE) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                    fontWeight = FontWeight.Bold
+                )
+                if (assessment.limitingFactors.isNotEmpty()) {
+                    Text("Limiting factor(s)", fontWeight = FontWeight.SemiBold)
+                    assessment.limitingFactors.forEach { Text("• $it") }
+                }
+                Text(assessment.explanation, style = MaterialTheme.typography.bodyMedium)
+                Text("Sequence and interpretation", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                assessment.sequence.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
+            } else {
+                Text("Select a prediction to unlock the model explanation. Changing any condition resets the prediction.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             Text("Scientific model limits", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             Text("The 0–100 water and oxygen controls and the 15–35 °C suitable range are teaching assumptions, not measured values or universal biological thresholds. Real germination requirements depend on seed species, viability, dormancy and experimental conditions. This simulation illustrates limiting factors; it does not predict a real germination percentage or time.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
