@@ -97,7 +97,7 @@ internal object GrowthWaecTheoryBank {
                 "[1 mark] Percentage increase = (1.40 ÷ 0.40) × 100 = 350%.",
                 "[1 mark] The elapsed interval from week 1 to week 3 is two weeks.",
                 "[1 mark] Mean increase = 1.40 g ÷ 2 weeks = 0.70 g week⁻¹.",
-                "[1 mark] Increase from week 3 to week 4 is 2.05 g − 1.80 g = 0.25 g in one week, so growth slowed.",
+                "[1 mark] Mean increase from week 3 to week 4 is 0.25 g week⁻¹, below the earlier 0.70 g week⁻¹; the rate therefore fell by 0.45 g week⁻¹.",
                 "[1 mark] A valid explanation, such as increasing competition, nutrient or light limitation, or developmental change."
             )
         ),
@@ -127,7 +127,7 @@ internal object GrowthWaecTheoryBank {
                 "[1 mark] Cell enlargement in this region increases root length and pushes the tip through the soil.",
                 "[1 mark] Identify the differentiation or maturation region further from the tip, where tissues become specialised.",
                 "[1 mark] Root hairs may be visible in the maturation region and increase the surface area for absorption.",
-                "[1 mark] Draw a labelled plan or record observations with the specimen, magnification or scale stated; do not invent structures that are not visible."
+                "[1 mark] Make a large, clear labelled biological drawing or plan as instructed, using clean unshaded lines and straight label lines; state magnification or scale and label only structures actually observed."
             )
         ),
         GrowthWaecTheoryTask(

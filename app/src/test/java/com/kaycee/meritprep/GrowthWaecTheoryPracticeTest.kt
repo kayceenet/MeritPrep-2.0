@@ -32,4 +32,18 @@ class GrowthWaecTheoryPracticeTest {
         assertTrue(tasks.any { it.prompt.contains("mitosis", ignoreCase = true) && it.prompt.contains("meiosis", ignoreCase = true) })
         assertTrue(tasks.all { task -> task.markingPoints.all { it.contains("[") && it.contains("mark") } })
     }
+    @Test
+    fun growthRateComparisonAndMicroscopyDrawingUseClearExamStandards() {
+        val tasks = GrowthWaecTheoryBank.tasks
+        val dataTask = tasks.first { it.id == "growth-waec-05" }
+        assertTrue(dataTask.markingPoints.any {
+            it.contains("0.25 g week⁻¹") && it.contains("0.70 g week⁻¹") && it.contains("0.45 g week⁻¹")
+        })
+        val microscopyTask = tasks.first { it.id == "growth-waec-07" }
+        assertTrue(microscopyTask.markingPoints.any {
+            it.contains("unshaded lines") && it.contains("straight label lines") &&
+                it.contains("magnification or scale") && it.contains("actually observed")
+        })
+    }
+
 }
