@@ -10,6 +10,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Card
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
+import com.kaycee.meritprep.data.MeritDatabase
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -200,10 +205,26 @@ fun CellMicroscopyVirtualLab() {
     }
 }
 
+internal fun parseProjectChecklist(serialized: String?, stepCount: Int): Set<Int> =
+    serialized.orEmpty()
+        .split(',')
+        .mapNotNull { it.trim().toIntOrNull() }
+        .filter { it in 0 until stepCount }
+        .toSet()
+
 @Composable
 fun BiologyTopicProjectBrief(topicId: String) {
     val brief = remember(topicId) { BiologyProjectBriefLibrary.find(topicId) } ?: return
-    var checkedSteps by remember(topicId) { mutableStateOf(emptySet<Int>()) }
+    val context = LocalContext.current
+    val database = remember(context) { MeritDatabase(context) }
+    val checklistNoteId = "biology-project-$topicId-checklist"
+    val reportNoteId = "biology-project-$topicId-report"
+    var checkedSteps by remember(topicId, brief.method.size) {
+        mutableStateOf(parseProjectChecklist(database.getNoteBody(checklistNoteId), brief.method.size))
+    }
+    val restoredReport = remember(topicId) { database.getNoteBody(reportNoteId).orEmpty() }
+    var report by remember(topicId) { mutableStateOf(restoredReport) }
+    var reportSaved by remember(topicId) { mutableStateOf(restoredReport.isNotBlank()) }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
             Text(brief.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
@@ -217,7 +238,14 @@ fun BiologyTopicProjectBrief(topicId: String) {
             brief.method.forEachIndexed { index, step ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Checkbox(checked = index in checkedSteps, onCheckedChange = { checked ->
-                        checkedSteps = if (checked) checkedSteps + index else checkedSteps - index
+                        val updated = if (checked) checkedSteps + index else checkedSteps - index
+                        checkedSteps = updated
+                        database.saveNote(
+                            checklistNoteId,
+                            topicId,
+                            "Project checklist · ${brief.title}",
+                            updated.sorted().joinToString(",")
+                        )
                     })
                     Text(step, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                 }
@@ -225,6 +253,28 @@ fun BiologyTopicProjectBrief(topicId: String) {
             HorizontalDivider()
             Text("Required submission", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             brief.deliverables.forEachIndexed { index, item -> Text("${index + 1}. $item") }
+            HorizontalDivider()
+            Text("Your project report", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text("Record your actual observations, raw results, calculations, graph interpretation and conclusion here. Do not invent results if you have not carried out the investigation.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            OutlinedTextField(
+                value = report,
+                onValueChange = { report = it; reportSaved = false },
+                modifier = Modifier.fillMaxWidth(),
+                minLines = 5,
+                label = { Text("Project observations and report") },
+                placeholder = { Text("Enter your dated observations and findings…") }
+            )
+            Button(
+                onClick = {
+                    database.saveNote(reportNoteId, topicId, "Project report · ${brief.title}", report)
+                    reportSaved = true
+                },
+                enabled = report.isNotBlank(),
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Save project report") }
+            if (reportSaved) {
+                Text("Project report saved on this device", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
+            }
             HorizontalDivider()
             Text("Assessment rubric: ${brief.totalMarks} marks", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             brief.rubric.forEach { item ->
