@@ -19,7 +19,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.kaycee.meritprep.data.MeritDatabase
-import org.json.JSONObject
+import java.io.StringReader
+import java.io.StringWriter
+import java.util.Properties
 
 internal object BiologyGrowthProjectRecord {
     val fields = listOf(
@@ -35,17 +37,17 @@ internal object BiologyGrowthProjectRecord {
     )
 
     fun encode(values: Map<String, String>): String {
-        val json = JSONObject()
-        fields.forEach { (key, _) -> json.put(key, values[key].orEmpty()) }
-        return json.toString()
+        val properties = Properties()
+        fields.forEach { (key, _) -> properties.setProperty(key, values[key].orEmpty()) }
+        return StringWriter().also { properties.store(it, null) }.toString()
     }
 
     fun decode(payload: String?): Map<String, String> {
         if (payload.isNullOrBlank()) return emptyMap()
         return runCatching {
-            val json = JSONObject(payload)
+            val properties = Properties().apply { load(StringReader(payload)) }
             fields.mapNotNull { (key, _) ->
-                json.optString(key, "").takeIf { it.isNotEmpty() }?.let { key to it }
+                properties.getProperty(key)?.takeIf { it.isNotEmpty() }?.let { key to it }
             }.toMap()
         }.getOrDefault(emptyMap())
     }
