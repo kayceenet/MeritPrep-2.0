@@ -1345,7 +1345,7 @@ class JambBiologyDeepContentTest {
         assertTrue(objectives.all { objective ->
             objective.points.indices.all { pointIndex ->
                 objective.checks.any { it.pointIndex == pointIndex }
-            }
+            } && objective.checks.all { it.pointIndex != null && it.pointIndex in objective.points.indices }
         })
         checks.forEach { check ->
             assertEquals(4, check.options.size)
@@ -1354,8 +1354,6 @@ class JambBiologyDeepContentTest {
             assertEquals(check.options.indices.filter { it != check.answer }.toSet(),
                 check.distractorExplanations.keys)
             assertTrue(check.distractorExplanations.values.all { it.length >= 70 })
-            assertTrue(check.pointIndex != null && check.pointIndex in objectives
-                .flatMap { it.points }.indices)
         }
     }
 
