@@ -58,4 +58,34 @@ class SeedGerminationModelTest {
         assertEquals(4, result.limitingFactors.size)
         assertFalse(result.limitingFactors.isEmpty())
     }
+
+    @Test
+    fun assumedSuitableTemperatureRangeIncludesBothEndpoints() {
+        val lower = SeedGerminationModel.assess(SeedGerminationConditions(35f, 30f, 15f, true))
+        val upper = SeedGerminationModel.assess(SeedGerminationConditions(35f, 30f, 35f, true))
+        val below = SeedGerminationModel.assess(SeedGerminationConditions(35f, 30f, 14.9f, true))
+        val above = SeedGerminationModel.assess(SeedGerminationConditions(35f, 30f, 35.1f, true))
+
+        assertEquals(GerminationReadiness.FAVOURABLE, lower.readiness)
+        assertEquals(GerminationReadiness.FAVOURABLE, upper.readiness)
+        assertEquals(GerminationReadiness.TEMPERATURE_UNSUITABLE, below.readiness)
+        assertEquals(GerminationReadiness.TEMPERATURE_UNSUITABLE, above.readiness)
+    }
+
+    @Test
+    fun nonViabilityTakesPrecedenceOverEnvironmentalConditionsAndDormancy() {
+        val result = SeedGerminationModel.assess(
+            SeedGerminationConditions(
+                waterAvailability = 0f,
+                oxygenAvailability = 0f,
+                temperatureCelsius = 45f,
+                dormancyBroken = false,
+                viable = false
+            )
+        )
+
+        assertEquals(GerminationReadiness.NON_VIABLE, result.readiness)
+        assertEquals(listOf("Embryo is no longer viable"), result.limitingFactors)
+        assertTrue(result.explanation.contains("cannot germinate", ignoreCase = true))
+    }
 }
