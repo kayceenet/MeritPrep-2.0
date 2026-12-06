@@ -23,9 +23,8 @@ class CellDivisionKnowledgeCheckFeedbackTest {
             question.options.indices
                 .filter { it != question.correctOptionIndex }
                 .forEach { optionIndex ->
-                    assertTrue(
-                        CellDivisionQuestionFeedback.explanation(id, optionIndex).isNotBlank()
-                    )
+                    val feedback = CellDivisionQuestionFeedback.explanation(id, optionIndex)
+                    assertTrue("Feedback is too brief for $id option $optionIndex", feedback.length >= 70)
                 }
         }
     }

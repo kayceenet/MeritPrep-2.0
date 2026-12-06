@@ -7,64 +7,64 @@ package com.kaycee.meritprep
 internal object CellDivisionQuestionFeedback {
     private val explanations: Map<String, Map<Int, String>> = mapOf(
         "bio-grow-011" to mapOf(
-            0 to "DNA is copied during S phase; the chromosome does not disappear.",
-            2 to "Replication doubles DNA amount rather than halving it.",
-            3 to "Sister chromatids are copies of one chromosome, not a new homologous pair."
+            0 to "During S phase, DNA replication produces a second copy of each chromatid's DNA. The chromosome remains present as two sister chromatids joined at the centromere.",
+            2 to "S phase doubles the DNA content of the cell; it does not halve the DNA amount. Chromosome number is still counted by centromeres at this stage.",
+            3 to "Sister chromatids are near-identical copies made by DNA replication and remain joined at one centromere. Homologous chromosomes are the corresponding maternal and paternal chromosomes."
         ),
         "bio-grow-012" to mapOf(
-            0 to "Chromosomes align at the equator before they move to the poles.",
-            1 to "Bivalents form in prophase I of meiosis, not mitotic metaphase.",
-            3 to "Crossing over occurs in prophase I of meiosis, not mitosis."
+            0 to "In mitotic metaphase, chromosomes first align individually at the equator with spindle fibres attached to their kinetochores; they move to opposite poles later, during anaphase.",
+            1 to "Bivalents are paired homologous chromosomes formed during prophase I of meiosis. Mitotic metaphase aligns individual duplicated chromosomes and does not form bivalents.",
+            3 to "Crossing over is the exchange of DNA between non-sister chromatids of homologous chromosomes during prophase I of meiosis; it is not a normal event of mitotic metaphase."
         ),
         "bio-grow-013" to mapOf(
-            0 to "Four is half the diploid number; mitosis does not halve chromosome number.",
-            1 to "Sixteen would incorrectly count replicated chromatids as separate chromosomes.",
-            3 to "Two is not the chromosome number of either daughter cell in this example."
+            0 to "Four is the haploid number for this cell. Mitosis preserves the diploid chromosome number, so each daughter cell receives eight chromosomes when the parent has 2n = 8.",
+            1 to "Sixteen is not the chromosome number in each daughter cell. Replication temporarily doubles DNA content, but mitosis distributes one copy of each chromosome to each daughter nucleus.",
+            3 to "Two is far below the chromosome number expected. Mitosis preserves the parent's diploid number, so each daughter cell should contain eight chromosomes."
         ),
         "bio-grow-014" to mapOf(
-            0 to "Centromeres do not divide in anaphase I; sister chromatids remain joined.",
-            1 to "Cell membranes and cell walls are not the structures separated in this stage.",
-            2 to "DNA strands do not separate as whole structures during anaphase I."
+            0 to "In anaphase I, homologous chromosomes separate and move to opposite poles. Their centromeres do not divide, so each chromosome still consists of two joined sister chromatids.",
+            1 to "Anaphase I separates homologous chromosomes, not the cell membrane or a plant cell wall. Cytokinesis later divides the cytoplasm into daughter cells.",
+            2 to "Anaphase I separates whole homologous chromosomes. The two DNA strands within each chromatid remain paired; sister chromatids separate only in anaphase II."
         ),
         "bio-grow-015" to mapOf(
-            0 to "Sister chromatids do not separate in prophase I.",
-            1 to "Metaphase I aligns homologous pairs; it does not separate sister chromatids.",
-            2 to "In anaphase I, homologues separate while sister chromatids remain joined."
+            0 to "During prophase I, homologous chromosomes pair and crossing over may occur; sister chromatids remain attached at their centromeres until the second meiotic division.",
+            1 to "At metaphase I, homologous chromosome pairs align at the equator. The homologues separate in anaphase I, while sister chromatids remain joined until anaphase II.",
+            2 to "Anaphase I separates homologous chromosomes, not sister chromatids. Sister chromatids remain joined at their centromeres and are pulled apart during anaphase II."
         ),
         "bio-grow-016" to mapOf(
-            1 to "Crossing over is associated with paired homologues in prophase I, not mitotic metaphase.",
-            2 to "Unrelated chromosomes do not normally exchange corresponding segments in cytokinesis.",
-            3 to "Crossing over occurs during prophase I, before the meiotic divisions are completed."
+            1 to "Crossing over occurs when homologous chromosomes pair during prophase I; non-sister chromatids exchange corresponding segments at chiasmata, not during mitotic metaphase.",
+            2 to "Crossing over is a meiotic exchange between non-sister chromatids of homologous chromosomes. Cytokinesis divides the cytoplasm and is not a stage of chromosome segment exchange.",
+            3 to "Crossing over takes place during prophase I after homologous chromosomes pair. It increases genetic variation before the first meiotic division separates the homologues."
         ),
         "bio-grow-017" to mapOf(
-            1 to "DNA replication occurs before meiosis I, not during cytokinesis.",
-            2 to "Sister-chromatid separation is not the basis of independent assortment.",
-            3 to "Fertilisation combines gametes; independent assortment occurs earlier during meiosis."
+            1 to "DNA replication occurs in the S phase before meiosis I. Cytokinesis divides the cytoplasm and does not duplicate the chromosomes or their DNA.",
+            2 to "Independent assortment results from the random orientation of homologous pairs at metaphase I. Sister-chromatid separation occurs later and is not the source of this assortment.",
+            3 to "Fertilisation combines two gametes after meiosis. Independent assortment occurs earlier, when each homologous pair orients randomly at metaphase I."
         ),
         "bio-grow-018" to mapOf(
-            0 to "There is no second DNA-replication phase between meiosis I and meiosis II.",
-            1 to "DNA must replicate once before meiosis I so each chromosome has sister chromatids.",
-            2 to "Replication occurs before meiosis I, not after meiosis II."
+            0 to "There is no second S phase between meiosis I and meiosis II. The chromosomes proceed to the second division without another round of DNA replication.",
+            1 to "DNA replicates once before meiosis I, creating sister chromatids for each chromosome. A second replication before meiosis II would prevent the normal reduction in chromosome number.",
+            2 to "The single premeiotic S phase occurs before meiosis I. After meiosis II, haploid products are formed; DNA replication does not occur as a normal step after that division."
         ),
         "bio-grow-019" to mapOf(
-            0 to "Forty-six is the normal diploid number in human body cells.",
-            1 to "Ninety-two is not the normal chromosome number of a human gamete.",
-            3 to "Forty-four omits the two sex chromosomes from the normal human haploid complement."
+            0 to "Forty-six is the normal diploid chromosome number in most human body cells. Meiosis reduces this to 23 in each normal gamete.",
+            1 to "Ninety-two is not the haploid number in a human gamete. It is twice the normal diploid count of 46 and would represent an abnormal chromosome complement.",
+            3 to "Forty-four omits the sex chromosome from the normal haploid complement. A human gamete normally contains 22 autosomes plus one sex chromosome, making 23."
         ),
         "bio-grow-020" to mapOf(
-            1 to "Mitosis copies a nucleus; it does not combine two haploid chromosome sets.",
-            2 to "DNA replication duplicates DNA but does not restore the missing parental chromosome set.",
-            3 to "Homologue separation reduces chromosome number during meiosis rather than restoring diploidy."
+            1 to "Mitosis separates replicated chromosomes into daughter nuclei and normally preserves ploidy. The fusion of two haploid nuclei during fertilisation restores diploidy.",
+            2 to "DNA replication copies the chromosomes already present; it does not add a second parental chromosome set. Diploidy is restored when two haploid gamete nuclei fuse.",
+            3 to "Separation of homologous chromosomes during meiosis I reduces chromosome number from diploid to haploid. Their fusion at fertilisation, not their separation, restores diploidy."
         ),
         "bio-grow-021" to mapOf(
-            0 to "In humans, meiosis produces haploid gametes; mitosis maintains body-cell chromosome number.",
-            2 to "Mitosis normally maintains, rather than halves, chromosome number.",
-            3 to "Crossing over occurs in meiosis I, not as the principal role of mitosis."
+            0 to "In humans, meiosis reduces chromosome number to produce haploid gametes. Mitosis is used for growth and repair and normally maintains the diploid number in body cells.",
+            2 to "Mitosis normally preserves chromosome number in daughter cells. Reduction from diploid to haploid occurs through meiosis, not ordinary mitotic division.",
+            3 to "Crossing over between non-sister chromatids occurs during prophase I of meiosis and creates new allele combinations; it is not a principal role of mitosis."
         ),
         "bio-grow-022" to mapOf(
-            0 to "Eight is the diploid number before meiosis, not the haploid number in each product.",
-            2 to "Sixteen would double the original diploid number rather than halve it.",
-            3 to "Two is not half of the stated diploid number of eight."
+            0 to "Eight is the starting diploid number (2n). Meiosis halves this number, so each normal product receives four chromosomes, one from each homologous pair.",
+            2 to "Sixteen would be twice the starting diploid number. Meiosis reduces 2n = 8 to n = 4; it does not double the chromosome number.",
+            3 to "Two is not half of eight. The haploid number is calculated as n = 2n ÷ 2, giving four chromosomes in each normal meiotic product."
         )
     )
 
