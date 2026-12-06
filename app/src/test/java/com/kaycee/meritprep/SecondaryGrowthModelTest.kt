@@ -40,4 +40,12 @@ class SecondaryGrowthModelTest {
             SecondaryGrowthModel.productsOfCorkCambium()
         )
     }
+
+    @Test
+    fun secondaryGrowthInquiryChecksPredictionOfVascularCambiumProducts() {
+        assertTrue(SecondaryGrowthModel.predictsVascularCambiumProducts("Secondary xylem inward; secondary phloem outward"))
+        assertTrue(!SecondaryGrowthModel.predictsVascularCambiumProducts("Secondary phloem inward; secondary xylem outward"))
+        assertTrue(!SecondaryGrowthModel.predictsVascularCambiumProducts("Cork outward; phelloderm inward"))
+    }
+
 }
