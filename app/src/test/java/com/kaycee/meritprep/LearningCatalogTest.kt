@@ -114,7 +114,7 @@ class LearningCatalogTest {
         val objectives = JambBiologyGrowthContent.forTopic("bio-growth")
         assertEquals(7, objectives.size)
         val checks = objectives.flatMap { it.checks }
-        assertEquals(37, checks.size)
+        assertEquals(38, checks.size)
         assertEquals(checks.size, checks.map { it.id }.toSet().size)
         assertTrue(objectives.all { objective ->
             objective.objective.isNotBlank() &&
