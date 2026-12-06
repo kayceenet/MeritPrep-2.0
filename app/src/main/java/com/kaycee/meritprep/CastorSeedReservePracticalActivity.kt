@@ -55,22 +55,22 @@ internal object CastorSeedPracticalModel {
 
     fun evaluate(test: SeedReserveTest): SeedReserveTestResult = when (test) {
         SeedReserveTest.IODINE -> SeedReserveTestResult(
-            procedure = "Place a small piece of castor endosperm on a clean spotting tile. Add two or three drops of iodine solution and observe the colour.",
+            procedure = "Use only a teacher-supplied, risk-assessed sample approved for student handling. Place a small amount on a clean spotting tile, add two or three drops of iodine solution and observe the colour. Do not open or prepare a raw castor seed.",
             expectedObservation = "The iodine changes from yellow-brown to blue-black.",
             inference = "Starch is present in the tested endosperm sample.",
-            safety = "Wear eye protection and avoid contact with iodine. Use a small specimen piece and follow the teacher's disposal instructions."
+            safety = "Wear eye protection and avoid contact with iodine. Students must not open, cut or prepare raw castor seeds; use only a safe sample supplied and approved by the teacher. Follow the school's disposal instructions."
         )
         SeedReserveTest.GREASE_SPOT -> SeedReserveTestResult(
-            procedure = "Crush a small piece of castor endosperm and rub it on clean, dry filter paper. Allow the paper to dry and inspect it against the light.",
+            procedure = "Press a teacher-supplied, risk-assessed oil-rich sample onto clean, dry filter paper. Allow the paper to dry and inspect it against the light. Never crush or grind castor seed to obtain a sample.",
             expectedObservation = "A persistent translucent spot remains on the filter paper.",
             inference = "Lipid (oil) is present in the tested endosperm sample.",
-            safety = "Use clean forceps or a spatula. Do not taste the specimen; wash hands after handling."
+            safety = "Do not handle, cut, crush or grind raw castor seeds. Use only a teacher-supplied sample approved for student handling; do not taste it and wash hands after the practical."
         )
         SeedReserveTest.BIURET -> SeedReserveTestResult(
-            procedure = "Crush a small piece of endosperm, add a little water and mix. Add teacher-prepared Biuret reagent and observe the colour.",
+            procedure = "Use a teacher-supplied, risk-assessed protein sample or safe aqueous model sample. Add teacher-prepared Biuret reagent and observe the colour. Students must not crush castor seeds or prepare seed extracts.",
             expectedObservation = "The blue reagent develops a lilac or purple colour.",
             inference = "Protein is present in the tested endosperm sample.",
-            safety = "Biuret reagent contains alkaline and copper compounds. Wear goggles and gloves, avoid skin/eye contact, and use teacher supervision."
+            safety = "Biuret reagent contains alkaline and copper compounds. Wear goggles and suitable gloves, avoid skin/eye contact, and work under teacher supervision. Never prepare the sample by crushing or grinding raw castor seed."
         )
     }
 }
@@ -97,7 +97,7 @@ fun CastorSeedReservePracticalActivity() {
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.SemiBold
             )
-            Text("Study a longitudinally split castor seed. It is endospermous: the endosperm stores food around the embryo. Identify the testa, endosperm, cotyledons, radicle and plumule; identify a caruncle only if it is visible on the specimen.")
+            Text("Study a sealed teacher-handled castor-seed specimen, a prepared permanent section or a clear labelled image; learners must not split or dissect a raw seed. Castor is endospermous: the endosperm stores food around the embryo. Identify the testa, endosperm, cotyledons, radicle and plumule; identify a caruncle only if visible.")
             CastorSeedPracticalModel.parts.forEach { part ->
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(part.name, fontWeight = FontWeight.SemiBold)
@@ -153,7 +153,7 @@ fun CastorSeedReservePracticalActivity() {
                 Text("The expected result and inference stay hidden until you save your own observation and request the comparison.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text("Fate of stored food during germination: starch is hydrolysed to soluble sugars used in respiration; oils are broken down into fatty acids and glycerol for metabolism; proteins are hydrolysed to amino acids used to build new cells and tissues. The soluble products are transferred to growing regions of the embryo.", style = MaterialTheme.typography.bodySmall)
-            Text("This activity teaches the expected method and results; it does not perform a chemical test. The expected positive results follow the WAEC 2022 castor-seed practical marking guidance; seed composition can vary, so the supplied specimen and your actual observations take priority. In an actual practical, report your own specimen observations and note any deviation from the expected result.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("This activity teaches the food-test principles; it does not perform a chemical test or authorise learners to handle raw castor seeds. Use teacher-approved samples cleared for student handling. If no safe castor-derived preparation is available, use clearly identified non-toxic model samples and do not claim their results are direct observations of castor endosperm. The expected test principles follow WAEC 2022 castor-seed practical guidance; record actual observations and report deviations rather than forcing a result.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

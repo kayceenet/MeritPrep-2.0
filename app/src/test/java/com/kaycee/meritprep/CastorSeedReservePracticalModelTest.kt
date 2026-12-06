@@ -32,4 +32,15 @@ class CastorSeedReservePracticalModelTest {
         assertTrue(protein.inference.contains("protein", ignoreCase = true))
         assertTrue(protein.safety.contains("goggles", ignoreCase = true))
     }
+    @Test
+    fun learnerProceduresNeverRequireOpeningOrCrushingRawCastorSeeds() {
+        SeedReserveTest.entries.forEach { test ->
+            val result = CastorSeedPracticalModel.evaluate(test)
+            assertTrue(result.procedure.contains("teacher", ignoreCase = true))
+            assertTrue(!result.procedure.contains("crush", ignoreCase = true))
+            assertTrue(!result.procedure.contains("grind", ignoreCase = true))
+            assertTrue(result.safety.contains("raw castor seed", ignoreCase = true))
+        }
+    }
+
 }
