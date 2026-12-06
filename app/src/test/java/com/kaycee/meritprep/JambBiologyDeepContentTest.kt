@@ -457,6 +457,10 @@ class JambBiologyDeepContentTest {
         assertTrue(light.distractorExplanations.getValue(0).contains("darkness", ignoreCase = true))
         assertTrue(light.distractorExplanations.getValue(1).contains("species", ignoreCase = true))
         assertTrue(light.distractorExplanations.getValue(3).contains("oxygen", ignoreCase = true))
+        val protein = requireNotNull(byId["bio-growth-36"])
+        assertTrue(protein.explanation.contains("amino acids", ignoreCase = true))
+        assertTrue(protein.distractorExplanations.getValue(1).contains("lipid", ignoreCase = true))
+        assertTrue(protein.distractorExplanations.getValue(2).contains("starch", ignoreCase = true))
     }
 
     @Test
