@@ -574,6 +574,24 @@ class JambBiologyDeepContentTest {
         })
     }
 
+
+    @Test
+    fun coordinationDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
+        val checks = JambBiologyDeepContent.forTopic("bio-coordination").flatMap { it.checks }
+        assertEquals(40, checks.size)
+        assertEquals(120, checks.sumOf { it.distractorExplanations.size })
+        checks.forEach { check ->
+            val wrongOptions = check.options.indices.filter { it != check.answer }
+            assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
+            assertEquals(3, check.distractorExplanations.values.distinct().size)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback too short for ${check.id} option $optionIndex", feedback.length >= 70)
+                assertFalse("Generic feedback remains for ${check.id}", feedback.contains("is not the correct answer", ignoreCase = true))
+                assertFalse("Feedback repeats the answer for ${check.id}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+            }
+        }
+    }
+
     @Test
     fun ecologyDistributionUnitCoversFourObjectivesWithInlineChecksAndSpecificDistractorFeedback() {
         val objectives = JambBiologyDeepContent.forTopic("bio-ecology-factors")
