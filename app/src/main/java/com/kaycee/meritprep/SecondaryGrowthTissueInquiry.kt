@@ -126,7 +126,7 @@ fun SecondaryGrowthTissueInquiry() {
             Text("Cambium products", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
             Text("Vascular cambium: ${SecondaryGrowthModel.productsOfVascularCambium().first}; ${SecondaryGrowthModel.productsOfVascularCambium().second}.")
             Text("Cork cambium: ${SecondaryGrowthModel.productsOfCorkCambium().first}; ${SecondaryGrowthModel.productsOfCorkCambium().second}.")
-            Text("Model limitation: this is a labelled teaching schematic, not a microscope image or a scale drawing. Tissue arrangement and the extent of secondary growth vary with species and organ age; some tissues may be compressed or absent in a particular specimen.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Model limitation: this is a labelled teaching schematic, not a microscope image or a scale drawing. It omits some tissues, including cortex and primary phloem, which may be displaced or crushed as the stem expands. Tissue arrangement and the extent of secondary growth vary with species and organ age; some tissues may be compressed or absent in a particular specimen.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
