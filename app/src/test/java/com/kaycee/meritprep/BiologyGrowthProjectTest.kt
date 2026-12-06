@@ -20,8 +20,10 @@ class BiologyGrowthProjectTest {
         assertTrue(project.deliverables.any { it.contains("graph", ignoreCase = true) })
         assertTrue(project.method.any { it.contains("radicle", ignoreCase = true) })
         assertTrue(project.method.any { it.contains("percentage germination", ignoreCase = true) })
+        assertTrue(project.method.any { it.contains("loosely fitted covers", ignoreCase = true) })
         assertTrue(project.safety.isNotEmpty())
         assertTrue(project.scientificLimitations.any { it.contains("viability", ignoreCase = true) })
+        assertTrue(project.scientificLimitations.any { it.contains("restricted ventilation", ignoreCase = true) })
         assertEquals(26, project.totalMarks)
     }
 }
