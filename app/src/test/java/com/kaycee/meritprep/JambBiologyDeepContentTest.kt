@@ -1421,4 +1421,33 @@ class JambBiologyDeepContentTest {
         }
     }
 
+
+
+    @Test
+    fun everyDeepBiologyUnitProvidesSpecificFeedbackForEveryIncorrectOption() {
+        val topicIds = listOf(
+            "bio-cell", "bio-classification", "bio-adaptation", "bio-plant-anatomy",
+            "bio-nutrition", "bio-transport", "bio-respiration", "bio-excretion",
+            "bio-support", "bio-reproduction", "bio-growth", "bio-coordination",
+            "bio-ecology-factors", "bio-interactions", "bio-habitats", "bio-biomes",
+            "bio-populations", "bio-soil", "bio-environment", "bio-variation",
+            "bio-heredity", "bio-biotechnology", "bio-evolution-theory",
+            "bio-evolution-evidence"
+        )
+        val objectives = topicIds.flatMap { topicId -> JambBiologyDeepContent.forTopic(topicId) }
+        val checks = objectives.flatMap { it.checks }
+
+        assertTrue("Deep Biology topic inventory unexpectedly returned no checks", checks.isNotEmpty())
+        checks.forEach { check ->
+            val wrongOptions = check.options.indices.filter { it != check.answer }
+            assertEquals("Wrong-option feedback mapping is incomplete for ${check.id}", wrongOptions.toSet(), check.distractorExplanations.keys)
+            assertEquals("Wrong-option feedback must explain each distractor distinctly for ${check.id}", wrongOptions.size, check.distractorExplanations.values.map { it.trim().lowercase() }.toSet().size)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback is too short for ${check.id}, option ${optionIndex + 1}", feedback.length >= 70)
+                assertFalse("Generic feedback remains for ${check.id}, option ${optionIndex + 1}", feedback.contains("is not the correct answer", ignoreCase = true))
+                assertFalse("Feedback repeats the correct-answer explanation for ${check.id}, option ${optionIndex + 1}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+            }
+        }
+    }
+
 }
