@@ -123,6 +123,14 @@ internal object GrowthWaecObjectiveBank {
             0,
             "The vascular cambium produces secondary xylem towards the inside and secondary phloem towards the outside, increasing stem or root thickness.",
             mapOf(1 to "Cork is produced by cork cambium (phellogen), not vascular cambium.", 2 to "Root hairs and epidermis are associated with primary tissues and differentiation, not the vascular cambium.", 3 to "The stated directions and tissue types are incorrect; vascular cambium adds secondary tissues.")
+        ),
+        GrowthWaecObjectiveQuestion(
+            "growth-waec-obj-13",
+            "Which is a recognised agricultural use of a synthetic auxin?",
+            listOf("Selective control of broad-leaved weeds in cereal crops", "Replacing oxygen in waterlogged soil", "Making every seed germinate without water", "Replacing ethylene as the natural fruit-ripening gas"),
+            0,
+            "Some synthetic auxins, such as 2,4-D, are used as selective herbicides to control broad-leaved weeds in cereal crops when correctly applied. Other auxin preparations can promote rooting in cuttings or reduce premature fruit drop in selected crops.",
+            mapOf(1 to "Auxins do not supply oxygen or correct poor soil aeration; waterlogged soil can restrict oxygen diffusion.", 2 to "Water is required for imbibition and seed metabolism. Auxin cannot replace water.", 3 to "Ethylene is the gaseous plant hormone strongly associated with fruit ripening; synthetic auxins have different agricultural uses.")
         )
     )
 }
@@ -133,7 +141,7 @@ fun GrowthWaecObjectivePractice() {
     val checked = remember { mutableStateMapOf<String, Boolean>() }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("WAEC OBJECTIVE PRACTICE", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-        Text("12 original MeritPrep questions. Select an answer and check it to see the correct explanation and why each alternative is unsuitable. These are not reproduced WAEC past questions.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("13 original MeritPrep questions. Select an answer and check it to see the correct explanation and why each alternative is unsuitable. These are not reproduced WAEC past questions.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         GrowthWaecObjectiveBank.questions.forEachIndexed { index, question ->
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
