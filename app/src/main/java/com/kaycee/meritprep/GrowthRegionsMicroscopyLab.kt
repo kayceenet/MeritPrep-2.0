@@ -115,24 +115,30 @@ fun GrowthRegionsMicroscopyLab() {
                 FilterChip(selected = specimen == "Shoot", onClick = { specimen = "Shoot" }, label = { Text("Shoot tip") })
             }
             Text("Growth-region sequence", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(
+                "Select one region to study its position, function and identifying features.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
             regions.forEachIndexed { index, region ->
-                Surface(
-                    color = if (index == selectedRegion) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceVariant,
-                    shape = MaterialTheme.shapes.medium,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Text("${index + 1}. ${region.name}", fontWeight = FontWeight.Bold)
-                        Text(region.position, style = MaterialTheme.typography.bodySmall)
-                        Text(region.activity, style = MaterialTheme.typography.bodyMedium)
-                        Text("What to look for: ${region.identifyingFeatures}", style = MaterialTheme.typography.bodySmall)
-                    }
-                }
                 FilterChip(
                     selected = selectedRegion == index,
                     onClick = { selectedRegion = index },
-                    label = { Text("Study ${region.name}") }
+                    label = { Text("${index + 1}. ${region.name}") }
                 )
+            }
+            val activeRegion = regions.getOrNull(selectedRegion) ?: regions.first()
+            Surface(
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                shape = MaterialTheme.shapes.medium,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(activeRegion.name, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                    Text("Position: ${activeRegion.position}", style = MaterialTheme.typography.bodySmall)
+                    Text(activeRegion.activity, style = MaterialTheme.typography.bodyMedium)
+                    Text("What to look for: ${activeRegion.identifyingFeatures}", style = MaterialTheme.typography.bodySmall)
+                }
             }
             Text("Microscope procedure", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             listOf(
