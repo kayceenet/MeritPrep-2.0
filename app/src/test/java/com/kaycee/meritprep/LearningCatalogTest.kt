@@ -75,7 +75,8 @@ class LearningCatalogTest {
     fun growthLessonTeachesCellCycleMitosisAndMeiosis() {
         val lesson = LearningCatalog.topics.single { it.id == "bio-growth" }
         val sectionText = lesson.sections.joinToString(" ") { it.first + " " + it.second }.lowercase()
-        assertTrue(lesson.objectives.any { it.contains("mitosis", ignoreCase = true) })
+        assertEquals(7, lesson.objectives.size)
+        assertTrue(lesson.objectives.any { it.contains("cell cycle", ignoreCase = true) && it.contains("mitosis", ignoreCase = true) })
         assertTrue(lesson.objectives.any { it.contains("meiosis", ignoreCase = true) })
         assertTrue(sectionText.contains("g1"))
         assertTrue(sectionText.contains("s phase"))
