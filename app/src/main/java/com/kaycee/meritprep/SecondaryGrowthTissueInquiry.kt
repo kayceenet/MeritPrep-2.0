@@ -1,0 +1,132 @@
+package com.kaycee.meritprep
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Card
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+
+internal data class SecondaryGrowthLayer(
+    val id: String,
+    val name: String,
+    val position: String,
+    val function: String
+)
+
+internal object SecondaryGrowthModel {
+    val layersOutsideToInside = listOf(
+        SecondaryGrowthLayer(
+            "cork", "Cork (phellem)", "Outer protective tissue",
+            "Produced outwards by cork cambium. Cells are generally dead at maturity and have suberised walls that reduce water loss and protect older stems."
+        ),
+        SecondaryGrowthLayer(
+            "phellogen", "Cork cambium (phellogen)", "Lateral meristem in the periderm",
+            "Divides to produce cork (phellem) outwards and, in many plants, phelloderm inwards."
+        ),
+        SecondaryGrowthLayer(
+            "phelloderm", "Phelloderm", "Immediately inside cork cambium",
+            "A living tissue produced inwards by cork cambium in many woody plants; it forms part of the periderm."
+        ),
+        SecondaryGrowthLayer(
+            "secondary-phloem", "Secondary phloem", "Outside vascular cambium",
+            "Produced outwards by vascular cambium and transports sugars and other organic solutes through the plant."
+        ),
+        SecondaryGrowthLayer(
+            "vascular-cambium", "Vascular cambium", "Lateral meristem between xylem and phloem",
+            "Produces secondary xylem towards the inside and secondary phloem towards the outside. Its repeated divisions contribute to increased girth."
+        ),
+        SecondaryGrowthLayer(
+            "secondary-xylem", "Secondary xylem (wood)", "Inside vascular cambium",
+            "Produced inwards by vascular cambium. It conducts water and mineral salts and provides support; accumulated secondary xylem forms wood."
+        ),
+        SecondaryGrowthLayer(
+            "primary-xylem", "Primary xylem", "Toward the centre of a typical stem",
+            "Formed during primary growth. In a typical woody dicot stem it lies inside the secondary xylem."
+        ),
+        SecondaryGrowthLayer(
+            "pith", "Pith", "Central region in many stems",
+            "Ground tissue near the centre of many stems. It is not produced by vascular cambium."
+        )
+    )
+
+    fun layer(id: String): SecondaryGrowthLayer? = layersOutsideToInside.firstOrNull { it.id == id }
+
+    fun productsOfVascularCambium(): Pair<String, String> =
+        "Secondary xylem towards the inside" to "Secondary phloem towards the outside"
+
+    fun productsOfCorkCambium(): Pair<String, String> =
+        "Cork (phellem) towards the outside" to "Phelloderm towards the inside in many plants"
+}
+
+@Composable
+fun SecondaryGrowthTissueInquiry() {
+    var selectedId by remember { mutableStateOf("vascular-cambium") }
+    val selected = remember(selectedId) { SecondaryGrowthModel.layer(selectedId) }
+    val scheme = MaterialTheme.colorScheme
+    val layerColors = listOf(
+        scheme.tertiaryContainer,
+        scheme.tertiary,
+        scheme.secondaryContainer,
+        scheme.secondary,
+        scheme.primary,
+        scheme.primaryContainer,
+        scheme.surfaceVariant,
+        scheme.surface
+    )
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Virtual model: secondary growth in a woody dicot stem", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Select a tissue in the simplified cross-section. Follow the layers from outside to inside and identify which cambium produces each tissue.")
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Canvas(Modifier.size(176.dp)) {
+                    val diameter = size.minDimension
+                    val radii = listOf(0.49f, 0.43f, 0.37f, 0.31f, 0.25f, 0.19f, 0.13f, 0.075f)
+                    radii.forEachIndexed { index, radius ->
+                        drawCircle(color = layerColors[index], radius = diameter * radius)
+                    }
+                    val selectedIndex = SecondaryGrowthModel.layersOutsideToInside.indexOfFirst { it.id == selectedId }
+                    if (selectedIndex >= 0) {
+                        drawCircle(
+                            color = scheme.error,
+                            radius = diameter * radii[selectedIndex],
+                            style = Stroke(width = 3.dp.toPx())
+                        )
+                    }
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    SecondaryGrowthModel.layersOutsideToInside.forEachIndexed { index, layer ->
+                        FilterChip(
+                            selected = selectedId == layer.id,
+                            onClick = { selectedId = layer.id },
+                            label = { Text("${index + 1}. ${layer.name}", style = MaterialTheme.typography.labelSmall) }
+                        )
+                    }
+                }
+            }
+            selected?.let { layer ->
+                Text(layer.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                Text(layer.position, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                Text(layer.function)
+            }
+            Text("Cambium products", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            Text("Vascular cambium: ${SecondaryGrowthModel.productsOfVascularCambium().first}; ${SecondaryGrowthModel.productsOfVascularCambium().second}.")
+            Text("Cork cambium: ${SecondaryGrowthModel.productsOfCorkCambium().first}; ${SecondaryGrowthModel.productsOfCorkCambium().second}.")
+            Text("Model limitation: this is a labelled teaching schematic, not a microscope image or a scale drawing. Tissue arrangement and the extent of secondary growth vary with species and organ age; some tissues may be compressed or absent in a particular specimen.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
