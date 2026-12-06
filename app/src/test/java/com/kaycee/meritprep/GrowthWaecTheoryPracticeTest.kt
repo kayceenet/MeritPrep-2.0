@@ -16,6 +16,9 @@ class GrowthWaecTheoryPracticeTest {
         assertTrue(tasks.any { it.prompt.contains("dry masses", ignoreCase = true) && it.prompt.contains("percentage increase", ignoreCase = true) })
         assertTrue(tasks.any { it.prompt.contains("auxin", ignoreCase = true) && it.prompt.contains("one-sided light", ignoreCase = true) })
         assertTrue(tasks.any { it.prompt.contains("longitudinal section", ignoreCase = true) })
+        assertTrue(tasks.any { task -> task.markingPoints.any { it.contains("350%") } && task.markingPoints.any { it.contains("0.70 g") } })
+        assertTrue(tasks.any { task -> task.markingPoints.any { it.contains("positive phototropism") } && task.markingPoints.any { it.contains("positive gravitropism") } })
+        assertTrue(tasks.any { task -> task.markingPoints.any { it.contains("apical meristem") } && task.markingPoints.any { it.contains("Root hairs") } })
         assertTrue(tasks.any { it.prompt.contains("mitosis", ignoreCase = true) && it.prompt.contains("meiosis", ignoreCase = true) })
         assertTrue(tasks.all { task -> task.markingPoints.all { it.contains("[") && it.contains("mark") } })
     }
