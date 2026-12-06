@@ -106,7 +106,7 @@ fun BiologyGrowthProjectWorkspace() {
                 fontWeight = FontWeight.SemiBold
             )
             Text("Formula: (number germinated ÷ total number tested) × 100", style = MaterialTheme.typography.bodySmall)
-            BiologyGrowthProjectRecord.fields.forEach { (key, label) ->
+            BiologyGrowthProjectRecord.fields.filterNot { it.first == "germinatedCount" || it.first == "testedCount" }.forEach { (key, label) ->
                 OutlinedTextField(
                     value = answers[key].orEmpty(),
                     onValueChange = { value ->
