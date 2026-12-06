@@ -142,7 +142,7 @@ internal object BiologyProjectBriefLibrary {
                 "A radicle emerging is evidence of germination; seedling height measured later is a separate growth outcome and should not be substituted for germination count.",
                 "A small sample or one container may give an unrepresentative result. Replication improves reliability but does not remove every source of variation.",
                 "Temperature, light and dormancy requirements differ among species. State the species and conditions rather than claiming one universal optimum.",
-                "A waterlogged-versus-drained comparison changes water saturation as well as air-filled pore space. Interpret it as a waterlogging treatment unless moisture is independently controlled in a validated oxygen experiment."
+                "Restricted ventilation can also change carbon-dioxide removal and other gas exchange, not oxygen alone. Keep moisture equal, use loosely fitted covers rather than airtight seals, and describe the treatment as restricted aeration rather than claiming that oxygen concentration alone was measured."
             )
         )
         else -> null
