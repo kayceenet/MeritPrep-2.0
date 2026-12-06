@@ -143,6 +143,19 @@ internal object GrowthWaecTheoryBank {
                 "[1 mark] In many plants it also produces phelloderm towards the inside; these tissues form part of the periderm.",
                 "[1 mark] Cork cells are suberised and help reduce water loss and protect older stems and roots as the epidermis is replaced or disrupted."
             )
+        ),
+        GrowthWaecTheoryTask(
+            id = "growth-waec-09",
+            prompt = "Using a prepared longitudinal section of a young shoot apex, describe how to identify the shoot apical meristem, elongation region and differentiation region. State how each contributes to primary growth. (6 marks)",
+            marks = 6,
+            markingPoints = listOf(
+                "[1 mark] Begin under low power and locate the shoot apex and young leaf primordia.",
+                "[1 mark] The shoot apical meristem is a compact region of small, closely packed cells near or between the young leaf primordia; its cells divide by mitosis.",
+                "[1 mark] Mitosis in the apical meristem produces new cells for the developing stem and leaves.",
+                "[1 mark] Below the apex, cells enlarge and elongate, increasing the length of young internodes and the shoot axis.",
+                "[1 mark] Further below, cells differentiate into specialised epidermal, ground and vascular tissues.",
+                "[1 mark] These divisions, elongation and differentiation produce primary growth, increasing shoot length and forming primary tissues."
+            )
         )
     )
 }
