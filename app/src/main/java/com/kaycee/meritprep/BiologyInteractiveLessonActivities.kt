@@ -22,7 +22,7 @@ fun BiologyInteractiveLessonActivity(topicId: String) {
         "bio-cell" -> CellOrganisationExplorerActivity()
         "bio-transport" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { DiffusionAnimatedLessonActivity(); OsmosisInquiryActivity() }
         "bio-nutrition" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { PhotosynthesisInquiryActivity(); EnzymeInquiryActivity() }
-        "bio-growth" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { CellDivisionInquiryActivity(); SeedGerminationInquiryActivity() }
+        "bio-growth" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { CellDivisionInquiryActivity(); SeedGerminationInquiryActivity(); GerminationTypeComparisonLab() }
         "bio-heredity" -> HeredityInheritanceLab()
         "bio-biotechnology" -> BiotechnologyFermentationInvestigation()
         "bio-evolution-theory" -> NaturalSelectionInquiryActivity()
