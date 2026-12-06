@@ -43,11 +43,14 @@ internal object SeedGerminationModel {
     // Deliberately illustrative thresholds for a generic teaching model, not species-specific optima.
     fun assess(conditions: SeedGerminationConditions): GerminationAssessment {
         val limits = buildList {
-            if (!conditions.viable) add("Embryo is no longer viable")
-            if (conditions.waterAvailability < 35f) add("Insufficient water for effective imbibition")
-            if (conditions.oxygenAvailability < 30f) add("Insufficient oxygen for normal aerobic respiration")
-            if (conditions.temperatureCelsius !in 15f..35f) add("Temperature outside this model's assumed suitable range")
-            if (!conditions.dormancyBroken) add("Dormancy has not been broken")
+            if (!conditions.viable) {
+                add("Embryo is no longer viable")
+            } else {
+                if (conditions.waterAvailability < 35f) add("Insufficient water for effective imbibition")
+                if (conditions.oxygenAvailability < 30f) add("Insufficient oxygen for normal aerobic respiration")
+                if (conditions.temperatureCelsius !in 15f..35f) add("Temperature outside this model's assumed suitable range")
+                if (!conditions.dormancyBroken) add("Dormancy has not been broken")
+            }
         }
         val readiness = when {
             !conditions.viable -> GerminationReadiness.NON_VIABLE
