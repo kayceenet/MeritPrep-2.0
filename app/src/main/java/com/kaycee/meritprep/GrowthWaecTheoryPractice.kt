@@ -170,6 +170,19 @@ internal object GrowthWaecTheoryBank {
                 "[1 mark] In selected crops, carefully timed auxin treatment can reduce premature fruit drop or influence fruit set and harvest management.",
                 "[1 mark] The response depends on crop species, developmental stage and concentration; excessive or poorly timed treatment can cause abnormal growth or injury."
             )
+        ),
+        GrowthWaecTheoryTask(
+            id = "growth-waec-11",
+            prompt = "Explain the fate of starch, oil and protein stored in the endosperm of a germinating castor seed. (6 marks)",
+            marks = 6,
+            markingPoints = listOf(
+                "[1 mark] Amylases hydrolyse starch into soluble sugars such as maltose and glucose.",
+                "[1 mark] The soluble sugars are transported to the embryo and used in respiration to release energy for growth.",
+                "[1 mark] Lipases hydrolyse stored oils into fatty acids and glycerol.",
+                "[1 mark] The products of lipid breakdown are metabolised, including in respiration, to supply energy for germination.",
+                "[1 mark] Proteases hydrolyse stored proteins into amino acids.",
+                "[1 mark] Amino acids are used to synthesise new proteins and form cells and tissues in the growing radicle and plumule."
+            )
         )
     )
 }
