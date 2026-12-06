@@ -602,6 +602,12 @@ class JambBiologyDeepContentTest {
             objective.checks.all { it.pointIndex != null && it.pointIndex in objective.points.indices }
         })
         assertEquals(checks.size, checks.map { it.id }.toSet().size)
+
+        checks.forEach { check ->
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Ecology-factor feedback too short for ${check.id} option $optionIndex", feedback.length >= 70)
+            }
+        }
     }
 
     @Test
