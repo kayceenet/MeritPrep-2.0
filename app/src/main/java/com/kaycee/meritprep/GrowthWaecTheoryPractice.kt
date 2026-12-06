@@ -153,8 +153,11 @@ fun GrowthSyllabusScopeCard() {
 fun GrowthWaecTheoryPractice() {
     var revealed by remember { mutableStateOf(emptySet<String>()) }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("WAEC THEORY PRACTICE", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-        Text("Answer each structured question before revealing the marking guide. The tasks are original MeritPrep practice, not reproduced past questions.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("WAEC EXAM PRACTICE", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+        Text("Objective and theory practice are separated because they test different examination skills. All items are original MeritPrep practice, not reproduced past questions.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        GrowthWaecObjectivePractice()
+        Text("WAEC THEORY PRACTICE", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Text("Answer each structured question before revealing the marking guide. The marking points are a MeritPrep learning guide, not an official WAEC marking scheme.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         GrowthWaecTheoryBank.tasks.forEachIndexed { index, task ->
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
