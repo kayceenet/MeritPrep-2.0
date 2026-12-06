@@ -411,7 +411,7 @@ class JambBiologyDeepContentTest {
         assertTrue(growthTeaching.contains("abscission zone", ignoreCase = true))
         assertTrue(growthTeaching.contains("starch is present in a much smaller proportion", ignoreCase = true))
         assertTrue(growthTeaching.contains("64% oil, 18% protein and 1% starch", ignoreCase = true))
-        assertTrue(growthTeaching.contains("constant mass", ignoreCase = true))
+        assertTrue(growthTeaching.contains("mass is constant", ignoreCase = true))
         assertTrue(growthTeaching.contains("separate matched plants", ignoreCase = true))
         assertTrue(objectives.flatMap { it.checks }.all {
             it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
