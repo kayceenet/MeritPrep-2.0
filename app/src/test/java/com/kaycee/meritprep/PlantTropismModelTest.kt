@@ -6,6 +6,13 @@ import org.junit.Test
 
 class PlantTropismModelTest {
     @Test
+    fun predictionCheckpointComparesTheLearnerChoiceWithTheModelledDirection() {
+        val result = PlantTropismModel.assess(TropismScenario.SHOOT_PHOTOTROPISM, StimulusSide.LEFT)
+        assertTrue(PlantTropismModel.predictionMatches("Towards the left light source", result))
+        assertTrue(!PlantTropismModel.predictionMatches("Towards the right light source", result))
+    }
+
+    @Test
     fun phototropismBendsShootTowardsLightAndChangesWhenLightSideChanges() {
         val left = PlantTropismModel.assess(TropismScenario.SHOOT_PHOTOTROPISM, StimulusSide.LEFT)
         val right = PlantTropismModel.assess(TropismScenario.SHOOT_PHOTOTROPISM, StimulusSide.RIGHT)

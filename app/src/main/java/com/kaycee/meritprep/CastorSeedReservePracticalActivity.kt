@@ -90,6 +90,12 @@ fun CastorSeedReservePracticalActivity() {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
             Text("WAEC practical: food reserves in a castor seed", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Text("Specimen study", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(
+                "CASTOR SEED SAFETY: Castor seeds contain ricin, a highly toxic substance. Do not taste, chew, crush, grind or open seeds outside a teacher-controlled practical. Do not make seed dust or aerosols. Use only a teacher-prepared, safely handled specimen; wear suitable gloves and eye protection, keep hands away from the face, wash hands after the session, and follow the school's hazardous biological waste procedure. If a seed is damaged or leaking, do not handle it; notify the teacher.",
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.SemiBold
+            )
             Text("Study a longitudinally split castor seed. It is endospermous: the endosperm stores food around the embryo. Identify the testa, endosperm, cotyledons, radicle and plumule; identify a caruncle only if it is visible on the specimen.")
             CastorSeedPracticalModel.parts.forEach { part ->
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {

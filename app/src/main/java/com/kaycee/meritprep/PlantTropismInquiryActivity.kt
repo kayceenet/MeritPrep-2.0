@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -43,6 +44,9 @@ internal data class TropismAssessment(
 )
 
 internal object PlantTropismModel {
+    fun predictionMatches(prediction: String, assessment: TropismAssessment): Boolean =
+        prediction == assessment.growthDirection
+
     fun assess(scenario: TropismScenario, side: StimulusSide): TropismAssessment = when (scenario) {
         TropismScenario.SHOOT_PHOTOTROPISM -> TropismAssessment(
             organ = "Young shoot",
@@ -97,6 +101,15 @@ fun PlantTropismInquiryActivity() {
     var scenario by remember { mutableStateOf(TropismScenario.SHOOT_PHOTOTROPISM) }
     var side by remember { mutableStateOf(StimulusSide.LEFT) }
     val result = remember(scenario, side) { PlantTropismModel.assess(scenario, side) }
+    val predictionOptions = when (scenario) {
+        TropismScenario.SHOOT_PHOTOTROPISM -> listOf("Towards the left light source", "Towards the right light source", "Away from the light source")
+        TropismScenario.ROOT_GRAVITROPISM -> listOf("Downwards, in the direction of gravity", "Upwards, away from gravity", "Horizontally")
+        TropismScenario.SHOOT_GRAVITROPISM -> listOf("Downwards, in the direction of gravity", "Upwards, away from the direction of gravity", "Horizontally")
+        TropismScenario.ROOT_HYDROTROPISM -> listOf("Towards the moister region on the left", "Towards the moister region on the right", "Away from the moister region")
+        TropismScenario.TENDRIL_THIGMOTROPISM -> listOf("Curving and coiling around the support on the left", "Curving and coiling around the support on the right", "Growing straight without responding to contact")
+    }
+    var prediction by remember(scenario, side) { mutableStateOf<String?>(null) }
+    var revealed by remember(scenario, side) { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
             Text("Virtual lab: investigate plant tropisms", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
@@ -122,14 +135,40 @@ fun PlantTropismInquiryActivity() {
             }
             Text("Organ: ${result.organ}", fontWeight = FontWeight.SemiBold)
             Text("Stimulus: ${result.stimulus}")
-            Text("Response: ${result.response}", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-            Text("Growth direction: ${result.growthDirection}", fontWeight = FontWeight.SemiBold)
-            Text("Auxin distribution", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-            Text(result.auxinDistribution)
-            Text("Mechanism", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-            Text(result.mechanism)
-            Text("Investigation task", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-            Text(result.investigation)
+            Text("Prediction checkpoint", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("Before viewing the model, predict the direction in which this organ will grow.")
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                predictionOptions.forEach { option ->
+                    FilterChip(
+                        selected = prediction == option,
+                        onClick = { prediction = option; revealed = false },
+                        label = { Text(option) }
+                    )
+                }
+            }
+            Button(
+                onClick = { revealed = true },
+                enabled = prediction != null,
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Reveal tropism explanation") }
+            if (revealed && prediction != null) {
+                val matched = PlantTropismModel.predictionMatches(prediction!!, result)
+                Text(
+                    if (matched) "Your prediction matches the model." else "Your prediction differs from the model. Review the mechanism and try another stimulus.",
+                    color = if (matched) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                    fontWeight = FontWeight.Bold
+                )
+                Text("Response: ${result.response}", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                Text("Growth direction: ${result.growthDirection}", fontWeight = FontWeight.SemiBold)
+                Text("Auxin distribution", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                Text(result.auxinDistribution)
+                Text("Mechanism", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                Text(result.mechanism)
+                Text("Investigation task", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                Text(result.investigation)
+            } else {
+                Text("Select a prediction to unlock the explanation. Changing the organ or stimulus resets the checkpoint.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             Text("Model limits: this activity explains direction and mechanism. It does not simulate measured hormone concentrations or predict a universal growth rate. Real responses depend on species, organ age and experimental conditions.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
