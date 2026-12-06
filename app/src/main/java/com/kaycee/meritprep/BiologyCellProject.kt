@@ -238,6 +238,7 @@ fun BiologyTopicProjectBrief(topicId: String) {
             brief.safety.forEach { Text("• $it") }
             Text("Interpretation limits", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             brief.scientificLimitations.forEach { Text("• $it") }
+            if (topicId == "bio-growth") BiologyGrowthProjectWorkspace()
         }
     }
 }
