@@ -253,27 +253,30 @@ fun BiologyTopicProjectBrief(topicId: String) {
             Text("Required submission", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             brief.deliverables.forEachIndexed { index, item -> Text("${index + 1}. $item") }
             HorizontalDivider()
-            Text("Your project report", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            Text("Record your actual observations, raw results, calculations, graph interpretation and conclusion here. Do not invent results if you have not carried out the investigation.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            OutlinedTextField(
-                value = report,
-                onValueChange = { report = it; reportSaved = false },
-                modifier = Modifier.fillMaxWidth(),
-                minLines = 5,
-                label = { Text("Project observations and report") },
-                placeholder = { Text("Enter your dated observations and findings…") }
-            )
-            Button(
-                onClick = {
-                    database.saveNote(reportNoteId, topicId, "Project report · ${brief.title}", report)
-                    reportSaved = true
-                },
-                enabled = report.isNotBlank(),
-                modifier = Modifier.fillMaxWidth()
-            ) { Text("Save project report") }
-            if (reportSaved) {
-                Text("Project report saved on this device", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
+            if (topicId != "bio-growth") {
+                Text("Your project report", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text("Record your actual observations, raw results, calculations, graph interpretation and conclusion here. Do not invent results if you have not carried out the investigation.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                OutlinedTextField(
+                    value = report,
+                    onValueChange = { report = it; reportSaved = false },
+                    modifier = Modifier.fillMaxWidth(),
+                    minLines = 5,
+                    label = { Text("Project observations and report") },
+                    placeholder = { Text("Enter your dated observations and findings…") }
+                )
+                Button(
+                    onClick = {
+                        database.saveNote(reportNoteId, topicId, "Project report · ${brief.title}", report)
+                        reportSaved = true
+                    },
+                    enabled = report.isNotBlank(),
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text("Save project report") }
+                if (reportSaved) {
+                    Text("Project report saved on this device", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
+                }
             }
+
             HorizontalDivider()
             Text("Assessment rubric: ${brief.totalMarks} marks", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             brief.rubric.forEach { item ->
