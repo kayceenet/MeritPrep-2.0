@@ -24,11 +24,12 @@ internal data class SeedGerminationConditions(
     val waterAvailability: Float,
     val oxygenAvailability: Float,
     val temperatureCelsius: Float,
-    val dormancyBroken: Boolean
+    val dormancyBroken: Boolean,
+    val viable: Boolean = true
 )
 
 internal enum class GerminationReadiness {
-    WATER_LIMITED, OXYGEN_LIMITED, TEMPERATURE_UNSUITABLE, DORMANT, FAVOURABLE
+    NON_VIABLE, WATER_LIMITED, OXYGEN_LIMITED, TEMPERATURE_UNSUITABLE, DORMANT, FAVOURABLE
 }
 
 internal data class GerminationAssessment(
@@ -42,12 +43,14 @@ internal object SeedGerminationModel {
     // Deliberately illustrative thresholds for a generic teaching model, not species-specific optima.
     fun assess(conditions: SeedGerminationConditions): GerminationAssessment {
         val limits = buildList {
+            if (!conditions.viable) add("Embryo is no longer viable")
             if (conditions.waterAvailability < 35f) add("Insufficient water for effective imbibition")
             if (conditions.oxygenAvailability < 30f) add("Insufficient oxygen for normal aerobic respiration")
             if (conditions.temperatureCelsius !in 15f..35f) add("Temperature outside this model's assumed suitable range")
             if (!conditions.dormancyBroken) add("Dormancy has not been broken")
         }
         val readiness = when {
+            !conditions.viable -> GerminationReadiness.NON_VIABLE
             conditions.waterAvailability < 35f -> GerminationReadiness.WATER_LIMITED
             conditions.oxygenAvailability < 30f -> GerminationReadiness.OXYGEN_LIMITED
             conditions.temperatureCelsius !in 15f..35f -> GerminationReadiness.TEMPERATURE_UNSUITABLE
@@ -55,16 +58,18 @@ internal object SeedGerminationModel {
             else -> GerminationReadiness.FAVOURABLE
         }
         val explanation = when (readiness) {
+            GerminationReadiness.NON_VIABLE -> "A non-viable seed has a dead or irreversibly damaged embryo and cannot germinate, even when water, oxygen and temperature are suitable. This differs from dormancy: a dormant seed is alive and viable but temporarily prevented from germinating until a specific requirement is met."
             GerminationReadiness.WATER_LIMITED -> "Water uptake (imbibition) is needed to rehydrate tissues, activate metabolism and mobilise stored food. A dry seed may remain viable but cannot begin normal germination."
             GerminationReadiness.OXYGEN_LIMITED -> "Oxygen supports aerobic respiration. Waterlogged conditions can reduce air spaces and slow oxygen diffusion to the seed; lack of oxygen restricts energy supply."
             GerminationReadiness.TEMPERATURE_UNSUITABLE -> "Temperature affects enzyme-controlled reactions. Very low temperatures slow metabolism, while excessive heat can damage enzymes and living tissues. Suitable ranges vary by species."
             GerminationReadiness.DORMANT -> "A dormant seed is viable but does not germinate until its particular dormancy requirement is satisfied. Different species may require light, chilling, scarification or other cues."
             GerminationReadiness.FAVOURABLE -> "The selected conditions meet this model's assumptions. Imbibition can begin, respiration and enzyme activity support mobilisation of reserves, the radicle emerges first, and the plumule develops into the shoot."
         }
-        val sequence = if (readiness == GerminationReadiness.FAVOURABLE) {
+        val sequence = when (readiness) {
+            GerminationReadiness.NON_VIABLE -> listOf("1. The embryo is dead or irreversibly damaged.", "2. Improving water, oxygen or temperature cannot restore viability.", "3. Distinguish this from a viable dormant seed, which may germinate after its dormancy requirement is satisfied.")
+            GerminationReadiness.FAVOURABLE -> listOf(
             listOf("1. Imbibition: the dry seed absorbs water and swells", "2. Metabolic reactivation: enzymes mobilise stored food and respiration releases energy", "3. Radicle emergence: the embryonic root breaks through the seed coat", "4. Plumule development: the embryonic shoot grows; the seedling later becomes photosynthetic")
-        } else {
-            listOf("1. The seed remains ungerminated under the selected limiting condition", "2. Correct the limiting condition; do not assume that soil or fertiliser can replace water, oxygen or suitable temperature", "3. Once conditions and dormancy requirements are satisfied, normal germination may proceed")
+            else -> listOf("1. The seed remains ungerminated under the selected limiting condition", "2. Correct the limiting condition; do not assume that soil or fertiliser can replace water, oxygen or suitable temperature", "3. Once conditions and dormancy requirements are satisfied, normal germination may proceed")
         }
         return GerminationAssessment(readiness, limits, explanation, sequence)
     }
@@ -76,8 +81,9 @@ fun SeedGerminationInquiryActivity() {
     var oxygen by remember { mutableFloatStateOf(70f) }
     var temperature by remember { mutableFloatStateOf(25f) }
     var dormancyBroken by remember { mutableStateOf(true) }
-    val assessment = remember(water, oxygen, temperature, dormancyBroken) {
-        SeedGerminationModel.assess(SeedGerminationConditions(water, oxygen, temperature, dormancyBroken))
+    var viable by remember { mutableStateOf(true) }
+    val assessment = remember(water, oxygen, temperature, dormancyBroken, viable) {
+        SeedGerminationModel.assess(SeedGerminationConditions(water, oxygen, temperature, dormancyBroken, viable))
     }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -95,6 +101,13 @@ fun SeedGerminationInquiryActivity() {
                     Text("Toggle off to model a viable dormant seed", style = MaterialTheme.typography.bodySmall)
                 }
                 Switch(checked = dormancyBroken, onCheckedChange = { dormancyBroken = it })
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Column(Modifier.weight(1f)) {
+                    Text("Seed is viable", fontWeight = FontWeight.SemiBold)
+                    Text("Toggle off to model a dead or irreversibly damaged embryo", style = MaterialTheme.typography.bodySmall)
+                }
+                Switch(checked = viable, onCheckedChange = { viable = it })
             }
             Text(
                 if (assessment.readiness == GerminationReadiness.FAVOURABLE) "Model outcome: conditions favourable" else "Model outcome: germination limited",
