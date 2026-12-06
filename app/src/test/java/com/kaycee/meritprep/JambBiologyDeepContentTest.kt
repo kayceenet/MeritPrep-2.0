@@ -703,6 +703,22 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun nigerianBiomesDistractorFeedbackExplainsEveryWrongOptionSpecifically() {
+        val checks = JambBiologyDeepContent.forTopic("bio-biomes").flatMap { it.checks }
+        assertEquals(26, checks.size)
+        assertEquals(78, checks.sumOf { it.distractorExplanations.size })
+        checks.forEach { check ->
+            val wrongOptions = check.options.indices.filter { it != check.answer }
+            assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
+            assertEquals(3, check.distractorExplanations.values.distinct().size)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback too short for ${check.id} option $optionIndex", feedback.length >= 70)
+                assertFalse("Feedback repeats the correct-answer explanation for ${check.id}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+            }
+        }
+    }
+
+    @Test
     fun ecologyDistributionChecksExplainEveryIncorrectOption() {
         val checks = JambBiologyDeepContent.forTopic("bio-ecology-factors").flatMap { it.checks }
         assertEquals(12, checks.size)
