@@ -172,6 +172,21 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun plantAnatomyDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
+        val checks = JambBiologyDeepContent.forTopic("bio-plant-anatomy").flatMap { it.checks }
+        assertEquals(15, checks.size)
+        assertEquals(45, checks.sumOf { it.distractorExplanations.size })
+        checks.forEach { check ->
+            val wrongOptions = check.options.indices.filter { it != check.answer }
+            assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback too short for ${check.id} option $optionIndex", feedback.length >= 70)
+                assertFalse("Feedback repeats the correct-answer explanation for ${check.id}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+            }
+        }
+    }
+
+    @Test
     fun nutritionUnitCoversSixObjectivesAndIndependentConceptChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-nutrition")
 
