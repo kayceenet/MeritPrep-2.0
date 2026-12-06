@@ -128,6 +128,21 @@ internal object GrowthWaecTheoryBank {
                 "[1 mark] Root hairs may be visible in the maturation region and increase the surface area for absorption.",
                 "[1 mark] Draw a labelled plan or record observations with the specimen, magnification or scale stated; do not invent structures that are not visible."
             )
+        ),
+        GrowthWaecTheoryTask(
+            id = "growth-waec-08",
+            prompt = "A young woody dicot stem increases in girth as it matures. (a) Name the two lateral meristems involved in secondary growth. (2 marks) (b) Explain the contribution of the vascular cambium to the increase in girth. (3 marks) (c) State the products of cork cambium and explain their protective role. (3 marks)",
+            marks = 8,
+            markingPoints = listOf(
+                "[1 mark] Vascular cambium is one lateral meristem involved in secondary growth.",
+                "[1 mark] Cork cambium (phellogen) is the other lateral meristem involved in secondary growth.",
+                "[1 mark] Vascular cambium divides to produce secondary xylem towards the inside.",
+                "[1 mark] It produces secondary phloem towards the outside.",
+                "[1 mark] Accumulation of secondary vascular tissues increases stem or root thickness; secondary xylem forms wood.",
+                "[1 mark] Cork cambium produces cork (phellem) towards the outside.",
+                "[1 mark] In many plants it also produces phelloderm towards the inside; these tissues form part of the periderm.",
+                "[1 mark] Cork cells are suberised and help reduce water loss and protect older stems and roots as the epidermis is replaced or disrupted."
+            )
         )
     )
 }
