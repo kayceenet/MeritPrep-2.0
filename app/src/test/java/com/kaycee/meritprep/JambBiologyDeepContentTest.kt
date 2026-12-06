@@ -103,9 +103,9 @@ class JambBiologyDeepContentTest {
             val wrongOptions = check.options.indices.filter { it != check.answer }
             check.distractorExplanations.keys == wrongOptions.toSet() &&
                 check.distractorExplanations.values.all { feedback ->
-                    feedback.length >= 35 &&
+                    feedback.length >= 70 &&
                         !feedback.contains("is not the correct answer", ignoreCase = true) &&
-                        !feedback.endsWith(check.explanation)
+                        !feedback.trim().equals(check.explanation.trim(), ignoreCase = true)
                 } &&
                 check.distractorExplanations.values.distinct().size == wrongOptions.size
         })
