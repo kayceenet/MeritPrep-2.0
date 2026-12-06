@@ -143,7 +143,8 @@ fun GrowthSyllabusScopeCard() {
             Text("The working WAEC syllabus copy also specifies cell division (mitosis), enlargement and differentiation; increase in dry weight, size/length and cell number; fastest-growing regions in plants; growth hormones and auxins; tropisms; and development. It calls for root/shoot-tip observation and microscopic study of growth regions.")
             Text("Cross-topic placement", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text("Meiosis belongs with reproduction/heredity rather than being counted as a JAMB Growth objective. JAMB also places tropic movements under Support and Movement and plant hormones under Coordination and Control. These links are taught here where they clarify growth, then mapped to their proper syllabus entries.")
-            Text("WAEC mapping status: provisional until the current primary WAEC syllabus document is obtained and checked. JAMB mapping is based on the official IBASS Biology PDF.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Primary JAMB source: JAMB IBASS Biology syllabus, Topic 8 (Growth): https://ibass.jamb.gov.ng/static/media/Biology.0075e70afd357d7a39ae.pdf", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("WAEC mapping status: provisional. The detailed growth items above follow the working WASSCE Biology syllabus copy, but the current primary WAEC Biology syllabus document has not yet been obtained and checked. Do not treat this mapping as officially verified until that source audit is complete.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
