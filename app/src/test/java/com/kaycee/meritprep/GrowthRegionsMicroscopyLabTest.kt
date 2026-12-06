@@ -26,6 +26,23 @@ class GrowthRegionsMicroscopyLabTest {
     }
 
     @Test
+    fun savedMicroscopyRecordRoundTripsSlideCalibrationAndMeasuredValues() {
+        val record = GrowthMeasurementRecord(
+            slideReference = "Root slide A1",
+            objectiveMagnification = "10x objective; calibrated with stage micrometer",
+            divisionValues = listOf("8.2", "9.1", "8.7"),
+            elongationValues = listOf("18.4", "19.0", "17.8")
+        )
+        assertEquals(record, GrowthRegionPracticalModel.decodeRecord(GrowthRegionPracticalModel.encodeRecord(record)))
+    }
+
+    @Test
+    fun malformedMicroscopyRecordIsRejected() {
+        assertNull(GrowthRegionPracticalModel.decodeRecord("not a valid saved record"))
+        assertNull(GrowthRegionPracticalModel.decodeRecord("slide\\n10x\\n1,2\\n3,4,5"))
+    }
+
+    @Test
     fun elongationRatioComparesStudentEnteredMeans() {
         assertEquals(2.0, GrowthRegionPracticalModel.elongationRatio(10.0, 20.0)!!, 0.0001)
         assertNull(GrowthRegionPracticalModel.elongationRatio(0.0, 20.0))
