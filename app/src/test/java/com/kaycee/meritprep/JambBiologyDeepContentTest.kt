@@ -30,6 +30,21 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun coreCellBiologyDistractorFeedbackExplainsEveryWrongOptionSpecifically() {
+        val checks = JambBiologyDeepContent.forTopic("bio-cell").flatMap { it.checks }
+        assertEquals(19, checks.size)
+        assertEquals(57, checks.sumOf { it.distractorExplanations.size })
+        checks.forEach { check ->
+            val wrongOptions = check.options.indices.filter { it != check.answer }
+            assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback too short for ${check.id} option $optionIndex", feedback.length >= 70)
+                assertFalse("Feedback repeats the correct-answer explanation for ${check.id}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+            }
+        }
+    }
+
+    @Test
     fun cellTheoryAndProkaryoticOrganisationAreTaughtExplicitly() {
         val objectives = JambBiologyDeepContent.forTopic("bio-cell")
         assertEquals(17, objectives.sumOf { it.points.size })
