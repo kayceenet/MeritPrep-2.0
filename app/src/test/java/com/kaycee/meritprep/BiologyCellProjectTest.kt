@@ -1,0 +1,48 @@
+package com.kaycee.meritprep
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class BiologyCellProjectTest {
+    @Test
+    fun cellAtlasProjectHasACompletePracticalBriefAndTwentyMarkRubric() {
+        val brief = BiologyProjectBriefLibrary.find("bio-cell")
+        assertNotNull(brief)
+        requireNotNull(brief)
+        assertTrue(brief.materials.size >= 4)
+        assertTrue(brief.method.size >= 6)
+        assertTrue(brief.deliverables.size >= 4)
+        assertTrue(brief.safety.size >= 3)
+        assertTrue(brief.scientificLimitations.size >= 2)
+        assertEquals(20, brief.totalMarks)
+        assertEquals(listOf(5, 4, 4, 4, 3), brief.rubric.map { it.marks })
+        assertTrue(brief.method.any { it.contains("graticule", ignoreCase = true) })
+        assertTrue(brief.deliverables.any { it.contains("calculation", ignoreCase = true) })
+    }
+
+    @Test
+    fun cellProjectDoesNotInviteUnsafeCollectionOfHumanSpecimens() {
+        val brief = requireNotNull(BiologyProjectBriefLibrary.find("bio-cell"))
+        assertTrue(brief.materials.any { it.contains("prepared", ignoreCase = true) })
+        assertTrue(brief.safety.any { it.contains("Do not scrape", ignoreCase = true) })
+    }
+
+    @Test
+    fun cellMicroscopyCalculationsRespectObjectiveAndUnitRelationships() {
+        val eyepiece = 10
+        val fieldAtLowPower = 4.5f * (4f / 4f)
+        val fieldAtHighPower = 4.5f * (4f / 40f)
+        val lowTotal = eyepiece * 4
+        val highTotal = eyepiece * 40
+        val assumedCellWidthMicrometres = 100f
+        assertEquals(40, lowTotal)
+        assertEquals(400, highTotal)
+        assertEquals(4.5f, fieldAtLowPower, 0.001f)
+        assertEquals(0.45f, fieldAtHighPower, 0.001f)
+        assertEquals(45f, fieldAtLowPower * 1000f / assumedCellWidthMicrometres, 0.001f)
+        assertEquals(4.5f, fieldAtHighPower * 1000f / assumedCellWidthMicrometres, 0.001f)
+        assertTrue(fieldAtHighPower < fieldAtLowPower)
+    }
+}

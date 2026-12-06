@@ -1,0 +1,35 @@
+package com.kaycee.meritprep
+
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class CastorSeedReservePracticalModelTest {
+    @Test
+    fun castorSeedPartsCoverEmbryoAndStorageStructures() {
+        val parts = CastorSeedPracticalModel.parts.associateBy { it.name }
+        assertTrue(parts.containsKey("Testa"))
+        assertTrue(parts.getValue("Endosperm").identifyingFeature.contains("endospermous", ignoreCase = true))
+        assertTrue(parts.getValue("Radicle").function.contains("primary root", ignoreCase = true))
+        assertTrue(parts.getValue("Plumule").function.contains("shoot", ignoreCase = true))
+        assertTrue(parts.getValue("Caruncle / aril").function.contains("water uptake", ignoreCase = true))
+    }
+
+    @Test
+    fun iodineTestIdentifiesStarchInTheCastorEndosperm() {
+        val result = CastorSeedPracticalModel.evaluate(SeedReserveTest.IODINE)
+        assertTrue(result.procedure.contains("iodine", ignoreCase = true))
+        assertTrue(result.expectedObservation.contains("blue-black", ignoreCase = true))
+        assertTrue(result.inference.contains("starch", ignoreCase = true))
+    }
+
+    @Test
+    fun filterPaperTestIdentifiesOilAndBiuretTestIdentifiesProtein() {
+        val oil = CastorSeedPracticalModel.evaluate(SeedReserveTest.GREASE_SPOT)
+        val protein = CastorSeedPracticalModel.evaluate(SeedReserveTest.BIURET)
+        assertTrue(oil.expectedObservation.contains("translucent", ignoreCase = true))
+        assertTrue(oil.inference.contains("lipid", ignoreCase = true))
+        assertTrue(protein.expectedObservation.contains("purple", ignoreCase = true))
+        assertTrue(protein.inference.contains("protein", ignoreCase = true))
+        assertTrue(protein.safety.contains("goggles", ignoreCase = true))
+    }
+}

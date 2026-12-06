@@ -1,6 +1,6 @@
 # Official syllabus source register
 
-**Last checked:** 25 November 2026  
+**Last checked:** 6 December 2026  
 **Purpose:** Keep syllabus mapping tied to primary examination-board sources. This register is a source record, not a claim that every statement has already been mapped or taught.
 
 ## JAMB UTME
@@ -27,6 +27,10 @@ Official WAEC Nigeria pages confirm that examination syllabuses are made availab
 - WASSCE entry regulations: https://www.waecnigeria.org/node/102
 
 **Primary-source limitation:** WAEC Nigeria's official FAQ confirms that subject syllabuses are made available on the Council's website, but the direct current PDFs were not located on the official WAEC domain during this review.
+
+A fresh check on 6 December 2026 again did not locate a current WAEC Biology syllabus PDF on the official WAEC Nigeria site. Official WAEC e-learning examiner materials remain useful primary evidence for the demands of specific past practical and theory questions (for example, the 2022 Biology Paper 3 castor-seed practical), but an examiner report or past paper is not a substitute for the current syllabus. The WAEC Biology crosswalk therefore remains provisional.
+
+A third-party-hosted copy was also inspected directly: [WAEC_Biology_Syllabus.pdf on schoolingng.com](https://schoolingng.com/wp-content/uploads/2026/10/WAEC_Biology_Syllabus.pdf). Its extracted printed pages 5–6 include the Growth requirements (mitosis, enlargement, differentiation, dry-mass/size/length/cell-number measures, plant growth regions, auxins, tropisms, root/shoot-tip microscopy, and primary/secondary growth) and the examination scheme. The host is not a WAEC domain, and the PDF's upload path/date does not prove that the document is a newly issued 2026/2027 syllabus. It is recorded as a corroborating working copy only, not as primary-source verification.
 
 **Provisional secondary copies located:** The independent website [waecsyllabus.com](https://waecsyllabus.com/) publishes 2026/2027 syllabus pages and links to PDFs it describes as official. These are useful working copies, not primary WAEC sources. Their pages report:
 - [Biology 2026/2027](https://waecsyllabus.com/biology/) — 13 sections and 69 topics.

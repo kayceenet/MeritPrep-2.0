@@ -1,0 +1,70 @@
+package com.kaycee.meritprep
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertNotNull
+import org.junit.Test
+
+class HeredityLearningActivitiesTest {
+    @Test
+    fun breedingSampleCalculatesObservedPercentage() {
+        val result = summariseBreedingSample(observed = 18, total = 40)
+        assertNotNull(result)
+        assertEquals(18, result!!.observed)
+        assertEquals(40, result.total)
+        assertEquals(45.0, result.percentage, 0.000001)
+    }
+
+    @Test
+    fun breedingSampleAcceptsZeroObservedTraitButRejectsInvalidCounts() {
+        assertEquals(0.0, summariseBreedingSample(0, 12)!!.percentage, 0.000001)
+        assertNull(summariseBreedingSample(1, 0))
+        assertNull(summariseBreedingSample(-1, 10))
+        assertNull(summariseBreedingSample(11, 10))
+    }
+
+    @Test
+    fun maizeKernelCountsReduceRatioAndCompareExpectedThreeToOneCounts() {
+        val result = summariseMendelianPhenotypeSample(30, 10)
+        assertNotNull(result)
+        assertEquals("3:1", result!!.observedRatio)
+        assertEquals(40, result.total)
+        assertEquals(30.0, result.expectedDominantAtThreeToOne, 0.000001)
+        assertEquals(10.0, result.expectedRecessiveAtThreeToOne, 0.000001)
+        assertEquals(75.0, result.dominantPercentage, 0.000001)
+    }
+
+    @Test
+    fun maizeKernelCountsReduceUnequalRatioAndRejectInvalidSamples() {
+        assertEquals("2:1", summariseMendelianPhenotypeSample(20, 10)!!.observedRatio)
+        assertEquals("0:1", summariseMendelianPhenotypeSample(0, 5)!!.observedRatio)
+        assertNull(summariseMendelianPhenotypeSample(0, 0))
+        assertNull(summariseMendelianPhenotypeSample(-1, 4))
+        assertNull(summariseMendelianPhenotypeSample(4, -1))
+    }
+
+    @Test
+    fun dihybridCrossProducesSixteenCombinationsAndNineThreeThreeOneRatio() {
+        val result = evaluateDihybridHeterozygoteCross()
+        assertEquals(listOf("AB", "Ab", "aB", "ab"), result.gametes)
+        assertEquals(4, result.offspringGrid.size)
+        assertEquals(16, result.offspringGrid.flatten().size)
+        assertEquals(9, result.phenotypeCounts["Both dominant"])
+        assertEquals(3, result.phenotypeCounts["A dominant, b recessive"])
+        assertEquals(3, result.phenotypeCounts["a recessive, B dominant"])
+        assertEquals(1, result.phenotypeCounts["Both recessive"])
+    }
+
+    @Test
+    fun dnaModelBuildsComplementaryStrandInTemplateOrder() {
+        assertEquals("TACG", complementaryDnaStrand("ATGC"))
+        assertEquals("TACG", complementaryDnaStrand("at gc"))
+    }
+
+    @Test
+    fun dnaModelRejectsEmptyOrNonDnaCharacters() {
+        assertNull(complementaryDnaStrand(""))
+        assertNull(complementaryDnaStrand("ATGX"))
+        assertNull(complementaryDnaStrand("123"))
+    }
+}

@@ -20,7 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
-private data class TopicScenario(
+internal data class TopicScenario(
     val setting: String,
     val question: String,
     val options: List<String>,
@@ -28,8 +28,15 @@ private data class TopicScenario(
     val explanation: String
 )
 
-private object TopicScenarioLibrary {
+internal object TopicScenarioLibrary {
     fun find(id: String): TopicScenario? = when (id) {
+        "bio-cell" -> TopicScenario(
+            "During a microscope practical, a learner counts 36 similar cells across the field under a 10× objective. Without changing the specimen or eyepiece, the learner switches to a 40× objective. Assume field diameter is inversely proportional to objective magnification.",
+            "Approximately how many of the same-sized cells should fit across the new field?",
+            listOf("9 cells", "36 cells", "144 cells"),
+            0,
+            "The objective magnification increases fourfold (40 ÷ 10). For the same eyepiece, field diameter decreases to one-quarter, so about 36 ÷ 4 = 9 cells fit across the diameter. The actual cells do not shrink; their images appear larger. This is an estimate and assumes similar cell orientation and a representative field."
+        )
         "bio-transport" -> TopicScenario(
             "A farmer waters a young plant with highly concentrated saline water. After some time, its leaves begin to wilt.",
             "Which process most directly explains the loss of water from many plant cells?",
@@ -50,6 +57,28 @@ private object TopicScenarioLibrary {
             listOf("Place every quadrat where the grass looks densest", "Use random coordinates within the defined sampling area", "Choose only sites beside the footpath"),
             1,
             "Random placement reduces selection bias. A suitable number of quadrats and a representative sampling frame are still needed, especially when organisms are clustered."
+        )
+        "bio-support" -> TopicScenario(
+            "A bean seedling is placed horizontally in a dark, ventilated box. After several days, its root curves downwards while its shoot curves upwards.",
+            "Which explanation best accounts for the opposite growth directions?",
+            listOf(
+                "The root shows positive gravitropism and the shoot shows negative gravitropism; both responses involve directional growth.",
+                "Both organs show positive phototropism because gravity is a form of light.",
+                "The whole seedling moves by positive taxis, as a motile animal would."
+            ),
+            0,
+            "Gravity is the stimulus. The root grows towards gravity and shows positive gravitropism; the shoot grows away from gravity and shows negative gravitropism. These are tropisms because they involve directional growth of plant organs. Taxis is directional locomotion of a whole motile cell or organism. The dark box removes directional light as the explanation for the bending."
+        )
+        "bio-reproduction" -> TopicScenario(
+            "A horticulture student is crossing two hibiscus plants to combine a desirable flower colour from one parent with disease tolerance from another. The selected recipient flower is bisexual and has not yet shed its pollen.",
+            "Which sequence best prevents unwanted self-pollination and helps ensure that pollen from the chosen donor is used?",
+            listOf(
+                "Remove the anthers before they shed pollen, cover the flower, apply donor pollen to the receptive stigma, then cover and label it again.",
+                "Remove the stigma, leave the anthers in place, and pour water over the flower after it opens.",
+                "Transfer pollen to the ovary before the flower opens and leave the stigma uncovered."
+            ),
+            0,
+            "The correct sequence is emasculation, bagging, controlled pollination, rebagging and tagging. Emasculation removes the recipient flower's anthers before dehiscence; bagging prevents foreign pollen from reaching the stigma. When the receptive stigma is ready to receive pollen, pollen from the selected donor is applied, then the flower is rebagged, tagged and labelled. Pollination is pollen transfer, not fertilisation: compatible pollen must still germinate, form a pollen tube and deliver male gametes to the ovule. A suitable control flower can be left unpollinated or allowed to self-pollinate, depending on the investigation."
         )
         "bio-heredity" -> TopicScenario(
             "Two heterozygous tall pea plants (Tt) are crossed. Tallness is dominant over shortness in this simplified single-gene model.",
