@@ -45,7 +45,7 @@ internal object GrowthRegionPracticalModel {
     fun encodeRecord(record: GrowthMeasurementRecord): String =
         listOf(
             record.slideReference.replace("\n", " ").trim(),
-            record.objectiveMagnification.replace("\\n", " ").trim(),
+            record.objectiveMagnification.replace("\n", " ").trim(),
             record.divisionValues.joinToString(","),
             record.elongationValues.joinToString(",")
         ).joinToString("\n")
