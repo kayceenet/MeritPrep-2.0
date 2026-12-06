@@ -432,6 +432,10 @@ class JambBiologyDeepContentTest {
         val auxin = requireNotNull(byId["bio-growth-34"])
         assertTrue(auxin.explanation.contains("apical dominance", ignoreCase = true))
         assertEquals(setOf(0, 2, 3), auxin.distractorExplanations.keys)
+        val agriculturalUse = requireNotNull(byId["bio-growth-35"])
+        assertTrue(agriculturalUse.explanation.contains("2,4-D", ignoreCase = true))
+        assertTrue(agriculturalUse.explanation.contains("broad-leaved weeds", ignoreCase = true))
+        assertEquals(setOf(1, 2, 3), agriculturalUse.distractorExplanations.keys)
     }
 
     @Test
