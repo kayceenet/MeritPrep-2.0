@@ -40,7 +40,7 @@ internal object GrowthWaecTheoryBank {
             prompt = " (a) Define growth in a living organism. (2 marks)\n(b) Distinguish between growth and development, giving one example of each. (4 marks)",
             marks = 6,
             markingPoints = listOf(
-                "[2 marks] Growth is a permanent or irreversible increase in size, dry mass, volume or cell number through formation of new living material.",
+                "[2 marks] Growth is a permanent or irreversible increase in size, volume, dry mass or cell number, resulting from net production and accumulation of cellular material.",
                 "[2 marks] Growth is a quantitative increase measurable by size or mass; development is the wider qualitative change in form and function during the life cycle.",
                 "[1 mark] Valid growth example, such as an increase in seedling dry mass or root length.",
                 "[1 mark] Valid development example, such as metamorphosis of a tadpole into a frog."

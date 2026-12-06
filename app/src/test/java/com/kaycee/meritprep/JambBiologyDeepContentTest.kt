@@ -1004,4 +1004,18 @@ class JambBiologyDeepContentTest {
         assertTrue(dryMass.explanation.contains("constant mass", ignoreCase = true))
         assertTrue(dryMass.distractorExplanations.getValue(3).contains("cannot resume", ignoreCase = true))
     }
+    @Test
+    fun growthDefinitionDistinguishesDryMassFromLivingProtoplasmAndWaterUptake() {
+        val firstPoint = JambBiologyGrowthContent.forTopic("bio-growth").first().points.first()
+        val teaching = firstPoint.teaching.lowercase()
+        assertTrue(teaching.contains("permanent or irreversible increase"))
+        assertTrue(teaching.contains("dry mass"))
+        assertTrue(teaching.contains("mineral matter"))
+        assertTrue(teaching.contains("temporary rise in fresh mass"))
+        assertFalse(teaching.contains("dry mass is a direct measurement of living protoplasm"))
+
+        val definitionTask = GrowthWaecTheoryBank.tasks.first()
+        assertTrue(definitionTask.markingPoints.first().contains("net production and accumulation"))
+    }
+
 }
