@@ -57,19 +57,19 @@ internal object CastorSeedPracticalModel {
         SeedReserveTest.IODINE -> SeedReserveTestResult(
             procedure = "Use only a teacher-supplied, risk-assessed sample approved for student handling. Place a small amount on a clean spotting tile, add two or three drops of iodine solution and observe the colour. Do not open or prepare a raw castor seed.",
             expectedObservation = "The iodine changes from yellow-brown to blue-black.",
-            inference = "Starch is present in the tested endosperm sample.",
+            inference = "Starch is present in the tested sample. Attribute it to castor endosperm only if the sample is documented as a safe, approved castor-derived preparation.",
             safety = "Wear eye protection and avoid contact with iodine. Students must not open, cut or prepare raw castor seeds; use only a safe sample supplied and approved by the teacher. Follow the school's disposal instructions."
         )
         SeedReserveTest.GREASE_SPOT -> SeedReserveTestResult(
             procedure = "Press a teacher-supplied, risk-assessed oil-rich sample onto clean, dry filter paper. Allow the paper to dry and inspect it against the light. Never crush or grind castor seed to obtain a sample.",
             expectedObservation = "A persistent translucent spot remains on the filter paper.",
-            inference = "Lipid (oil) is present in the tested endosperm sample.",
+            inference = "Lipid (oil) is present in the tested sample. Attribute it to castor endosperm only if the sample is documented as a safe, approved castor-derived preparation.",
             safety = "Do not handle, cut, crush or grind raw castor seeds. Use only a teacher-supplied sample approved for student handling; do not taste it and wash hands after the practical."
         )
         SeedReserveTest.BIURET -> SeedReserveTestResult(
             procedure = "Use a teacher-supplied, risk-assessed protein sample or safe aqueous model sample. Add teacher-prepared Biuret reagent and observe the colour. Students must not crush castor seeds or prepare seed extracts.",
             expectedObservation = "The blue reagent develops a lilac or purple colour.",
-            inference = "Protein is present in the tested endosperm sample.",
+            inference = "Protein is present in the tested sample. Attribute it to castor endosperm only if the sample is documented as a safe, approved castor-derived preparation.",
             safety = "Biuret reagent contains alkaline and copper compounds. Wear goggles and suitable gloves, avoid skin/eye contact, and work under teacher supervision. Never prepare the sample by crushing or grinding raw castor seed."
         )
     }
@@ -92,7 +92,7 @@ fun CastorSeedReservePracticalActivity() {
             Text("WAEC practical: food reserves in a castor seed", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Text("Specimen study", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text(
-                "CASTOR SEED SAFETY: Castor seeds contain ricin, a highly toxic substance. Do not taste, chew, crush, grind or open seeds outside a teacher-controlled practical. Do not make seed dust or aerosols. Use only a teacher-prepared, safely handled specimen; wear suitable gloves and eye protection, keep hands away from the face, wash hands after the session, and follow the school's hazardous biological waste procedure. If a seed is damaged or leaking, do not handle it; notify the teacher.",
+                "CASTOR SEED SAFETY: Castor seeds contain ricin, a highly toxic substance. Learners must never taste, chew, open, crush or grind raw castor seeds, and must not handle raw, damaged or leaking seeds. Do not make seed dust or aerosols. Study only a sealed teacher-handled specimen, a prepared permanent section or an image. For reagent work, use only a teacher-supplied sample formally cleared as safe for student handling; otherwise use a clearly identified non-toxic model sample. Wear suitable eye protection and gloves for reagents, keep hands away from the face, wash hands after the session, and follow the school's disposal procedure.",
                 color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.SemiBold

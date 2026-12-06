@@ -43,4 +43,14 @@ class CastorSeedReservePracticalModelTest {
         }
     }
 
+    @Test
+    fun foodTestInferencesDoNotAssumeModelSamplesAreCastorEndosperm() {
+        SeedReserveTest.entries.forEach { test ->
+            val inference = CastorSeedPracticalModel.evaluate(test).inference
+            assertTrue(inference.contains("tested sample"))
+            assertTrue(inference.contains("only if the sample is documented"))
+            assertTrue(!inference.contains("tested endosperm sample"))
+        }
+    }
+
 }
