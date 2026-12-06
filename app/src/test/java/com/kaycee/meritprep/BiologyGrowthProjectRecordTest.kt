@@ -9,6 +9,8 @@ class BiologyGrowthProjectRecordTest {
     @Test
     fun reportFieldsRoundTripWithoutLosingMultilineEvidence() {
         val answers = mapOf(
+            "germinatedCount" to "12",
+            "testedCount" to "20",
             "question" to "How does water affect germination?",
             "hypothesis" to "Moderate water will support imbibition.\nExcess water may restrict oxygen.",
             "observations" to "Day 1: 2\nDay 2: 7\nDay 3: 12"
