@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -15,8 +17,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.kaycee.meritprep.data.MeritDatabase
 
 internal data class GrowthWaecTheoryTask(
     val id: String,
@@ -179,32 +183,70 @@ fun GrowthSyllabusScopeCard() {
 
 @Composable
 fun GrowthWaecTheoryPractice() {
-    var revealed by remember { mutableStateOf(emptySet<String>()) }
+    val context = LocalContext.current
+    val database = remember(context) { MeritDatabase(context) }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("WAEC EXAM PRACTICE", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
         Text("Objective and theory practice are separated because they test different examination skills. All items are original MeritPrep practice, not reproduced past questions.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         GrowthWaecObjectivePractice()
         Text("WAEC THEORY PRACTICE", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-        Text("Answer each structured question before revealing the marking guide. The marking points are a MeritPrep learning guide, not an official WAEC marking scheme.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Write and save your response before revealing the marking guide. Saved answers remain on this device. The marking points are a MeritPrep learning guide, not an official WAEC marking scheme.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         GrowthWaecTheoryBank.tasks.forEachIndexed { index, task ->
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("Structured task ${index + 1}", fontWeight = FontWeight.Bold)
-                        Text("${task.marks} marks", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                    }
-                    Text(task.prompt, style = MaterialTheme.typography.bodyLarge)
-                    Button(onClick = {
-                        revealed = if (task.id in revealed) revealed - task.id else revealed + task.id
-                    }, modifier = Modifier.fillMaxWidth()) {
-                        Text(if (task.id in revealed) "Hide marking guide" else "Reveal marking guide")
-                    }
-                    if (task.id in revealed) {
-                        Text("Marking guide", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                        task.markingPoints.forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
-                        Text("Award up to ${task.marks} marks. Accept scientifically correct equivalent wording; do not award the same point twice.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
+            GrowthWaecTheoryTaskCard(task, index, database)
+        }
+    }
+}
+
+@Composable
+private fun GrowthWaecTheoryTaskCard(
+    task: GrowthWaecTheoryTask,
+    index: Int,
+    database: MeritDatabase
+) {
+    val noteId = "waec-theory-${task.id}"
+    var response by remember(task.id) { mutableStateOf(database.getNoteBody(noteId).orEmpty()) }
+    var saved by remember(task.id) { mutableStateOf(false) }
+    var revealed by remember(task.id) { mutableStateOf(false) }
+
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("Structured task ${index + 1}", fontWeight = FontWeight.Bold)
+                Text("${task.marks} marks", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            }
+            Text(task.prompt, style = MaterialTheme.typography.bodyLarge)
+            OutlinedTextField(
+                value = response,
+                onValueChange = { response = it; saved = false },
+                modifier = Modifier.fillMaxWidth(),
+                minLines = 4,
+                label = { Text("Your answer") },
+                placeholder = { Text("Write a structured response. Use correct biological terms and show each calculation where required.") }
+            )
+            Button(
+                onClick = {
+                    database.saveNote(noteId, "bio-growth", "WAEC theory · ${task.id}", response)
+                    saved = true
+                },
+                enabled = response.isNotBlank(),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Save answer")
+            }
+            if (saved) {
+                Text("Answer saved on this device", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
+            }
+            OutlinedButton(
+                onClick = { revealed = !revealed },
+                enabled = response.isNotBlank(),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(if (revealed) "Hide marking guide" else "Reveal marking guide")
+            }
+            if (revealed) {
+                Text("Marking guide", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                task.markingPoints.forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
+                Text("Award up to ${task.marks} marks. Accept scientifically correct equivalent wording; do not award the same point twice.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
