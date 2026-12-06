@@ -79,7 +79,7 @@ internal object SecondaryGrowthModel {
 
 @Composable
 fun SecondaryGrowthTissueInquiry() {
-    var selectedId by remember { mutableStateOf("vascular-cambium") }
+    var selectedId by remember { mutableStateOf("cork") }
     val selected = remember(selectedId) { SecondaryGrowthModel.layer(selectedId) }
     var cambiumPrediction by remember { mutableStateOf<String?>(null) }
     var cambiumResultRevealed by remember { mutableStateOf(false) }
@@ -127,7 +127,11 @@ fun SecondaryGrowthTissueInquiry() {
             selected?.let { layer ->
                 Text(layer.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                 Text(layer.position, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
-                Text(layer.function)
+                if (cambiumResultRevealed) {
+                    Text(layer.function)
+                } else {
+                    Text("Select your prediction below before revealing the tissue function.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
             Text("Predict before checking", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text("A student examines a vascular cambium in a woody dicot stem. Which pair of tissues should be produced by its divisions?")
@@ -161,9 +165,11 @@ fun SecondaryGrowthTissueInquiry() {
             } else {
                 Text("Choose an answer to reveal the explanation. Changing your choice resets the check.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Text("Cambium products", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-            Text("Vascular cambium: ${SecondaryGrowthModel.productsOfVascularCambium().first}; ${SecondaryGrowthModel.productsOfVascularCambium().second}.")
-            Text("Cork cambium: ${SecondaryGrowthModel.productsOfCorkCambium().first}; ${SecondaryGrowthModel.productsOfCorkCambium().second}.")
+            if (cambiumResultRevealed) {
+                Text("Cambium products", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text("Vascular cambium: ${SecondaryGrowthModel.productsOfVascularCambium().first}; ${SecondaryGrowthModel.productsOfVascularCambium().second}.")
+                Text("Cork cambium: ${SecondaryGrowthModel.productsOfCorkCambium().first}; ${SecondaryGrowthModel.productsOfCorkCambium().second}.")
+            }
             Text("Model limitation: this is a labelled teaching schematic, not a microscope image or a scale drawing. It omits some tissues, including cortex and primary phloem, which may be displaced or crushed as the stem expands. Tissue arrangement and the extent of secondary growth vary with species and organ age; some tissues may be compressed or absent in a particular specimen.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
