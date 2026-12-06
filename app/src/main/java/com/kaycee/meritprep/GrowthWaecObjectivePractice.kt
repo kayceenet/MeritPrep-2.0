@@ -164,6 +164,9 @@ fun GrowthWaecObjectivePractice() {
                                 Text("Why not ${option}: ${question.distractorExplanations.getValue(optionIndex)}", style = MaterialTheme.typography.bodySmall)
                             }
                         }
+                        Button(onClick = { checked.remove(question.id) }, modifier = Modifier.fillMaxWidth()) {
+                            Text("Try again")
+                        }
                     }
                 }
             }
