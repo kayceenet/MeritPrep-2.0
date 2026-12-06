@@ -428,6 +428,21 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun growthUnitHasSevenObjectivesTwentyTwoTeachingPointsAndThirtyNineMappedChecks() {
+        val objectives = JambBiologyGrowthContent.forTopic("bio-growth")
+        val checks = objectives.flatMap { it.checks }
+        assertEquals(7, objectives.size)
+        assertEquals(22, objectives.sumOf { it.points.size })
+        assertEquals(39, checks.size)
+        assertEquals(checks.size, checks.map { it.id }.toSet().size)
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { pointIndex ->
+                objective.checks.any { it.pointIndex == pointIndex }
+            }
+        })
+    }
+
+    @Test
     fun growthSecondaryGrowthAndAuxinChecksTestDistinctMechanisms() {
         val checks = JambBiologyGrowthContent.forTopic("bio-growth").flatMap { it.checks }
         val byId = checks.associateBy { it.id }
