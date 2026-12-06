@@ -183,6 +183,21 @@ internal object GrowthWaecTheoryBank {
                 "[1 mark] Proteases hydrolyse stored proteins into amino acids.",
                 "[1 mark] Amino acids are used to synthesise new proteins and form cells and tissues in the growing radicle and plumule."
             )
+        ),
+        GrowthWaecTheoryTask(
+            id = "growth-waec-12",
+            prompt = "Describe the sequence of epigeal germination in a bean from water absorption until the seedling begins independent photosynthesis. Include the role of the hypocotyl hook. (8 marks)",
+            marks = 8,
+            markingPoints = listOf(
+                "[1 mark] The dry seed absorbs water by imbibition, swells and the testa softens and splits.",
+                "[1 mark] The radicle emerges first through the seed coat or micropyle.",
+                "[1 mark] The radicle grows downwards to form the primary root; lateral roots may develop.",
+                "[1 mark] The hypocotyl elongates and forms a curved or hook-like region.",
+                "[1 mark] The elongating hypocotyl hook carries the cotyledons above the soil surface.",
+                "[1 mark] The hook helps protect the plumule as the seedling pushes through the soil.",
+                "[1 mark] The hypocotyl straightens, the cotyledons separate and the plumule develops into the shoot.",
+                "[1 mark] Foliage leaves expand and photosynthesis begins; stored reserves are used and the cotyledons may later shrivel."
+            )
         )
     )
 }
