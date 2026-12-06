@@ -148,7 +148,7 @@ fun GrowthWaecObjectivePractice() {
                             Text((if (selected[question.id] == optionIndex) "●  " else "○  ") + option)
                         }
                     }
-                    if (question.id !in checked) {
+                    if (checked[question.id] != true) {
                         Button(
                             onClick = { if (selected[question.id] != null) checked[question.id] = true },
                             enabled = selected[question.id] != null,
@@ -168,6 +168,6 @@ fun GrowthWaecObjectivePractice() {
                 }
             }
         }
-        Text("Score: ${checked.count { id -> selected[id] == GrowthWaecObjectiveBank.questions.first { it.id == id }.answerIndex }} / ${checked.size} checked", fontWeight = FontWeight.SemiBold)
+        Text("Score: ${checked.keys.count { id -> selected[id] == GrowthWaecObjectiveBank.questions.first { it.id == id }.answerIndex }} / ${checked.size} checked", fontWeight = FontWeight.SemiBold)
     }
 }
