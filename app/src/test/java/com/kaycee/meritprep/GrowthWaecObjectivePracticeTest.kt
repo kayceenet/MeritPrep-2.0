@@ -8,7 +8,7 @@ class GrowthWaecObjectivePracticeTest {
     @Test
     fun objectiveBankHasUniqueFourOptionQuestionsWithCompleteDistractorFeedback() {
         val questions = GrowthWaecObjectiveBank.questions
-        assertEquals(12, questions.size)
+        assertEquals(13, questions.size)
         assertEquals(questions.size, questions.map { it.id }.toSet().size)
         questions.forEach { question ->
             assertTrue(question.prompt.isNotBlank())
@@ -26,7 +26,7 @@ class GrowthWaecObjectivePracticeTest {
     @Test
     fun objectiveBankCoversGrowthMeasurementDivisionGerminationAndTropisms() {
         val prompts = GrowthWaecObjectiveBank.questions.joinToString(" ") { it.prompt + " " + it.explanation }
-        listOf("dry mass", "mitotic", "apical meristem", "elongation", "epigeal", "hypogeal", "imbibition", "oxygen", "auxin", "gravitropism", "vascular cambium").forEach {
+        listOf("dry mass", "mitotic", "apical meristem", "elongation", "epigeal", "hypogeal", "imbibition", "oxygen", "auxin", "gravitropism", "vascular cambium", "2,4-D", "broad-leaved weeds").forEach {
             assertTrue("Missing Growth objective coverage: $it", prompts.contains(it, ignoreCase = true))
         }
     }
