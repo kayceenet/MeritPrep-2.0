@@ -227,7 +227,7 @@ private fun GrowthWaecTheoryTaskCard(
             Text(task.prompt, style = MaterialTheme.typography.bodyLarge)
             OutlinedTextField(
                 value = response,
-                onValueChange = { response = it; saved = false },
+                onValueChange = { response = it; saved = false; revealed = false },
                 modifier = Modifier.fillMaxWidth(),
                 minLines = 4,
                 label = { Text("Your answer") },
@@ -248,7 +248,7 @@ private fun GrowthWaecTheoryTaskCard(
             }
             OutlinedButton(
                 onClick = { revealed = !revealed },
-                enabled = response.isNotBlank(),
+                enabled = response.isNotBlank() && saved,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(if (revealed) "Hide marking guide" else "Reveal marking guide")
