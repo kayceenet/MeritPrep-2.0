@@ -401,8 +401,8 @@ class JambBiologyDeepContentTest {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
                 it.example.isNotBlank() && it.examFocus.isNotBlank()
         })
-        assertEquals(21, objectives.sumOf { it.points.size })
-        assertEquals(35, objectives.sumOf { it.checks.size })
+        assertEquals(22, objectives.sumOf { it.points.size })
+        assertEquals(36, objectives.sumOf { it.checks.size })
         val growthTeaching = objectives.flatMap { it.points }.joinToString(" ") { it.teaching }
         assertTrue(growthTeaching.contains("secondary xylem", ignoreCase = true))
         assertTrue(growthTeaching.contains("secondary phloem", ignoreCase = true))
