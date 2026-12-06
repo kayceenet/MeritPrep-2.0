@@ -1029,4 +1029,32 @@ class JambBiologyDeepContentTest {
         assertTrue(definitionTask.markingPoints.first().contains("net production and accumulation"))
     }
 
+
+    @Test
+    fun excretionAndRespirationDistractorFeedbackExplainsTheSpecificMisconception() {
+        val ids = listOf(
+            "bio-excr-06", "bio-excr-10", "bio-excr-15",
+            "bio-resp-02", "bio-resp-05", "bio-resp-06",
+            "bio-resp-10", "bio-resp-13", "bio-resp-14", "bio-resp-15"
+        )
+        val checks = (JambBiologyDeepContent.forTopic("bio-excretion") +
+            JambBiologyDeepContent.forTopic("bio-respiration"))
+            .flatMap { it.checks }
+            .filter { it.id in ids }
+            .associateBy { it.id }
+
+        assertEquals(ids.toSet(), checks.keys)
+        ids.forEach { id ->
+            val check = checks.getValue(id)
+            val wrongOptions = check.options.indices.filter { it != check.answer }
+            assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback is too terse for $id option $optionIndex", feedback.length >= 70)
+                assertFalse("Generic feedback remains for $id", feedback.contains("is not the correct answer", ignoreCase = true))
+                assertTrue("Feedback repeats the correct explanation for $id", feedback.trim() != check.explanation.trim())
+            }
+            assertEquals(3, check.distractorExplanations.values.distinct().size)
+        }
+    }
+
 }
