@@ -52,10 +52,12 @@ internal object GrowthRegionPracticalModel {
 
     fun decodeRecord(payload: String): GrowthMeasurementRecord? {
         val lines = payload.split("\n")
-        if (lines.size != 4) return null
+        if (lines.size != 4 || lines[0].isBlank() || lines[1].isBlank()) return null
         val division = lines[2].split(",")
         val elongation = lines[3].split(",")
         if (division.size != 3 || elongation.size != 3) return null
+        val allMeasurements = division + elongation
+        if (allMeasurements.any { value -> value.toDoubleOrNull()?.let { it.isFinite() && it > 0.0 } != true }) return null
         return GrowthMeasurementRecord(lines[0], lines[1], division, elongation)
     }
 
