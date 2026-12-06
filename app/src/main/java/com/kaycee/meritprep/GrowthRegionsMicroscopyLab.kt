@@ -44,14 +44,14 @@ internal data class GrowthMeasurementRecord(
 internal object GrowthRegionPracticalModel {
     fun encodeRecord(record: GrowthMeasurementRecord): String =
         listOf(
-            record.slideReference.replace("\\n", " ").trim(),
+            record.slideReference.replace("\n", " ").trim(),
             record.objectiveMagnification.replace("\\n", " ").trim(),
             record.divisionValues.joinToString(","),
             record.elongationValues.joinToString(",")
-        ).joinToString("\\n")
+        ).joinToString("\n")
 
     fun decodeRecord(payload: String): GrowthMeasurementRecord? {
-        val lines = payload.split("\\n")
+        val lines = payload.split("\n")
         if (lines.size != 4) return null
         val division = lines[2].split(",")
         val elongation = lines[3].split(",")
