@@ -435,20 +435,17 @@ class JambBiologyDeepContentTest {
         assertEquals(22, objectives.sumOf { it.points.size })
         assertEquals(39, checks.size)
         assertEquals(checks.size, checks.map { it.id }.toSet().size)
-        assertTrue(checks.all { check ->
-            check.options.size == 4 &&
-                check.options.toSet().size == 4 &&
-                check.answer in check.options.indices &&
-                check.explanation.isNotBlank() &&
-                check.pointIndex != null &&
-                check.pointIndex in objectives[checks.indexOf(check).let { index ->
-                    objectives.indexOfFirst { check in it.checks }
-                }].points.indices &&
-                check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }.toSet() &&
-                check.distractorExplanations.values.all(String::isNotBlank)
-        })
         assertTrue(objectives.all { objective ->
-            objective.points.indices.all { pointIndex ->
+            objective.checks.all { check ->
+                check.options.size == 4 &&
+                    check.options.toSet().size == 4 &&
+                    check.answer in check.options.indices &&
+                    check.explanation.isNotBlank() &&
+                    check.pointIndex != null &&
+                    check.pointIndex in objective.points.indices &&
+                    check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }.toSet() &&
+                    check.distractorExplanations.values.all(String::isNotBlank)
+            } && objective.points.indices.all { pointIndex ->
                 objective.checks.any { it.pointIndex == pointIndex }
             }
         })
