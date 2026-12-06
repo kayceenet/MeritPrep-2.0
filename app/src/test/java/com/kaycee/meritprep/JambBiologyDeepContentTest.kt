@@ -402,7 +402,7 @@ class JambBiologyDeepContentTest {
                 it.example.isNotBlank() && it.examFocus.isNotBlank()
         })
         assertEquals(22, objectives.sumOf { it.points.size })
-        assertEquals(38, objectives.sumOf { it.checks.size })
+        assertEquals(39, objectives.sumOf { it.checks.size })
         val growthTeaching = objectives.flatMap { it.points }.joinToString(" ") { it.teaching }
         assertTrue(growthTeaching.contains("secondary xylem", ignoreCase = true))
         assertTrue(growthTeaching.contains("secondary phloem", ignoreCase = true))
@@ -411,6 +411,8 @@ class JambBiologyDeepContentTest {
         assertTrue(growthTeaching.contains("abscission zone", ignoreCase = true))
         assertTrue(growthTeaching.contains("starch is present in a much smaller proportion", ignoreCase = true))
         assertTrue(growthTeaching.contains("64% oil, 18% protein and 1% starch", ignoreCase = true))
+        assertTrue(growthTeaching.contains("constant mass", ignoreCase = true))
+        assertTrue(growthTeaching.contains("separate matched plants", ignoreCase = true))
         assertTrue(objectives.flatMap { it.checks }.all {
             it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
                 it.pointIndex != null &&
@@ -959,8 +961,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun growthFoundationsDistractorFeedbackExplainsTheSpecificMisconceptionInEachWrongOption() {
         val checks = JambBiologyGrowthContent.forTopic("bio-growth").first().checks
-        assertEquals(3, checks.size)
-        assertEquals(listOf("bio-growth-01", "bio-growth-02", "bio-growth-03"), checks.map { it.id })
+        assertEquals(4, checks.size)
+        assertEquals(listOf("bio-growth-01", "bio-growth-02", "bio-growth-39", "bio-growth-03"), checks.map { it.id })
 
         checks.forEach { check ->
             assertEquals(3, check.distractorExplanations.size)
@@ -982,5 +984,9 @@ class JambBiologyDeepContentTest {
         assertTrue(checks[2].distractorExplanations.getValue(0).contains("undigested"))
         assertTrue(checks[2].distractorExplanations.getValue(2).contains("Excretion"))
         assertTrue(checks[2].distractorExplanations.getValue(3).contains("Pollination"))
+        val dryMass = requireNotNull(checks.firstOrNull { it.id == "bio-growth-39" })
+        assertEquals(0, dryMass.pointIndex)
+        assertTrue(dryMass.explanation.contains("constant mass", ignoreCase = true))
+        assertTrue(dryMass.distractorExplanations.getValue(3).contains("cannot resume", ignoreCase = true))
     }
 }
