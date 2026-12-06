@@ -469,6 +469,21 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun evolutionTheoryDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
+        val checks = JambBiologyDeepContent.forTopic("bio-evolution-theory").flatMap { it.checks }
+        assertEquals(24, checks.size)
+        assertEquals(72, checks.sumOf { it.distractorExplanations.size })
+        checks.forEach { check ->
+            val wrongOptions = check.options.indices.filter { it != check.answer }
+            assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback too short for ${check.id} option $optionIndex", feedback.length >= 70)
+                assertFalse("Feedback repeats the correct-answer explanation for ${check.id}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+            }
+        }
+    }
+
+    @Test
     fun evolutionEvidenceDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
         val checks = JambBiologyDeepContent.forTopic("bio-evolution-evidence").flatMap { it.checks }
         assertEquals(28, checks.size)
