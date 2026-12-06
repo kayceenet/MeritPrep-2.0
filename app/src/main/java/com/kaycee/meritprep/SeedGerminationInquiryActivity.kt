@@ -1,0 +1,116 @@
+package com.kaycee.meritprep
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+
+internal data class SeedGerminationConditions(
+    val waterAvailability: Float,
+    val oxygenAvailability: Float,
+    val temperatureCelsius: Float,
+    val dormancyBroken: Boolean
+)
+
+internal enum class GerminationReadiness {
+    WATER_LIMITED, OXYGEN_LIMITED, TEMPERATURE_UNSUITABLE, DORMANT, FAVOURABLE
+}
+
+internal data class GerminationAssessment(
+    val readiness: GerminationReadiness,
+    val limitingFactors: List<String>,
+    val explanation: String,
+    val sequence: List<String>
+)
+
+internal object SeedGerminationModel {
+    // Deliberately illustrative thresholds for a generic teaching model, not species-specific optima.
+    fun assess(conditions: SeedGerminationConditions): GerminationAssessment {
+        val limits = buildList {
+            if (conditions.waterAvailability < 35f) add("Insufficient water for effective imbibition")
+            if (conditions.oxygenAvailability < 30f) add("Insufficient oxygen for normal aerobic respiration")
+            if (conditions.temperatureCelsius !in 15f..35f) add("Temperature outside this model's assumed suitable range")
+            if (!conditions.dormancyBroken) add("Dormancy has not been broken")
+        }
+        val readiness = when {
+            conditions.waterAvailability < 35f -> GerminationReadiness.WATER_LIMITED
+            conditions.oxygenAvailability < 30f -> GerminationReadiness.OXYGEN_LIMITED
+            conditions.temperatureCelsius !in 15f..35f -> GerminationReadiness.TEMPERATURE_UNSUITABLE
+            !conditions.dormancyBroken -> GerminationReadiness.DORMANT
+            else -> GerminationReadiness.FAVOURABLE
+        }
+        val explanation = when (readiness) {
+            GerminationReadiness.WATER_LIMITED -> "Water uptake (imbibition) is needed to rehydrate tissues, activate metabolism and mobilise stored food. A dry seed may remain viable but cannot begin normal germination."
+            GerminationReadiness.OXYGEN_LIMITED -> "Oxygen supports aerobic respiration. Waterlogged conditions can reduce air spaces and slow oxygen diffusion to the seed; lack of oxygen restricts energy supply."
+            GerminationReadiness.TEMPERATURE_UNSUITABLE -> "Temperature affects enzyme-controlled reactions. Very low temperatures slow metabolism, while excessive heat can damage enzymes and living tissues. Suitable ranges vary by species."
+            GerminationReadiness.DORMANT -> "A dormant seed is viable but does not germinate until its particular dormancy requirement is satisfied. Different species may require light, chilling, scarification or other cues."
+            GerminationReadiness.FAVOURABLE -> "The selected conditions meet this model's assumptions. Imbibition can begin, respiration and enzyme activity support mobilisation of reserves, the radicle emerges first, and the plumule develops into the shoot."
+        }
+        val sequence = if (readiness == GerminationReadiness.FAVOURABLE) {
+            listOf("1. Imbibition: the dry seed absorbs water and swells", "2. Metabolic reactivation: enzymes mobilise stored food and respiration releases energy", "3. Radicle emergence: the embryonic root breaks through the seed coat", "4. Plumule development: the embryonic shoot grows; the seedling later becomes photosynthetic")
+        } else {
+            listOf("1. The seed remains ungerminated under the selected limiting condition", "2. Correct the limiting condition; do not assume that soil or fertiliser can replace water, oxygen or suitable temperature", "3. Once conditions and dormancy requirements are satisfied, normal germination may proceed")
+        }
+        return GerminationAssessment(readiness, limits, explanation, sequence)
+    }
+}
+
+@Composable
+fun SeedGerminationInquiryActivity() {
+    var water by remember { mutableFloatStateOf(65f) }
+    var oxygen by remember { mutableFloatStateOf(70f) }
+    var temperature by remember { mutableFloatStateOf(25f) }
+    var dormancyBroken by remember { mutableStateOf(true) }
+    val assessment = remember(water, oxygen, temperature, dormancyBroken) {
+        SeedGerminationModel.assess(SeedGerminationConditions(water, oxygen, temperature, dormancyBroken))
+    }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            Text("Virtual lab: investigate seed germination", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Change one condition at a time. Predict what will limit germination, observe the model response, then explain the result using imbibition, respiration and enzyme activity.")
+            Text("Water availability: ${water.toInt()} / 100", fontWeight = FontWeight.SemiBold)
+            Slider(value = water, onValueChange = { water = it }, valueRange = 0f..100f)
+            Text("Oxygen availability: ${oxygen.toInt()} / 100", fontWeight = FontWeight.SemiBold)
+            Slider(value = oxygen, onValueChange = { oxygen = it }, valueRange = 0f..100f)
+            Text("Temperature: ${temperature.toInt()} °C", fontWeight = FontWeight.SemiBold)
+            Slider(value = temperature, onValueChange = { temperature = it }, valueRange = 5f..45f)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Column(Modifier.weight(1f)) {
+                    Text("Dormancy requirement satisfied", fontWeight = FontWeight.SemiBold)
+                    Text("Toggle off to model a viable dormant seed", style = MaterialTheme.typography.bodySmall)
+                }
+                Switch(checked = dormancyBroken, onCheckedChange = { dormancyBroken = it })
+            }
+            Text(
+                if (assessment.readiness == GerminationReadiness.FAVOURABLE) "Model outcome: conditions favourable" else "Model outcome: germination limited",
+                style = MaterialTheme.typography.titleMedium,
+                color = if (assessment.readiness == GerminationReadiness.FAVOURABLE) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                fontWeight = FontWeight.Bold
+            )
+            if (assessment.limitingFactors.isNotEmpty()) {
+                Text("Limiting factor(s)", fontWeight = FontWeight.SemiBold)
+                assessment.limitingFactors.forEach { Text("• $it") }
+            }
+            Text(assessment.explanation, style = MaterialTheme.typography.bodyMedium)
+            Text("Sequence and interpretation", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            assessment.sequence.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
+            Text("Scientific model limits", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Text("The 0–100 water and oxygen controls and the 15–35 °C suitable range are teaching assumptions, not measured values or universal biological thresholds. Real germination requirements depend on seed species, viability, dormancy and experimental conditions. This simulation illustrates limiting factors; it does not predict a real germination percentage or time.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
