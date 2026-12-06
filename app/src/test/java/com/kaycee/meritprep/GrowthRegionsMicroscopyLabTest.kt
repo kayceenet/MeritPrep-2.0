@@ -40,8 +40,8 @@ class GrowthRegionsMicroscopyLabTest {
     fun malformedMicroscopyRecordIsRejected() {
         assertNull(GrowthRegionPracticalModel.decodeRecord("not a valid saved record"))
         assertNull(GrowthRegionPracticalModel.decodeRecord("slide\\n10x\\n1,2\\n3,4,5"))
-        assertNull(GrowthRegionPracticalModel.decodeRecord(listOf("slide", "10x", "1,2,3", "4,0,6").joinToString("\\n")))
-        assertNull(GrowthRegionPracticalModel.decodeRecord(listOf("", "10x", "1,2,3", "4,5,6").joinToString("\\n")))
+        assertNull(GrowthRegionPracticalModel.decodeRecord(listOf("slide", "10x", "1,2,3", "4,0,6").joinToString("\n")))
+        assertNull(GrowthRegionPracticalModel.decodeRecord(listOf("", "10x", "1,2,3", "4,5,6").joinToString("\n")))
     }
 
     @Test
