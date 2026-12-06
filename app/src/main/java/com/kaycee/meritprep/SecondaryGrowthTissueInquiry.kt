@@ -91,9 +91,9 @@ fun SecondaryGrowthTissueInquiry() {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Virtual model: secondary growth in a woody dicot stem", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text("Select a tissue in the simplified cross-section. Follow the layers from outside to inside and identify which cambium produces each tissue.")
+            Text("Select a tissue in the simplified cross-section. Follow the layers from outside to inside and identify which cambium produces each tissue. The labels remain available alongside the diagram on narrow screens.")
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                Canvas(Modifier.size(176.dp)) {
+                Canvas(Modifier.size(132.dp)) {
                     val diameter = size.minDimension
                     val radii = listOf(0.49f, 0.43f, 0.37f, 0.31f, 0.25f, 0.19f, 0.13f, 0.075f)
                     radii.forEachIndexed { index, radius ->
