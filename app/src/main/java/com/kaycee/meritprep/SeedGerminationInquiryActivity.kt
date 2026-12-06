@@ -68,8 +68,16 @@ internal object SeedGerminationModel {
         val sequence = when (readiness) {
             GerminationReadiness.NON_VIABLE -> listOf("1. The embryo is dead or irreversibly damaged.", "2. Improving water, oxygen or temperature cannot restore viability.", "3. Distinguish this from a viable dormant seed, which may germinate after its dormancy requirement is satisfied.")
             GerminationReadiness.FAVOURABLE -> listOf(
-            listOf("1. Imbibition: the dry seed absorbs water and swells", "2. Metabolic reactivation: enzymes mobilise stored food and respiration releases energy", "3. Radicle emergence: the embryonic root breaks through the seed coat", "4. Plumule development: the embryonic shoot grows; the seedling later becomes photosynthetic")
-            else -> listOf("1. The seed remains ungerminated under the selected limiting condition", "2. Correct the limiting condition; do not assume that soil or fertiliser can replace water, oxygen or suitable temperature", "3. Once conditions and dormancy requirements are satisfied, normal germination may proceed")
+                "1. Imbibition: the dry seed absorbs water and swells",
+                "2. Metabolic reactivation: enzymes mobilise stored food and respiration releases energy",
+                "3. Radicle emergence: the embryonic root breaks through the seed coat",
+                "4. Plumule development: the embryonic shoot grows; the seedling later becomes photosynthetic"
+            )
+            else -> listOf(
+                "1. The seed remains ungerminated under the selected limiting condition",
+                "2. Correct the limiting condition; do not assume that soil or fertiliser can replace water, oxygen or suitable temperature",
+                "3. Once conditions and dormancy requirements are satisfied, normal germination may proceed"
+            )
         }
         return GerminationAssessment(readiness, limits, explanation, sequence)
     }
