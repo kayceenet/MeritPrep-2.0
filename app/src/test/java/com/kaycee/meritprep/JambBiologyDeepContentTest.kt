@@ -1011,6 +1011,8 @@ class JambBiologyDeepContentTest {
         assertTrue(teaching.contains("permanent or irreversible increase"))
         assertTrue(teaching.contains("dry mass"))
         assertTrue(teaching.contains("mineral matter"))
+        assertTrue(teaching.contains("accumulated solid matter"))
+        assertFalse(teaching.contains("accumulated organic material than fresh mass"))
         assertTrue(teaching.contains("temporary rise in fresh mass"))
         assertFalse(teaching.contains("dry mass is a direct measurement of living protoplasm"))
 
