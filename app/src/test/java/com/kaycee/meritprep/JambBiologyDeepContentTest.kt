@@ -512,6 +512,8 @@ class JambBiologyDeepContentTest {
         assertEquals(7, objectives.size)
         assertEquals(22, objectives.sumOf { it.points.size })
         assertEquals(39, checks.size)
+        assertEquals(117, checks.sumOf { it.distractorExplanations.size })
+        assertTrue(checks.flatMap { it.distractorExplanations.values }.all { it.length >= 70 })
         assertEquals(checks.size, checks.map { it.id }.toSet().size)
         assertTrue(objectives.all { objective ->
             objective.checks.all { check ->
