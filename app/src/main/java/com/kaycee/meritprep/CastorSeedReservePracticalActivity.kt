@@ -84,6 +84,7 @@ fun CastorSeedReservePracticalActivity() {
     val restored = remember(noteId) { database.getNoteBody(noteId).orEmpty() }
     var actualObservation by remember(test) { mutableStateOf(restored) }
     var saved by remember(test) { mutableStateOf(restored.isNotBlank()) }
+    var comparisonRevealed by remember(test) { mutableStateOf(false) }
     val result = remember(test) { CastorSeedPracticalModel.evaluate(test) }
 
     Card(Modifier.fillMaxWidth()) {
@@ -112,16 +113,12 @@ fun CastorSeedReservePracticalActivity() {
             }
             Text("Procedure", fontWeight = FontWeight.SemiBold)
             Text(result.procedure)
-            Text("Expected model observation", fontWeight = FontWeight.SemiBold)
-            Text(result.expectedObservation)
-            Text("Inference", fontWeight = FontWeight.SemiBold)
-            Text(result.inference)
             Text("Safety", fontWeight = FontWeight.SemiBold)
             Text(result.safety, style = MaterialTheme.typography.bodySmall)
             Text("Record your actual specimen observation", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             OutlinedTextField(
                 value = actualObservation,
-                onValueChange = { actualObservation = it; saved = false },
+                onValueChange = { actualObservation = it; saved = false; comparisonRevealed = false },
                 modifier = Modifier.fillMaxWidth(),
                 minLines = 3,
                 label = { Text("Observed colour, spot or other evidence") },
@@ -131,6 +128,7 @@ fun CastorSeedReservePracticalActivity() {
                 onClick = {
                     database.saveNote(noteId, "bio-growth", "WAEC practical · Castor seed · ${test.label}", actualObservation)
                     saved = true
+                    comparisonRevealed = false
                 },
                 enabled = actualObservation.isNotBlank(),
                 modifier = Modifier.fillMaxWidth()
@@ -138,6 +136,22 @@ fun CastorSeedReservePracticalActivity() {
                 Text("Save practical observation")
             }
             if (saved) Text("Observation saved on this device", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
+            Button(
+                onClick = { comparisonRevealed = true },
+                enabled = saved && actualObservation.isNotBlank(),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Compare with expected result")
+            }
+            if (comparisonRevealed) {
+                Text("Expected model observation", fontWeight = FontWeight.SemiBold)
+                Text(result.expectedObservation)
+                Text("Inference", fontWeight = FontWeight.SemiBold)
+                Text(result.inference)
+                Text("Compare the expected result with your recorded observation. If they differ, report the difference and consider specimen condition, reagent quality, contamination, procedure and observation error. Do not alter your recorded result to match the expected answer.", style = MaterialTheme.typography.bodySmall)
+            } else {
+                Text("The expected result and inference stay hidden until you save your own observation and request the comparison.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             Text("Fate of stored food during germination: starch is hydrolysed to soluble sugars used in respiration; oils are broken down into fatty acids and glycerol for metabolism; proteins are hydrolysed to amino acids used to build new cells and tissues. The soluble products are transferred to growing regions of the embryo.", style = MaterialTheme.typography.bodySmall)
             Text("This activity teaches the expected method and results; it does not perform a chemical test. The expected positive results follow the WAEC 2022 castor-seed practical marking guidance; seed composition can vary, so the supplied specimen and your actual observations take priority. In an actual practical, report your own specimen observations and note any deviation from the expected result.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
