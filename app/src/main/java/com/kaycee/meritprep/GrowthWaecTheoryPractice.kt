@@ -85,6 +85,49 @@ internal object GrowthWaecTheoryBank {
                 "[1 mark] Homologous chromosomes pair in prophase I of meiosis but not in mitosis.",
                 "[1 mark] Crossing over occurs in prophase I of meiosis, not in ordinary mitosis."
             )
+        ),
+        GrowthWaecTheoryTask(
+            id = "growth-waec-05",
+            prompt = "A group of seedlings grown under the same conditions had the following mean dry masses: week 1 = 0.40 g, week 2 = 0.85 g, week 3 = 1.80 g and week 4 = 2.05 g. (a) Calculate the percentage increase in dry mass from week 1 to week 3. (b) Calculate the mean increase in dry mass per week over that interval. (c) Compare the growth over weeks 3–4 with the earlier interval and suggest one biological explanation. (7 marks)",
+            marks = 7,
+            markingPoints = listOf(
+                "[1 mark] Percentage increase = (final dry mass − initial dry mass) ÷ initial dry mass × 100.",
+                "[1 mark] Increase from week 1 to week 3 = 1.80 g − 0.40 g = 1.40 g.",
+                "[1 mark] Percentage increase = (1.40 ÷ 0.40) × 100 = 350%.",
+                "[1 mark] The elapsed interval from week 1 to week 3 is two weeks.",
+                "[1 mark] Mean increase = 1.40 g ÷ 2 weeks = 0.70 g week⁻¹.",
+                "[1 mark] Increase from week 3 to week 4 is 2.05 g − 1.80 g = 0.25 g in one week, so growth slowed.",
+                "[1 mark] A valid explanation, such as increasing competition, nutrient or light limitation, or developmental change."
+            )
+        ),
+        GrowthWaecTheoryTask(
+            id = "growth-waec-06",
+            prompt = "Explain how unequal distribution of auxin causes a young shoot to bend towards one-sided light. Then explain how differential auxin effects contribute to a root bending downwards in response to gravity. (7 marks)",
+            marks = 7,
+            markingPoints = listOf(
+                "[1 mark] Auxin is produced mainly in young shoot tissues, including the shoot apex.",
+                "[1 mark] Unilateral light causes auxin to become more concentrated on the shaded side of a young shoot.",
+                "[1 mark] In shoots, auxin promotes cell elongation at suitable concentrations.",
+                "[1 mark] Cells on the shaded side elongate more, so the shoot bends towards the light: positive phototropism.",
+                "[1 mark] Gravity causes auxin to accumulate on the lower side of a root.",
+                "[1 mark] In roots, a relatively high auxin concentration inhibits cell elongation, so cells on the upper side elongate more.",
+                "[1 mark] The root bends downwards, showing positive gravitropism; root and shoot tissues respond differently to auxin."
+            )
+        ),
+        GrowthWaecTheoryTask(
+            id = "growth-waec-07",
+            prompt = "Describe how a student can examine a longitudinal section of a young root tip to identify the regions of cell division, elongation and differentiation. State one identifying feature and one function of each region. (8 marks)",
+            marks = 8,
+            markingPoints = listOf(
+                "[1 mark] Use a suitable prepared longitudinal section and begin observation under low power before increasing magnification.",
+                "[1 mark] Identify the apical meristem immediately behind the root cap as the region of cell division.",
+                "[1 mark] Meristematic cells are small, closely packed and have dense cytoplasm; they divide by mitosis.",
+                "[1 mark] Identify the elongation region behind the meristem by its increasingly long cells.",
+                "[1 mark] Cell enlargement in this region increases root length and pushes the tip through the soil.",
+                "[1 mark] Identify the differentiation or maturation region further from the tip, where tissues become specialised.",
+                "[1 mark] Root hairs may be visible in the maturation region and increase the surface area for absorption.",
+                "[1 mark] Draw a labelled plan or record observations with the specimen, magnification or scale stated; do not invent structures that are not visible."
+            )
         )
     )
 }
