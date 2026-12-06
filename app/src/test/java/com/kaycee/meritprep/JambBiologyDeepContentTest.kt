@@ -409,6 +409,8 @@ class JambBiologyDeepContentTest {
         assertTrue(growthTeaching.contains("cork cambium", ignoreCase = true))
         assertTrue(growthTeaching.contains("adventitious-root", ignoreCase = true))
         assertTrue(growthTeaching.contains("abscission zone", ignoreCase = true))
+        assertTrue(growthTeaching.contains("starch is present in a much smaller proportion", ignoreCase = true))
+        assertTrue(growthTeaching.contains("64% oil, 18% protein and 1% starch", ignoreCase = true))
         assertTrue(objectives.flatMap { it.checks }.all {
             it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
                 it.pointIndex != null &&
