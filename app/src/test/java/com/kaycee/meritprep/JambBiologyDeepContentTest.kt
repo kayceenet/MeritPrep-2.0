@@ -1328,4 +1328,99 @@ class JambBiologyDeepContentTest {
         }
     }
 
+
+    @Test
+    fun habitatsUnitCoversItsMappedObjectivesAndEveryTeachingPointIsAssessed() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-habitats")
+        val checks = objectives.flatMap { it.checks }
+
+        assertEquals(3, objectives.size)
+        assertEquals(9, objectives.sumOf { it.points.size })
+        assertEquals(13, checks.size)
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { pointIndex ->
+                objective.checks.any { it.pointIndex == pointIndex }
+            }
+        })
+        checks.forEach { check ->
+            assertEquals(4, check.options.size)
+            assertTrue(check.answer in check.options.indices)
+            assertTrue(check.explanation.isNotBlank())
+            assertEquals(check.options.indices.filter { it != check.answer }.toSet(),
+                check.distractorExplanations.keys)
+            assertTrue(check.distractorExplanations.values.all { it.length >= 70 })
+            assertTrue(check.pointIndex != null && check.pointIndex in objectives
+                .flatMap { it.points }.indices)
+        }
+    }
+
+    @Test
+    fun habitatsDistractorFeedbackIsSpecificForEveryWrongOption() {
+        val checks = JambBiologyDeepContent.forTopic("bio-habitats").flatMap { it.checks }
+
+        assertEquals(39, checks.sumOf { it.distractorExplanations.size })
+        checks.forEach { check ->
+            assertEquals(3, check.distractorExplanations.values.distinct().size)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback too short for ${check.id} option $optionIndex", feedback.length >= 70)
+                assertFalse("Generic feedback remains for ${check.id}",
+                    feedback.contains("is not the correct answer", ignoreCase = true))
+                assertFalse("Feedback repeats the answer explanation for ${check.id}",
+                    feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+            }
+        }
+    }
+
+    @Test
+    fun nigerianBiomesUnitCoversItsMappedObjectivesAndEveryTeachingPointIsAssessed() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-biomes")
+        val checks = objectives.flatMap { it.checks }
+
+        assertEquals(6, objectives.size)
+        assertEquals(18, objectives.sumOf { it.points.size })
+        assertEquals(26, checks.size)
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.flatMap { it.points }.all {
+            it.heading.isNotBlank() && it.teaching.length >= 250 &&
+                it.example.isNotBlank() && it.examFocus.isNotBlank()
+        })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { pointIndex ->
+                objective.checks.any { it.pointIndex == pointIndex }
+            }
+        })
+        checks.forEach { check ->
+            assertEquals(4, check.options.size)
+            assertTrue(check.answer in check.options.indices)
+            assertTrue(check.explanation.isNotBlank())
+            assertEquals(check.options.indices.filter { it != check.answer }.toSet(),
+                check.distractorExplanations.keys)
+            assertTrue(check.distractorExplanations.values.all { it.length >= 70 })
+            assertTrue(check.pointIndex != null && check.pointIndex in objectives
+                .flatMap { it.points }.indices)
+        }
+    }
+
+    @Test
+    fun nigerianBiomesDistractorFeedbackIsSpecificForEveryWrongOption() {
+        val checks = JambBiologyDeepContent.forTopic("bio-biomes").flatMap { it.checks }
+
+        assertEquals(78, checks.sumOf { it.distractorExplanations.size })
+        checks.forEach { check ->
+            assertEquals(3, check.distractorExplanations.values.distinct().size)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback too short for ${check.id} option $optionIndex", feedback.length >= 70)
+                assertFalse("Generic feedback remains for ${check.id}",
+                    feedback.contains("is not the correct answer", ignoreCase = true))
+                assertFalse("Feedback repeats the answer explanation for ${check.id}",
+                    feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+            }
+        }
+    }
+
 }
