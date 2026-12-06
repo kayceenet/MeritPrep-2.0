@@ -76,18 +76,15 @@ internal object GrowthWaecTheoryBank {
         ),
         GrowthWaecTheoryTask(
             id = "growth-waec-04",
-            prompt = " (a) State the roles of mitosis in living organisms. (3 marks)\n(b) Give three differences between mitosis and meiosis. (6 marks)",
+            prompt = " (a) State three roles of mitosis in living organisms. (3 marks)\n(b) Give three paired differences between mitosis and meiosis. (6 marks)",
             marks = 9,
             markingPoints = listOf(
                 "[1 mark] Mitosis supports growth by increasing cell number.",
                 "[1 mark] Mitosis replaces worn-out or damaged cells and supports tissue repair.",
                 "[1 mark] Mitosis enables asexual reproduction in many eukaryotes.",
-                "[1 mark] Mitosis has one nuclear division; meiosis has two successive nuclear divisions.",
-                "[1 mark] Mitosis usually produces two daughter cells; meiosis usually produces four haploid products.",
-                "[1 mark] Mitosis maintains chromosome number; meiosis halves chromosome number.",
-                "[1 mark] Mitosis generally produces genetically similar daughter cells; meiosis produces genetic variation.",
-                "[1 mark] Homologous chromosomes pair in prophase I of meiosis but not in mitosis.",
-                "[1 mark] Crossing over occurs in prophase I of meiosis, not in ordinary mitosis."
+                "[2 marks] Mitosis has one nuclear division, whereas meiosis has two successive nuclear divisions.",
+                "[2 marks] Mitosis usually produces two daughter cells with the parental chromosome number, whereas meiosis usually produces four haploid products with half the parental chromosome number.",
+                "[2 marks] Homologous chromosomes do not pair in mitosis; they pair in prophase I of meiosis, when crossing over can occur between non-sister chromatids."
             )
         ),
         GrowthWaecTheoryTask(
