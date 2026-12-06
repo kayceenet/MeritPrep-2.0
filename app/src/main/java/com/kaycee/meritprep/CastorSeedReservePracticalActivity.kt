@@ -1,5 +1,7 @@
 package com.kaycee.meritprep
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -97,7 +99,7 @@ fun CastorSeedReservePracticalActivity() {
                 }
             }
             Text("Choose a food test", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 SeedReserveTest.entries.forEach { item ->
                     FilterChip(selected = test == item, onClick = { test = item }, label = { Text(item.label) })
                 }
