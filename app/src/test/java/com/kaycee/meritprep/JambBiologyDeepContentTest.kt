@@ -1193,6 +1193,21 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun soilEcologyDistractorFeedbackExplainsEveryWrongOptionWithSpecificSoilScience() {
+        val checks = JambBiologyDeepContent.forTopic("bio-soil").flatMap { it.checks }
+        assertEquals(18, checks.size)
+        assertEquals(54, checks.sumOf { it.distractorExplanations.size })
+        checks.forEach { check ->
+            val wrongOptions = check.options.indices.filter { it != check.answer }
+            assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback too short for ${check.id} option $optionIndex", feedback.length >= 70)
+                assertFalse("Feedback repeats the correct-answer explanation for ${check.id}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+            }
+        }
+    }
+
+    @Test
     fun growthFoundationsDistractorFeedbackExplainsTheSpecificMisconceptionInEachWrongOption() {
         val checks = JambBiologyGrowthContent.forTopic("bio-growth").first().checks
         assertEquals(4, checks.size)
