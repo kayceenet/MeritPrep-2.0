@@ -40,6 +40,18 @@ class SeedGerminationModelTest {
     }
 
     @Test
+    fun nonViableSeedIsDistinguishedFromViableDormancy() {
+        val nonViable = SeedGerminationModel.assess(SeedGerminationConditions(65f, 70f, 25f, true, viable = false))
+        val dormant = SeedGerminationModel.assess(SeedGerminationConditions(65f, 70f, 25f, false, viable = true))
+
+        assertEquals(GerminationReadiness.NON_VIABLE, nonViable.readiness)
+        assertTrue(nonViable.explanation.contains("cannot germinate", ignoreCase = true))
+        assertTrue(nonViable.explanation.contains("differs from dormancy", ignoreCase = true))
+        assertEquals(GerminationReadiness.DORMANT, dormant.readiness)
+        assertTrue(dormant.explanation.contains("viable", ignoreCase = true))
+    }
+
+    @Test
     fun allLimitingConditionsAreReportedRatherThanOnlyTheFirst() {
         val result = SeedGerminationModel.assess(SeedGerminationConditions(5f, 5f, 42f, false))
         assertEquals(4, result.limitingFactors.size)
