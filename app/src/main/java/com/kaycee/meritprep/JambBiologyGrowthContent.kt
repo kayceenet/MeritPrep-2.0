@@ -77,13 +77,15 @@ internal object JambBiologyGrowthContent {
                 JambDeepPoint("Epigeal germination",
                     """In epigeal germination, the hypocotyl elongates and lifts the cotyledons above the soil surface. The cotyledons may become green and photosynthetic for a period, or they may supply stored food before shrivelling. The plumule develops into the shoot and the radicle forms the root system. The cotyledons are therefore visible above ground during early seedling growth.
 
-                    Epigeal germination occurs in beans and castor. The key diagnostic feature is not simply that the seedling emerges above the soil, because both types do; it is that the cotyledons are carried above the ground by elongation of the hypocotyl.""",
+                    Epigeal germination occurs in beans and castor. The key diagnostic feature is not simply that the seedling emerges above the soil, because both types do; it is that the cotyledons are carried above the ground by elongation of the hypocotyl.
+
+                    The usual sequence is: the dry seed absorbs water by imbibition and swells; the testa softens and splits; the radicle emerges first and grows down to form the primary root; lateral roots may develop; the hypocotyl elongates and often forms a protective hook; the hook carries the cotyledons above the soil while shielding the plumule; the hypocotyl straightens, the cotyledons separate and the plumule develops into the shoot; foliage leaves expand and begin photosynthesis as stored reserves are used. The testa may remain in the soil or be shed. The exact timing varies among species.""",
                     "In a germinating bean, the curved hypocotyl lifts the cotyledons above the soil.",
                     "Epigeal = cotyledons above ground; hypocotyl elongates."),
                 JambDeepPoint("Hypogeal germination",
                     """In hypogeal germination, the epicotyl elongates while the cotyledons remain below the soil surface. The cotyledons continue to supply stored food to the growing embryo and may remain underground until their reserves are used. The plumule emerges above ground, while the radicle develops into roots. Pea and maize are commonly used as examples of hypogeal germination in school biology.
 
-                    In maize, the cotyledon is represented by the scutellum, which remains within the grain and transfers stored food to the embryo. The protective coleoptile surrounds the emerging plumule, and the coleorhiza protects the radicle. The cotyledon position and which embryonic axis elongates are the main differences from epigeal germination.""",
+                    In maize, the cotyledon is represented by the scutellum, which remains within the grain and transfers stored food to the embryo. The protective coleoptile surrounds the emerging plumule, and the coleorhiza protects the radicle. A typical sequence is water uptake and activation of metabolism; radicle emergence and root establishment; epicotyl elongation; plumule emergence protected by the coleoptile in grasses such as maize; and continued shoot growth while the cotyledon or endosperm supplies reserves. The cotyledon position and which embryonic axis elongates are the main differences from epigeal germination.""",
                     "In pea, the cotyledons remain below ground while the epicotyl carries the plumule upwards.",
                     "Hypogeal = cotyledons remain below ground; epicotyl elongates."),
                 JambDeepPoint("Compare and identify seedlings",
