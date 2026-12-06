@@ -1443,7 +1443,7 @@ class JambBiologyDeepContentTest {
             assertEquals("Wrong-option feedback mapping is incomplete for ${check.id}", wrongOptions.toSet(), check.distractorExplanations.keys)
             assertEquals("Wrong-option feedback must explain each distractor distinctly for ${check.id}", wrongOptions.size, check.distractorExplanations.values.map { it.trim().lowercase() }.toSet().size)
             check.distractorExplanations.forEach { (optionIndex, feedback) ->
-                assertTrue("Feedback is too short for ${check.id}, option ${optionIndex + 1}", feedback.length >= 70)
+                assertTrue("Feedback is too short for ${check.id}, option ${optionIndex + 1}: length=${feedback.length}, text=[$feedback]", feedback.length >= 70)
                 assertFalse("Generic feedback remains for ${check.id}, option ${optionIndex + 1}", feedback.contains("is not the correct answer", ignoreCase = true))
                 assertFalse("Feedback repeats the correct-answer explanation for ${check.id}, option ${optionIndex + 1}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
             }
