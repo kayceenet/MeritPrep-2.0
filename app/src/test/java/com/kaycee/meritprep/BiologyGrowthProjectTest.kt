@@ -6,6 +6,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BiologyGrowthProjectTest {
+
+    @Test
+    fun projectChecklistRestoresOnlyValidUniqueStepIndexes() {
+        assertEquals(setOf(0, 2, 4), parseProjectChecklist("0,2,2,4,invalid,-1,9", 5))
+        assertEquals(emptySet<Int>(), parseProjectChecklist(null, 5))
+        assertEquals(emptySet<Int>(), parseProjectChecklist("0,1,2", 0))
+    }
+
     @Test
     fun growthProjectProvidesARepeatableControlledGerminationInvestigation() {
         val project = BiologyProjectBriefLibrary.find("bio-growth")
