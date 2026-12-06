@@ -45,7 +45,7 @@ internal object BiologyGrowthProjectRecord {
         return runCatching {
             val json = JSONObject(payload)
             fields.mapNotNull { (key, _) ->
-                if (json.has(key)) key to json.optString(key, "") else null
+                json.optString(key, "").takeIf { it.isNotEmpty() }?.let { key to it }
             }.toMap()
         }.getOrDefault(emptyMap())
     }
