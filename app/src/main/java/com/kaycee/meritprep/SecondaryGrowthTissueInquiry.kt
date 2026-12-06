@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -71,12 +72,17 @@ internal object SecondaryGrowthModel {
 
     fun productsOfCorkCambium(): Pair<String, String> =
         "Cork (phellem) towards the outside" to "Phelloderm towards the inside in many plants"
+
+    fun predictsVascularCambiumProducts(answer: String): Boolean =
+        answer == "Secondary xylem inward; secondary phloem outward"
 }
 
 @Composable
 fun SecondaryGrowthTissueInquiry() {
     var selectedId by remember { mutableStateOf("vascular-cambium") }
     val selected = remember(selectedId) { SecondaryGrowthModel.layer(selectedId) }
+    var cambiumPrediction by remember { mutableStateOf<String?>(null) }
+    var cambiumResultRevealed by remember { mutableStateOf(false) }
     val scheme = MaterialTheme.colorScheme
     val layerColors = listOf(
         scheme.tertiaryContainer,
@@ -122,6 +128,38 @@ fun SecondaryGrowthTissueInquiry() {
                 Text(layer.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                 Text(layer.position, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
                 Text(layer.function)
+            }
+            Text("Predict before checking", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("A student examines a vascular cambium in a woody dicot stem. Which pair of tissues should be produced by its divisions?")
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                listOf(
+                    "Secondary xylem inward; secondary phloem outward",
+                    "Secondary phloem inward; secondary xylem outward",
+                    "Cork outward; phelloderm inward",
+                    "Primary xylem inward; primary phloem outward"
+                ).forEach { option ->
+                    FilterChip(
+                        selected = cambiumPrediction == option,
+                        onClick = { cambiumPrediction = option; cambiumResultRevealed = false },
+                        label = { Text(option) }
+                    )
+                }
+            }
+            Button(
+                onClick = { cambiumResultRevealed = true },
+                enabled = cambiumPrediction != null,
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Check my prediction") }
+            if (cambiumResultRevealed && cambiumPrediction != null) {
+                val correct = SecondaryGrowthModel.predictsVascularCambiumProducts(cambiumPrediction!!)
+                Text(
+                    if (correct) "Correct. Vascular cambium adds secondary xylem to the inside and secondary phloem to the outside."
+                    else "Not quite. Remember that vascular cambium produces secondary xylem inward and secondary phloem outward. Cork cambium produces the periderm tissues.",
+                    color = if (correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                    fontWeight = FontWeight.SemiBold
+                )
+            } else {
+                Text("Choose an answer to reveal the explanation. Changing your choice resets the check.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text("Cambium products", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
             Text("Vascular cambium: ${SecondaryGrowthModel.productsOfVascularCambium().first}; ${SecondaryGrowthModel.productsOfVascularCambium().second}.")
