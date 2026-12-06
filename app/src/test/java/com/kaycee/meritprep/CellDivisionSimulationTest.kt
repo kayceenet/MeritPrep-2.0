@@ -79,4 +79,12 @@ class CellDivisionSimulationTest {
             CellDivisionSimulation.lesson(CellDivisionType.MITOSIS, Int.MAX_VALUE - 1)
         }
     }
+    @Test fun meiosisSummaryQualifiesFourProductsForOogenesisAndPlantLifeCycles() {
+        val summary = CellDivisionSimulation.lesson(CellDivisionType.MEIOSIS, 46).summary
+        assertTrue(summary.contains("unequal cytokinesis"))
+        assertTrue(summary.contains("polar bodies"))
+        assertTrue(summary.contains("haploid spores"))
+        assertTrue(summary.contains("rather than gametes directly"))
+    }
+
 }
