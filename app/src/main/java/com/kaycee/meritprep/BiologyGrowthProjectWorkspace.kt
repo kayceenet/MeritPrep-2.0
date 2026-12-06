@@ -25,6 +25,8 @@ import java.util.Properties
 
 internal object BiologyGrowthProjectRecord {
     val fields = listOf(
+        "germinatedCount" to "Number of seeds that germinated",
+        "testedCount" to "Total number of seeds tested",
         "question" to "Research question",
         "hypothesis" to "Hypothesis and biological reason",
         "variables" to "Independent, dependent and controlled variables",
@@ -67,8 +69,8 @@ fun BiologyGrowthProjectWorkspace() {
         BiologyGrowthProjectRecord.decode(database.getNoteBody(noteId))
     }
     var answers by remember(noteId) { mutableStateOf(restored) }
-    var germinatedText by remember { mutableStateOf("") }
-    var testedText by remember { mutableStateOf("") }
+    val germinatedText = answers["germinatedCount"].orEmpty()
+    val testedText = answers["testedCount"].orEmpty()
     var saved by remember(noteId) { mutableStateOf(restored.isNotEmpty()) }
     val percentage = BiologyGrowthProjectRecord.percentageGermination(
         germinatedText.toIntOrNull() ?: -1,
@@ -85,14 +87,14 @@ fun BiologyGrowthProjectWorkspace() {
             Text("Percentage-germination calculator", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             OutlinedTextField(
                 value = germinatedText,
-                onValueChange = { germinatedText = it.filter(Char::isDigit) },
+                onValueChange = { value -> answers = answers + ("germinatedCount" to value.filter(Char::isDigit)); saved = false },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 label = { Text("Number of seeds that germinated") }
             )
             OutlinedTextField(
                 value = testedText,
-                onValueChange = { testedText = it.filter(Char::isDigit) },
+                onValueChange = { value -> answers = answers + ("testedCount" to value.filter(Char::isDigit)); saved = false },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 label = { Text("Total number of seeds tested") }
