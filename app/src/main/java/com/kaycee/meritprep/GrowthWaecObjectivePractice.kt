@@ -12,7 +12,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateMapOf
-import androidx.compose.runtime.mutableStateSetOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -131,7 +130,7 @@ internal object GrowthWaecObjectiveBank {
 @Composable
 fun GrowthWaecObjectivePractice() {
     val selected = remember { mutableStateMapOf<String, Int>() }
-    val checked = remember { mutableStateSetOf<String>() }
+    val checked = remember { mutableStateMapOf<String, Boolean>() }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("WAEC OBJECTIVE PRACTICE", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
         Text("12 original MeritPrep questions. Select an answer and check it to see the correct explanation and why each alternative is unsuitable. These are not reproduced WAEC past questions.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -144,14 +143,14 @@ fun GrowthWaecObjectivePractice() {
                         OutlinedButton(
                             onClick = { selected[question.id] = optionIndex; checked.remove(question.id) },
                             modifier = Modifier.fillMaxWidth(),
-                            enabled = question.id !in checked
+                            enabled = checked[question.id] != true
                         ) {
                             Text((if (selected[question.id] == optionIndex) "●  " else "○  ") + option)
                         }
                     }
                     if (question.id !in checked) {
                         Button(
-                            onClick = { if (selected[question.id] != null) checked.add(question.id) },
+                            onClick = { if (selected[question.id] != null) checked[question.id] = true },
                             enabled = selected[question.id] != null,
                             modifier = Modifier.fillMaxWidth()
                         ) { Text("Check answer") }
