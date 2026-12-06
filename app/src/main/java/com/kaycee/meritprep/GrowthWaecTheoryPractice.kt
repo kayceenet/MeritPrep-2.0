@@ -157,6 +157,19 @@ internal object GrowthWaecTheoryBank {
                 "[1 mark] Further below, cells differentiate into specialised epidermal, ground and vascular tissues.",
                 "[1 mark] These divisions, elongation and differentiation produce primary growth, increasing shoot length and forming primary tissues."
             )
+        ),
+        GrowthWaecTheoryTask(
+            id = "growth-waec-10",
+            prompt = "Describe three agricultural applications of auxins or synthetic auxin analogues. Include one application in weed control and one in vegetative propagation. (6 marks)",
+            marks = 6,
+            markingPoints = listOf(
+                "[1 mark] A synthetic auxin herbicide such as 2,4-D can be used at a suitable labelled rate.",
+                "[1 mark] It selectively controls susceptible broad-leaved weeds in cereal crops under the appropriate conditions.",
+                "[1 mark] IBA or NAA preparations can be applied to suitable stem cuttings.",
+                "[1 mark] These auxins promote adventitious-root initiation and improve vegetative propagation.",
+                "[1 mark] In selected crops, carefully timed auxin treatment can reduce premature fruit drop or influence fruit set and harvest management.",
+                "[1 mark] The response depends on crop species, developmental stage and concentration; excessive or poorly timed treatment can cause abnormal growth or injury."
+            )
         )
     )
 }
