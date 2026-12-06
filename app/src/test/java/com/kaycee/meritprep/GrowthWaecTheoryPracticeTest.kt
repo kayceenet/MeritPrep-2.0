@@ -8,8 +8,8 @@ class GrowthWaecTheoryPracticeTest {
     @Test
     fun structuredTasksHaveCompleteAndConsistentMarkingGuides() {
         val tasks = GrowthWaecTheoryBank.tasks
-        assertEquals(10, tasks.size)
-        assertEquals(listOf(6, 8, 6, 9, 7, 7, 8, 8, 6, 6), tasks.map { it.marks })
+        assertEquals(11, tasks.size)
+        assertEquals(listOf(6, 8, 6, 9, 7, 7, 8, 8, 6, 6, 6), tasks.map { it.marks })
         assertTrue(tasks.all { it.id.isNotBlank() && it.prompt.isNotBlank() })
         assertTrue(tasks.all { it.markingPoints.isNotEmpty() && it.totalAwardedMarks == it.marks })
         assertTrue(tasks.any { it.prompt.contains("epigeal", ignoreCase = true) })
@@ -25,6 +25,8 @@ class GrowthWaecTheoryPracticeTest {
         assertTrue(tasks.any { task -> task.markingPoints.any { it.contains("leaf primordia", ignoreCase = true) } && task.markingPoints.any { it.contains("internodes", ignoreCase = true) } })
         assertTrue(tasks.any { it.prompt.contains("agricultural applications", ignoreCase = true) && it.prompt.contains("weed control", ignoreCase = true) })
         assertTrue(tasks.any { task -> task.markingPoints.any { it.contains("2,4-D") } && task.markingPoints.any { it.contains("adventitious-root") } && task.markingPoints.any { it.contains("premature fruit drop") } })
+        assertTrue(tasks.any { it.prompt.contains("fate of starch, oil and protein", ignoreCase = true) })
+        assertTrue(tasks.any { task -> task.markingPoints.any { it.contains("amylases") } && task.markingPoints.any { it.contains("lipases") } && task.markingPoints.any { it.contains("proteases") } })
         assertTrue(tasks.any { it.prompt.contains("mitosis", ignoreCase = true) && it.prompt.contains("meiosis", ignoreCase = true) })
         assertTrue(tasks.all { task -> task.markingPoints.all { it.contains("[") && it.contains("mark") } })
     }
