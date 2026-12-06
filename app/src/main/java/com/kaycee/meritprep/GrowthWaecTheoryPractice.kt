@@ -214,8 +214,9 @@ private fun GrowthWaecTheoryTaskCard(
     database: MeritDatabase
 ) {
     val noteId = "waec-theory-${task.id}"
-    var response by remember(task.id) { mutableStateOf(database.getNoteBody(noteId).orEmpty()) }
-    var saved by remember(task.id) { mutableStateOf(false) }
+    val restoredResponse = remember(task.id) { database.getNoteBody(noteId).orEmpty() }
+    var response by remember(task.id) { mutableStateOf(restoredResponse) }
+    var saved by remember(task.id) { mutableStateOf(restoredResponse.isNotBlank()) }
     var revealed by remember(task.id) { mutableStateOf(false) }
 
     Card(Modifier.fillMaxWidth()) {
