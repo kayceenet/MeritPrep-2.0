@@ -308,26 +308,63 @@ internal fun SeedGerminationInvestigationLab() {
 
 @Composable
 internal fun GerminationTypeComparisonLab() {
-    var type by remember { mutableStateOf("Epigeal") }
-    val description = if (type == "Epigeal") {
-        "Hypocotyl elongates and lifts the cotyledons above the soil. Example: bean or castor."
-    } else {
-        "Epicotyl elongates while cotyledons remain below the soil. Example: pea or maize."
+    var specimen by remember { mutableStateOf("Specimen A") }
+    val evidence = remember(specimen) {
+        if (specimen == "Specimen A") {
+            GerminationTypeEvidence(cotyledonsAboveSoil = true, elongatingAxis = GerminationAxis.HYPOCOTYL)
+        } else {
+            GerminationTypeEvidence(cotyledonsAboveSoil = false, elongatingAxis = GerminationAxis.EPICOTYL)
+        }
     }
+    var prediction by remember(specimen) { mutableStateOf<GerminationPattern?>(null) }
+    var revealed by remember(specimen) { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
             Text("GERMINATION COMPARISON", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-            Text("Identify the germination pattern", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            listOf("Epigeal", "Hypogeal").forEach {
-                FilterChip(selected = type == it, onClick = { type = it }, label = { Text(it) })
-            }
-            Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.medium) {
-                Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(type, fontWeight = FontWeight.Bold)
-                    Text(description)
+            Text("Classify the seedling from its evidence", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Select a specimen and study the observations. Predict its germination type before revealing the explanation.")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("Specimen A", "Specimen B").forEach { item ->
+                    FilterChip(selected = specimen == item, onClick = { specimen = item }, label = { Text(item) })
                 }
             }
-            Text("Exam task: draw a seedling, label cotyledon, hypocotyl, epicotyl, radicle and plumule, then explain which axis elongates.", style = MaterialTheme.typography.bodySmall)
+            Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = MaterialTheme.shapes.medium) {
+                Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Recorded evidence", fontWeight = FontWeight.Bold)
+                    Text(if (evidence.cotyledonsAboveSoil) "Cotyledons: carried above the soil" else "Cotyledons: remain below the soil")
+                    Text("Elongating embryonic axis: ${if (evidence.elongatingAxis == GerminationAxis.HYPOCOTYL) "hypocotyl" else "epicotyl"}")
+                }
+            }
+            Text("Your prediction", fontWeight = FontWeight.SemiBold)
+            listOf(
+                GerminationPattern.EPIGEAL to "Epigeal",
+                GerminationPattern.HYPOGEAL to "Hypogeal"
+            ).forEach { (pattern, label) ->
+                FilterChip(
+                    selected = prediction == pattern,
+                    onClick = { prediction = pattern; revealed = false },
+                    label = { Text(label) }
+                )
+            }
+            Button(
+                onClick = { revealed = true },
+                enabled = prediction != null,
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Check my classification") }
+            if (revealed && prediction != null) {
+                val assessment = GerminationTypeModel.assess(evidence)
+                val correct = GerminationTypeModel.predictionMatches(prediction!!, evidence)
+                Text(
+                    if (correct) "Correct classification: ${assessment.pattern.name.lowercase().replaceFirstChar { it.uppercase() }}"
+                    else "Not quite. The evidence supports ${assessment.pattern.name.lowercase().replaceFirstChar { it.uppercase() }} germination.",
+                    color = if (correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(assessment.explanation)
+                Text("Exam task: draw the seedling and label cotyledon, hypocotyl, epicotyl, radicle and plumule. Explain which embryonic axis elongates and where the cotyledons are located.", style = MaterialTheme.typography.bodySmall)
+            } else {
+                Text("The explanation and correct classification remain hidden until you submit a prediction.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
     }
 }

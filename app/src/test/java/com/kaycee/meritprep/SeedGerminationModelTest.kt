@@ -97,4 +97,24 @@ class SeedGerminationModelTest {
         assertTrue(SeedGerminationModel.predictionMatches(GerminationReadiness.OXYGEN_LIMITED, oxygenLimited))
     }
 
+
+    @Test
+    fun germinationTypeModelUsesCotyledonPositionAndElongatingAxisTogether() {
+        val epigeal = GerminationTypeEvidence(true, GerminationAxis.HYPOCOTYL)
+        val hypogeal = GerminationTypeEvidence(false, GerminationAxis.EPICOTYL)
+        assertEquals(GerminationPattern.EPIGEAL, GerminationTypeModel.assess(epigeal).pattern)
+        assertEquals(GerminationPattern.HYPOGEAL, GerminationTypeModel.assess(hypogeal).pattern)
+        assertTrue(GerminationTypeModel.predictionMatches(GerminationPattern.EPIGEAL, epigeal))
+        assertFalse(GerminationTypeModel.predictionMatches(GerminationPattern.EPIGEAL, hypogeal))
+    }
+
+    @Test
+    fun inconsistentGerminationEvidenceIsNotForcedIntoEitherCategory() {
+        val contradictory = GerminationTypeEvidence(cotyledonsAboveSoil = true, elongatingAxis = GerminationAxis.EPICOTYL)
+        val result = GerminationTypeModel.assess(contradictory)
+        assertEquals(GerminationPattern.INCONSISTENT, result.pattern)
+        assertTrue(result.explanation.contains("Recheck the specimen", ignoreCase = true))
+        assertFalse(GerminationTypeModel.predictionMatches(GerminationPattern.EPIGEAL, contradictory))
+    }
+
 }

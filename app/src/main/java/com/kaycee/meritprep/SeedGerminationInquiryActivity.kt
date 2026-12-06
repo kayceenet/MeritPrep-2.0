@@ -24,6 +24,40 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
+
+internal enum class GerminationPattern { EPIGEAL, HYPOGEAL, INCONSISTENT }
+internal enum class GerminationAxis { HYPOCOTYL, EPICOTYL }
+internal data class GerminationTypeEvidence(
+    val cotyledonsAboveSoil: Boolean,
+    val elongatingAxis: GerminationAxis
+)
+internal data class GerminationTypeAssessment(
+    val pattern: GerminationPattern,
+    val explanation: String
+)
+internal object GerminationTypeModel {
+    fun assess(evidence: GerminationTypeEvidence): GerminationTypeAssessment =
+        when {
+            evidence.cotyledonsAboveSoil && evidence.elongatingAxis == GerminationAxis.HYPOCOTYL ->
+                GerminationTypeAssessment(
+                    GerminationPattern.EPIGEAL,
+                    "The hypocotyl elongates and carries the cotyledons above the soil. The cotyledons may become green and photosynthetic for a time. Bean and castor are common examples."
+                )
+            !evidence.cotyledonsAboveSoil && evidence.elongatingAxis == GerminationAxis.EPICOTYL ->
+                GerminationTypeAssessment(
+                    GerminationPattern.HYPOGEAL,
+                    "The epicotyl elongates while the cotyledons remain below the soil, where they continue to serve mainly as food reserves. Pea and maize are common examples."
+                )
+            else -> GerminationTypeAssessment(
+                GerminationPattern.INCONSISTENT,
+                "The two observations do not match the usual defining pattern. Recheck the specimen orientation, cotyledon position and which embryonic axis is elongating."
+            )
+        }
+
+    fun predictionMatches(prediction: GerminationPattern, evidence: GerminationTypeEvidence): Boolean =
+        prediction == assess(evidence).pattern
+}
+
 internal data class SeedGerminationConditions(
     val waterAvailability: Float,
     val oxygenAvailability: Float,
