@@ -241,6 +241,24 @@ class JambBiologyDeepContentTest {
         })
     }
 
+
+    @Test
+    fun transportDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
+        val checks = JambBiologyDeepContent.forTopic("bio-transport").flatMap { it.checks }
+        assertEquals(21, checks.size)
+        assertEquals(63, checks.sumOf { it.distractorExplanations.size })
+        checks.forEach { check ->
+            val wrongOptions = check.options.indices.filter { it != check.answer }
+            assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
+            assertEquals(3, check.distractorExplanations.values.distinct().size)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback too short for ${check.id} option $optionIndex", feedback.length >= 70)
+                assertFalse("Generic feedback remains for ${check.id}", feedback.contains("is not the correct answer", ignoreCase = true))
+                assertFalse("Feedback merely repeats the answer for ${check.id}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+            }
+        }
+    }
+
     @Test
     fun respirationUnitCoversSixObjectivesAndIndependentConceptChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-respiration")
