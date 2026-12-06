@@ -58,4 +58,13 @@ class CastorSeedReservePracticalModelTest {
         }
     }
 
+    @Test
+    fun proteinTestUsesTheSeparateAlkalineAndCopperReagentsSpecifiedForBiuretReaction() {
+        val protein = CastorSeedPracticalModel.evaluate(SeedReserveTest.BIURET)
+        assertTrue(protein.procedure.contains("sodium hydroxide", ignoreCase = true))
+        assertTrue(protein.procedure.contains("1% copper(II) sulphate", ignoreCase = true))
+        assertTrue(protein.procedure.contains("drop by drop", ignoreCase = true))
+        assertTrue(protein.safety.contains("caustic", ignoreCase = true))
+    }
+
 }

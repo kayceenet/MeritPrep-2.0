@@ -67,10 +67,10 @@ internal object CastorSeedPracticalModel {
             safety = "Do not handle, cut, crush or grind raw castor seeds. Use only a teacher-supplied sample approved for student handling; do not taste it and wash hands after the practical."
         )
         SeedReserveTest.BIURET -> SeedReserveTestResult(
-            procedure = "Use a teacher-supplied, risk-assessed protein sample or safe aqueous model sample. Add teacher-prepared Biuret reagent and observe the colour. Students must not crush castor seeds or prepare seed extracts.",
+            procedure = "Use a teacher-supplied, risk-assessed protein sample or safe aqueous model sample. Add sodium hydroxide solution, then add 1% copper(II) sulphate solution drop by drop while mixing; observe the colour. This is the Biuret reaction. Students must not crush castor seeds or prepare seed extracts.",
             expectedObservation = "The blue reagent develops a lilac or purple colour.",
             inference = "Protein is present in the tested sample. Attribute it to castor endosperm only if the sample is documented as a safe, approved castor-derived preparation.",
-            safety = "Biuret reagent contains alkaline and copper compounds. Wear goggles and suitable gloves, avoid skin/eye contact, and work under teacher supervision. Never prepare the sample by crushing or grinding raw castor seed."
+            safety = "Sodium hydroxide is caustic and copper(II) sulphate must be handled carefully. Wear goggles and suitable gloves, avoid skin/eye contact, and work under teacher supervision. Never prepare the sample by crushing or grinding raw castor seed."
         )
     }
 }
