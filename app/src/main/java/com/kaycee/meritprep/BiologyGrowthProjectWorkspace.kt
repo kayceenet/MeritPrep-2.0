@@ -87,14 +87,14 @@ fun BiologyGrowthProjectWorkspace() {
             Text("Percentage-germination calculator", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             OutlinedTextField(
                 value = germinatedText,
-                onValueChange = { value -> answers = answers + ("germinatedCount" to value.filter(Char::isDigit)); saved = false },
+                onValueChange = { value -> answers = answers + ("germinatedCount" to value.filter { it in '0'..'9' }); saved = false },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 label = { Text("Number of seeds that germinated") }
             )
             OutlinedTextField(
                 value = testedText,
-                onValueChange = { value -> answers = answers + ("testedCount" to value.filter(Char::isDigit)); saved = false },
+                onValueChange = { value -> answers = answers + ("testedCount" to value.filter { it in '0'..'9' }); saved = false },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 label = { Text("Total number of seeds tested") }
