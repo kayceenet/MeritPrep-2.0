@@ -79,11 +79,11 @@ internal object CastorSeedPracticalModel {
 fun CastorSeedReservePracticalActivity() {
     val context = LocalContext.current
     val database = remember(context) { MeritDatabase(context) }
-    val noteId = "waec-practical-castor-seed-reserves"
-    val restored = remember { database.getNoteBody(noteId).orEmpty() }
     var test by remember { mutableStateOf(SeedReserveTest.IODINE) }
-    var actualObservation by remember { mutableStateOf(restored) }
-    var saved by remember { mutableStateOf(restored.isNotBlank()) }
+    val noteId = "waec-practical-castor-seed-reserves-${test.name.lowercase()}"
+    val restored = remember(noteId) { database.getNoteBody(noteId).orEmpty() }
+    var actualObservation by remember(test) { mutableStateOf(restored) }
+    var saved by remember(test) { mutableStateOf(restored.isNotBlank()) }
     val result = remember(test) { CastorSeedPracticalModel.evaluate(test) }
 
     Card(Modifier.fillMaxWidth()) {
@@ -123,7 +123,7 @@ fun CastorSeedReservePracticalActivity() {
             )
             Button(
                 onClick = {
-                    database.saveNote(noteId, "bio-growth", "WAEC practical · Castor seed food reserves", actualObservation)
+                    database.saveNote(noteId, "bio-growth", "WAEC practical · Castor seed · ${test.label}", actualObservation)
                     saved = true
                 },
                 enabled = actualObservation.isNotBlank(),
