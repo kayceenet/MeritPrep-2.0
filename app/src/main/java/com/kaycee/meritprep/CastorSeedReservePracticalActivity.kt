@@ -133,7 +133,7 @@ fun CastorSeedReservePracticalActivity() {
             }
             if (saved) Text("Observation saved on this device", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
             Text("Fate of stored food during germination: starch is hydrolysed to soluble sugars used in respiration; oils are broken down into fatty acids and glycerol for metabolism; proteins are hydrolysed to amino acids used to build new cells and tissues. The soluble products are transferred to growing regions of the embryo.", style = MaterialTheme.typography.bodySmall)
-            Text("This activity teaches the expected method and results; it does not perform a chemical test. In an actual practical, report your own specimen observations and note any deviation from the expected result.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("This activity teaches the expected method and results; it does not perform a chemical test. The expected positive results follow the WAEC 2022 castor-seed practical marking guidance; seed composition can vary, so the supplied specimen and your actual observations take priority. In an actual practical, report your own specimen observations and note any deviation from the expected result.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
