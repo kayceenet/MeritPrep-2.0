@@ -92,6 +92,20 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun tapewormDescriptionDistinguishesProglottidsFromAnnelidMetamericSegmentation() {
+        val objective = JambBiologyDeepContent.forTopic("bio-classification")
+            .flatMap { it.points }
+            .first { it.heading == "From simple body plans to segmented animals" }
+        assertTrue(objective.teaching.contains("Platyhelminthes"))
+        assertTrue(objective.teaching.contains("strobila"))
+        assertTrue(objective.teaching.contains("proglottids"))
+        assertTrue(objective.teaching.contains("not the true metameric segments"))
+        assertTrue(objective.teaching.contains("lacks a digestive tract"))
+        assertTrue(objective.examFocus.contains("proglottids"))
+        assertTrue(objective.examFocus.contains("true metameric segmentation"))
+    }
+
+    @Test
     fun classificationAndDiversityDistractorFeedbackIsSpecificForEveryWrongOption() {
         val objectives = JambBiologyDeepContent.forTopic("bio-classification")
         val checks = objectives.flatMap { it.checks }
