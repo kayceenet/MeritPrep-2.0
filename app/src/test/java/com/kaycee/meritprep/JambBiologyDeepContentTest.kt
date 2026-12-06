@@ -775,6 +775,23 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun naturalHabitatsDistractorFeedbackExplainsEveryWrongOptionWithSpecificEcology() {
+        val checks = JambBiologyDeepContent.forTopic("bio-habitats").flatMap { it.checks }
+        assertEquals(13, checks.size)
+        assertEquals(39, checks.sumOf { it.distractorExplanations.size })
+        checks.forEach { check ->
+            val wrongOptions = check.options.indices.filter { it != check.answer }
+            assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
+            assertEquals(3, check.distractorExplanations.values.distinct().size)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Habitat feedback too short for ${check.id} option $optionIndex", feedback.length >= 70)
+                assertFalse("Generic habitat feedback remains for ${check.id}", feedback.contains("is not the correct answer", ignoreCase = true))
+                assertFalse("Habitat feedback repeats the correct-answer explanation for ${check.id}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+            }
+        }
+    }
+
+    @Test
     fun nigerianBiomesUnitCoversSixObjectivesAndTwentySixInlineConceptChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-biomes")
         assertEquals(6, objectives.size)
