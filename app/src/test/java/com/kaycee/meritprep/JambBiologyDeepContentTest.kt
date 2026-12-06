@@ -455,7 +455,7 @@ class JambBiologyDeepContentTest {
 
     @Test
     fun evolutionDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
-        val checks = JambBiologyDeepContent.forTopic("bio-evolution").flatMap { it.checks }
+        val checks = JambBiologyDeepContent.forTopic("bio-classification").flatMap { it.checks }
         assertEquals(30, checks.size)
         assertEquals(90, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
