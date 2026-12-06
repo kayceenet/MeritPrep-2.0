@@ -37,8 +37,13 @@ class CastorSeedReservePracticalModelTest {
         SeedReserveTest.entries.forEach { test ->
             val result = CastorSeedPracticalModel.evaluate(test)
             assertTrue(result.procedure.contains("teacher", ignoreCase = true))
-            assertTrue(!result.procedure.contains("crush", ignoreCase = true))
-            assertTrue(!result.procedure.contains("grind", ignoreCase = true))
+            assertTrue(!result.procedure.contains("crush a small piece", ignoreCase = true))
+            assertTrue(!result.procedure.contains("grind a small piece", ignoreCase = true))
+            assertTrue(
+                result.procedure.contains("must not crush", ignoreCase = true) ||
+                    result.procedure.contains("never crush", ignoreCase = true) ||
+                    result.procedure.contains("Do not open", ignoreCase = true)
+            )
             assertTrue(result.safety.contains("raw castor seed", ignoreCase = true))
         }
     }
