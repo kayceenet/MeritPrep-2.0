@@ -1,7 +1,7 @@
 # WAEC WASSCE Biology — provisional Nigeria crosswalk
 
-**Working reference:** [WAEC Biology 2026/2027](https://waecsyllabus.com/biology/)  
-**Source status:** Secondary reproduction of WAEC syllabus text; direct primary-source PDF verification remains pending. The accessible syllabus PDF is hosted by a third-party syllabus site rather than a WAEC domain. Its reproduction requirements for butterfly/cockroach life histories, egg-to-adult development period and labelled life-cycle drawings were checked on PDF page 11; this is not treated as proof of primary-source verification.  
+**Working secondary reference:** [WAEC Biology 2026/2027 page](https://waecsyllabus.com/biology/)  
+**Source status:** Primary-source verification remains pending. WAEC Nigeria's official site exposes a [2017–2019 WASSCE syllabus archive](https://www.waecnigeria.org/article/wassce-syllabuses-2017-2019); its [current news index](https://www.waecnigeria.org/index.php/news) lists some later subject syllabuses but no current Biology syllabus PDF was located in this audit. The available 2026/2027-labelled Biology text and PDF are hosted by third-party sites, not a WAEC domain. They are working reproductions only and are not treated as proof that WAEC has issued a new 2026/2027 Biology syllabus. The reproduced syllabus requirements for butterfly/cockroach life histories, egg-to-adult development period and labelled life-cycle drawings were checked on the accessible PDF; this does not establish primary-source verification.  
 **Candidate scope:** Section A (common) plus Section C (Nigeria, Sierra Leone, The Gambia and Liberia). Do not teach Section B as Nigerian WAEC content; that section is identified as Ghana-only in the working reference.
 
 ## JAMB UTME Biology — primary-source reproduction crosswalk
