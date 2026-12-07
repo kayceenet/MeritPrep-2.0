@@ -1189,6 +1189,9 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     if (topicId == "bio-biomes") NigerianBiomesDataInterpretationAssessment()
                     if (topicId == "bio-biomes") NigerianBiomesWaecTheoryPractice()
                     if (topicId == "bio-biomes") NigerianBiomesWaecFieldPractical()
+                    if (topicQuestionBank.isNotEmpty() && topicQuestionBank.all { it.syllabusObjectiveIds.isNotEmpty() }) {
+                        ObjectivePracticePanel(topic.id, topicQuestionBank)
+                    }
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text("Topic assessment", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
