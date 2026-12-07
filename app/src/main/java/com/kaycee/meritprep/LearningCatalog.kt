@@ -1381,8 +1381,7 @@ private fun TopicConceptQuickCheck(topic: LearningTopic, alreadyCompleted: Boole
     }
 }
 
-@Composable
-private internal fun soilConservationProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+internal fun soilConservationProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
     Triple(
         "A quadrat contains 25 equal cells. Vegetation covers more than half of 18 cells. What is the estimated vegetation cover?",
         listOf("18%", "72%", "75%", "82%"),
@@ -1410,6 +1409,7 @@ private internal fun soilConservationProjectVerificationQuestions(): List<Triple
     )
 )
 
+@Composable
 fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Unit) {
     val questions = remember(topicId) {
         when (topicId) {
