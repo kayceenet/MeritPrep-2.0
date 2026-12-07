@@ -145,7 +145,7 @@ Relevant test names:
 - `breedingSampleRejectsInvalidExpectedPercentages`
 - `heredityBreedingProjectHasAssessedRubricAndSpecificVerification`
 
-The heredity project and regression-test extension requires current-head CI [47731174890](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731174890), currently in progress, before it can be considered verified. No APK or physical-device result is claimed for this batch.
+The heredity project and regression-test extension passed unit tests, debug APK build and artifact upload in [47731174890](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731174890). Later Biotechnology changes require their own current-head CI. No physical-device or independent academic-review result is claimed for this batch.
 
 ## 6. Change-control and duplicate prevention
 
