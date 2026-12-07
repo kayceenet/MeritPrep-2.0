@@ -36,7 +36,7 @@ class MarkReleaseRecaptureSimulationTest {
         }
         assertTrue(markReleaseRecaptureConceptFeedback(0, 1).contains("smaller R"))
         assertTrue(markReleaseRecaptureConceptFeedback(1, 2).contains("immigration"))
-        assertTrue(markReleaseRecaptureConceptFeedback(1, 0).contains("immigration"))
+        assertTrue(markReleaseRecaptureConceptFeedback(1, 0).contains("Visible marks"))
         assertTrue(markReleaseRecaptureConceptFeedback(0, 0).contains("quotient larger"))
         assertTrue(markReleaseRecaptureConceptFeedback(0, 2).contains("denominator"))
         assertTrue(markReleaseRecaptureConceptFeedback(0, 3).contains("positive"))
