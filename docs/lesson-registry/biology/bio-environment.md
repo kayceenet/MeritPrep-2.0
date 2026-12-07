@@ -79,7 +79,7 @@ The model is qualitative, not a numerical prediction of infection risk. It expla
 ### Supplemental interactive and guided investigation
 
 - `PollutionExplorer()` traces cause-and-effect pathways for selected pollution sources.
-- The `bio-environment` guided-investigation profile supports a structured environmental observation task.
+- The existing `bio-environment` guided-investigation profile currently models an environmental gradient and organism distribution using transects and quadrats. This is a useful ecology investigation, but it is not a direct human-health hazard investigation and must not be presented as evidence for disease transmission or public-health risk. The community project above remains the dedicated C7 field task.
 - WAEC Nigeria supplemental activities are routed through the lesson lab workspace.
 
 ### External labs
@@ -120,13 +120,13 @@ The existing project rubric totals 26 marks:
 | Conclusion, limitations, ethics and safety | 2 |
 | **Total** | **26** |
 
-The existing three project-specific verification questions assess vector-control response, ethical evidence collection and a repeatable follow-up indicator; this extension preserves that canonical set. They are separate from the lesson's 21 concept checks.
+The existing three project-specific verification questions assess vector-control response, ethical evidence collection and a repeatable follow-up indicator; this extension preserves that canonical set. They are separate from the lesson's 22 concept checks.
 
 ## 5. Regression and verification
 
 Existing tests verify:
 
-- Six objectives, 12 teaching points and 21 unique checks.
+- Six objectives, 12 teaching points and 22 unique checks.
 - Every teaching point has mapped concept-check coverage.
 - Four distinct options, a valid answer and complete distractor mappings.
 - Required syllabus terms including endemic disease, malaria vectors, onchocerciasis, schistosomiasis, sewage treatment, pollution, national parks, Yankari, Okomu, in-situ/ex-situ conservation and sustainability.
@@ -137,7 +137,7 @@ New test:
 - `environmentalHealthProjectHasACompleteRubricAndSpecificVerification` verifies the displayed 26-mark rubric and all three project-specific questions.
 - `malariaSymptomsAreTaughtAsSuggestiveButNotDiagnostic` checks the added disease-symptom teaching and the new `bio-environment-22` concept check.
 
-The prior cross-unit Biology feedback audit passed in [47726189647](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47726189647). The Soil Ecology code batch passed in [47728552100](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47728552100), including unit tests, debug APK build and artifact upload. The first environmental-health project run [47729142415](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729142415) failed Kotlin compilation because a composable annotation was attached to a non-composable helper after inserting the new verification function. The annotation placement was corrected in commit `8ca7056c24dc0601ca46a7c69f339707cfd0c7da`; rerun [47729313503](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729313503) has passed unit tests. The debug APK build is in progress and artifact upload is pending.
+The prior cross-unit Biology feedback audit passed in [47726189647](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47726189647). The Soil Ecology code batch passed in [47728552100](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47728552100), including unit tests, debug APK build and artifact upload. The first environmental-health project run [47729142415](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729142415) failed Kotlin compilation because a composable annotation was attached to a non-composable helper after inserting the new verification function. The annotation placement was corrected in commit `8ca7056c24dc0601ca46a7c69f339707cfd0c7da`; rerun [47729313503](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729313503) passed unit tests, debug APK build and artifact upload. A new explicit six-objective/12-point/22-check regression test was added in `ece69105b832fe9e2b87e1f20854a824e2df2f95`; its CI run must be verified before treating that assertion as passing.
 
 ## 6. Change-control and duplicate prevention
 
