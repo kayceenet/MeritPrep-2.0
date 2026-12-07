@@ -78,19 +78,33 @@ Important distinctions taught include growth versus development; fresh mass vers
 
 The deep lesson contains beginner-oriented explanations, worked examples, topic-specific exam focus and misconception traps. Its test suite checks a minimum teaching depth, required biological distinctions, objective-to-point/check mapping and answer-feedback structure. The full 39-check inventory is not evidence that every check is a direct JAMB B8 item; see the scope boundaries above.
 
-### Virtual Lab and interactive activities
+### Examples
 
-The active `bio-growth` Virtual Lab route in `LearningCatalog.kt` renders:
+`TopicVisualisationGallery("bio-growth")` keeps the concise seed-condition model (`SeedGerminationInvestigationLab()`) and the explanatory cell-division lesson/knowledge check. The seed-condition model is a qualitative illustration of the role of water, oxygen, viability and suitable temperature; it does not generate experimental measurements.
 
-- Seed-condition investigation.
-- Epigeal/hypogeal classification from observed seedling evidence.
-- Cell-division lesson and knowledge check.
+The Examples stage no longer renders the full `BiologyInteractiveLessonActivity("bio-growth")` dispatcher. This prevents the same practical activities from appearing again when the learner opens Virtual Lab.
 
-The seed-condition model lets learners vary water and oxygen availability and temperature, then predict/inspect the model outcome. Its interface explicitly states that its 0–100 water/oxygen controls and 15–35 °C suitable range are teaching assumptions, not measured concentrations or universal biological thresholds. The model does not claim to predict real germination percentage or time.
+### Virtual Lab
 
-The WAEC supplemental activity provides a separate seed-germination practical briefing: external conditions, germination sequence, seed structure, epigeal/hypogeal comparison and a four-group fair-test plan. It labels expected results as predictions until observations are actually recorded.
+The Growth Virtual Lab is routed through `LessonVirtualLabWorkspace.kt` in INTERACTIVE mode. It includes:
 
-Other Growth-related files in the branch include root/shoot microscopy, castor-seed reserve practical, plant-tropism inquiry and secondary-growth tissue inquiry. Their exact stage routing and practical completeness must be confirmed before they are counted as fully integrated evidence.
+- `GrowthRegionsMicroscopyLab()`: root and shoot growth regions, microscope observations, measurements and saved records.
+- `CellDivisionInquiryActivity()`: cell-division inquiry.
+- `SeedGerminationInquiryActivity()`: adjustable seed-condition model with prediction, feedback and stated assumptions.
+- `GerminationTypeComparisonLab()`: classification from cotyledon position and the elongating embryonic axis.
+- `CastorSeedReservePracticalActivity()`: seed structure and stored-food investigation.
+- `PlantTropismInquiryActivity()`: plant responses to directional stimuli.
+- `SecondaryGrowthTissueInquiry()`: vascular and cork cambium products.
+
+The seed-condition inquiry lets learners vary water and oxygen availability and temperature, then predict/inspect the model outcome. Its interface explicitly states that its 0–100 water/oxygen controls and 15–35 °C suitable range are teaching assumptions, not measured concentrations or universal biological thresholds. The model does not claim to predict real germination percentage or time.
+
+The WAEC supplemental activity is also routed from the Virtual Lab workspace through `WaecBiologyNigeriaSupplementalActivity("bio-growth")`. Its `WaecSeedGerminationActivity()` provides a separate practical briefing: external conditions, germination sequence, seed structure, epigeal/hypogeal comparison and a four-group fair-test plan. It labels expected results as predictions until observations are actually recorded.
+
+### Stage separation correction
+
+The initial route audit found that the Growth interactive dispatcher and germination-type comparison appeared in Examples as well as Virtual Lab. The correction retains the short seed-condition illustration and cell-division explanation in Examples, while keeping inquiry/practical activities in Virtual Lab. An explicit route registry now records distinct Examples and Virtual Lab activity IDs; `GrowthLessonActivityPlacementTest` verifies the lists do not overlap and that the Growth interactive dispatcher is not rendered again in Examples.
+
+The stage-separation changes are in commits `25ac505152fff2f3b7a65c40fed9372ee43494d6`, `03761d79c3e105c732ebc112e3d916e35264cb24`, `48b3089f5bf1baf18fe8d2642f9832db37a330fe` and `0cc571064864c5a1e2b635c107236f96f3b21607`. Current-head CI is required before this correction can be treated as verified.
 
 ### Applied project — controlled seed-germination investigation
 
@@ -145,6 +159,7 @@ Growth-specific tests currently require:
 - 13 unique WAEC objective questions with complete feedback.
 - WAEC theory-task structure and marking-point totals.
 - Growth inclusion in the WAEC supplemental activity route.
+- `GrowthLessonActivityPlacementTest` verifies distinct Examples/Virtual Lab activity IDs and the Growth-only exclusion from the Examples interactive dispatcher.
 
 Earlier exact-head CI run [47776905287](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47776905287) passed unit tests, debug APK build and artifact upload on commit `09a826eb1938756f685ed8db9aeb5b05a58a683f`. Its APK artifact was `MeritPrep-debug-apk` (20,606,028 bytes; SHA-256 `dd20b5c349a64870f4a3888b5ac437768785485be1a28fee60e044a885f0efba`; expires 21 December 2026).
 
