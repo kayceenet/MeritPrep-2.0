@@ -1445,6 +1445,74 @@ internal fun environmentHealthProjectVerificationQuestions(): List<Triple<String
 
 
 
+
+internal fun evolutionTheoryProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "Which statement best explains natural selection in a population?",
+        listOf(
+            "Individuals develop inherited features because they need them.",
+            "Heritable variants associated with greater reproductive success can become more common over generations.",
+            "All mutations are beneficial and spread through every population.",
+            "Natural selection gives organisms traits that are required for future conditions."
+        ),
+        1
+    ),
+    Triple(
+        "How can antibiotic use lead to an increase in resistant bacteria?",
+        listOf(
+            "The antibiotic instructs every bacterium to create the same useful mutation.",
+            "Individual bacteria become resistant because they try harder to survive.",
+            "Resistant variants survive and reproduce more successfully when susceptible bacteria are removed.",
+            "Antibiotics cause bacteria to stop reproducing permanently."
+        ),
+        2
+    ),
+    Triple(
+        "Which statement best distinguishes genetic drift from natural selection?",
+        listOf(
+            "Genetic drift is random change in allele frequency, often strongest in small populations; selection is associated with differences in reproductive success.",
+            "Genetic drift always improves adaptation, while natural selection is random.",
+            "Both processes require organisms to develop traits because they need them.",
+            "Natural selection changes only non-heritable characteristics."
+        ),
+        0
+    )
+)
+
+internal fun evolutionEvidenceProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "The forelimbs of a human, bat and whale have corresponding bones but different functions. What does this most directly indicate?",
+        listOf(
+            "They are analogous structures that prove identical lifestyles.",
+            "They are homologous structures consistent with inheritance from a common ancestor and divergent modification.",
+            "They are vestigial structures with no function.",
+            "They prove that one living species is the direct ancestor of the others."
+        ),
+        1
+    ),
+    Triple(
+        "In an undisturbed sequence of sedimentary rocks, which statement follows the principle of superposition?",
+        listOf(
+            "The lower layer is generally older than the layer above it.",
+            "The upper layer is always older because it is exposed to air.",
+            "Every fossil in the lower layer must be a direct ancestor of the upper-layer fossils.",
+            "Superposition provides an exact numerical age for every fossil."
+        ),
+        0
+    ),
+    Triple(
+        "Two organisms have highly similar DNA sequences. What is the most scientifically careful interpretation?",
+        listOf(
+            "One living organism must be the direct ancestor of the other.",
+            "They cannot have evolved independently in any respect.",
+            "The similarity supports a close evolutionary relationship, but must be interpreted with other evidence and sequence context.",
+            "The similarity proves that they have identical physiology and ecological roles."
+        ),
+        2
+    )
+)
+
+
 internal fun biotechnologyIndustryProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
     Triple(
         "A plant tissue-culture batch repeatedly develops fungal growth. Which change most directly addresses the cause?",
@@ -1554,6 +1622,8 @@ fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Un
             "bio-reproduction" -> reproductionProjectVerificationQuestions()
             "bio-heredity" -> heredityBreedingProjectVerificationQuestions()
             "bio-biotechnology" -> biotechnologyIndustryProjectVerificationQuestions()
+            "bio-evolution-theory" -> evolutionTheoryProjectVerificationQuestions()
+            "bio-evolution-evidence" -> evolutionEvidenceProjectVerificationQuestions()
             "bio-soil" -> soilConservationProjectVerificationQuestions()
             "bio-environment" -> environmentHealthProjectVerificationQuestions()
             "bio-variation" -> variationPopulationProjectVerificationQuestions()
