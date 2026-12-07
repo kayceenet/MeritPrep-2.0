@@ -23,6 +23,27 @@ class CoordinationHomeostasisProjectTest {
     }
 
     @Test
+    fun savedProjectDraftRestoresMeasurementsAndReport() {
+        val body = """
+            Initial temperature: 30.0 °C
+            Still-air final temperature: 26.0 °C
+            Airflow final temperature: 23.0 °C
+            Duration: 5 minutes
+            Still-air result: saved
+            Airflow result: saved
+            Report:
+            The airflow condition cooled faster in the repeated trials.
+        """.trimIndent()
+        val draft = parseCoordinationHomeostasisProjectDraft(body)
+        assertEquals("30.0", draft.initialTemperature)
+        assertEquals("26.0", draft.stillAirFinalTemperature)
+        assertEquals("23.0", draft.airflowFinalTemperature)
+        assertEquals("5", draft.durationMinutes)
+        assertTrue(draft.report.contains("cooled faster"))
+        assertTrue(draft.hasSavedData)
+    }
+
+    @Test
     fun projectRubricHasTwentyMarksAndCoversTheRequiredInvestigation() {
         assertEquals(20, CoordinationHomeostasisProjectSpec.totalMarks)
         assertEquals(7, CoordinationHomeostasisProjectSpec.rubric.size)
