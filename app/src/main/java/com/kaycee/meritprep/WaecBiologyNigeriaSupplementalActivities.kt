@@ -35,7 +35,7 @@ fun WaecBiologyNigeriaSupplementalActivity(topicId: String) {
             WaecNitrogenCycleActivity()
         }
         "bio-plant-anatomy" -> WaecPlantTissueActivity()
-        "bio-growth" -> WaecSeedGerminationActivity()
+        "bio-growth" -> if ("waec-seed-germination-practical" in GrowthLessonActivityPlacement.virtualLabActivityIds) WaecSeedGerminationActivity()
         "bio-reproduction" -> {
             WaecReproductionExtensionActivity()
             WaecBiologySpecimenAssessmentActivity()
