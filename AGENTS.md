@@ -1,6 +1,6 @@
 # Mandatory MeritPrep 2.0 instructions
 
-At the start of EVERY run, read this file, `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`, `docs/ACADEMIC_LESSON_MASTERY_STANDARD.md`, `docs/LESSON_RELEASE_CHECKLIST.md` and `docs/OFFICIAL_SYLLABUS_SOURCE_REGISTER.md`. Before editing a subject, read its current JAMB and WAEC crosswalk documents in `docs/`. These are mandatory acceptance requirements, not optional guidance.
+At the start of EVERY run, read this file, `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`, `docs/LESSON_DEVELOPMENT_REGISTRY.md`, `docs/ACADEMIC_LESSON_MASTERY_STANDARD.md`, `docs/LESSON_RELEASE_CHECKLIST.md` and `docs/OFFICIAL_SYLLABUS_SOURCE_REGISTER.md`. Before editing a subject, read its current JAMB and WAEC crosswalk documents in `docs/`. These are mandatory acceptance requirements, not optional guidance.
 
 The master development and completion register is the central progress index. Check the current branch/head against its last recorded baseline, verify evidence before relying on a status, and update the register after every implementation or verification batch. Do not leave it stale when work is committed.
 
@@ -8,6 +8,9 @@ The master development and completion register is the central progress index. Ch
 - Work only in `kayceenet/MeritPrep-2.0`; never modify the separate original `kayceenet/Merit` repository.
 - Preserve the Kotlin/Jetpack Compose architecture, existing navigation, database, progress, assessments, question banks and wider subject scope.
 - Inspect actual source, topic IDs, APIs and tests before editing. Never guess mappings or claim unverified coverage.
+- Before modifying a lesson, follow `docs/LESSON_DEVELOPMENT_REGISTRY.md`: confirm its stable lesson ID, current source/version, syllabus/objective mapping, existing resources, dependencies and change history. Search for duplicates before creating content.
+- Never replace an entire lesson/file to make a narrow correction. Make the smallest safe targeted edit; preserve existing content, routes, IDs and learner progress. Re-fetch the latest file and use its current SHA before each update; reconcile concurrent changes instead of overwriting them.
+- Record every lesson-level change in the lesson registry/change log, update the relevant crosswalk and tests, and preserve retired IDs with redirects/migration notes.
 - “Continue” means continue hands-on implementation, not provide only a plan.
 
 ## Academic requirements
