@@ -32,13 +32,15 @@ Population ecology examines population size, density, distribution, age structur
                 ),
                 JambDeepPoint(
                     "Population size, density and dispersion",
-                    """Population size (N) is the total number of individuals in the defined population. Population density is the number of individuals per unit area for terrestrial organisms or per unit volume for organisms in water or air. Density allows comparison between areas of different sizes, provided the sampling methods and units are comparable.
+                    """Population size (N) is the total number of individuals in the defined population. Population density is the number of individuals per unit area for terrestrial organisms or per unit volume for organisms in water or air. Density allows comparison between areas of different sizes, provided the sampling methods and units are comparable. Always state the sampled area or volume and retain the unit.
 
 Population dispersion describes how individuals are spaced within the habitat. A clumped pattern occurs when individuals gather around patchy resources or social groups. A uniform pattern may result from territorial behaviour or competition. A random pattern occurs when the position of one individual has little predictable influence on another and resources are relatively even. Dispersion is not the same as density: two habitats can have equal density but different spacing patterns.
 
+In community surveys, ecological dominance describes the species that contributes most strongly to a measured feature of the community, such as total abundance, percentage cover or biomass. State which measure is being used: the species with the greatest cover is not necessarily the one with the greatest number of individual organisms. Dominance is a community-level description and should not be confused with population size alone.
+
 Population structure may also be described by age classes, sex ratio or reproductive status. Such structure can help predict future growth, but a simple head count alone does not reveal it.""",
-                    "A field containing 150 shrubs in 50 m² has a density of 3 shrubs m⁻². If the shrubs occur in dense patches, the population is clumped even though its density is still 3 shrubs m⁻².",
-                    "State the denominator and unit when reporting density. Do not use the word distribution as a substitute for density or dispersion."
+                    "A field containing 150 shrubs in 50 m² has a density of 3 shrubs m⁻². If one species contributes the greatest percentage cover across the quadrats, it is dominant by cover even if another species has more individual stems.",
+                    "State the denominator and unit when reporting density. Distinguish population size, density, dispersion and the particular measure used to describe ecological dominance."
                 )
             ),
             listOf(
@@ -58,11 +60,15 @@ Population structure may also be described by age classes, sex ratio or reproduc
                 check("bio-pop-03","Two grassland plots each contain 40 antelope per hectare. Plot A has animals spread fairly evenly; Plot B has animals gathered around water points. What differs?",
                     listOf("Population density only","Species identity necessarily","Population dispersion","The unit of area"),
                     2,"Both plots have the same density, but their spatial arrangements differ: dispersion is uniform-like in A and clumped in B.",
-                    listOf("The two populations have equal density only if their counts are divided by their respective areas. Equal counts in plots of different sizes do not imply equal density.","The question compares the same species in two plots, so species identity is not the distinguishing factor. Population density depends on individuals counted relative to the area sampled.","Correct: dispersion describes the spacing pattern of individuals.","Using hectares in both calculations makes the density units comparable, but the numerical densities still depend on each plot's count divided by its own area."),1)
+                    listOf("The two populations have equal density only if their counts are divided by their respective areas. Equal counts in plots of different sizes do not imply equal density.","The question compares the same species in two plots, so species identity is not the distinguishing factor. Population density depends on individuals counted relative to the area sampled.","Correct: dispersion describes the spacing pattern of individuals.","Using hectares in both calculations makes the density units comparable, but the numerical densities still depend on each plot's count divided by its own area."),1),
+                check("bio-pop-24","A plant species contributes the greatest percentage cover in a vegetation survey. What does this indicate when dominance is being measured by cover?",
+                    listOf("It has the greatest number of species","It is dominant by percentage cover in the sampled community","It must have the largest individual plants","It necessarily has the greatest population density by every possible measure"),
+                    1,"The species has the greatest share of ground cover in the sample, so it is dominant by the stated cover measure; this does not prove it leads every other measure.",
+                    listOf("A species does not become dominant because it has the greatest number of species; dominance compares the contribution of species within a community.","Correct: the survey defines dominance using percentage cover, so the greatest cover identifies the dominant species by that measure.","Percentage cover measures the fraction of ground covered, not the height or size of each individual plant.","Dominance depends on the measure selected. Greatest cover does not automatically mean greatest numerical density or biomass."),1)
             )
         ),
         JambDeepObjective(
-            "Explain how births, deaths, immigration and emigration determine changes in population size, and identify factors that regulate populations.",
+            "Explain population change and regulation, including human population growth, overcrowding, competition, niche differentiation and interactions between biotic and abiotic factors.",
             listOf(
                 JambDeepPoint(
                     "The four processes that change population size",
@@ -80,19 +86,22 @@ Rates are often more useful than raw counts when comparing populations of differ
                 ),
                 JambDeepPoint(
                     "Biotic, abiotic and density-related regulating factors",
-                    """Biotic factors arise from living organisms. They include competition for food, light, water, nesting sites or mates; predation; parasitism; disease; and availability of pollinators or prey. Abiotic factors are non-living conditions such as temperature, rainfall, drought, flooding, salinity, oxygen concentration, pH and fire.
+                    """Biotic factors arise from living organisms. They include food availability, pests, disease, predation, competition and reproductive ability. Parasites, pollinators and prey availability can also affect survival or reproduction. Abiotic factors are non-living conditions, including temperature, available space, light intensity, rainfall, topography, atmospheric or water pressure, pH, salinity and oxygen concentration. The importance of each factor depends on the organism and habitat.
 
-A density-dependent factor has an effect that commonly becomes stronger as population density increases. Disease transmission, competition and some forms of predation can intensify when individuals are crowded. Density-independent factors, such as a severe storm, sudden flood or extreme temperature event, can affect a population regardless of its density, although the magnitude of damage may still vary with habitat and organism.
+A density-dependent factor has an effect that commonly becomes stronger as population density increases. Disease transmission and competition often intensify when individuals are crowded. Density-independent events, such as severe storms or some extreme temperature events, can affect sparse and dense populations, although the damage may still vary with habitat and organism.
 
-A limiting factor restricts population growth, distribution or abundance. More than one factor may act together. For example, rainfall may determine plant growth, while grazing pressure determines how much vegetation remains available to herbivores. A factor can change in importance across seasons or locations.""",
-                    "When a dense colony of birds experiences faster spread of an infectious disease, crowding can increase contact rates and make disease a density-dependent regulating factor.",
-                    "Do not classify every weather event as density-dependent. Explain whether its effect depends on how crowded the population is."
+A limiting factor restricts population growth, distribution or abundance. Several factors may act together or change in importance across seasons and locations. Do not treat biotic and abiotic influences as isolated: rainfall affects plant growth and food supply, while the abundance of herbivores affects vegetation and competition among plants.""",
+                    "A prolonged fall in rainfall can reduce plant growth and food for herbivores; reduced food may lower survival and reproduction, while animals gathering around remaining water can experience greater competition and disease transmission.",
+                    "Name the actual factor and explain its effect on survival, reproduction or movement. Distinguish a living influence from a physical or chemical condition."
                 )
             ),
             listOf(
                 "Births and immigration add individuals; deaths and emigration remove them.",
                 "A population balance calculation must use counts from the same time interval and defined area.",
-                "Density-dependent effects often intensify with crowding; density-independent events can affect sparse and dense populations."
+                "Density-dependent effects often intensify with crowding; density-independent events can affect sparse and dense populations.",
+                "Human population growth can outpace housing, water, sanitation and other services; overcrowding depends on pressure relative to available resources and infrastructure.",
+                "Intraspecific competition occurs within one species; interspecific competition occurs between species. Niche differentiation can reduce, but does not necessarily eliminate, competition.",
+                "Biotic and abiotic factors interact: drought can reduce food and water, concentrate organisms in smaller areas and increase competition or disease transmission."
             ),
             listOf(
                 check("bio-pop-04","A population has 320 individuals. During a month, 45 are born, 10 immigrate, 30 die and 5 emigrate. What is the population at the end of the month?",
@@ -106,7 +115,19 @@ A limiting factor restricts population growth, distribution or abundance. More t
                 check("bio-pop-06","A disease spreads more rapidly in a very crowded rodent colony than in a sparse colony. The disease is acting mainly as which type of factor?",
                     listOf("Density-dependent biotic factor","Density-independent abiotic factor","Density-independent biotic factor in every circumstance","An immigration factor"),
                     0,"Disease is biotic, and transmission can increase with crowding, making it density-dependent in this example.",
-                    listOf("Correct: it is caused by a living pathogen and its effect increases with density.","The pathogen is biotic, not abiotic, and the stated effect varies with density.","The question explicitly links the effect to crowding, so it is not density-independent here.","Immigration is movement into a population and is not the disease mechanism."),1)
+                    listOf("Correct: it is caused by a living pathogen and its effect increases with density.","The pathogen is biotic, not abiotic, and the stated effect varies with density.","The question explicitly links the effect to crowding, so it is not density-independent here.","Immigration is movement into a population and is not the disease mechanism."),1),
+                check("bio-pop-20","Which situation best explains how rapid human population growth can produce overcrowding?",
+                    listOf("The number of people rises faster than housing, water, sanitation and other services can expand","The birth rate is low while deaths consistently exceed births","Population density always falls when people migrate into a city","Overcrowding is determined only by the number of different species in an area"),
+                    0,"When population growth outpaces available space, housing and essential services, more people share limited facilities and overcrowding can result.",
+                    listOf("Correct: rapid growth can place pressure on space, housing, water and sanitation when infrastructure does not expand at a similar rate.","A sustained excess of deaths over births would tend to reduce population size unless immigration more than compensates; it does not by itself explain rapid growth.","Migration into a city adds people to its defined population and can increase density, especially when the built area and services do not expand.","Human overcrowding concerns the number of people relative to available space, resources and services; the number of species is not its defining measure."),2),
+                check("bio-pop-21","Two bird species feed on insects in the same tree. One mainly feeds among upper leaves while the other searches lower branches. Which idea best explains how this can reduce competition?",
+                    listOf("Competitive exclusion","Niche differentiation","Emigration","Density-independent mortality"),
+                    1,"Niche differentiation occurs when species use different parts of a habitat, resources or feeding times, reducing direct overlap and interspecific competition.",
+                    listOf("Competitive exclusion describes one competitor suppressing or displacing another from a shared limiting resource; the example instead shows resource partitioning.","Correct: using different feeding zones reduces overlap in resource use.","Emigration is movement out of a population's defined area, not the division of resource use between species.","Density-independent mortality is death caused by factors whose effect does not depend on population density; it does not explain different feeding zones."),3),
+                check("bio-pop-22","During a prolonged drought, plant growth falls and animals gather around the few remaining water sources. Which explanation best describes the interaction of factors?",
+                    listOf("An abiotic water shortage changes food availability and crowding, which can intensify biotic competition and disease spread","A biotic factor changes rainfall into an abiotic factor","Drought affects only plants and cannot influence animal populations","Competition is abiotic because it occurs when resources are scarce"),
+                    0,"Drought is an abiotic stress that can reduce plant food and water; concentration around remaining resources can intensify competition and contact-dependent disease among animals.",
+                    listOf("Correct: the physical water shortage changes resources and spatial crowding, which then alters competition and disease transmission among living organisms.","Rainfall remains an abiotic factor. Organisms may influence local conditions, but they do not turn rainfall itself into a biotic factor.","Reduced plant growth can affect herbivore food supply, body condition, reproduction and survival; drought can therefore influence animal populations indirectly.","Competition is a biotic interaction between organisms, even when scarcity of an abiotic resource such as water triggers it."),4)
             )
         ),
         JambDeepObjective(
@@ -212,11 +233,11 @@ On a logistic curve, the early phase is slow, the middle phase is rapid, and the
                     "Succession and the sequence of community change",
                     """Ecological succession is the process by which the species composition and structure of a community change over time. It often begins when organisms colonise a newly available or disturbed habitat. The first successful colonisers are called pioneer species. Their growth and activity can alter conditions by adding organic matter, trapping particles, changing shade, stabilising substrate or modifying moisture.
 
-A sequence of communities through succession is sometimes described as a sere, and each intermediate community as a seral stage. As conditions change, other species may establish and compete successfully. Succession can involve changes in soil depth, nutrient availability, light, humidity, vegetation height and animal communities.
+A sequence of communities through succession is called a sere, and each intermediate community is a seral stage. In a simplified plant-succession sequence on suitable land, pioneer organisms and grasses may be followed by herbs, shrubs and increasingly established trees. As vegetation develops, soil depth, nutrient availability, shade, humidity and competition for light, water, space and minerals change. Species that establish successfully at one stage may be replaced or become less abundant as the habitat changes.
 
-A later or mature community is not guaranteed to be one permanent, universal climax. Disturbance, climate, grazing, fire, flooding and human activity can redirect succession or maintain a particular community. Describe the observed sequence and the environmental conditions rather than assuming every habitat follows the same fixed pathway.""",
-                    "On newly exposed rock, pioneer lichens may contribute to weathering and organic matter accumulation; later, mosses and herbaceous plants may establish where conditions permit.",
-                    "Pioneer species are early colonisers, not necessarily the most abundant species at every later stage."
+Under relatively stable climatic and soil conditions, succession may approach a climax community: a mature plant community in which composition is comparatively stable over time. This is the syllabus model of a climax stage of stability, not a claim that every ecosystem reaches one permanent endpoint. Disturbance, climate change, grazing, fire, flooding and human activity can redirect succession or maintain a different community. Competition contributes to changes in species composition, but it acts alongside soil development, dispersal, disturbance and abiotic conditions.""",
+                    "On suitable land after cultivation stops, grasses and herbs may establish first, followed by shrubs and trees; as canopy cover increases, competition for light changes which plants can persist.",
+                    "Trace the sequence from pioneer and seral communities towards a comparatively stable climax community, but do not assume that every habitat follows one fixed pathway."
                 ),
                 JambDeepPoint(
                     "Primary succession compared with secondary succession",
@@ -246,7 +267,11 @@ The decisive distinction is the starting condition of the substrate, especially 
                 check("bio-pop-16","A cultivated field is abandoned after harvest. The topsoil, seeds and some roots remain. Which succession is expected?",
                     listOf("Primary succession because cultivation occurred","Secondary succession because soil and biological legacies remain","No succession because the field was previously farmed","Aquatic succession because the soil is exposed"),
                     1,"Secondary succession occurs after disturbance where soil and often seeds, roots or microorganisms remain.",
-                    listOf("The previous cultivation does not remove the soil condition that distinguishes secondary succession.","Correct: retained topsoil and biological legacies support recolonisation.","Secondary succession can occur on an abandoned field because soil remains after cultivation. Grasses, herbs, shrubs and eventually other communities may establish over time.","An abandoned field with exposed soil remains a terrestrial habitat. Aquatic succession occurs in water bodies such as ponds and lakes, not simply wherever moisture is present."),1)
+                    listOf("The previous cultivation does not remove the soil condition that distinguishes secondary succession.","Correct: retained topsoil and biological legacies support recolonisation.","Secondary succession can occur on an abandoned field because soil remains after cultivation. Grasses, herbs, shrubs and eventually other communities may establish over time.","An abandoned field with exposed soil remains a terrestrial habitat. Aquatic succession occurs in water bodies such as ponds and lakes, not simply wherever moisture is present."),1),
+                check("bio-pop-23","Which statement best describes succession towards a relatively stable climax plant community?",
+                    listOf("Every habitat follows an identical sequence regardless of climate or disturbance","Pioneer and later seral communities change as conditions and competition change; a mature community may become comparatively stable","The climax stage is reached as soon as the first pioneer species appears","Competition has no influence on which plant species establish during succession"),
+                    1,"As the habitat changes, successive plant communities establish; under relatively stable conditions a mature climax community may become comparatively stable, although disturbance can redirect the sequence.",
+                    listOf("Successional pathways depend on climate, soil, species available and disturbance; there is no identical sequence for every habitat.","Correct: the sequence involves changing seral communities and may approach a comparatively stable climax stage.","Pioneer species are early colonisers. Their arrival marks the beginning of succession, not the climax stage.","Competition for light, water, space and nutrients can influence establishment and persistence, although it is only one of several processes shaping succession."),0)
             )
         ),
         JambDeepObjective(
