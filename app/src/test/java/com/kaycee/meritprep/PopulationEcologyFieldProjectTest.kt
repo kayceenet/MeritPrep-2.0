@@ -23,6 +23,16 @@ class PopulationEcologyFieldProjectTest {
     )
 
     @Test
+    fun quadratBarFractionsAreBoundedAndHandleZeroCounts() {
+        assertEquals(1f, populationCountBarFraction(8, 8), 0.0001f)
+        assertEquals(0.5f, populationCountBarFraction(4, 8), 0.0001f)
+        assertEquals(0f, populationCountBarFraction(0, 8), 0.0001f)
+        assertEquals(0f, populationCountBarFraction(8, 0), 0.0001f)
+        assertEquals(0f, populationCountBarFraction(-2, 8), 0.0001f)
+        assertEquals(1f, populationCountBarFraction(12, 8), 0.0001f)
+    }
+
+    @Test
     fun acceptsCompleteTenQuadratFieldRecord() {
         assertTrue(isPopulationFieldProjectRecordComplete(completeRecord))
         assertEquals(listOf(4, 0, 3, 5, 2, 6, 1, 4, 3, 2), parsePopulationFieldCounts(completeRecord.rawCounts))
