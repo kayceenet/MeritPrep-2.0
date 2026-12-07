@@ -95,10 +95,10 @@ The WAEC practical activity `WaecSenseOrgansActivity()` provides a guided compar
 
 - **Concepts:** `JambBiologyCoordinationContent.kt` provides the nine objective blocks, teaching points and concept checks.
 - **Examples:** `TopicWorkedExampleCard` and the B9 visualisation gallery provide reflex-arc, endocrine-feedback and sense-organ-defect examples.
-- **Context:** B9-specific scenario coverage still requires a separate audit.
+- **Context:** `TopicScenarioLibrary` now includes a B9 dehydration scenario. It asks students to explain how increased blood osmolarity after sweating triggers ADH release and water reabsorption; `TopicScenarioActivitiesTest` verifies the explanation.
 - **Virtual Lab:** `LessonVirtualLabWorkspace` invokes `BiologySupplementalLessonActivity` and `WaecBiologyNigeriaSupplementalActivity`; the former contains `ReflexArcExplorer` and `CoordinationPracticalRecord`, while the latter contains the WAEC sense-organ activity.
-- **Project:** No dedicated B9 investigative project was found in the current project-stage dispatcher; only the generic topic-mastery workspace is present. A specific homeostasis or sense-organ investigation project remains to be authored.
-- **Quiz:** The JAMB objective bank has 14 questions; the five WAEC structured theory tasks are now connected to the Quiz stage.
+- **Project:** `CoordinationHomeostasisProject()` is routed into the Project stage. It investigates evaporative cooling under still-air and airflow conditions as a model for sweating, includes variables, repeatable method, safety, raw-data recording, temperature-drop/cooling-rate calculations, graphing, interpretation and an ADH extension. The 20-mark rubric is visible, and the report is saved locally.
+- **Quiz:** The JAMB objective bank has 14 questions; five WAEC structured theory tasks totalling 41 marks are connected to the Quiz stage.
 
 ### Duplicate supplemental routing correction
 
@@ -107,21 +107,21 @@ The same `BiologySupplementalLessonActivity("bio-coordination")` block was previ
 ## 7. Regression tests
 
 - `JambBiologyDeepContentTest`: nine objectives, 34 teaching points, 43 unique checks, 129 distractor explanations and semantic plant-hormone point mapping.
-- `BiologyQuestionBankTest`: 14 unique B9 questions and direct assessment of all four named plant hormones.
+- `BiologyQuestionBankTest`: 14 unique B9 questions, direct assessment of all four named plant hormones and the 270-question global Biology bank total.
 - `CoordinationWaecTheoryPracticeTest`: five theory tasks, 41 total marks and exact marking-point totals.
 - `BiologySupplementalActivityPlacementTest`: prevents the same B9 supplemental block from appearing in both Examples and Virtual Lab.
+- `TopicScenarioActivitiesTest`: verifies the B9 dehydration/ADH Context scenario.
+- `CoordinationHomeostasisProjectTest`: verifies cooling calculations, invalid-input handling and the 20-mark project rubric.
 
 The previous CI run `47372667400` covered the earlier 40-check implementation only. The current 43-check, 14-question, five-task and stage-routing changes require fresh CI before they are considered verified.
 
 ## 8. Outstanding release work
 
-1. Complete current-head unit tests and APK build after the B9 changes.
+1. Complete current-head unit tests and APK build after the B9 assessment, Context, Project and stage-routing changes.
 2. Expand the JAMB question bank's sense-organ practice beyond the current eye-focused item; the concept checks cover more of the sense-organ scope than the objective bank currently does.
-3. Author a dedicated B9 project with a safe, measurable investigation and marking rubric.
-4. Audit the B9 Context stage for a specific real-world case study.
-5. Add runtime syllabus-objective metadata to assessment questions through a backward-compatible cross-subject design.
-6. Obtain and verify the current WAEC Nigeria Biology primary syllabus before certifying WAEC coverage.
-7. Obtain independent Biology subject-matter review.
-8. Test the complete lesson on phone and tablet, including physical-device installation, saved responses, stage unlocking and navigation.
+3. Add runtime syllabus-objective metadata to assessment questions through a backward-compatible cross-subject design.
+4. Obtain and verify the current WAEC Nigeria Biology primary syllabus before certifying WAEC coverage.
+5. Obtain independent Biology subject-matter review.
+6. Test the complete lesson on phone and tablet, including physical-device installation, saved responses, stage unlocking and navigation.
 
 **Release decision:** IN DEVELOPMENT. The lesson is not certified syllabus-complete or release-approved.
