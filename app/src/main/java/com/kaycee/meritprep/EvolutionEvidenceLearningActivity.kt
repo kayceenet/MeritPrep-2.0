@@ -21,6 +21,17 @@ internal fun isEvolutionEvidenceProjectReady(observations:List<String>,inference
     observations.size==5 && inferences.size==5 && limitations.size==5 &&
         (observations+inferences+limitations).all { it.trim().length>=8 }
 
+internal val evolutionEvidenceSynthesisProjectRubric = listOf(
+    "Specific observations supported by source or dataset" to 4,
+    "Correct inference linking evidence to evolutionary change" to 4,
+    "Comparative anatomy and embryology interpretation" to 3,
+    "Fossil and geological evidence interpretation" to 3,
+    "DNA/protein comparison and molecular interpretation" to 4,
+    "Distinction between homologous, analogous and vestigial structures" to 3,
+    "Limitations and alternative explanations" to 3,
+    "Evidence-based synthesis without claiming a direct ancestor" to 2
+)
+
 @Composable
 internal fun EvolutionEvidenceVirtualLab() {
     var lower by remember { mutableStateOf("120") }
@@ -73,6 +84,18 @@ internal fun EvolutionEvidenceSynthesisProject() {
                 Text("Evidence matrix is complete and ready for subject-expert review.",fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.primary)
                 Text("Check that each inference follows from the observation, that the evidence categories are independent where possible, and that limitations are scientifically reasonable.")
                 Text("This checks completeness, not the scientific accuracy of every claim. Your teacher or subject expert should review the interpretations.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
+                    Text("Project assessment rubric — 26 marks",fontWeight=FontWeight.Bold)
+                    evolutionEvidenceSynthesisProjectRubric.forEach { (criterion,marks) ->
+                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                            Text(criterion,modifier=Modifier.weight(1f),style=MaterialTheme.typography.bodySmall)
+                            Text("$marks",fontWeight=FontWeight.SemiBold)
+                        }
+                    }
+                    Text("Total: ${evolutionEvidenceSynthesisProjectRubric.sumOf { it.second }} marks",fontWeight=FontWeight.Bold)
+                }
             }
         }
     }
