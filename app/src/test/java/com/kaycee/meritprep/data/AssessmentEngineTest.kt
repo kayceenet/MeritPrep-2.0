@@ -56,6 +56,34 @@ class AssessmentEngineTest {
         assertTrue(presented.distractorExplanations.keys.none { it == presented.correctPresentedIndex })
     }
 
+
+    @Test fun objectiveSelectionReturnsOnlyQuestionsMappedToTheRequestedObjective() {
+        val mappedQuestions = listOf(
+            question.copy(id = "q1", syllabusObjectiveIds = listOf("jamb-bio-b9-o1")),
+            question.copy(id = "q2", syllabusObjectiveIds = listOf("jamb-bio-b9-o2")),
+            question.copy(id = "q3", syllabusObjectiveIds = listOf("jamb-bio-b9-o1", "jamb-bio-b9-o2"))
+        )
+        val selected = AssessmentEngine.forObjective(mappedQuestions, "jamb-bio-b9-o1")
+        assertEquals(listOf("q1", "q3"), selected.map { it.id })
+    }
+
+    @Test fun objectiveIdsAreDistinctAndSorted() {
+        val mappedQuestions = listOf(
+            question.copy(syllabusObjectiveIds = listOf("jamb-bio-b9-o2", "jamb-bio-b9-o1")),
+            question.copy(id = "q2", syllabusObjectiveIds = listOf("jamb-bio-b9-o2"))
+        )
+        assertEquals(listOf("jamb-bio-b9-o1", "jamb-bio-b9-o2"), AssessmentEngine.objectiveIds(mappedQuestions))
+    }
+
+    @Test fun objectiveSelectionRejectsBlankObjectiveIds() {
+        try {
+            AssessmentEngine.forObjective(listOf(question), " ")
+            throw AssertionError("Expected a blank objective ID to be rejected")
+        } catch (expected: IllegalArgumentException) {
+            assertTrue(expected.message.orEmpty().contains("objective ID"))
+        }
+    }
+
     @Test fun presentedQuestionRetainsItsSyllabusTopicId() {
         val presented = AssessmentEngine.present(question, Random(7))
         assertEquals(question.topicId, presented.topicId)
