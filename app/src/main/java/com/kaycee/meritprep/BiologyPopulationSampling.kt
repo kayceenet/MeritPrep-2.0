@@ -39,3 +39,10 @@ fun estimatePopulationFromQuadrats(
         estimatedPopulation = estimate.estimatedHabitatPopulation
     )
 }
+
+
+/** Estimates vegetation cover from a gridded quadrat using a consistent cell-scoring rule. */
+internal fun estimatePercentageCover(occupiedCells: Int, totalCells: Int): Double? {
+    if (totalCells <= 0 || occupiedCells < 0 || occupiedCells > totalCells) return null
+    return occupiedCells.toDouble() / totalCells.toDouble() * 100.0
+}
