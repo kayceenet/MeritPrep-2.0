@@ -45,10 +45,12 @@ The 43 checks include ten WAEC/extension checks. Do not count all 43 as direct J
 | Central nervous system structure and coordinating functions | Objective 1 | `bio-coord-01` to `-03`, `-28` | `bio-coord-002` |
 | Peripheral nervous system and impulse transmission | Objective 2 | `bio-coord-04` to `-06` | `bio-coord-003` |
 | Reflex action; reflex, voluntary and conditioned responses | Objective 3 | `bio-coord-07` to `-09` | `bio-coord-004` |
-| Sense organs, stimuli, functions and selected defects | Objective 4 | `bio-coord-10` to `-12`, `-25` to `-27`, `-30`, `-31` | `bio-coord-005` |
+| Sense organs, stimuli, functions and selected defects | Objective 4 | `bio-coord-10` to `-12`, `-25` to `-27`, `-30`, `-31` | `bio-coord-005`, `bio-coord-015` to `-021` |
 | Endocrine glands, hormones and functions | Objective 5 | `bio-coord-13` to `-15` | `bio-coord-006` to `-008` |
 | Effects of auxins, gibberellins, cytokinins and ethylene | Objective 6 | `bio-coord-16` to `-18`, `-41` to `-43` | `bio-coord-011` to `-014` |
 | Hormonal homeostasis, blood glucose and water balance | Objectives 7 and 8 | `bio-coord-19` to `-24` | `bio-coord-001`, `-009`, `-010` |
+
+Stable runtime IDs map directly to the eight JAMB objectives: `jamb-bio-b9-o1` (central nervous system), `o2` (peripheral nervous system and impulse transmission), `o3` (reflex actions), `o4` (sense organs), `o5` (animal endocrine glands), `o6` (plant phytohormones), `o7` (temperature and blood-glucose homeostasis), and `o8` (salt/water balance). The WAEC practical extension is intentionally not assigned a JAMB objective ID.
 
 The 21 question IDs are stored in `BiologyQuestionBank.kt`. Each now carries runtime `syllabusObjectiveIds` using the stable IDs `jamb-bio-b9-o1` through `jamb-bio-b9-o8`, plus a specific explanation for each of its three incorrect options. `AssessmentQuestion` retains backward compatibility through default-empty metadata fields; `AssessmentEngine.present()` preserves objective IDs and remaps distractor feedback when it shuffles answer options. The shared lesson quiz displays all supplied distractor explanations after an answer is checked. Objective-filtered practice selection is not yet implemented, and other subject banks have not yet been migrated.
 
