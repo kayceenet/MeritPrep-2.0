@@ -1409,6 +1409,39 @@ internal fun soilConservationProjectVerificationQuestions(): List<Triple<String,
     )
 )
 
+internal fun communityEnvironmentalHealthProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "A community reports repeated diarrhoeal illness where drinking water may be contaminated by sewage. Which intervention most directly addresses the likely transmission route?",
+        listOf(
+            "Spray the area for mosquitoes only.",
+            "Protect and treat drinking water, provide hygienic toilets and manage sewage safely.",
+            "Distribute antibiotics to every resident without assessment.",
+            "Move refuse closer to the water source."
+        ),
+        1
+    ),
+    Triple(
+        "What is the main role of secondary biological treatment in a conventional sewage-treatment plant?",
+        listOf(
+            "To remove large debris before the wastewater enters the plant.",
+            "To allow heavy settleable solids to form primary sludge.",
+            "To use microorganisms to break down biodegradable organic matter.",
+            "To guarantee that every dissolved salt and pathogen has been removed."
+        ),
+        2
+    ),
+    Triple(
+        "A school introduces regular refuse collection and drain clearing. Which follow-up method provides the fairest evidence of improvement?",
+        listOf(
+            "Count blocked drains at the same marked locations before and after the intervention using the same method.",
+            "Ask only the project organisers whether the area looks cleaner.",
+            "Count the number of posters displayed on the school noticeboard.",
+            "Record one observation immediately after the first clean-up and treat it as permanent success."
+        ),
+        0
+    )
+)
+
 @Composable
 fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Unit) {
     val questions = remember(topicId) {
@@ -1416,6 +1449,7 @@ fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Un
             "bio-support" -> supportMovementProjectVerificationQuestions()
             "bio-reproduction" -> reproductionProjectVerificationQuestions()
             "bio-soil" -> soilConservationProjectVerificationQuestions()
+            "bio-environment" -> communityEnvironmentalHealthProjectVerificationQuestions()
             else ->
             listOf(
                 Triple("A scientific claim is strongest when it is:", listOf("Supported by a relevant principle and evidence", "Repeated several times", "Based only on personal opinion", "Presented without qualification"), 0),
