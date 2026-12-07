@@ -288,6 +288,13 @@ class LearningCatalogTest {
     }
 
     @Test
+    fun populationSamplingVirtualLabIsRoutedOnlyToPopulationEcology() {
+        assertTrue("bio-populations" in populationSamplingVirtualLabTopicIds)
+        assertFalse("bio-ecology-factors" in populationSamplingVirtualLabTopicIds)
+        assertTrue(LearningCatalog.find("bio-populations") != null)
+    }
+
+    @Test
     fun populationEcologyProjectHasSpecificVerificationAndTwentySixMarkRubric() {
         assertEquals(26, populationEcologyProjectRubric.sumOf { it.second })
         val questions = populationEcologyProjectVerificationQuestions()
