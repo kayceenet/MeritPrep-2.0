@@ -216,7 +216,7 @@ Re-evaluate this queue against the latest branch before starting. The first item
 
 | Priority | Task | Completion evidence |
 |---|---|---|
-| P0 | Complete and verify the cross-unit Biology distractor-feedback audit on the latest code head. | The first failure was `bio-environment-02` option 2; the next run exposed `bio-environment-03` option 1. The environment lesson's 48 remaining short wrong-option explanations have now been expanded; a source scan finds zero mapped wrong-option explanations below 70 characters in that lesson. The exact cross-unit test must still pass across all 24 Biology topic IDs. Latest code/test CI [47725723140](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725723140) was in progress at the last check. Keep P0 open until tests, debug APK build and artifact upload pass on the latest code head. |
+| P0 | Complete and verify the cross-unit Biology distractor-feedback audit on the latest code head. | The original `bio-environment-02` and subsequent `bio-environment-03` short explanations were corrected; 48 further short wrong-option explanations in that lesson were expanded, and a source scan now finds zero mapped wrong-option explanations below 70 characters there. Run [47725723140](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725723140) then failed three stale test assertions (one cell-count assertion accidentally changed, plus two population tests still expecting 19 checks/two points). Test corrections are committed in `9e36e6935838eed73fb0717a4bc8584688ca7862` and `e925ce543e96ad283c40e27bc7d1f3e30c31f7b0`; rerun CI on the latest head. Keep P0 open until the full cross-unit test, debug APK build and artifact upload pass. |
 | P0 | Establish a complete statement-level Biology JAMB audit. | Each current official statement has a mapped lesson, outcomes, teaching/visual/activity/assessment evidence and status. |
 | P0 | Resolve WAEC primary-source verification. | Current direct WAEC subject PDFs, versions, access dates and statement extraction recorded. |
 | P1 | Complete Biology topic and practical audits. | Crosswalk gaps resolved or explicitly recorded; practical skills and assessment evidence mapped. |
@@ -230,6 +230,8 @@ Re-evaluate this queue against the latest branch before starting. The first item
 ## 9. Per-batch evidence log
 
 Append a new entry after each coherent implementation or audit batch. Do not overwrite prior history.
+
+| 2026-12-07 | `content/jamb-syllabus-depth-phase-1` / test corrections `9e36e6935838eed73fb0717a4bc8584688ca7862`, `e925ce543e96ad283c40e27bc7d1f3e30c31f7b0`, registry `bd4238aa88a41c8ad55b895701199c6d2219b6ad` | Corrected stale Biology regression-test expectations after expanding `bio-populations`: restored the `bio-cell` count to 19; updated population feedback count to 24/72; updated catalogue coverage to accept 5-point objective and validate point indices against each objective. | Run [47725723140](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725723140) failed with 555 tests/3 assertion failures. Fixes committed; new CI not yet visible at this entry. No pass claimed. | No APK; unit-test failure skipped build/upload. | No physical-device or academic-review evidence. | Verify all updated tests on the latest head; investigate any further cross-unit feedback failures. |
 
 | Date | Branch / commit | Scope | Tests and CI | APK artifact | Review / device evidence | Remaining issues |
 |---|---|---|---|---|---|---|
