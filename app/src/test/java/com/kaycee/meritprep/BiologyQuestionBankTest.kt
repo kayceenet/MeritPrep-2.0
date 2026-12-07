@@ -159,7 +159,7 @@ class BiologyQuestionBankTest {
     @Test
     fun growthBankHasUniqueIdsAndValidKeys() {
         val questions = BiologyQuestionBank.growth
-        assertTrue(questions.size >= 10)
+        assertEquals(24, questions.size)
         assertEquals(questions.size, questions.map { it.id }.toSet().size)
         questions.forEach { question ->
             assertEquals("bio-growth", question.topicId)
@@ -171,6 +171,20 @@ class BiologyQuestionBankTest {
             assertTrue(question.source.startsWith("MeritPrep original practice item"))
         }
     }
+    @Test
+    fun growthBankAssessesTheDirectJambB8Outcomes() {
+        val questions = BiologyQuestionBank.growth.associateBy { it.id }
+        assertTrue(
+            questions.keys.containsAll(
+                setOf("bio-grow-001", "bio-grow-004", "bio-grow-006", "bio-grow-023", "bio-grow-024")
+            )
+        )
+        assertEquals(0, questions.getValue("bio-grow-023").correctOptionIndex)
+        assertEquals(0, questions.getValue("bio-grow-024").correctOptionIndex)
+        assertTrue(questions.getValue("bio-grow-023").explanation.contains("hypogeal"))
+        assertTrue(questions.getValue("bio-grow-024").explanation.contains("oxygen"))
+    }
+
     @Test
     fun coordinationBankHasUniqueIdsAndValidKeys() {
         val questions = BiologyQuestionBank.coordination
@@ -370,7 +384,7 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem() {
         val questions = BiologyQuestionBank.all
-        assertEquals(264, questions.size)
+        assertEquals(266, questions.size)
         assertEquals(questions.size, questions.map { it.prompt.trim().lowercase() }.toSet().size)
         questions.forEach { question ->
             assertTrue(question.options.all { it.isNotBlank() })
