@@ -1172,6 +1172,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     if (topicId == "bio-support") {
                         SupportMovementProjectBrief(noteText, noteSaved) { topicSpecificProjectPassed = it }
                     }
+                    if (topicId == "bio-coordination") CoordinationHomeostasisProject()
                     if (topicId == "bio-reproduction") {
                         ReproductionProjectBrief(noteText, noteSaved) { topicSpecificProjectPassed = it }
                     }
