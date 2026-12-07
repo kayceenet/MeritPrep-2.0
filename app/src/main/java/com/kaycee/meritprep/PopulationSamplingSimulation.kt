@@ -273,19 +273,12 @@ internal fun PopulationSamplingSimulationCard() {
     }
 }
 
-/** Point-intercept estimate of the proportion of sampled points touched by a species. */
-internal fun calculatePercentageCover(hits: Int, totalPoints: Int): Double {
-    require(totalPoints > 0) { "The number of sample points must be greater than zero." }
-    require(hits in 0..totalPoints) { "Hits must be between zero and the total number of points." }
-    return hits.toDouble() / totalPoints * 100.0
-}
-
 @Composable
 internal fun PercentageCoverPointInterceptLab() {
     var hitPoints by remember { mutableStateOf(setOf<Int>()) }
     var selectedAnswer by remember { mutableIntStateOf(-1) }
     val totalPoints = 25
-    val cover = calculatePercentageCover(hitPoints.size, totalPoints)
+    val cover = estimatePercentageCover(hitPoints.size, totalPoints) ?: 0.0
 
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
