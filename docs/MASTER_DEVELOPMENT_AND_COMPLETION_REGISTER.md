@@ -212,7 +212,7 @@ Re-evaluate this queue against the latest branch before starting. The first item
 
 | Priority | Task | Completion evidence |
 |---|---|---|
-| P0 | Verify the latest PR #6 head and CI run, including the cross-unit Biology distractor-feedback test. | Exact head SHA, completed successful workflow, test result and artifact record (if produced). |
+| P0 | Repair and rerun the cross-unit Biology distractor-feedback test on the latest code head. | Run [47720638585](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47720638585) failed: 553 tests completed, 1 failed. `bio-environment-02`, option 2 has a 38-character explanation (`Measles is a viral infectious disease.`), below the test's 70-character minimum. Correct the explanation with a scientifically specific distinction, rerun CI and verify APK artifact. |
 | P0 | Complete and update the Biology cross-unit feedback audit. | All mapped wrong-option explanations satisfy the test and are pedagogically specific; CI passes. |
 | P0 | Establish a complete statement-level Biology JAMB audit. | Each current official statement has a mapped lesson, outcomes, teaching/visual/activity/assessment evidence and status. |
 | P0 | Resolve WAEC primary-source verification. | Current direct WAEC subject PDFs, versions, access dates and statement extraction recorded. |
@@ -230,8 +230,8 @@ Append a new entry after each coherent implementation or audit batch. Do not ove
 
 | Date | Branch / commit | Scope | Tests and CI | APK artifact | Review / device evidence | Remaining issues |
 |---|---|---|---|---|---|---|
-| 2026-12-07 | `content/jamb-syllabus-depth-phase-1` / `5ed0c05fec6f250bb6ed21ef99151e1343660893` | Baseline for this register; PR #6 Biology deep-content batch. | Cross-unit feedback CI run requires fresh verification; do not infer pass from PR narrative. | No artifact recorded for the latest head in this baseline. | Independent academic and physical-device review pending. | See Sections 4 and 8. |
-| 2026-12-07 | `content/jamb-syllabus-depth-phase-1` / `abc6197e4991ffa666415914e354e11a4acd1757` | Created this master register and made it mandatory in `AGENTS.md`. | Documentation-only change; no Android test result claimed. | N/A — no APK produced by this documentation change. | Both files fetched again from GitHub after commit to verify content. | The register is an initial baseline; the latest Biology CI run and current branch state still require verification. |
+| 2026-12-07 | `content/jamb-syllabus-depth-phase-1` / `5ed0c05fec6f250bb6ed21ef99151e1343660893` | Baseline for this register; PR #6 Biology deep-content batch. | [Run 47720638585](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47720638585) failed: 553 tests completed, 1 failed in `everyDeepBiologyUnitProvidesSpecificFeedbackForEveryIncorrectOption`; `bio-environment-02`, option 2 feedback is 38 characters, below the 70-character assertion. | APK build and upload were skipped after unit-test failure. | Independent academic and physical-device review pending. | Correct the specific feedback, rerun the cross-unit audit and verify CI. |
+| 2026-12-07 | `content/jamb-syllabus-depth-phase-1` / `abc6197e4991ffa666415914e354e11a4acd1757` | Created this master register and made it mandatory in `AGENTS.md`. | Documentation-only change; no Android test result claimed. | N/A — no APK produced by this documentation change. | Both files fetched again from GitHub after commit to verify content. | Register baseline created; outstanding Biology CI failure is recorded above. |
 
 ## 10. Change-control rules
 
