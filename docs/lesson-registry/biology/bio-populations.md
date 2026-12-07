@@ -10,7 +10,7 @@
 
 - Catalogue entry: `BiologyCourse.kt`, lesson ID `bio-populations`.
 - Objective content: `JambBiologyPopulationContent.kt`, exposed through `JambBiologyDeepContent.forTopic("bio-populations")`.
-- Virtual-lab dispatcher: `BiologyInteractiveLessonActivities.kt`; the current route dispatches to `BiologyPopulationSamplingCard()` and `EcologicalSuccessionCard()`.
+- Virtual-lab dispatcher: `BiologyInteractiveLessonActivities.kt`; the current route dispatches to `BiologyPopulationSamplingCard()`, `PopulationSamplingSimulationCard()`, `PercentageCoverPointInterceptLab()` and `EcologicalSuccessionCard()`.
 - Related reusable ecology sampling implementation: `EcologyQuadratSamplingLab.kt`, with `QuadratSamplingAnalysis.summarise(...)` and tests in `QuadratSamplingAnalysisTest.kt`. Its exact connection to the lesson's active Virtual Lab route still needs verification; do not count it as integrated until that route is confirmed.
 - Tests: `JambBiologyDeepContentTest.kt`, `LearningCatalogTest.kt`, `QuadratSamplingAnalysisTest.kt`.
 - Stable lesson ID and existing check IDs were preserved. Five new check IDs were added: `bio-pop-20` through `bio-pop-24`.
@@ -94,7 +94,7 @@ Its calculation tests cover normal input, zero counts, empty samples, negative c
 
 ### Route and reuse inspection — 7 December 2026
 
-- Confirmed the active Virtual Lab route in BiologyInteractiveLessonActivities.kt: bio-populations renders BiologyPopulationSamplingCard() followed by EcologicalSuccessionCard().
+- Confirmed and expanded the active Virtual Lab route in BiologyInteractiveLessonActivities.kt: bio-populations now renders the population estimator, random/systematic quadrat sampling simulation, point-intercept percentage-cover practical and ecological succession explorer.
 - The active population calculator now uses the shared estimatePopulationFromQuadrats(...) engine for density and estimated population, and QuadratSamplingAnalysis.summarise(...) for occupied-quadrat frequency.
 - The calculator displays the frequency percentage and explains why frequency and density are different measures. Zero-count quadrats remain in the sampled-area total and frequency denominator.
 - EcologyQuadratSamplingLab.kt is a separate older interactive sample-count lab and is not called by the current dispatcher. Do not count it as a second integrated lab or route it unchanged, since it would duplicate the active population calculator. Its tested analysis model is reused by the active calculator.
@@ -207,6 +207,13 @@ The population field project protocol was also expanded to explain grid-based ra
 - Added unit tests for graph scaling, including zero, negative and above-maximum inputs. The field project still distinguishes record completeness from authentic field evidence and teacher verification.
 
 **Remaining practical gaps:** percentage-cover field measurement needs a practical protocol and assessment; percentage-cover calculation is now taught and assessed. The project also needs a complete practical-method review and independent verification of sampling quality, species identification, raw observations and conclusions. The lesson remains IN DEVELOPMENT.
+
+### Newly connected virtual investigations
+
+- Connected the existing PopulationSamplingSimulationCard() to the population lesson. It compares random and systematic samples across uniform and clumped distributions, supports 5/10/15/25 quadrats, reveals sampled cells and compares estimates with the known simulated population and percentage error.
+- Connected PercentageCoverPointInterceptLab(). Learners record hit/miss contacts at 25 points, calculate cover, reset the grid and answer a practical concept check.
+- Both activities are explicitly model-based. Simulated sampling counts are not real field observations and must not be copied into the assessed field project.
+- The route registry and LearningCatalogTest now assert all four population virtual-lab activities are registered for this lesson.
 
 ### Interactive percentage-cover calculator
 
