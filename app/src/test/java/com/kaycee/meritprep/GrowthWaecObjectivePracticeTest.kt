@@ -6,6 +6,13 @@ import org.junit.Test
 
 class GrowthWaecObjectivePracticeTest {
     @Test
+    fun objectivePracticeRouteIsLimitedToTheGrowthLesson() {
+        assertTrue(GrowthWaecAssessmentRoutes.hasObjectivePractice("bio-growth"))
+        assertTrue("bio-cell" !in GrowthWaecAssessmentRoutes.objectivePracticeTopicIds)
+        assertTrue("bio-reproduction" !in GrowthWaecAssessmentRoutes.objectivePracticeTopicIds)
+    }
+
+    @Test
     fun objectiveBankHasUniqueFourOptionQuestionsWithCompleteDistractorFeedback() {
         val questions = GrowthWaecObjectiveBank.questions
         assertEquals(13, questions.size)
