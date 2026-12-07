@@ -71,6 +71,10 @@ Population structure may also be described by age classes, sex ratio or reproduc
                     listOf("28%","72%","3.57%","100%"),
                     0,"Percentage cover = (occupied grid cells ÷ total grid cells) × 100 = (28 ÷ 100) × 100 = 28%.",
                     listOf("Correct: 28 of the 100 equal cells are occupied, so the estimated cover is 28%.","72% is the percentage of cells not occupied by this species (100 − 28), not its cover.","3.57% results from dividing 100 by 28 and does not express the occupied fraction of the quadrat.","100% would mean that the species covers all 100 grid cells, which is not what the observation shows."),1)
+                check("bio-pop-26","Two students estimate the percentage cover of the same plant species in quadrats. Which method is most likely to make their grid estimates repeatable?",
+                    listOf("Each student counts whichever cells look mostly green","They count a cell as occupied only when the vertical projection covers its centre, using the same grid size","One student counts only cells touching the quadrat edge","They change the grid size between quadrats without adjusting the denominator"),
+                    1,"A defined cell-centre rule and the same grid size make the scoring procedure consistent and repeatable.",
+                    listOf("‘Mostly green’ is subjective and may lead to different decisions by different observers.","Correct: a clearly stated cell-centre rule and consistent grid size reduce observer variation and keep the denominator comparable.","Counting only edge cells is a biased subset of the quadrat and does not estimate total cover.","Changing grid size changes the denominator and sampling resolution, making results less directly comparable."),1)
             )
         ),
         JambDeepObjective(
