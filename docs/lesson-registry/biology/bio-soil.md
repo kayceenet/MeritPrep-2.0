@@ -147,9 +147,11 @@ New test:
 
 - `soilConservationProjectHasACompleteTwentySixMarkRubricAndSpecificVerification` checks the 26-mark total and all three project verification questions.
 
-The initial project integration CI run [47728346542](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47728346542) failed during Kotlin compilation because of misplaced composable annotations. Those compile errors were corrected in subsequent commits. The latest run on the corrected branch head is [47728552100](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47728552100); verify its final result before claiming a pass.
+The initial project integration CI run [47728346542](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47728346542) failed during Kotlin compilation because of misplaced composable annotations. Those compile errors were corrected in commits `80c7e6a8a0300cc1722c282966417cafd22b16e1` and `715a05e16f69512cda1c3e9b465a1e32887dfc43`.
 
-The earlier cross-unit Biology distractor-feedback CI run [47726189647](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47726189647) passed unit tests, debug APK build and artifact upload. The latest soil changes still require their own successful CI run.
+The corrected code run [47728552100](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47728552100) completed successfully: unit tests, debug APK build and artifact upload all passed. GitHub reports the `MeritPrep-debug-apk` artifact (20,469,859 bytes; not expired). This verifies the CI build and artifact upload, not physical-device installation or usability.
+
+The earlier cross-unit Biology distractor-feedback CI run [47726189647](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47726189647) also passed all three stages.
 
 ## 6. Duplicate-prevention and change-control decisions
 
