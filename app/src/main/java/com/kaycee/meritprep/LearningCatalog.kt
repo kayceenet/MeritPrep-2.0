@@ -1096,7 +1096,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     TopicWorkedExampleCard(topicId)
                     if (topicId == "bio-biomes") NigerianBiomesWorkedExample()
                     TopicVisualisationGallery(topicId)
-                    BiologyInteractiveLessonActivity(topicId)
+                    if (GrowthLessonActivityPlacement.showInteractiveDispatcherInExamples(topicId)) BiologyInteractiveLessonActivity(topicId)
                     if (topicId != "bio-soil") BiologySupplementalLessonActivity(topicId)
                     ChemistryInteractiveLessonActivity(topicId)
                     ChemistrySupplementalLessonActivity(topicId)
@@ -1937,7 +1937,11 @@ private fun TopicVisualisationGallery(topicId: String) {
                         "bio-heredity" -> PunnettSquareCard()
             "bio-soil" -> SoilWaterInvestigationCard()
             "bio-evolution-theory" -> NaturalSelectionCard()
-            "bio-growth" -> { SeedGerminationInvestigationLab(); GerminationTypeComparisonLab(); CellDivisionLessonCard(); CellDivisionKnowledgeCheckCard() }
+            "bio-growth" -> {
+                if ("seed-germination-condition-model" in GrowthLessonActivityPlacement.examplesStageActivityIds) SeedGerminationInvestigationLab()
+                if ("cell-division-overview" in GrowthLessonActivityPlacement.examplesStageActivityIds) CellDivisionLessonCard()
+                if ("cell-division-knowledge-check" in GrowthLessonActivityPlacement.examplesStageActivityIds) CellDivisionKnowledgeCheckCard()
+            }
             "bio-coordination" -> { ReflexArcInvestigation(); EndocrineFeedbackInvestigation(); SenseOrganDefectLab() }
             "bio-ecology-factors" -> { HabitatDistributionInvestigation(); EcologyInstrumentSelectionLab() }
         }
