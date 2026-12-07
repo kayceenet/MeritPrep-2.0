@@ -134,7 +134,7 @@ CI history:
 - Run [47725723140](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725723140) failed with three stale assertions after the lesson expansion: a cell feedback count was accidentally changed, and two population tests still expected 19 checks/two points.
 - Population tests were updated for 24 checks, 72 distractor explanations, variable point counts and objective-relative point indices.
 - Run [47725945540](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725945540) then failed only on the remaining cell test sum (expected 72, actual 57). The cell baseline is now restored to 19 checks / 57 explanations in commit `eb4eb09df21fdf2c1dcdea4cbdf9aa6092368259`.
-- A later run [47769918933](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47769918933) passed its unit-test step on commit `222471c3cd3c97e263cdd3331b3539aa6c025915`, but predates the field-data chart and percentage-cover lesson expansion. The exact current code and test changes are included in run [47770563166](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47770563166) on commit `2ea63900b925070e3b00e16a0cfadc6d0065b759`; at last inspection, Android SDK setup and build-tools installation were still running, and unit tests had not started. No pass is claimed until unit tests, APK build and artifact upload complete.
+- A later run [47769918933](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47769918933) passed its unit-test step on commit `222471c3cd3c97e263cdd3331b3539aa6c025915`, but predates the field-data chart and percentage-cover lesson expansion. Run [47770445688](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47770445688) failed at the unit-test stage (592 tests, one failure): a broad test-count edit had changed the unrelated evolution-theory baseline from 24/72 to 25/75. The unrelated test baseline was restored in commit `516e09fca4b24360a33b4f24798a3f191a8c0235`; population ecology remains at 25/75. Run [47770729722](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47770729722) was in progress on the immediately preceding head `a99c774bd86b58ea4741aa03105c8b8432f04eb7` and does not include that correction. A new CI run is required for the latest test fix and percentage-cover calculator.
 
 No APK build/artifact or physical-device validation is claimed until the latest CI completes and the exact artifact is installed and tested.
 
@@ -207,6 +207,13 @@ The population field project protocol was also expanded to explain grid-based ra
 - Added unit tests for graph scaling, including zero, negative and above-maximum inputs. The field project still distinguishes record completeness from authentic field evidence and teacher verification.
 
 **Remaining practical gaps:** percentage-cover field measurement needs a practical protocol and assessment; percentage-cover calculation is now taught and assessed. The project also needs a complete practical-method review and independent verification of sampling quality, species identification, raw observations and conclusions. The lesson remains IN DEVELOPMENT.
+
+### Interactive percentage-cover calculator
+
+- Added occupied-grid-cell and total-grid-cell inputs to the active BiologyPopulationSamplingCard().
+- The calculator now validates the grid counts and calculates percentage cover as (occupied cells ÷ total cells) × 100.
+- It explains the consistent cell-centre scoring rule and reports invalid inputs rather than producing a misleading percentage.
+- Added BiologyPopulationSamplingTest coverage for 28%, 0%, 100%, negative counts, occupied counts above the total and zero/negative grid sizes.
 
 ## 10. Percentage-cover teaching and assessment update
 
