@@ -187,7 +187,7 @@ The latest JAMB question-bank changes (two new questions, Growth bank count 24, 
 
 **Status remains IN DEVELOPMENT.** The lesson has substantial teaching, activity, project and assessment content, but it is not syllabus-verified, independently reviewed or release-approved.
 
-1. Obtain independent Biology review of the JAMB B8 statement matrix, seven direct concept-check IDs and five direct question-bank IDs; retain supporting and cross-topic checks/questions separately from B8 coverage. Consider adding objective-level syllabus metadata to the runtime question model before implementing objective-filtered practice.
+1. Obtain independent Biology review of the JAMB B8 statement matrix, seven direct concept-check IDs and five direct question-bank IDs; retain supporting and cross-topic checks/questions separately from B8 coverage. Extend the runtime question model and shared quiz renderer with objective-level syllabus IDs and per-option distractor feedback, then migrate question banks incrementally.
 2. Complete the statement-level WAEC Growth mapping using a current WAEC-issued primary syllabus; retain the third-party syllabus copy as provisional only.
 3. Audit the full WAEC practical scope: root/shoot-tip microscopy, observation of division/elongation/differentiation/maturation regions, castor-seed structure and food-reserve tests, tropism investigations, and primary/secondary growth evidence.
 4. Confirm every related Growth activity is routed in the correct six-stage lesson section and does not duplicate another stage.
