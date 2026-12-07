@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -113,7 +114,11 @@ private fun ObjectivePracticeSession(questions: List<AssessmentQuestion>) {
         OutlinedButton(
             onClick = { if (!answerChecked) selectedOption = index },
             enabled = !answerChecked,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.outlinedButtonColors(
+                containerColor = if (selectedOption == index) MaterialTheme.colorScheme.secondaryContainer
+                else MaterialTheme.colorScheme.surface
+            )
         ) {
             ScientificText(
                 (('A' + index) + ".  " + option),
