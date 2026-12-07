@@ -50,7 +50,7 @@ internal object CoordinationWaecTheoryBank {
         ),
         CoordinationWaecTheoryTask(
             id = "coordination-waec-02",
-            prompt = "(a) Name one major receptor or specialised structure in each of the eye, ear, skin, nose and tongue, and state the stimulus detected. (5 marks) (b) Explain myopia and state how it is corrected. (2 marks) (c) Explain hypermetropia and state how it is corrected. (2 marks)",
+            prompt = "(a) Name one major receptor or specialised structure in each of the five sense organs (eye, ear, skin, nose and tongue), and state the stimulus detected. (5 marks) (b) Explain myopia and state how it is corrected. (2 marks) (c) Explain hypermetropia and state how it is corrected. (2 marks)",
             marks = 9,
             markingPoints = listOf(
                 "[1 mark] Eye: rods and cones in the retina detect light.",
