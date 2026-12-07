@@ -235,7 +235,7 @@ class LearningCatalogTest {
         assertEquals(18, objectives.sumOf { it.points.size })
         assertTrue(JambBiologyEnvironmentContent.forTopic("bio-cell").isEmpty())
         val checks = objectives.flatMap { it.checks }
-        assertEquals(34, checks.size)
+        assertEquals(40, checks.size)
         assertEquals(checks.size, checks.map { it.id }.toSet().size)
         assertTrue(objectives.all { objective ->
             objective.objective.isNotBlank() && objective.points.isNotEmpty() &&
