@@ -136,13 +136,13 @@ The existing project rubric totals 26 marks:
 | Conclusion, limitations, ethics and safety | 2 |
 | **Total** | **26** |
 
-The existing three project-specific verification questions assess vector-control response, ethical evidence collection and a repeatable follow-up indicator; this extension preserves that canonical set. They are separate from the lesson's 34 concept checks.
+The existing three project-specific verification questions assess vector-control response, ethical evidence collection and a repeatable follow-up indicator; this extension preserves that canonical set. They are separate from the lesson's 40 concept checks.
 
 ## 5. Regression and verification
 
 Existing tests verify:
 
-- Eight objectives, 18 teaching points, 34 unique checks and 102 mapped distractor explanations.
+- Eight lesson objective blocks (seven JAMB-mapped and one supplementary), 18 teaching points, 40 unique checks and 120 mapped distractor explanations.
 - Every teaching point has mapped concept-check coverage.
 - Four distinct options, a valid answer and complete distractor mappings.
 - Required syllabus terms including endemic disease, malaria vectors, onchocerciasis, schistosomiasis, sewage treatment, pollution, national parks, Yankari, Okomu, in-situ/ex-situ conservation and sustainability.
@@ -155,7 +155,7 @@ New test:
 - `environmentUnitMapsAllEightObjectivesAndFortyChecksToTeachingPoints` checks objective, point and concept-check totals; unique IDs; valid answer/options; complete distractor mappings; minimum feedback length; and point-to-check coverage.
 - `humansHealthEnvironmentDeepLessonCoversEightObjectivesAndAssessesEveryTeachingPoint` verifies the catalogue-level count, variable points per objective and point-to-check mapping.
 
-The prior cross-unit Biology feedback audit passed in [47726189647](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47726189647). The Soil Ecology code batch passed in [47728552100](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47728552100), including unit tests, debug APK build and artifact upload. The first environmental-health project run [47729142415](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729142415) failed Kotlin compilation because a composable annotation was attached to a non-composable helper after inserting the new verification function. The annotation placement was corrected in commit `8ca7056c24dc0601ca46a7c69f339707cfd0c7da`; rerun [47729313503](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729313503) passed unit tests, debug APK build and artifact upload for the earlier 22-check version. The expanded C7 content and mappings are in `58ee81d631210453e29a079760779755eaafadfc`, `ee236e34289c349b1d578b0dd681594cb895bad0`, `f9ff240cf6f5c3cd8caf5d5ec857f8b7e4d423f1`, `3c53bda9ea373adbdb928be609357668a2c7fe6d` and syntax correction `bf86a8d8a3eed0e4c30216b8f0783a187a17afc`. The catalogue-level exact-count test was updated to 40 in `b4bbe3130ab079571cb0ea561421934a2fd92378`; the lesson-level count/mapping test is in `5f5da6b76e372b229e0133a5ac43cd5f9176b525`. Latest CI run [47730307467](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47730307467) was queued before the latest catalogue assertion update; verify the current-head run before treating the 40-check version as passed.
+The prior cross-unit Biology feedback audit passed in [47726189647](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47726189647). The Soil Ecology code batch passed in [47728552100](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47728552100), including unit tests, debug APK build and artifact upload. The first environmental-health project run [47729142415](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729142415) failed Kotlin compilation because a composable annotation was attached to a non-composable helper after inserting the new verification function. The annotation placement was corrected in commit `8ca7056c24dc0601ca46a7c69f339707cfd0c7da`; rerun [47729313503](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729313503) passed unit tests, debug APK build and artifact upload for the earlier 22-check version. The expanded C7 content and mappings are in `58ee81d631210453e29a079760779755eaafadfc`, `ee236e34289c349b1d578b0dd681594cb895bad0`, `f9ff240cf6f5c3cd8caf5d5ec857f8b7e4d423f1`, `3c53bda9ea373adbdb928be609357668a2c7fe6d` and syntax correction `bf86a8d8a3eed0e4c30216b8f0783a187a17afc`. The catalogue-level exact-count test was updated to 40 in `b4bbe3130ab079571cb0ea561421934a2fd92378`; the lesson-level count/mapping test is in `5f5da6b76e372b229e0133a5ac43cd5f9176b525`. Latest CI run [47730401701](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47730401701) is in progress after the catalogue assertion was updated; verify its final result before treating the 40-check version as passed.
 
 ## 6. Change-control and duplicate prevention
 
