@@ -1,0 +1,127 @@
+# Biology lesson audit — Coordination, Control and Homeostasis
+
+**Lesson ID:** `bio-coordination`  
+**Development status:** IN DEVELOPMENT  
+**Subject:** Biology  
+**Syllabus scope:** JAMB UTME B9; separately labelled WAEC practical/theory extensions  
+**Last audited:** 7 December 2026
+
+## 1. Official syllabus boundary
+
+The JAMB primary source is the official IBASS Biology PDF:
+
+- https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf
+- Section B, Topic 9, printed syllabus pages 33–34.
+
+The official topic covers:
+
+1. Nervous coordination: central and peripheral nervous systems, impulse transmission and reflex action.
+2. Sense organs: skin, nose, tongue, eye and ear, their functions, and detection/correction of defects.
+3. Hormonal control: animal endocrine glands and plant phytohormones.
+4. Homeostasis: body-temperature and salt/water regulation, including hormonal regulation of internal conditions.
+
+WAEC practical/theory extensions are kept separate. A current WAEC Nigeria primary Biology syllabus PDF has not been located in the official-source checks recorded in `docs/OFFICIAL_SYLLABUS_SOURCE_REGISTER.md`; WAEC-specific scope therefore remains provisional.
+
+## 2. Current lesson inventory
+
+| Component | Current evidence |
+|---|---|
+| Lesson objectives | 9: eight mapped to JAMB B9 and one separately labelled WAEC practical extension |
+| Teaching points | 34 |
+| Concept checks | 43 |
+| Distractor explanations | 129 |
+| JAMB practice bank | 14 original objective questions |
+| WAEC theory practice | 5 original structured tasks, 41 marks |
+| WAEC practical activity | Sense-organ identification and observation activity |
+| Interactive examples | Reflex-arc investigation, endocrine-feedback investigation and sense-organ defect model |
+| Virtual Lab | Reflex pathway explorer, coordination practical record and WAEC sense-organ practical activity |
+
+The 43 checks include ten WAEC/extension checks. Do not count all 43 as direct JAMB B9 outcomes.
+
+## 3. JAMB objective-to-lesson mapping
+
+| JAMB B9 requirement | Lesson objective | Direct concept checks | JAMB practice items |
+|---|---|---|---|
+| Central nervous system structure and coordinating functions | Objective 1 | `bio-coord-01` to `-03`, `-28` | `bio-coord-002` |
+| Peripheral nervous system and impulse transmission | Objective 2 | `bio-coord-04` to `-06` | `bio-coord-003` |
+| Reflex action; reflex, voluntary and conditioned responses | Objective 3 | `bio-coord-07` to `-09` | `bio-coord-004` |
+| Sense organs, stimuli, functions and selected defects | Objective 4 | `bio-coord-10` to `-12`, `-25` to `-27`, `-30`, `-31` | `bio-coord-005` |
+| Endocrine glands, hormones and functions | Objective 5 | `bio-coord-13` to `-15` | `bio-coord-006` to `-008` |
+| Effects of auxins, gibberellins, cytokinins and ethylene | Objective 6 | `bio-coord-16` to `-18`, `-41` to `-43` | `bio-coord-011` to `-014` |
+| Hormonal homeostasis, blood glucose and water balance | Objectives 7 and 8 | `bio-coord-19` to `-24` | `bio-coord-001`, `-009`, `-010` |
+
+The 14 question IDs are stored in `BiologyQuestionBank.kt`. Their syllabus mapping is documented here and in `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`; the runtime `AssessmentQuestion` model currently stores topic IDs only, so objective-level question filtering is not yet implemented.
+
+## 4. Plant-hormone assessment correction
+
+The original objective 6 contained a semantic mapping defect:
+
+- `bio-coord-16` tested ethylene and fruit ripening but was assigned to the auxin teaching point.
+- `bio-coord-18` tested cytokinin and cell division but was assigned to the ethylene teaching point.
+- The auxin point had no correctly mapped concept check.
+
+The correction:
+
+- Reassigned `bio-coord-16` to point 3 (ethylene).
+- Reassigned `bio-coord-18` to point 2 (gibberellins/cytokinins).
+- Added `bio-coord-41` for auxin and phototropism.
+- Added `bio-coord-42` for ethylene and leaf abscission.
+- Added `bio-coord-43` for gibberellin and flowering.
+
+Objective 6 now has six checks with explicit point-index regression assertions. The lesson has 43 checks and 129 distractor explanations.
+
+The JAMB practice bank also has four new plant-hormone items:
+
+- `bio-coord-011`: auxin and phototropism.
+- `bio-coord-012`: gibberellin and flowering.
+- `bio-coord-013`: cytokinin and cell division/senescence.
+- `bio-coord-014`: ethylene and fruit ripening/abscission.
+
+## 5. WAEC structured theory and practical work
+
+Five original WAEC-style theory tasks are now routed into the Quiz stage through `CoordinationWaecTheoryPractice()`. The tasks cover:
+
+1. Spinal reflex pathway and protective response — 6 marks.
+2. Sense-organ structures/stimuli, myopia and hypermetropia — 9 marks.
+3. Endocrine glands, hormones and functions — 8 marks.
+4. Auxins, gibberellins, cytokinins and ethylene — 8 marks.
+5. Blood-glucose feedback, thermoregulation and ADH — 10 marks.
+
+**Total: 41 marks.** Each task has a structured marking guide. Responses are saved locally before the marking guide can be revealed. These are original MeritPrep practice tasks, not reproduced WAEC past questions or an official WAEC marking scheme.
+
+The WAEC practical activity `WaecSenseOrgansActivity()` provides a guided comparison of eye, ear, skin, nose and tongue. The Virtual Lab practical record also covers brain/spinal cord, neurone slides and eye/ear specimens.
+
+## 6. Six-stage classroom routing
+
+- **Concepts:** `JambBiologyCoordinationContent.kt` provides the nine objective blocks, teaching points and concept checks.
+- **Examples:** `TopicWorkedExampleCard` and the B9 visualisation gallery provide reflex-arc, endocrine-feedback and sense-organ-defect examples.
+- **Context:** B9-specific scenario coverage still requires a separate audit.
+- **Virtual Lab:** `LessonVirtualLabWorkspace` invokes `BiologySupplementalLessonActivity` and `WaecBiologyNigeriaSupplementalActivity`; the former contains `ReflexArcExplorer` and `CoordinationPracticalRecord`, while the latter contains the WAEC sense-organ activity.
+- **Project:** No dedicated B9 investigative project was found in the current project-stage dispatcher; only the generic topic-mastery workspace is present. A specific homeostasis or sense-organ investigation project remains to be authored.
+- **Quiz:** The JAMB objective bank has 14 questions; the five WAEC structured theory tasks are now connected to the Quiz stage.
+
+### Duplicate supplemental routing correction
+
+The same `BiologySupplementalLessonActivity("bio-coordination")` block was previously rendered in both Examples and Virtual Lab. It is now excluded from Examples through `BiologySupplementalActivityPlacement` and remains available in Virtual Lab. The B9 gallery's three distinct visual examples remain in Examples. `BiologySupplementalActivityPlacementTest` protects this stage distinction.
+
+## 7. Regression tests
+
+- `JambBiologyDeepContentTest`: nine objectives, 34 teaching points, 43 unique checks, 129 distractor explanations and semantic plant-hormone point mapping.
+- `BiologyQuestionBankTest`: 14 unique B9 questions and direct assessment of all four named plant hormones.
+- `CoordinationWaecTheoryPracticeTest`: five theory tasks, 41 total marks and exact marking-point totals.
+- `BiologySupplementalActivityPlacementTest`: prevents the same B9 supplemental block from appearing in both Examples and Virtual Lab.
+
+The previous CI run `47372667400` covered the earlier 40-check implementation only. The current 43-check, 14-question, five-task and stage-routing changes require fresh CI before they are considered verified.
+
+## 8. Outstanding release work
+
+1. Complete current-head unit tests and APK build after the B9 changes.
+2. Expand the JAMB question bank's sense-organ practice beyond the current eye-focused item; the concept checks cover more of the sense-organ scope than the objective bank currently does.
+3. Author a dedicated B9 project with a safe, measurable investigation and marking rubric.
+4. Audit the B9 Context stage for a specific real-world case study.
+5. Add runtime syllabus-objective metadata to assessment questions through a backward-compatible cross-subject design.
+6. Obtain and verify the current WAEC Nigeria Biology primary syllabus before certifying WAEC coverage.
+7. Obtain independent Biology subject-matter review.
+8. Test the complete lesson on phone and tablet, including physical-device installation, saved responses, stage unlocking and navigation.
+
+**Release decision:** IN DEVELOPMENT. The lesson is not certified syllabus-complete or release-approved.
