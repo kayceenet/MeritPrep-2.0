@@ -21,6 +21,17 @@ data class AssessmentResult(
 )
 
 object AssessmentEngine {
+    fun objectiveIds(questions: List<AssessmentQuestion>): List<String> =
+        questions.flatMap { it.syllabusObjectiveIds }.distinct().sorted()
+
+    fun forObjective(
+        questions: List<AssessmentQuestion>,
+        objectiveId: String
+    ): List<AssessmentQuestion> {
+        require(objectiveId.isNotBlank()) { "A syllabus objective ID is required." }
+        return questions.filter { objectiveId in it.syllabusObjectiveIds }
+    }
+
     fun present(question: AssessmentQuestion, random: Random = Random.Default): PresentedQuestion {
         val indexed = question.options.mapIndexed { index, value -> index to value }.shuffled(random)
         val correctIndex = indexed.indexOfFirst { it.first == question.correctOptionIndex }
