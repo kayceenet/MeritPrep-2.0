@@ -277,7 +277,7 @@ internal fun PopulationEcologyFieldProject(
                 Text("Enter at least ten organism counts and at least ten matching cover-cell counts. Use a positive grid size and area values; the combined sampled quadrat area must not exceed the habitat area.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }
 
-            Text("Assessment rubric: 26 marks", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("Assessment rubric: 30 marks", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             populationEcologyProjectRubric.forEach { (criterion, marks) ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(criterion, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
