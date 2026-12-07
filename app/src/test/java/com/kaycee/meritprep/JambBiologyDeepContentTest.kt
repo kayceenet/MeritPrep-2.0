@@ -45,6 +45,33 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun cellLessonCoversFiveObjectivesAndEveryTeachingPointIsAssessed() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-cell")
+        assertEquals(5, objectives.size)
+        assertEquals(17, objectives.sumOf { it.points.size })
+        val checks = objectives.flatMap { it.checks }
+        assertEquals(19, checks.size)
+        assertEquals(57, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(19, checks.map { it.id }.toSet().size)
+
+        assertTrue(objectives.all { objective ->
+            objective.objective.isNotBlank() && objective.points.isNotEmpty() &&
+                objective.traps.isNotEmpty() && objective.checks.isNotEmpty() &&
+                objective.points.all { point ->
+                    point.heading.isNotBlank() && point.teaching.length >= 250 &&
+                        point.example.isNotBlank() && point.examFocus.isNotBlank()
+                } &&
+                objective.points.indices.all { index -> objective.checks.any { it.pointIndex == index } } &&
+                objective.checks.all { check ->
+                    check.pointIndex != null && check.pointIndex in objective.points.indices &&
+                        check.options.size == 4 && check.options.toSet().size == 4 &&
+                        check.answer in check.options.indices &&
+                        check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }.toSet()
+                }
+        })
+    }
+
+    @Test
     fun cellTheoryAndProkaryoticOrganisationAreTaughtExplicitly() {
         val objectives = JambBiologyDeepContent.forTopic("bio-cell")
         assertEquals(17, objectives.sumOf { it.points.size })
