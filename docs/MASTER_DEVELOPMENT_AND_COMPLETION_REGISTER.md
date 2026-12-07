@@ -216,7 +216,7 @@ Re-evaluate this queue against the latest branch before starting. The first item
 
 | Priority | Task | Completion evidence |
 |---|---|---|
-| P0 | Repair and rerun the cross-unit Biology distractor-feedback test on the latest code head. | Run [47720638585](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47720638585) failed: 553 tests completed, 1 failed. `bio-environment-02`, option 2 has a 38-character explanation (`Measles is a viral infectious disease.`), below the test's 70-character minimum. Correct the explanation with a scientifically specific distinction, rerun CI and verify APK artifact. |
+| P0 | Verify the targeted `bio-environment` distractor-feedback correction on the latest code head. | Replaced the 38-character measles statement with an explanation of measles-virus transmission through respiratory particles; added `measlesDistractorExplainsWhyItIsCommunicable`. Source commit `2df831ef7d6be15564e2029fab4869aa2886cb15`; regression-test commit `36c599e5fbb5e62f691f2363e0b7e1187184e081`; CI run [47725342130](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725342130) is in progress. Keep P0 open until the exact latest head passes tests, debug APK build and artifact upload. |
 | P0 | Complete and update the Biology cross-unit feedback audit. | All mapped wrong-option explanations satisfy the test and are pedagogically specific; CI passes. |
 | P0 | Establish a complete statement-level Biology JAMB audit. | Each current official statement has a mapped lesson, outcomes, teaching/visual/activity/assessment evidence and status. |
 | P0 | Resolve WAEC primary-source verification. | Current direct WAEC subject PDFs, versions, access dates and statement extraction recorded. |
@@ -231,6 +231,8 @@ Re-evaluate this queue against the latest branch before starting. The first item
 ## 9. Per-batch evidence log
 
 Append a new entry after each coherent implementation or audit batch. Do not overwrite prior history.
+
+| 2026-12-07 | `content/jamb-syllabus-depth-phase-1` / source `2df831ef7d6be15564e2029fab4869aa2886cb15`, test `36c599e5fbb5e62f691f2363e0b7e1187184e081`, registry `35d130c5e9ce71c1c7dd909619ce5b7df1722268` | Targeted `bio-environment-02` option-2 feedback correction; added semantic regression assertion; updated lesson change log. | Prior head CI [47725001916](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725001916) confirmed the same 553-test/1-failure defect. New CI [47725342130](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725342130) running; no pass claimed. | Pending CI. | No physical-device test; academic audit of full `bio-environment` lesson remains pending. | Verify latest head CI and APK; then continue full C7 lesson audit. |
 
 | Date | Branch / commit | Scope | Tests and CI | APK artifact | Review / device evidence | Remaining issues |
 | 2026-12-07 | `content/jamb-syllabus-depth-phase-1` / pending commit verification | Added universal AI/developer onboarding entry point and Claude/Gemini instruction pointers; updated README and AGENTS bootstrap requirements. | Documentation-only change; no Android test result claimed. | N/A. | Files to be re-fetched after commit. | Confirm onboarding files are discoverable from root and maintain one canonical instruction source. |
