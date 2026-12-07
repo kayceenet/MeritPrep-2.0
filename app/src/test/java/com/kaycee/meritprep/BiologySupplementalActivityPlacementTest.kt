@@ -9,6 +9,7 @@ class BiologySupplementalActivityPlacementTest {
     fun soilAndCoordinationSupplementalActivitiesAreVirtualLabOnly() {
         assertFalse(BiologySupplementalActivityPlacement.showInExamples("bio-soil"))
         assertFalse(BiologySupplementalActivityPlacement.showInExamples("bio-coordination"))
+        assertTrue(biologySupplementalActivityTopicIds.contains("bio-coordination"))
     }
 
     @Test
