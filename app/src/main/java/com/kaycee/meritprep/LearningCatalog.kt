@@ -743,7 +743,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
     var exerciseComplete by remember(topicId) { mutableStateOf(false) }
     var projectChecksPassed by remember(topicId) { mutableStateOf(false) }
     var projectReasoningPassed by remember(topicId) { mutableStateOf(false) }
-    var topicSpecificProjectPassed by remember(topicId) { mutableStateOf(topicId != "bio-support" && topicId != "bio-reproduction") }
+    var topicSpecificProjectPassed by remember(topicId) { mutableStateOf(topicId != "bio-support" && topicId != "bio-reproduction" && topicId != "bio-populations") }
     LaunchedEffect(projectReasoningPassed, topicSpecificProjectPassed) {
         projectChecksPassed = projectReasoningPassed && topicSpecificProjectPassed
     }
@@ -1144,6 +1144,15 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                         }
                     }
                     if (topicId == "bio-soil") SoilConservationFieldProject()
+                    if (topicId == "bio-populations") PopulationEcologyFieldProject(
+                        initialRecord = runCatching { database.getNoteBody("lesson-project-" + topicId).orEmpty() }.getOrDefault(""),
+                        onSave = { content ->
+                            runCatching {
+                                database.saveNote("lesson-project-" + topicId, topic.id, "Population ecology field project", content)
+                            }.isSuccess
+                        },
+                        onVerified = { topicSpecificProjectPassed = it }
+                    )
                     if (topicId == "bio-environment") CommunityEnvironmentalHealthProject()
                      if (topicId == "bio-variation") VariationPopulationProject()
                     if (topicId == "bio-heredity") HeredityBreedingProject()
@@ -1644,6 +1653,34 @@ internal fun variationPopulationProjectVerificationQuestions(): List<Triple<Stri
     )
 )
 
+internal fun populationEcologyProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "Why should a fieldworker use random quadrat positions when estimating the abundance of a plant species?",
+        listOf(
+            "To place every quadrat where the plants are easiest to count.",
+            "To reduce deliberate placement bias and give locations across the defined habitat a fair chance of selection.",
+            "To guarantee that every quadrat contains the same number of plants.",
+            "To remove the need to record the habitat boundary."
+        ),
+        1
+    ),
+    Triple(
+        "Ten quadrats, each covering 0.5 m², contain 50 plants in total. What is the estimated mean density?",
+        listOf("5 plants/m²", "10 plants/m²", "25 plants/m²", "100 plants/m²"),
+        1
+    ),
+    Triple(
+        "Which population is most suitable for quadrat sampling?",
+        listOf(
+            "A flock of birds flying over a field.",
+            "Fish moving freely through a large lake.",
+            "A rooted grass species growing in a defined meadow.",
+            "Migrating antelope moving between habitats."
+        ),
+        2
+    )
+)
+
 @Composable
 fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Unit) {
     val questions = remember(topicId) {
@@ -1658,6 +1695,7 @@ fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Un
             "bio-soil" -> soilConservationProjectVerificationQuestions()
             "bio-environment" -> environmentHealthProjectVerificationQuestions()
             "bio-variation" -> variationPopulationProjectVerificationQuestions()
+            "bio-populations" -> populationEcologyProjectVerificationQuestions()
             else ->
             listOf(
                 Triple("A scientific claim is strongest when it is:", listOf("Supported by a relevant principle and evidence", "Repeated several times", "Based only on personal opinion", "Presented without qualification"), 0),
