@@ -45,6 +45,7 @@ internal data class PopulationSamplingSimulationResult(
 )
 
 internal const val POPULATION_SIMULATION_GRID_SIZE = 5
+internal val populationSamplingVirtualLabTopicIds = setOf("bio-populations")
 private const val POPULATION_SIMULATION_CELL_COUNT = POPULATION_SIMULATION_GRID_SIZE * POPULATION_SIMULATION_GRID_SIZE
 
 /** Illustrative fixed counts for a 25 m² habitat; these are not field observations. */
