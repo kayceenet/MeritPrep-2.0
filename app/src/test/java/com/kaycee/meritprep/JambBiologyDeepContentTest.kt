@@ -1263,6 +1263,7 @@ class JambBiologyDeepContentTest {
         assertTrue(populationTeaching.any { it.teaching.contains("climax", ignoreCase = true) })
         assertTrue(populationTeaching.any { it.teaching.contains("percentage cover", ignoreCase = true) })
         assertTrue(populationTeaching.any { it.teaching.contains("28 ÷ 100", ignoreCase = true) })
+        assertTrue(populationTeaching.any { it.teaching.contains("centre of that cell", ignoreCase = true) })
 
         assertEquals(2, checks.getValue("bio-pop-20").pointIndex)
         assertEquals(3, checks.getValue("bio-pop-21").pointIndex)
