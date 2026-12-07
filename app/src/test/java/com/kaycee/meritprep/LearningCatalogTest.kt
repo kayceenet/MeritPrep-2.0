@@ -271,11 +271,11 @@ class LearningCatalogTest {
 
 
     @Test
-    fun communityEnvironmentalHealthProjectHasAssessedRubricAndSpecificVerification() {
+    fun environmentalHealthProjectHasAssessedRubricAndSpecificVerification() {
         assertEquals(26, communityEnvironmentalHealthProjectRubric.sumOf { it.second })
         assertTrue(communityEnvironmentalHealthProjectRubric.all { it.first.isNotBlank() && it.second > 0 })
 
-        val questions = communityEnvironmentalHealthProjectVerificationQuestions()
+        val questions = environmentHealthProjectVerificationQuestions()
         assertEquals(3, questions.size)
         questions.forEach { question ->
             assertTrue(question.first.isNotBlank())
@@ -283,10 +283,10 @@ class LearningCatalogTest {
             assertEquals(4, question.second.toSet().size)
             assertTrue(question.third in question.second.indices)
         }
-        assertTrue(questions[0].first.contains("diarrhoeal illness", ignoreCase = true))
-        assertTrue(questions[0].second[questions[0].third].contains("drinking water"))
-        assertTrue(questions[1].second[questions[1].third].contains("microorganisms"))
-        assertTrue(questions[2].second[questions[2].third].contains("same marked locations"))
+        assertTrue(questions[0].first.contains("standing water", ignoreCase = true))
+        assertTrue(questions[0].second[questions[0].third].contains("covering of standing water"))
+        assertTrue(questions[1].second[questions[1].third].contains("dated observable evidence"))
+        assertTrue(questions[2].second[questions[2].third].contains("same defined area"))
     }
 
     @Test
