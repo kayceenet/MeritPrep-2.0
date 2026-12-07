@@ -107,7 +107,8 @@ The same `BiologySupplementalLessonActivity("bio-coordination")` block was previ
 ## 7. Regression tests
 
 - `JambBiologyDeepContentTest`: nine objectives, 34 teaching points, 43 unique checks, 129 distractor explanations and semantic plant-hormone point mapping.
-- `BiologyQuestionBankTest`: 14 unique B9 questions, direct assessment of all four named plant hormones and the 270-question global Biology bank total.
+- `BiologyQuestionBankTest`: 14 unique B9 questions, all mapped to stable JAMB objective IDs, each with complete per-option distractor explanations; direct assessment of all four named plant hormones and the 270-question global Biology bank total.
+- `AssessmentEngineTest`: verifies objective IDs survive presentation and distractor explanations remain attached to the correct options after shuffling.
 - `CoordinationWaecTheoryPracticeTest`: five theory tasks, 41 total marks and exact marking-point totals.
 - `BiologySupplementalActivityPlacementTest`: confirms the B9 supplemental block is excluded from Examples and remains registered for the Virtual Lab dispatcher.
 - `TopicScenarioActivitiesTest`: verifies the B9 dehydration/ADH Context scenario.
