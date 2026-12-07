@@ -31,7 +31,7 @@ The lesson currently has eight objective blocks: seven mapped to the verified JA
 2. Pathogen groups and routes of infectious disease transmission.
 3. Hosts, reservoirs, vectors, malaria and other endemic-disease transmission and symptom interpretation.
 4. Prevention through sanitation, hygiene, vaccination and responsible medicine use.
-5. Air, water, land, noise, thermal and radioactive pollution, effects and control methods.
+5. Air, water and soil pollution, their effects and control methods; noise, thermal and radioactive pollution are supplementary extensions.
 6. Conservation, sustainable practices, biodiversity and human health.
 7. Roles of national and international health agencies.
 
