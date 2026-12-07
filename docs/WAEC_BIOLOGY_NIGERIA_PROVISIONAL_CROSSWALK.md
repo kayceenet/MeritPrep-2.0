@@ -6,6 +6,8 @@
 
 **Candidate scope:** Section A (common) plus Section C (Nigeria, Sierra Leone, The Gambia and Liberia). Do not teach Section B as Nigerian WAEC content; that section is identified as Ghana-only in the working reference.
 
+**Biotechnology source caution:** MeritPrep's `bio-biotechnology` lesson includes microbial food processing, pharmaceutical production, tanning, mining/bioleaching and biological-fuel examples as provisional WAEC-oriented extensions. These examples are not counted as verified WAEC syllabus requirements until they are checked against a current WAEC-issued primary Biology syllabus.
+
 ## JAMB UTME Biology — primary-source reproduction crosswalk
 
 **Primary source verified:** [JAMB IBASS Biology syllabus PDF](https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf), Topic 7, *Reproduction*, PDF page 32 (printed page 32), extracted lines 572–627. The syllabus specifies asexual reproduction (Paramecium fission, yeast budding, natural and artificial vegetative propagation); sexual reproduction in flowering plants (floral parts, pollination, fertilisation and products); and reproduction in mammals (male/female reproductive organs, fertilisation and development). Its candidate objectives explicitly include maternal health, nutrition, indiscriminate drug use during embryo development up to birth, IVF and birth control. This is a direct JAMB-hosted primary document, unlike the provisional WAEC syllabus reproduction above.
