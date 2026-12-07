@@ -63,10 +63,10 @@ Objective/check map:
 | Pathogens and transmission | Pathogen groups; transmission routes and chain of infection | `bio-environment-04` to `-06` |
 | Hosts, reservoirs, vectors and endemic diseases | Host/reservoir/vector roles; ecological conditions and other endemic diseases; malaria life cycle/vector control | `bio-environment-07`, `-08`, `-09`, `-19`, `-22` to `-25`, `-35`, `-36` |
 | Sanitation, hygiene, vaccination and responsible medicine use | Sanitation/safe water/sewage; immunisation/medicines/antimicrobial resistance | `bio-environment-10`, `-11`, `-12`, `-20` |
-| Pollution and effects/control | Air/water/land pollution; pollution control; noise/thermal/radioactive pollution and accumulation | `bio-environment-13`, `-14`, `-15`, `-34`, `-39` |
-| Conservation and sustainable practices | Biodiversity and conservation; conservation agencies/desertification/protected areas; sustainable resource use | `bio-environment-16`, `-17`, `-18`, `-21`, `-31`, `-32`, `-33`, `-37`, `-38` |
+| Pollution and effects/control | Air/water/land pollution; pollution control; noise/thermal/radioactive pollution and accumulation | `bio-environment-13`, `-14`, `-15`, `-34`, `-39`, `-39` |
+| Conservation and sustainable practices | Biodiversity and conservation; conservation agencies/desertification/protected areas; sustainable resource use | `bio-environment-16`, `-17`, `-18`, `-21`, `-31`, `-32`, `-33`, `-37`, `-38`, `-37`, `-38` |
 | Drug abuse and addiction | Use/misuse/abuse/addiction; health effects and prevention | `bio-environment-26` to `-28` |
-| National/international health agencies | Public-health agency mandates and coordination | `bio-environment-29`, `-30`, `-40` |
+| National/international health agencies | Public-health agency mandates and coordination | `bio-environment-29`, `-30`, `-40`, `-40` |
 - The 22 pre-existing check IDs are preserved. Eighteen additional checks use IDs `bio-environment-23` through `bio-environment-40`; `bio-environment-22` remains the symptom-interpretation check.
 
 Key distinctions include:
@@ -82,7 +82,7 @@ Key distinctions include:
 - Bioaccumulation versus biomagnification.
 - In-situ versus ex-situ conservation; national parks versus game reserves.
 
-The content now explicitly compares common malaria symptoms (fever, chills and headache), cholera symptoms (profuse watery diarrhoea and dehydration) and pulmonary tuberculosis symptoms (persistent cough, weight loss, fever and night sweats). It warns that these patterns are not diagnostic and require appropriate clinical assessment/testing. Environmental observations do not prove that a particular disease is present.
+The content also assesses HIV transmission (`bio-environment-35`), typhoid transmission (`-36`), industrial wastewater control (`-39`), IUCN's Red List role (`-37`), Kainji Lake National Park's location (`-38`) and the Red Cross humanitarian mandate (`-40`). The content now explicitly compares common malaria symptoms (fever, chills and headache), cholera symptoms (profuse watery diarrhoea and dehydration) and pulmonary tuberculosis symptoms (persistent cough, weight loss, fever and night sweats). It warns that these patterns are not diagnostic and require appropriate clinical assessment/testing. Environmental observations do not prove that a particular disease is present.
 
 ## 4. Activities and assessment
 
