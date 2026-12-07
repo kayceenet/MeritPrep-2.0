@@ -134,7 +134,7 @@ CI history:
 - Run [47725723140](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725723140) failed with three stale assertions after the lesson expansion: a cell feedback count was accidentally changed, and two population tests still expected 19 checks/two points.
 - Population tests were updated for 24 checks, 72 distractor explanations, variable point counts and objective-relative point indices.
 - Run [47725945540](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725945540) then failed only on the remaining cell test sum (expected 72, actual 57). The cell baseline is now restored to 19 checks / 57 explanations in commit `eb4eb09df21fdf2c1dcdea4cbdf9aa6092368259`.
-- A later run [47769918933](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47769918933) passed its unit-test step on commit `222471c3cd3c97e263cdd3331b3539aa6c025915`, but predates the field-data chart and percentage-cover lesson expansion. Runs [47770389584](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47770389584) and [47770414613](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47770414613) were in progress on older heads at last inspection. The latest source/test commit `f3c90e7e31b502280634af2973dc99c990a8d1ef` has no verified CI result yet. Do not claim success until unit tests, APK build and artifact upload pass.
+- A later run [47769918933](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47769918933) passed its unit-test step on commit `222471c3cd3c97e263cdd3331b3539aa6c025915`, but predates the field-data chart and percentage-cover lesson expansion. The exact current code and test changes are included in run [47770563166](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47770563166) on commit `2ea63900b925070e3b00e16a0cfadc6d0065b759`; at last inspection, Android SDK setup and build-tools installation were still running, and unit tests had not started. No pass is claimed until unit tests, APK build and artifact upload complete.
 
 No APK build/artifact or physical-device validation is claimed until the latest CI completes and the exact artifact is installed and tested.
 
@@ -142,7 +142,7 @@ No APK build/artifact or physical-device validation is claimed until the latest 
 
 - Extended the existing `bio-populations` lesson; did not create a second population-ecology lesson.
 - Reused the existing check bank and preserved previous check IDs.
-- Added only five new check IDs (`bio-pop-20`–`bio-pop-24`).
+- Added six new check IDs (`bio-pop-20`–`bio-pop-25`).
 - Existing sampling/succession activity routes were retained; no duplicate activity was created.
 - No learner-progress identifiers were renamed or removed.
 
@@ -206,7 +206,7 @@ The population field project protocol was also expanded to explain grid-based ra
 - Added graph interpretation guidance: compare the highest and lowest counts, describe variation, and do not claim an environmental cause unless it was measured and alternative explanations were considered.
 - Added unit tests for graph scaling, including zero, negative and above-maximum inputs. The field project still distinguishes record completeness from authentic field evidence and teacher verification.
 
-**Remaining practical gaps:** percentage-cover assessment, full practical-method review, and independent verification of the student's sampling, species identification and conclusions. The lesson remains IN DEVELOPMENT.
+**Remaining practical gaps:** percentage-cover field measurement needs a practical protocol and assessment; percentage-cover calculation is now taught and assessed. The project also needs a complete practical-method review and independent verification of sampling quality, species identification, raw observations and conclusions. The lesson remains IN DEVELOPMENT.
 
 ## 10. Percentage-cover teaching and assessment update
 
@@ -221,12 +221,11 @@ The population field project protocol was also expanded to explain grid-based ra
 
 Next actions:
 
-1. Verify CI run 47725945540 and any later run on the current code head.
-2. Inspect the full implementations of `BiologyPopulationSamplingCard()` and `EcologicalSuccessionCard()`; confirm their actual route and learning-stage integration.
-3. Complete the practical/project audit above; add or repair activities only where a demonstrated gap remains.
-4. Map each JAMB C5 statement to the exact teaching point, activity and assessment evidence.
-5. Confirm the WAEC Nigeria source and complete the relevant Section C mapping.
-6. Obtain independent Biology review.
-7. Complete phone/tablet, offline and physical-device verification.
+1. Verify run 47770563166 through unit tests, debug APK build and artifact upload; inspect any failure before further edits.
+2. Complete the practical-method audit, including percentage-cover field measurement, apparatus, variables, recording and evaluation.
+3. Map each JAMB C5 statement to exact teaching points, concept checks, activities and assessment evidence.
+4. Confirm the WAEC Nigeria source and complete the relevant Section C mapping; the current crosswalk is provisional.
+5. Obtain independent Biology review.
+6. Complete narrow-phone, large-font, tablet, offline and physical-device verification.
 
 Do not change this lesson to VERIFIED or MASTERY-READY until these gates have evidence.
