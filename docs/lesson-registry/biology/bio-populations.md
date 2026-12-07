@@ -10,7 +10,7 @@
 
 - Catalogue entry: `BiologyCourse.kt`, lesson ID `bio-populations`.
 - Objective content: `JambBiologyPopulationContent.kt`, exposed through `JambBiologyDeepContent.forTopic("bio-populations")`.
-- Activity routes: `BiologyInteractiveLessonActivities.kt` places `BiologyPopulationSamplingCard()` in the EXAMPLES stage. `LearningCatalog.kt` places `PopulationSamplingSimulationCard()`, `PercentageCoverPointInterceptLab()` and `EcologicalSuccessionCard()` in the LAB stage.
+- Activity routes: `BiologyInteractiveLessonActivities.kt` places `BiologyPopulationSamplingCard()` in the EXAMPLES stage. `LearningCatalog.kt` places `PopulationSamplingSimulationCard()`, `PercentageCoverPointInterceptLab()`, `MarkReleaseRecaptureSimulationCard()` and `EcologicalSuccessionCard()` in the LAB stage.
 - Related reusable ecology sampling implementation: `EcologyQuadratSamplingLab.kt`, with `QuadratSamplingAnalysis.summarise(...)` and tests in `QuadratSamplingAnalysisTest.kt`. Its exact connection to the lesson's active Virtual Lab route still needs verification; do not count it as integrated until that route is confirmed.
 - Tests: `JambBiologyDeepContentTest.kt`, `LearningCatalogTest.kt`, `QuadratSamplingAnalysisTest.kt`.
 - Stable lesson ID and existing check IDs were preserved. Five new check IDs were added: `bio-pop-20` through `bio-pop-24`.
@@ -208,12 +208,19 @@ The population field project protocol was also expanded to explain grid-based ra
 
 **Remaining practical gaps:** percentage-cover field measurement needs a practical protocol and assessment; percentage-cover calculation is now taught and assessed. The project also needs a complete practical-method review and independent verification of sampling quality, species identification, raw observations and conclusions. The lesson remains IN DEVELOPMENT.
 
+### Mark–release–recapture investigation
+
+- Added MarkReleaseRecaptureSimulationCard() to the LAB stage. Students vary the first marked sample (M), second total sample (C) and marked recaptures (R), then see the Lincoln–Petersen estimate (N = MC/R).
+- The model rejects zero/negative inputs and impossible recapture counts (R greater than M or C). It explains the closed-population, mark-retention, harmless-marking, mixing and equal-capture-probability assumptions.
+- Added MarkReleaseRecaptureSimulationTest.kt for the worked 40 × 50 ÷ 10 = 200 estimate, inverse response to recapture count, and invalid/impossible inputs.
+- Added the activity ID to the population lesson activity registry and its route test.
+
 ### Activity-stage audit and correction
 
 - The random/systematic sampling simulation and point-intercept percentage-cover practical were already connected to the LAB stage in LearningCatalog.kt; they were not newly added by the latest route edit.
 - The population estimator is an interactive worked-calculation activity in EXAMPLES, not a virtual-lab investigation.
 - EcologicalSuccessionCard() had been placed in EXAMPLES. It is now moved to LAB, alongside the sampling and point-intercept investigations, to match its simulation purpose and avoid showing the same activity in two stages.
-- The activity registry and LearningCatalogTest assert the four stable activity identifiers. The stage-specific dispatcher is responsible for rendering the estimator in EXAMPLES and the three investigations in LAB.
+- The activity registry and LearningCatalogTest assert the four stable activity identifiers. The stage-specific dispatcher is responsible for rendering the estimator in EXAMPLES and the four investigations in LAB.
 - Simulated sampling counts and point-intercept demonstrations are model-based. They are not real field observations and must not be copied into the assessed field project.
 
 ### Interactive percentage-cover calculator
