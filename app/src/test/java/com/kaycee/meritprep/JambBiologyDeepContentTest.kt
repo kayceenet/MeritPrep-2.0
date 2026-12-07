@@ -1466,15 +1466,15 @@ class JambBiologyDeepContentTest {
 
 
     @Test
-    fun environmentUnitMapsAllEightObjectivesAndThirtyFourChecksToTeachingPoints() {
+    fun environmentUnitMapsAllEightObjectivesAndFortyChecksToTeachingPoints() {
         val objectives = JambBiologyDeepContent.forTopic("bio-environment")
         val checks = objectives.flatMap { it.checks }
         val points = objectives.flatMap { it.points }
 
         assertEquals(8, objectives.size)
         assertEquals(18, points.size)
-        assertEquals(34, checks.size)
-        assertEquals(102, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(40, checks.size)
+        assertEquals(120, checks.sumOf { it.distractorExplanations.size })
         assertEquals(checks.size, checks.map { it.id }.toSet().size)
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.all { objective ->
