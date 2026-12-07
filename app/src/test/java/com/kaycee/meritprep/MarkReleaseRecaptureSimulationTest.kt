@@ -3,6 +3,7 @@ package com.kaycee.meritprep
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MarkReleaseRecaptureSimulationTest {
@@ -23,6 +24,20 @@ class MarkReleaseRecaptureSimulationTest {
         val moreRecaptured = estimatePopulationByMarkReleaseRecapture(40, 50, 10)
         assertEquals(400.0, fewerRecaptured!!, 0.0001)
         assertEquals(200.0, moreRecaptured!!, 0.0001)
+    }
+
+    @Test
+    fun markReleaseRecaptureHasSpecificFourOptionConceptChecks() {
+        assertEquals(2, markReleaseRecaptureConceptChecks.size)
+        markReleaseRecaptureConceptChecks.forEach { question ->
+            assertEquals(4, question.second.size)
+            assertEquals(4, question.second.toSet().size)
+            assertTrue(question.third in question.second.indices)
+        }
+        assertTrue(markReleaseRecaptureConceptFeedback(0, 1).contains("smaller R"))
+        assertTrue(markReleaseRecaptureConceptFeedback(1, 2).contains("immigration"))
+        assertTrue(markReleaseRecaptureConceptFeedback(1, 0).contains("immigration"))
+        assertTrue(markReleaseRecaptureConceptFeedback(-1, 0).contains("Unknown"))
     }
 
     @Test
