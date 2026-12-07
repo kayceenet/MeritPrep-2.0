@@ -37,6 +37,7 @@ data class PopulationFieldProjectRecord(
     val dependentVariable: String,
     val controlledVariables: String,
     val species: String,
+    val quadratLocations: String,
     val samplingMethod: String,
     val methodRationale: String,
     val habitatAreaM2: String,
@@ -77,6 +78,14 @@ internal fun parsePopulationFieldCounts(rawCounts: String): List<Int>? {
     return counts
 }
 
+/** Parses one recorded location/distance for every quadrat, in the same order as the counts. */
+internal fun parsePopulationQuadratLocations(rawLocations: String, expectedQuadrats: Int): List<String>? {
+    if (expectedQuadrats < 10) return null
+    val locations = rawLocations.split(";").map { it.trim() }
+    if (locations.size != expectedQuadrats || locations.any { it.isBlank() }) return null
+    return locations
+}
+
 /** Parses at least ten per-quadrat cover counts against one consistent grid size. */
 internal fun parsePopulationCoverCounts(rawCounts: String, totalGridCells: Int): List<Int>? {
     if (totalGridCells <= 0) return null
@@ -111,6 +120,7 @@ internal fun isPopulationFieldProjectRecordComplete(record: PopulationFieldProje
     if (record.limitation.trim().length < 20) return false
 
     val counts = parsePopulationFieldCounts(record.rawCounts) ?: return false
+    if (parsePopulationQuadratLocations(record.quadratLocations, counts.size) == null) return false
     val gridCells = record.totalGridCells.toIntOrNull() ?: return false
     val coverCounts = parsePopulationCoverCounts(record.rawCoverCellCounts, gridCells) ?: return false
     if (coverCounts.size != counts.size) return false
@@ -130,6 +140,7 @@ internal fun populationRecordFromJson(raw: String): PopulationFieldProjectRecord
         dependentVariable = json.optString("dependentVariable"),
         controlledVariables = json.optString("controlledVariables"),
         species = json.optString("species"),
+        quadratLocations = json.optString("quadratLocations"),
         samplingMethod = json.optString("samplingMethod", "Random"),
         methodRationale = json.optString("methodRationale"),
         habitatAreaM2 = json.optString("habitatAreaM2"),
@@ -152,6 +163,7 @@ internal fun PopulationFieldProjectRecord.toJson(): String = JSONObject()
     .put("dependentVariable", dependentVariable)
     .put("controlledVariables", controlledVariables)
     .put("species", species)
+    .put("quadratLocations", quadratLocations)
     .put("samplingMethod", samplingMethod)
     .put("methodRationale", methodRationale)
     .put("habitatAreaM2", habitatAreaM2)
@@ -179,6 +191,7 @@ internal fun PopulationEcologyFieldProject(
     var dependentVariable by remember(initialRecord) { mutableStateOf(restored.dependentVariable) }
     var controlledVariables by remember(initialRecord) { mutableStateOf(restored.controlledVariables) }
     var species by remember(initialRecord) { mutableStateOf(restored.species) }
+    var quadratLocations by remember(initialRecord) { mutableStateOf(restored.quadratLocations) }
     var samplingMethod by remember(initialRecord) { mutableStateOf(restored.samplingMethod.ifBlank { "Random" }) }
     var methodRationale by remember(initialRecord) { mutableStateOf(restored.methodRationale) }
     var habitatArea by remember(initialRecord) { mutableStateOf(restored.habitatAreaM2) }
@@ -195,7 +208,7 @@ internal fun PopulationEcologyFieldProject(
 
     val record = PopulationFieldProjectRecord(
         site, investigationQuestion, apparatus, independentVariable, dependentVariable, controlledVariables,
-        species, samplingMethod, methodRationale, habitatArea, quadratArea,
+        species, quadratLocations, samplingMethod, methodRationale, habitatArea, quadratArea,
         rawCounts, rawCoverCellCounts, totalGridCells, prediction, interpretation, conclusion, limitation
     )
     val complete = isPopulationFieldProjectRecordComplete(record)
@@ -235,6 +248,7 @@ internal fun PopulationEcologyFieldProject(
                 }
             }
             OutlinedTextField(methodRationale, { methodRationale = it; changed() }, modifier = Modifier.fillMaxWidth(), label = { Text("Why is this sampling method suitable?") }, minLines = 2)
+            OutlinedTextField(quadratLocations, { quadratLocations = it; changed() }, modifier = Modifier.fillMaxWidth(), label = { Text("Quadrat locations or transect distances") }, supportingText = { Text("Enter one position per quadrat, in the same order as the counts, separated by semicolons. Example: 0 m; 2 m; 4 m; ...") }, minLines = 2)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Column(Modifier.weight(1f)) {
                     OutlinedTextField(habitatArea, { habitatArea = it; changed() }, modifier = Modifier.fillMaxWidth(), label = { Text("Habitat area (m²)") })
@@ -277,7 +291,7 @@ internal fun PopulationEcologyFieldProject(
                 }
                 counts.forEachIndexed { index, count ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("Q${index + 1}")
+                        Text("Q${index + 1}: ${parsePopulationQuadratLocations(quadratLocations, counts.size)?.getOrNull(index) ?: "location not recorded"}")
                         Text("$count / ${coverCounts?.getOrNull(index)?.toString() ?: "—"}")
                     }
                 }
