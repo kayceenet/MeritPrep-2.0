@@ -164,6 +164,7 @@ Relevant commits:
 ### Latest verification status
 
 - Earlier run [47768759480](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47768759480) failed at Kotlin compilation because of an invalid import of Compose's internal weight symbol. The import was removed.
+- Run [47768945585](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47768945585) on code head 05e9d87ee79e5e6ff174f44b624cfbd99fbfcbdc subsequently passed unit tests, debug APK build and artifact upload. This validates the initial field-project integration and record-validation tests, but predates the later project-feedback and interactive-succession changes.
 - Latest run [47769029111](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47769029111), on code head 3639da958c3f2ef5eea6f1bc167f9652e64a05ad, is in progress at the time of this update. No test pass, APK build or artifact is claimed for this new project yet.
 
 ## 8. Interactive succession simulation — implementation update
