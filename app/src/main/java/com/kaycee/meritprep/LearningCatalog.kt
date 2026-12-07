@@ -1119,7 +1119,10 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     if (topicId == "bio-interactions") EnergyTransferInvestigationLab()
                     if (topicId == "bio-environment") HumanHealthTransmissionVirtualLab()
                      if (topicId == "bio-variation") VariationFrequencyVirtualLab()
-                    if (topicId in populationSamplingVirtualLabTopicIds) PopulationSamplingSimulationCard()
+                    if (topicId in populationSamplingVirtualLabTopicIds) {
+                        PopulationSamplingSimulationCard()
+                        PercentageCoverPointInterceptLab()
+                    }
                     LessonVirtualLabWorkspace(topicId, topic.subjectCode)
                     if (topicId.startsWith("bio-")) WaecBiologyNigeriaSupplementalActivity(topicId)
                 }
