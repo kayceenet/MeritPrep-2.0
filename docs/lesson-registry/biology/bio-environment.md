@@ -120,7 +120,7 @@ The existing project rubric totals 26 marks:
 | Conclusion, limitations, ethics and safety | 2 |
 | **Total** | **26** |
 
-Three new project-specific verification questions assess vector-control response, ethical evidence collection and a repeatable follow-up indicator. They are separate from the lesson's 21 concept checks.
+The existing three project-specific verification questions assess vector-control response, ethical evidence collection and a repeatable follow-up indicator; this extension preserves that canonical set. They are separate from the lesson's 21 concept checks.
 
 ## 5. Regression and verification
 
