@@ -1,6 +1,8 @@
 # Mandatory MeritPrep 2.0 instructions
 
-At the start of EVERY run, read this file, `docs/ACADEMIC_LESSON_MASTERY_STANDARD.md`, `docs/LESSON_RELEASE_CHECKLIST.md` and `docs/OFFICIAL_SYLLABUS_SOURCE_REGISTER.md`. Before editing a subject, read its current JAMB and WAEC crosswalk documents in `docs/`. These are mandatory acceptance requirements, not optional guidance.
+At the start of EVERY run, read this file, `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`, `docs/ACADEMIC_LESSON_MASTERY_STANDARD.md`, `docs/LESSON_RELEASE_CHECKLIST.md` and `docs/OFFICIAL_SYLLABUS_SOURCE_REGISTER.md`. Before editing a subject, read its current JAMB and WAEC crosswalk documents in `docs/`. These are mandatory acceptance requirements, not optional guidance.
+
+The master development and completion register is the central progress index. Check the current branch/head against its last recorded baseline, verify evidence before relying on a status, and update the register after every implementation or verification batch. Do not leave it stale when work is committed.
 
 ## Scope
 - Work only in `kayceenet/MeritPrep-2.0`; never modify the separate original `kayceenet/Merit` repository.
@@ -27,8 +29,9 @@ At the start of EVERY run, read this file, `docs/ACADEMIC_LESSON_MASTERY_STANDAR
 6. Review accessibility, offline operation, state correctness, scientific limitations, performance and regressions.
 7. Run relevant tests and Android build. Inspect logs, fix failures and rerun.
 8. Complete checklist with PASS/FAIL/NOT APPLICABLE and evidence. Do not hide unresolved failures.
-9. Commit to this repository and verify the exact commit and CI result. Report APK artifacts only when verified.
-10. Report what was actually completed, what remains, and the next target. Never claim 100% syllabus coverage prematurely.
+9. Update `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md` with the batch outcome, exact commit/CI/artifact evidence and remaining gaps.
+10. Commit to this repository and verify the exact commit and CI result. Report APK artifacts only when verified.
+11. Report what was actually completed, what remains, and the next target. Never claim 100% syllabus coverage prematurely.
 
 Do not claim physical-device testing unless performed. Do not invent sources, syllabus requirements, data, paths or artifact links. If an operation times out, inspect repository state before retrying to avoid duplicate commits. Every run must consult the standard and checklist, even for apparently small changes.
 
