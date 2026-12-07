@@ -247,13 +247,21 @@ Run [47771436493](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/477714
 - Updated the deep-content and lesson tests to require 25 checks and 75 distractor explanations, and to assert the new calculation is mapped to the existing ecological-dominance teaching point.
 - This is a WAEC-relevant extension in the provisional crosswalk; it does not change the six JAMB objective count or add a new objective.
 
+### Verification update — 7 December 2026
+
+- Latest branch head checked: `a47c1304e9dcd11166cc369a639e856388b8c77a`.
+- Android CI run [47772071110](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47772071110) completed successfully on that exact head.
+- Confirmed successful steps: unit tests, debug APK build and APK artifact upload.
+- Artifact: `MeritPrep-debug-apk` (20,593,974 bytes; not expired at inspection).
+- This confirms the automated build and tests on GitHub. It does not establish that the APK has been installed or accepted on a physical phone, or that all visual layouts work with narrow screens and large font settings.
+
 ## 7. Outstanding work and release decision
 
 **Status remains IN DEVELOPMENT.** The new syllabus teaching and assessment content is implemented, but this is not a full lesson verification or academic sign-off.
 
 Next actions:
 
-1. Verify route-correction CI run 47771133286 through unit tests, debug APK build and artifact upload. Its unit-test step has passed; the APK build is still in progress.
+1. The exact latest branch head `a47c1304e9dcd11166cc369a639e856388b8c77a` passed Android CI run [47772071110](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47772071110): unit tests, debug APK build and artifact upload all succeeded. Artifact `MeritPrep-debug-apk` is available from that run. This is CI verification, not physical-device acceptance.
 2. Complete the practical-method audit, including apparatus, field-site safety, controlled variables, repeats, species identification, sampling bias and evaluation; decide whether actual percentage-cover field records are required in the PROJECT by the official WAEC practical specification.
 3. Map each JAMB C5 statement to exact teaching points, concept checks, activities and assessment evidence.
 4. Confirm the WAEC Nigeria source and complete the relevant Section C mapping; the current crosswalk is provisional.
