@@ -50,8 +50,8 @@ The provisional Nigerian Section C ecology map includes population size, dominan
 
 - 6 objective-level lesson sections.
 - 15 teaching points.
-- 25 concept checks.
-- 75 mapped incorrect-option explanations.
+- 26 concept checks.
+- 78 mapped incorrect-option explanations.
 - Every teaching point is mapped to at least one concept check.
 - Existing check IDs are retained; new checks are `bio-pop-20`–`bio-pop-25`.
 
@@ -72,6 +72,7 @@ The 6 new checks assess:
 - `bio-pop-23`: succession towards a comparatively stable climax plant community.
 - `bio-pop-24`: ecological dominance measured by percentage cover.
 - `bio-pop-25`: percentage-cover calculation from occupied grid cells.
+- `bio-pop-26`: repeatable grid-cell scoring for percentage-cover estimates.
 
 ## 4. Activities and practical evidence
 
