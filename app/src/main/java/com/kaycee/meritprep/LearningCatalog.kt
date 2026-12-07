@@ -1443,6 +1443,41 @@ internal fun environmentHealthProjectVerificationQuestions(): List<Triple<String
 )
 
 
+
+internal fun heredityBreedingProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "Why can repeated inbreeding increase the chance that a harmful recessive condition is expressed?",
+        listOf(
+            "It increases homozygosity, making identical recessive alleles more likely to occur together.",
+            "It removes every recessive allele from the population.",
+            "It changes all recessive alleles into dominant alleles.",
+            "It guarantees that every offspring will be healthier."
+        ),
+        0
+    ),
+    Triple(
+        "What is a realistic outcome of crossing two genetically distinct crop lines?",
+        listOf(
+            "Every offspring must inherit all desirable traits from both parents.",
+            "Useful traits may be combined, but offspring vary and require selection and evaluation.",
+            "Genetic variation disappears in the first generation.",
+            "Environmental conditions no longer affect the crop."
+        ),
+        1
+    ),
+    Triple(
+        "An offspring sample differs from the expected Mendelian ratio. What should the breeder do first?",
+        listOf(
+            "Assume the inheritance model is false after one small sample.",
+            "Change the recorded values until they match the expected ratio.",
+            "Check sample size and method, repeat observations and compare results with the model's assumptions.",
+            "Conclude that environmental factors cannot influence the phenotype."
+        ),
+        2
+    )
+)
+
+
 internal fun variationPopulationProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
     Triple(
         "Why should leaves be sampled from the same species and comparable developmental positions when comparing leaf length?",
@@ -1482,6 +1517,7 @@ fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Un
         when (topicId) {
             "bio-support" -> supportMovementProjectVerificationQuestions()
             "bio-reproduction" -> reproductionProjectVerificationQuestions()
+            "bio-heredity" -> heredityBreedingProjectVerificationQuestions()
             "bio-soil" -> soilConservationProjectVerificationQuestions()
             "bio-environment" -> environmentHealthProjectVerificationQuestions()
             "bio-variation" -> variationPopulationProjectVerificationQuestions()
