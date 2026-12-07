@@ -180,7 +180,7 @@ class BiologyQuestionBankTest {
             )
         )
         assertEquals(0, questions.getValue("bio-grow-023").correctOptionIndex)
-        assertEquals(0, questions.getValue("bio-grow-024").correctOptionIndex)
+        assertEquals(1, questions.getValue("bio-grow-024").correctOptionIndex)
         assertTrue(questions.getValue("bio-grow-023").explanation.contains("hypogeal"))
         assertTrue(questions.getValue("bio-grow-024").explanation.contains("oxygen"))
     }
