@@ -1442,6 +1442,40 @@ internal fun environmentHealthProjectVerificationQuestions(): List<Triple<String
     )
 )
 
+
+internal fun variationPopulationProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "Why should leaves be sampled from the same species and comparable developmental positions when comparing leaf length?",
+        listOf(
+            "To make every leaf genetically identical.",
+            "To reduce avoidable differences caused by species and developmental stage.",
+            "To ensure the sample contains only the largest leaves.",
+            "To remove the need for a consistent measuring instrument."
+        ),
+        1
+    ),
+    Triple(
+        "Which graph is most appropriate for leaf lengths grouped into continuous class intervals?",
+        listOf(
+            "A pie chart with one slice for each measurement.",
+            "A histogram with adjacent bars representing the intervals.",
+            "An organogram showing the sampling team.",
+            "A pedigree chart showing parentage."
+        ),
+        1
+    ),
+    Triple(
+        "Two plant groups have different mean leaf lengths, but they were grown under different light conditions. What is the strongest conclusion?",
+        listOf(
+            "The difference must be caused only by inherited genes.",
+            "The difference proves that the groups are different species.",
+            "The comparison is confounded; a controlled study is needed before separating genetic and environmental effects.",
+            "Light cannot influence leaf growth."
+        ),
+        2
+    )
+)
+
 @Composable
 fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Unit) {
     val questions = remember(topicId) {
@@ -1450,6 +1484,7 @@ fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Un
             "bio-reproduction" -> reproductionProjectVerificationQuestions()
             "bio-soil" -> soilConservationProjectVerificationQuestions()
             "bio-environment" -> environmentHealthProjectVerificationQuestions()
+            "bio-variation" -> variationPopulationProjectVerificationQuestions()
             else ->
             listOf(
                 Triple("A scientific claim is strongest when it is:", listOf("Supported by a relevant principle and evidence", "Repeated several times", "Based only on personal opinion", "Presented without qualification"), 0),
