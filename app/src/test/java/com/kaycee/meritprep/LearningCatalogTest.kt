@@ -278,6 +278,21 @@ class LearningCatalogTest {
 
 
     @Test
+    fun cellAtlasProjectHasTopicSpecificVerification() {
+        val questions = cellAtlasProjectVerificationQuestions()
+        assertEquals(3, questions.size)
+        questions.forEach { question ->
+            assertTrue(question.first.isNotBlank())
+            assertEquals(4, question.second.size)
+            assertEquals(4, question.second.toSet().size)
+            assertTrue(question.third in question.second.indices)
+        }
+        assertTrue(questions[0].second[questions[0].third].contains("reference images"))
+        assertTrue(questions[1].second[questions[1].third].contains("200×"))
+        assertTrue(questions[2].second[questions[2].third].contains("too small"))
+    }
+
+    @Test
     fun evolutionSelectionProjectHasAssessedRubricAndSpecificVerification() {
         assertEquals(26, evolutionSelectionProjectRubric.sumOf { it.second })
         val questions = evolutionTheoryProjectVerificationQuestions()
