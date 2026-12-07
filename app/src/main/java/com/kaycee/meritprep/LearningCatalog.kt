@@ -1120,9 +1120,9 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     if (topicId == "bio-environment") HumanHealthTransmissionVirtualLab()
                      if (topicId == "bio-variation") VariationFrequencyVirtualLab()
                     if (topicId in populationSamplingVirtualLabTopicIds) {
-                        if ("quadrat-sampling-simulation" in populationEcologyVirtualLabActivityIds) PopulationSamplingSimulationCard()
-                        if ("percentage-cover-point-intercept" in populationEcologyVirtualLabActivityIds) PercentageCoverPointInterceptLab()
-                        if ("ecological-succession" in populationEcologyVirtualLabActivityIds) EcologicalSuccessionCard()
+                        if ("quadrat-sampling-simulation" in populationEcologyInteractiveActivityIds) PopulationSamplingSimulationCard()
+                        if ("percentage-cover-point-intercept" in populationEcologyInteractiveActivityIds) PercentageCoverPointInterceptLab()
+                        if ("ecological-succession" in populationEcologyInteractiveActivityIds) EcologicalSuccessionCard()
                     }
                     LessonVirtualLabWorkspace(topicId, topic.subjectCode)
                     if (topicId.startsWith("bio-")) WaecBiologyNigeriaSupplementalActivity(topicId)
