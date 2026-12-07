@@ -91,6 +91,14 @@ The lesson's current Virtual Lab dispatcher calls `BiologyPopulationSamplingCard
 
 Its calculation tests cover normal input, zero counts, empty samples, negative counts and invalid quadrat area. Confirm that this lab is actually linked from the lesson before treating it as lesson-level completion evidence.
 
+### Route and reuse inspection — 7 December 2026
+
+- Confirmed the active Virtual Lab route in BiologyInteractiveLessonActivities.kt: bio-populations renders BiologyPopulationSamplingCard() followed by EcologicalSuccessionCard().
+- The active population calculator now uses the shared estimatePopulationFromQuadrats(...) engine for density and estimated population, and QuadratSamplingAnalysis.summarise(...) for occupied-quadrat frequency.
+- The calculator displays the frequency percentage and explains why frequency and density are different measures. Zero-count quadrats remain in the sampled-area total and frequency denominator.
+- EcologyQuadratSamplingLab.kt is a separate older interactive sample-count lab and is not called by the current dispatcher. Do not count it as a second integrated lab or route it unchanged, since it would duplicate the active population calculator. Its tested analysis model is reused by the active calculator.
+- The separate PopulationEcologyFieldProject is the PROJECT-stage field investigation; the Virtual Lab remains a simulated calculation activity. They have different purposes and should stay distinct.
+
 ### Practical audit still required
 
 Verify the active lesson activity against the applicable requirements:
@@ -102,8 +110,9 @@ Verify the active lesson activity against the applicable requirements:
 - Random or systematic sampling method and rationale.
 - Adequate number of repeats and treatment of zero counts.
 - Raw-data recording with units.
-- Density, frequency and percentage-cover calculations kept distinct.
-- Suitable tables and graphs.
+- A readable quadrat-by-quadrat results table in the student project (currently the field project accepts comma-separated counts; a formatted results table is still a GAP).
+- Density, frequency and percentage-cover calculations kept distinct. The active virtual calculator now teaches density and frequency; percentage-cover practice still needs evidence.
+- Suitable tables and graphs (the project still needs a student-generated or interpretable graph, so do not close this requirement).
 - Interpretation, sampling bias, detectability and limitations.
 - Evidence-based conclusion and evaluation/improvements.
 - Clear distinction between simulated values and real field observations.
@@ -178,6 +187,18 @@ Relevant commits:
 The population field project protocol was also expanded to explain grid-based random coordinates, systematic transects, fixed intervals and a consistent quadrat boundary rule.
 
 **Latest app-code verification:** Run [47769391051](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47769391051) was queued on code head ffadab486b330ca47117dd4d787cabee64eb0a0b after correcting a test assertion to check the stage name rather than its description. Do not claim test/build success until this run completes.
+
+## 9. Quadrat frequency integration and route audit
+
+- Confirmed the current population Virtual Lab dispatcher routes BiologyPopulationSamplingCard() and EcologicalSuccessionCard().
+- Extended the active population calculator to display occupied-quadrat frequency alongside density and estimated population, using the existing tested QuadratSamplingAnalysis model. The explanatory text distinguishes frequency from density and explains how zero-count quadrats are treated.
+- Confirmed the standalone EcologyQuadratSamplingLab.kt is not separately routed. Its calculation model is reused by the active calculator; routing the old card as an additional screen would duplicate the same task.
+- The field PROJECT stage remains separate and requires actual student-collected observations.
+- Latest branch source change: `fe0bd1541dea784c5949200146382408e198588c`.
+- CI run [47769918933](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47769918933) was still running unit tests on code head `222471c3cd3c97e263cdd3331b3539aa6c025915); run [47770018402](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47770018402) was also in progress on head `711ce003fc8154464526f8c895485c5315537de4). The current branch head `fe0bd1541dea784c5949200146382408e198588c` is newer than those inspected runs, so neither run proves the latest frequency display has passed.
+- No APK or device acceptance is claimed for the current branch head.
+
+**Remaining practical gaps:** a formatted learner results table, a graphing/data-interpretation task, percentage-cover assessment, and full practical-method review. The lesson remains IN DEVELOPMENT.
 
 ## 7. Outstanding work and release decision
 
