@@ -198,7 +198,14 @@ The population field project protocol was also expanded to explain grid-based ra
 - CI run [47769918933](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47769918933) was still running unit tests on code head `222471c3cd3c97e263cdd3331b3539aa6c025915); run [47770018402](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47770018402) was also in progress on head `711ce003fc8154464526f8c895485c5315537de4). The current branch head `fe0bd1541dea784c5949200146382408e198588c` is newer than those inspected runs, so neither run proves the latest frequency display has passed.
 - No APK or device acceptance is claimed for the current branch head.
 
-**Remaining practical gaps:** a formatted learner results table, a graphing/data-interpretation task, percentage-cover assessment, and full practical-method review. The lesson remains IN DEVELOPMENT.
+### Field-data presentation update
+
+- Added a readable quadrat-by-quadrat raw-results table to the PROJECT stage, with the quadrat identifier and number of organisms counted.
+- Added a proportional horizontal bar chart for the recorded counts. The chart preserves zero-count quadrats and scales each bar against the largest observed count.
+- Added graph interpretation guidance: compare the highest and lowest counts, describe variation, and do not claim an environmental cause unless it was measured and alternative explanations were considered.
+- Added unit tests for graph scaling, including zero, negative and above-maximum inputs. The field project still distinguishes record completeness from authentic field evidence and teacher verification.
+
+**Remaining practical gaps:** percentage-cover assessment, full practical-method review, and independent verification of the student's sampling, species identification and conclusions. The lesson remains IN DEVELOPMENT.
 
 ## 7. Outstanding work and release decision
 
