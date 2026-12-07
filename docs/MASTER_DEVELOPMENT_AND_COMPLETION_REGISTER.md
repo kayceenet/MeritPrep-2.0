@@ -301,6 +301,8 @@ Append a new entry after each coherent implementation or audit batch. Do not ove
 
 | 2026-12-07 | `125d5288d451e0e94e8a8c63d2543a52d5d553a7` | Added a mark–release–recapture virtual investigation to the population LAB stage, with validated Lincoln–Petersen calculations, explicit assumptions and regression tests. Registered the fifth activity ID and updated the lesson route assertion. | CI for this new code/test head has not yet completed; previous run [47771202440](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771202440) predates this activity. | No APK artifact for mark–release–recapture integration yet. | No device-level interaction test. | Verify model tests, route, APK build and field-facing assumptions; keep lesson IN DEVELOPMENT. |
 
+| 2026-12-07 | `40f67ba99d8fb7d81c1feb024c8866bc5dc6f17c` | Updated population ecology activity inventory to five IDs and reconciled CI evidence: the stage-corrected route passed unit tests before the new mark–release–recapture lab; the newer lab run is still pending. | Route run [47771202440](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771202440) passed tests; APK build status was still in progress. New activity run [47771436493](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771436493) remains in progress. | Older verified APK artifact predates the route correction and new lab. | No device acceptance or independent Biology sign-off. | Verify current mark–release–recapture CI and obtain an APK artifact from the final route head. |
+
 ## 10. Change-control rules
 
 - Update this register whenever a syllabus mapping, lesson, assessment, practical, test, release gate or source-verification status changes.
