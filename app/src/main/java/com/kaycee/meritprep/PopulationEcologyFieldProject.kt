@@ -1,9 +1,13 @@
 package com.kaycee.meritprep
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -17,8 +21,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 import org.json.JSONObject
 import java.util.Locale
@@ -47,6 +53,12 @@ internal val populationEcologyProjectRubric = listOf(
     "Evidence-based conclusion linked to the question" to 3,
     "Limitations and realistic improvements" to 2
 )
+
+/** Returns a proportional bar length for a non-negative quadrat count. */
+internal fun populationCountBarFraction(count: Int, maximumCount: Int): Float {
+    if (count <= 0 || maximumCount <= 0) return 0f
+    return (count.toFloat() / maximumCount.toFloat()).coerceIn(0f, 1f)
+}
 
 /** Parses a comma-separated field record; blank or invalid entries are rejected. */
 internal fun parsePopulationFieldCounts(rawCounts: String): List<Int>? {
@@ -181,6 +193,43 @@ internal fun PopulationEcologyFieldProject(
                 Text("Estimated habitat population: ${"%.1f".format(Locale.UK, estimate.estimatedPopulation)} organisms", fontWeight = FontWeight.Bold)
                 Text("Density = total counted ÷ total sampled area. Estimated population = density × habitat area.")
                 Text("This estimate assumes the sampled quadrats represent the habitat. Clumped distribution, seasonal change, missed individuals and biased placement can make it uncertain.")
+
+                Text("Raw results table", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("Quadrat", fontWeight = FontWeight.SemiBold)
+                    Text("Individuals counted", fontWeight = FontWeight.SemiBold)
+                }
+                counts.forEachIndexed { index, count ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text("Q${index + 1}")
+                        Text(count.toString())
+                    }
+                }
+
+                Text("Bar chart: organisms per quadrat", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text("Each bar represents the count in one equal-sized quadrat. Compare bar lengths to identify variation between sampled locations.", style = MaterialTheme.typography.bodySmall)
+                val maximumCount = counts.maxOrNull() ?: 0
+                counts.forEachIndexed { index, count ->
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text("Q${index + 1}", modifier = Modifier.width(28.dp), style = MaterialTheme.typography.bodySmall)
+                        Box(
+                            Modifier.weight(1f).height(14.dp),
+                            contentAlignment = Alignment.CenterStart
+                        ) {
+                            Box(
+                                Modifier.fillMaxWidth(populationCountBarFraction(count, maximumCount))
+                                    .height(14.dp)
+                                    .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(4.dp))
+                            )
+                        }
+                        Text(count.toString(), modifier = Modifier.width(24.dp), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+                Text("Graph interpretation: describe the highest and lowest counts and any variation. Do not infer the cause of a pattern unless the investigation measured the relevant environmental factor and controlled plausible alternatives.", style = MaterialTheme.typography.bodySmall)
             } else {
                 Text("Enter at least ten valid non-negative counts and positive area values. The combined sampled quadrat area must not exceed the habitat area.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }
