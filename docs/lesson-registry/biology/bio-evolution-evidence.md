@@ -1,0 +1,148 @@
+# Biology lesson audit — Evidence and Trends in Evolution
+
+**Lesson ID:** `bio-evolution-evidence`  
+**Subject:** Biology  
+**Status:** IN DEVELOPMENT  
+**Audit date:** 7 December 2026  
+**Canonical teaching source:** `app/src/main/java/com/kaycee/meritprep/JambBiologyEvolutionEvidenceContent.kt`
+
+## 1. Identity and source ownership
+
+- Catalogue identity: `bio-evolution-evidence`, “Evidence and trends in evolution”, in `LearningCatalog.kt`.
+- Canonical deep content: `JambBiologyEvolutionEvidenceContent.kt`, dispatched through `JambBiologyDeepContent.forTopic("bio-evolution-evidence")`.
+- Virtual Lab stage: `EvolutionEvidenceVirtualLab()` in `EvolutionEvidenceLearningActivity.kt`.
+- Applied Project stage: `EvolutionEvidenceSynthesisProject()` in `EvolutionEvidenceLearningActivity.kt`.
+- Project rubric: `evolutionEvidenceSynthesisProjectRubric`.
+- Project reasoning checks: `evolutionEvidenceProjectVerificationQuestions()` in `LearningCatalog.kt`.
+- WAEC theory extension: `EvolutionEvidenceWaecTheoryPractice()`, with four structured questions and a 27-mark marking guide.
+- Tests: `JambBiologyDeepContentTest.kt`, `EvolutionEvidenceLearningActivityTest.kt` and `LearningCatalogTest.kt`.
+
+The stable lesson ID and all 28 concept-check IDs are preserved. This unit remains distinct from E1 theories/mechanisms and does not duplicate the E1 natural-selection investigation.
+
+## 2. Syllabus mapping
+
+### JAMB Biology — E2 Evidence of Evolution
+
+Primary source: [JAMB IBASS Biology syllabus PDF](https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf).
+
+| JAMB E2 requirement | Lesson evidence |
+|---|---|
+| Fossil records | Fossil types, preservation, geological strata, superposition, extinction and transitional forms |
+| Comparative anatomy | Homologous, analogous and vestigial structures; divergent and convergent evolution |
+| Comparative physiology | Physiological and biochemical similarities, serum/antigen comparisons and functional adaptation |
+| Comparative embryology | Early developmental similarities, limits of recapitulation claims and cautious common-ancestry inference |
+| Evolutionary trends | Vascular tissues, seeds, flowers and animal structural trends without a linear “primitive-to-advanced” ladder |
+| Genetic evidence | DNA/protein sequence comparisons, mutation, recombination, cytological evidence and molecular inference |
+
+## 3. Teaching and concept-check inventory
+
+Current canonical content:
+
+- 6 objective-level sections.
+- 12 teaching points.
+- 28 concept checks.
+- 84 mapped incorrect-option explanations.
+- Four checks in most objectives; the physiology and molecular/trend sections contain additional checks for the wider syllabus scope.
+- Every teaching point has mapped checks; each check has four distinct options and three mapped distractor explanations.
+
+| Objective | Check IDs |
+|---|---|
+| Fossil records and geological evidence | `bio-evolution-evidence-01` to `-04` |
+| Homologous, analogous and vestigial structures | `bio-evolution-evidence-05` to `-08` |
+| Comparative physiology and functional similarities | `bio-evolution-evidence-09` to `-12`, `-25` |
+| Comparative embryology | `bio-evolution-evidence-13` to `-16` |
+| Genetic and molecular evidence | `bio-evolution-evidence-17` to `-20`, `-26` |
+| Plant/animal trends and integrated evidence | `bio-evolution-evidence-21` to `-24`, `-27`, `-28` |
+
+Important distinctions include relative versus absolute dating, fossil evidence versus direct ancestry, homologous versus analogous structures, vestigial versus functionless, embryological similarity versus recapitulation, sequence similarity versus direct descent, mutation versus recombination, convergent versus divergent evolution, and evolutionary trends versus a linear ladder of progress.
+
+## 4. Learning activities and project assessment
+
+### Virtual Lab — fossil-bearing rock sequence
+
+`EvolutionEvidenceVirtualLab()` models two sedimentary layers and the principle of superposition. It accepts positive numerical ages, flags an age-order conflict in an undisturbed sequence and explains why disturbance prevents superposition alone from establishing order. Numerical values are explicitly labelled illustrative; superposition gives relative order, not an exact numerical age.
+
+### Applied project — evolutionary evidence matrix
+
+`EvolutionEvidenceSynthesisProject()` asks learners to enter an observation, inference and limitation for five categories:
+
+1. Fossil and geological evidence.
+2. Comparative anatomy.
+3. Embryological evidence.
+4. Physiological evidence.
+5. DNA or protein evidence.
+
+The readiness check validates that all 15 entries are present and specific. It does not automatically grade scientific accuracy or allow a learner to claim that one fossil identifies a direct ancestor.
+
+The displayed rubric totals 26 marks:
+
+| Criterion | Marks |
+|---|---:|
+| Specific observations supported by source or dataset | 4 |
+| Correct inference linking evidence to evolutionary change | 4 |
+| Comparative anatomy and embryology interpretation | 3 |
+| Fossil and geological evidence interpretation | 3 |
+| DNA/protein comparison and molecular interpretation | 4 |
+| Distinction between homologous, analogous and vestigial structures | 3 |
+| Limitations and alternative explanations | 3 |
+| Evidence-based synthesis without claiming a direct ancestor | 2 |
+| **Total** | **26** |
+
+Three project-verification questions assess homologous structures, superposition in undisturbed strata and careful interpretation of DNA sequence similarity.
+
+### WAEC theory practice
+
+The lesson includes four structured theory tasks with marking points and model responses, totalling 27 marks. The tasks cover fossil evidence, comparative anatomy, embryological/molecular evidence and evolutionary trends. They are a WAEC-style extension and remain subject to primary WAEC syllabus verification.
+
+## 5. Regression and verification
+
+Existing tests verify six objectives, 12 teaching points and 28 unique checks; point-to-check mapping; required E2 evidence categories; and all 84 mapped wrong-option explanations.
+
+Activity tests verify:
+- Superposition in undisturbed strata.
+- Detection of age-order conflicts.
+- The limitation of superposition in disturbed strata.
+- Rejection of missing, non-positive and non-finite ages.
+- Completion of all five evidence categories with specific observations, inferences and limitations.
+- Four WAEC theory tasks, their marking points and model responses.
+- The 26-mark evidence-synthesis rubric and three topic-specific project checks.
+
+Relevant test names:
+
+- `evolutionEvidenceUnitCoversSixObjectivesTwelveTeachingPointsAndTwentyEightChecks`
+- `evolutionEvidenceDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology`
+- `stratigraphyAcceptsNumericallyConsistentUndisturbedLayers`
+- `stratigraphyFlagsAnAgeOrderConflictInUndisturbedLayers`
+- `disturbedSequenceDoesNotClaimSuperpositionEstablishesTheOrder`
+- `evidenceMatrixRequiresFiveCategoriesAndSpecificObservationInferenceAndLimitation`
+- `waecTheoryTasksHaveDistinctQuestionsAndMarkingGuides`
+- `evidenceSynthesisProjectRubricTotalsTwentySixMarks`
+
+The new rubric and verification checks require current-head CI before they can be considered verified. No APK or physical-device result is claimed for this batch.
+
+## 6. Change-control and duplicate prevention
+
+- Retained `bio-evolution-evidence` and all 28 concept-check IDs.
+- Extended the existing stratigraphy Virtual Lab and five-category synthesis Project.
+- Kept this evidence lesson separate from `bio-evolution-theory` and its selection-frequency investigation.
+- Added one 26-mark rubric and one topic-specific project-verification function.
+- Preserved the separate WAEC theory practice and its 27-mark marking guide.
+
+Relevant commits:
+
+- Evidence synthesis project rubric: `4b133064a9679acc0e1b4de6dd1a5f8f77b05c49`.
+- Topic-specific project checks: `6e10c080480a6d0c0073e5e14b60b5e3a8de6d53`.
+- Rubric test: `efcdb29a8550cb7d6f15f2e4843ebc8deee54369`.
+
+## 7. Outstanding work and release decision
+
+**Status remains IN DEVELOPMENT.**
+
+1. Verify CI on the latest branch head, including unit tests, debug APK build and artifact upload.
+2. Complete the E2 statement-to-teaching/check matrix and verify each official statement.
+3. Obtain independent Biology review of fossil dating, homology, analogy, embryology, molecular evidence and evolutionary trends.
+4. Validate the evidence matrix with a Biology teacher and ensure inferences do not overstate direct ancestry.
+5. Verify WAEC theory-practice scope against a current WAEC-issued primary syllabus.
+6. Complete responsive phone/tablet, offline and physical-device verification.
+
+Do not change this lesson to VERIFIED or MASTERY-READY until these gates have evidence.
