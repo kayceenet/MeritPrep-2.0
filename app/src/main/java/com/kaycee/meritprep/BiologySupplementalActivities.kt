@@ -12,6 +12,12 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.exp
 import kotlin.math.roundToInt
 
+internal object BiologySupplementalActivityPlacement {
+    private val virtualLabOnlyTopicIds = setOf("bio-soil", "bio-coordination")
+
+    fun showInExamples(topicId: String): Boolean = topicId !in virtualLabOnlyTopicIds
+}
+
 internal val biologySupplementalActivityTopicIds = setOf(
     "bio-classification", "bio-adaptation", "bio-interactions", "bio-plant-anatomy", "bio-respiration", "bio-excretion", "bio-support",
     "bio-reproduction", "bio-coordination", "bio-ecology-factors",
