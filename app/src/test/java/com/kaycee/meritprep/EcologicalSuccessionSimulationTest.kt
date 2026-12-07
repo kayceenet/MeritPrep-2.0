@@ -23,7 +23,7 @@ class EcologicalSuccessionSimulationTest {
     fun primarySequenceTeachesSoilFormationAndPioneerColonisation() {
         assertTrue(primarySuccessionStages.any { it.name.contains("Pioneer") })
         assertTrue(primarySuccessionStages.any { it.ecologicalChange.contains("soil") })
-        assertTrue(primarySuccessionStages.last().description.contains("mature community"))
+        assertTrue(primarySuccessionStages.last().name.contains("mature community"))
     }
 
     @Test
