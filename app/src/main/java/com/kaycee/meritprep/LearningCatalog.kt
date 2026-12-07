@@ -1446,6 +1446,36 @@ internal fun environmentHealthProjectVerificationQuestions(): List<Triple<String
 
 
 
+
+internal fun cellAtlasProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "Why must a cell atlas distinguish direct microscope observations from information taken from supplied reference images?",
+        listOf(
+            "Because every cell structure can be seen clearly with a light microscope.",
+            "Because bacterial cells and some specialised cells may be represented by reference images rather than directly observed in the prepared slides.",
+            "Because reference images are always more accurate than microscope observations.",
+            "Because a labelled diagram removes the need to record the actual specimen."
+        ),
+        1
+    ),
+    Triple(
+        "A cell image measures 36 mm and the actual cell length is 0.18 mm. What is the magnification?",
+        listOf("20×","200×","2,000×","0.005×"),
+        1
+    ),
+    Triple(
+        "A mitochondrion is not visible in a light-microscope field. Which conclusion is most scientifically careful?",
+        listOf(
+            "The cell definitely has no mitochondria.",
+            "All mitochondria must have been destroyed during preparation.",
+            "The organelle may be too small, out of the focal plane or absent from that specialised cell; the observation alone does not prove absence.",
+            "The cell must be prokaryotic."
+        ),
+        2
+    )
+)
+
+
 internal fun evolutionTheoryProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
     Triple(
         "Which statement best explains natural selection in a population?",
@@ -1621,6 +1651,7 @@ fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Un
             "bio-support" -> supportMovementProjectVerificationQuestions()
             "bio-reproduction" -> reproductionProjectVerificationQuestions()
             "bio-heredity" -> heredityBreedingProjectVerificationQuestions()
+            "bio-cell" -> cellAtlasProjectVerificationQuestions()
             "bio-biotechnology" -> biotechnologyIndustryProjectVerificationQuestions()
             "bio-evolution-theory" -> evolutionTheoryProjectVerificationQuestions()
             "bio-evolution-evidence" -> evolutionEvidenceProjectVerificationQuestions()
