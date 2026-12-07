@@ -1681,6 +1681,30 @@ internal fun populationEcologyProjectVerificationQuestions(): List<Triple<String
     )
 )
 
+internal fun populationEcologyProjectFeedback(questionIndex: Int, selectedOption: Int): String {
+    return when (questionIndex) {
+        0 -> when (selectedOption) {
+            1 -> "Correct. Random coordinates reduce deliberate placement bias. They do not guarantee perfect representation, so use enough quadrats and a clearly defined sampling frame."
+            0 -> "Incorrect. Choosing the easiest or densest patches is convenience sampling and can bias the estimate."
+            2 -> "Incorrect. Natural populations are not evenly distributed; quadrats are expected to contain different counts."
+            else -> "Incorrect. The habitat boundary defines the population being estimated and must still be described."
+        }
+        1 -> when (selectedOption) {
+            1 -> "Correct. Sampled area = 10 × 0.5 = 5 m². Density = 50 ÷ 5 = 10 plants/m²."
+            0 -> "Incorrect. This divides 50 by 10 quadrats but does not convert the mean count to a per-square-metre density."
+            2 -> "Incorrect. The mean is 5 plants per quadrat, but each quadrat covers only 0.5 m²; density is 5 ÷ 0.5 = 10 plants/m²."
+            else -> "Incorrect. 100 plants/m² doubles the correct density; use total count divided by total sampled area."
+        }
+        2 -> when (selectedOption) {
+            2 -> "Correct. Quadrat sampling is suited to organisms that remain in place, such as rooted plants, or move so slowly that they can be counted reliably within a defined plot."
+            0 -> "Incorrect. Flying birds move in and out of the quadrat, so a snapshot count is unreliable for estimating their population."
+            1 -> "Incorrect. Freely moving fish are not reliably enclosed or counted by a land-style quadrat; other sampling methods are needed."
+            else -> "Incorrect. Migrating antelope move over large areas; direct quadrat counts are unsuitable."
+        }
+        else -> ""
+    }
+}
+
 @Composable
 fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Unit) {
     val questions = remember(topicId) {
@@ -1737,6 +1761,12 @@ fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Un
                         color = if (answers[index] == question.third) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.bodySmall
                     )
+                    if (topicId == "bio-populations") {
+                        Text(
+                            populationEcologyProjectFeedback(index, answers[index] ?: -1),
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
                 }
             }
             if (!submitted) {
