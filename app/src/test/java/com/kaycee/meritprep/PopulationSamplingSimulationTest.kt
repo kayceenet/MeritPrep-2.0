@@ -52,6 +52,20 @@ class PopulationSamplingSimulationTest {
     }
 
     @Test
+    fun largerSystematicSamplesCoverEveryGridRowWithoutDuplicateCells() {
+        listOf(10, 15, 25).forEach { sampleSize ->
+            val result = simulatePopulationQuadratSample(
+                PopulationHabitatPattern.CLUMPED,
+                PopulationSamplingMethod.SYSTEMATIC,
+                sampleSize,
+                seed = 2
+            )
+            assertEquals(sampleSize, result.sampledCellIndices.toSet().size)
+            assertEquals(5, result.sampledCellIndices.map { it / POPULATION_SIMULATION_GRID_SIZE }.toSet().size)
+        }
+    }
+
+    @Test
     fun fullGridCensusReturnsTheKnownPopulationExactly() {
         PopulationHabitatPattern.entries.forEach { pattern ->
             PopulationSamplingMethod.entries.forEach { method ->
