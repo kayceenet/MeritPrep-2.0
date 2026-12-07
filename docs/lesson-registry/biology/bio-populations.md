@@ -176,7 +176,7 @@ Relevant commits:
 
 The population field project protocol was also expanded to explain grid-based random coordinates, systematic transects, fixed intervals and a consistent quadrat boundary rule.
 
-**Latest app-code verification:** Run [47769285381](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47769285381) was queued on code head 0834cc6a44ceae6dcd12c012f0241a440b328aa at the time of this update. Do not claim test/build success until this run completes.
+**Latest app-code verification:** Run [47769391051](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47769391051) was queued on code head ffadab486b330ca47117dd4d787cabee64eb0a0b after correcting a test assertion to check the stage name rather than its description. Do not claim test/build success until this run completes.
 
 ## 7. Outstanding work and release decision
 
