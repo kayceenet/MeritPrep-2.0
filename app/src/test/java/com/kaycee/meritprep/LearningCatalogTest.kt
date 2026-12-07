@@ -282,4 +282,25 @@ class LearningCatalogTest {
         }
     }
 
+
+    @Test
+    fun soilConservationProjectHasACompleteTwentySixMarkRubricAndSpecificVerification() {
+        assertEquals(26, soilConservationProjectRubric.sumOf { it.second })
+        assertTrue(soilConservationProjectRubric.all { it.first.isNotBlank() && it.second > 0 })
+
+        val questions = soilConservationProjectVerificationQuestions()
+        assertEquals(3, questions.size)
+        questions.forEach { question ->
+            assertTrue(question.first.isNotBlank())
+            assertEquals(4, question.second.size)
+            assertEquals(4, question.second.toSet().size)
+            assertTrue(question.third in question.second.indices)
+        }
+        assertTrue(questions[0].first.contains("quadrat", ignoreCase = true))
+        assertEquals("72%", questions[0].second[questions[0].third])
+        assertTrue(questions[1].second[questions[1].third].contains("dissolved substances"))
+        assertTrue(questions[2].second[questions[2].third].contains("consistent method"))
+    }
+
+
 }
