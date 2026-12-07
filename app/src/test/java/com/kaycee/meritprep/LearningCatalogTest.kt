@@ -291,6 +291,10 @@ class LearningCatalogTest {
     fun populationSamplingVirtualLabIsRoutedOnlyToPopulationEcology() {
         assertTrue("bio-populations" in populationSamplingVirtualLabTopicIds)
         assertFalse("bio-ecology-factors" in populationSamplingVirtualLabTopicIds)
+        assertEquals(
+            setOf("population-estimator", "quadrat-sampling-simulation", "percentage-cover-point-intercept", "ecological-succession"),
+            populationEcologyVirtualLabActivityIds
+        )
         assertTrue(LearningCatalog.find("bio-populations") != null)
     }
 
