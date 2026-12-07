@@ -21,6 +21,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
+internal val communityEnvironmentalHealthProjectRubric = listOf(
+    "Aim, site description and focused environmental-health question" to 2,
+    "Permission, safe observation method and dated site record" to 3,
+    "Hazard identification and justified likely exposure route" to 4,
+    "Raw observations, counts or measurements recorded with units" to 4,
+    "Scientific interpretation of health and ecological effects" to 4,
+    "Intervention matched to the hazard and responsible persons" to 4,
+    "Measurable baseline/follow-up indicator and review date" to 3,
+    "Conclusion, limitations, ethics and safety" to 2
+)
+
 @Composable
 internal fun HumanHealthTransmissionVirtualLab() {
     var route by remember { mutableStateOf("Faecal–oral") }
@@ -86,6 +97,18 @@ internal fun CommunityEnvironmentalHealthProject() {
             OutlinedTextField(value = intervention, onValueChange = { intervention = it }, modifier = Modifier.fillMaxWidth(), label = { Text("Proposed intervention and why it matches the hazard") }, minLines = 2)
             OutlinedTextField(value = indicator, onValueChange = { indicator = it }, modifier = Modifier.fillMaxWidth(), label = { Text("Measurable follow-up indicator and review date") }, minLines = 2)
             Text("Submit a short report with the hazard, likely exposure route, evidence, proposed control, responsible persons and limitations. Do not diagnose people or collect identifiable health information.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text("Project assessment rubric — 26 marks", fontWeight = FontWeight.Bold)
+                    communityEnvironmentalHealthProjectRubric.forEach { (criterion, marks) ->
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text(criterion, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                            Text("$marks", fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                    Text("Total: ${communityEnvironmentalHealthProjectRubric.sumOf { it.second }} marks", fontWeight = FontWeight.Bold)
+                }
+            }
         }
     }
 }
