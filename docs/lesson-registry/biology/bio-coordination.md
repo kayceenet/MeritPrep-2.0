@@ -113,7 +113,7 @@ The same `BiologySupplementalLessonActivity("bio-coordination")` block was previ
 - `TopicScenarioActivitiesTest`: verifies the B9 dehydration/ADH Context scenario.
 - `CoordinationHomeostasisProjectTest`: verifies cooling calculations, invalid-input handling and the 20-mark project rubric.
 
-The previous CI run `47372667400` covered the earlier 40-check implementation only. Exact-head CI [47863827456](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47863827456) is now running on `79e58b634eab19b445fea2d54385ef323fc1cbf2` and includes the 43-check content, 14-question bank, five theory tasks, Context scenario, Project component and supplemental-stage routing. No pass or APK artifact is claimed until that run completes.
+The previous CI run `47372667400` covered the earlier 40-check implementation only. CI run [47863827456](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47863827456) failed Kotlin compilation because the project rubric imported an inaccessible Compose `weight` property. The import was removed in commit `48743945776dbfb882657270133d9db0e455591e`. A fresh exact-head CI run is still pending; no pass or APK artifact is claimed.
 
 ## 8. Outstanding release work
 
