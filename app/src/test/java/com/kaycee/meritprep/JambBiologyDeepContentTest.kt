@@ -33,7 +33,7 @@ class JambBiologyDeepContentTest {
     fun coreCellBiologyDistractorFeedbackExplainsEveryWrongOptionSpecifically() {
         val checks = JambBiologyDeepContent.forTopic("bio-cell").flatMap { it.checks }
         assertEquals(19, checks.size)
-        assertEquals(72, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(57, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
             assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
