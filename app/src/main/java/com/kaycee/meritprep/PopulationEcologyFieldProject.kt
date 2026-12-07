@@ -37,6 +37,8 @@ data class PopulationFieldProjectRecord(
     val habitatAreaM2: String,
     val quadratAreaM2: String,
     val rawCounts: String,
+    val rawCoverCellCounts: String,
+    val totalGridCells: String,
     val prediction: String,
     val interpretation: String,
     val conclusion: String,
@@ -49,6 +51,7 @@ internal val populationEcologyProjectRubric = listOf(
     "Suitable quadrat method and sampling rationale" to 4,
     "Raw counts, repeats, table headings and units" to 4,
     "Correct density and habitat-population calculations" to 4,
+    "Consistent percentage-cover grid scoring and calculation" to 4,
     "Interpretation of variation and sampling pattern" to 4,
     "Evidence-based conclusion linked to the question" to 3,
     "Limitations and realistic improvements" to 2
@@ -69,6 +72,24 @@ internal fun parsePopulationFieldCounts(rawCounts: String): List<Int>? {
     return counts
 }
 
+/** Parses at least ten per-quadrat cover counts against one consistent grid size. */
+internal fun parsePopulationCoverCounts(rawCounts: String, totalGridCells: Int): List<Int>? {
+    if (totalGridCells <= 0) return null
+    val tokens = rawCounts.split(",").map { it.trim() }
+    if (tokens.size < 10 || tokens.any { it.isEmpty() }) return null
+    val counts = tokens.map { it.toIntOrNull() ?: return null }
+    if (counts.any { it < 0 || it > totalGridCells }) return null
+    return counts
+}
+
+/** Mean percentage cover across equal-sized quadrats. */
+internal fun meanPopulationPercentageCover(occupiedCellCounts: List<Int>, totalGridCells: Int): Double? {
+    if (totalGridCells <= 0 || occupiedCellCounts.size < 10) return null
+    if (occupiedCellCounts.any { it < 0 || it > totalGridCells }) return null
+    val percentages = occupiedCellCounts.map { estimatePercentageCover(it, totalGridCells) ?: return null }
+    return percentages.average()
+}
+
 /** Completeness check only: it does not certify that field observations are genuine or unbiased. */
 internal fun isPopulationFieldProjectRecordComplete(record: PopulationFieldProjectRecord): Boolean {
     if (record.site.isBlank() || record.species.isBlank()) return false
@@ -80,6 +101,10 @@ internal fun isPopulationFieldProjectRecordComplete(record: PopulationFieldProje
     if (record.limitation.trim().length < 20) return false
 
     val counts = parsePopulationFieldCounts(record.rawCounts) ?: return false
+    val gridCells = record.totalGridCells.toIntOrNull() ?: return false
+    val coverCounts = parsePopulationCoverCounts(record.rawCoverCellCounts, gridCells) ?: return false
+    if (coverCounts.size != counts.size) return false
+    if (meanPopulationPercentageCover(coverCounts, gridCells) == null) return false
     val quadratArea = record.quadratAreaM2.toDoubleOrNull() ?: return false
     val habitatArea = record.habitatAreaM2.toDoubleOrNull() ?: return false
     return estimatePopulationFromQuadrats(counts, quadratArea, habitatArea) != null
@@ -95,6 +120,8 @@ private fun populationRecordFromJson(raw: String): PopulationFieldProjectRecord 
         habitatAreaM2 = json.optString("habitatAreaM2"),
         quadratAreaM2 = json.optString("quadratAreaM2"),
         rawCounts = json.optString("rawCounts"),
+        rawCoverCellCounts = json.optString("rawCoverCellCounts"),
+        totalGridCells = json.optString("totalGridCells", "100"),
         prediction = json.optString("prediction"),
         interpretation = json.optString("interpretation"),
         conclusion = json.optString("conclusion"),
@@ -110,6 +137,8 @@ private fun PopulationFieldProjectRecord.toJson(): String = JSONObject()
     .put("habitatAreaM2", habitatAreaM2)
     .put("quadratAreaM2", quadratAreaM2)
     .put("rawCounts", rawCounts)
+    .put("rawCoverCellCounts", rawCoverCellCounts)
+    .put("totalGridCells", totalGridCells)
     .put("prediction", prediction)
     .put("interpretation", interpretation)
     .put("conclusion", conclusion)
@@ -130,6 +159,8 @@ internal fun PopulationEcologyFieldProject(
     var habitatArea by remember(initialRecord) { mutableStateOf(restored.habitatAreaM2) }
     var quadratArea by remember(initialRecord) { mutableStateOf(restored.quadratAreaM2) }
     var rawCounts by remember(initialRecord) { mutableStateOf(restored.rawCounts) }
+    var rawCoverCellCounts by remember(initialRecord) { mutableStateOf(restored.rawCoverCellCounts) }
+    var totalGridCells by remember(initialRecord) { mutableStateOf(restored.totalGridCells.ifBlank { "100" }) }
     var prediction by remember(initialRecord) { mutableStateOf(restored.prediction) }
     var interpretation by remember(initialRecord) { mutableStateOf(restored.interpretation) }
     var conclusion by remember(initialRecord) { mutableStateOf(restored.conclusion) }
@@ -139,10 +170,13 @@ internal fun PopulationEcologyFieldProject(
 
     val record = PopulationFieldProjectRecord(
         site, species, samplingMethod, methodRationale, habitatArea, quadratArea,
-        rawCounts, prediction, interpretation, conclusion, limitation
+        rawCounts, rawCoverCellCounts, totalGridCells, prediction, interpretation, conclusion, limitation
     )
     val complete = isPopulationFieldProjectRecordComplete(record)
     val counts = parsePopulationFieldCounts(rawCounts)
+    val gridCellTotal = totalGridCells.toIntOrNull()
+    val coverCounts = if (gridCellTotal != null) parsePopulationCoverCounts(rawCoverCellCounts, gridCellTotal) else null
+    val meanCover = if (coverCounts != null) meanPopulationPercentageCover(coverCounts, gridCellTotal!!) else null
     val estimate = if (complete && counts != null) {
         estimatePopulationFromQuadrats(counts, quadratArea.toDouble(), habitatArea.toDouble())
     } else null
@@ -177,6 +211,10 @@ internal fun PopulationEcologyFieldProject(
                 }
             }
             OutlinedTextField(rawCounts, { rawCounts = it; changed() }, modifier = Modifier.fillMaxWidth(), label = { Text("Raw counts from at least 10 quadrats") }, supportingText = { Text("Enter one non-negative whole-number count per quadrat, separated by commas. Include zero counts.") }, minLines = 2)
+            Text("Percentage-cover field measurements", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("For each quadrat, use the same grid size and scoring rule. Count a cell as occupied when the vertical projection of the target species covers the cell centre. Record one occupied-cell count for every quadrat, including zero.")
+            OutlinedTextField(totalGridCells, { totalGridCells = it; changed() }, modifier = Modifier.fillMaxWidth(), label = { Text("Equal grid cells in each quadrat (e.g. 100)") })
+            OutlinedTextField(rawCoverCellCounts, { rawCoverCellCounts = it; changed() }, modifier = Modifier.fillMaxWidth(), label = { Text("Occupied grid cells in each quadrat") }, supportingText = { Text("Enter at least 10 counts in the same order as the quadrat organism counts. Each value must be between 0 and the total grid cells.") }, minLines = 2)
             OutlinedTextField(prediction, { prediction = it; changed() }, modifier = Modifier.fillMaxWidth(), label = { Text("Prediction before sampling, with a reason") }, minLines = 2)
             OutlinedTextField(interpretation, { interpretation = it; changed() }, modifier = Modifier.fillMaxWidth(), label = { Text("Interpret the pattern in your recorded counts") }, minLines = 2)
             OutlinedTextField(conclusion, { conclusion = it; changed() }, modifier = Modifier.fillMaxWidth(), label = { Text("Conclusion answering the investigation question") }, minLines = 2)
@@ -191,18 +229,23 @@ internal fun PopulationEcologyFieldProject(
                 Text("Sampled area: ${"%.2f".format(Locale.UK, estimate.sampledAreaM2)} m²")
                 Text("Estimated density: ${"%.2f".format(Locale.UK, estimate.densityPerM2)} organisms/m²")
                 Text("Estimated habitat population: ${"%.1f".format(Locale.UK, estimate.estimatedPopulation)} organisms", fontWeight = FontWeight.Bold)
+                if (meanCover != null && coverCounts != null) {
+                    Text("Mean percentage cover: ${"%.1f".format(Locale.UK, meanCover)}%", fontWeight = FontWeight.Bold)
+                    Text("Per-quadrat cover: ${coverCounts.map { "${"%.1f".format(Locale.UK, it.toDouble() / gridCellTotal!!.toDouble() * 100.0)}%" }.joinToString(", ")}", style = MaterialTheme.typography.bodySmall)
+                    Text("Mean cover = sum of the per-quadrat cover percentages ÷ number of quadrats. Report the method and grid size so the estimate can be repeated.")
+                }
                 Text("Density = total counted ÷ total sampled area. Estimated population = density × habitat area.")
                 Text("This estimate assumes the sampled quadrats represent the habitat. Clumped distribution, seasonal change, missed individuals and biased placement can make it uncertain.")
 
                 Text("Raw results table", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text("Quadrat", fontWeight = FontWeight.SemiBold)
-                    Text("Individuals counted", fontWeight = FontWeight.SemiBold)
+                    Text("Individuals / cover cells", fontWeight = FontWeight.SemiBold)
                 }
                 counts.forEachIndexed { index, count ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text("Q${index + 1}")
-                        Text(count.toString())
+                        Text("$count / ${coverCounts?.getOrNull(index)?.toString() ?: "—"}")
                     }
                 }
 
@@ -231,7 +274,7 @@ internal fun PopulationEcologyFieldProject(
                 }
                 Text("Graph interpretation: describe the highest and lowest counts and any variation. Do not infer the cause of a pattern unless the investigation measured the relevant environmental factor and controlled plausible alternatives.", style = MaterialTheme.typography.bodySmall)
             } else {
-                Text("Enter at least ten valid non-negative counts and positive area values. The combined sampled quadrat area must not exceed the habitat area.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                Text("Enter at least ten organism counts and at least ten matching cover-cell counts. Use a positive grid size and area values; the combined sampled quadrat area must not exceed the habitat area.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }
 
             Text("Assessment rubric: 26 marks", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
