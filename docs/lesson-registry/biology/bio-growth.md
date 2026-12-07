@@ -171,7 +171,7 @@ The later stage-separation run [47858581704](https://github.com/kayceenet/MeritP
 
 The follow-up route run [47859228821](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47859228821) passed unit tests, debug APK build and artifact upload on commit `3f3b3ff1b956bbe535aeeca08cb01249078a66a1`, which also guards the WAEC seed-germination practical through the Virtual Lab activity registry. Its artifact was `MeritPrep-debug-apk` (20,606,891 bytes; SHA-256 `b3a5658f3630d4fb678552254922b29fd9b09cdf073bc4551b8e83cb9ea9f70e`; expires 21 December 2026).
 
-The latest JAMB question-bank changes (two new questions, Growth bank count 24, total Biology bank count 266, answer-position balancing and updated tests) are being checked by CI run [47860019708](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47860019708) on head `3108fc68bd9d616f5bf0fa1097a03a05d13aa6ed`. That run was in progress at last inspection; no pass or APK artifact is claimed yet.
+The latest JAMB question-bank changes (two new questions, Growth bank count 24, total Biology bank count 266, answer-position balancing and updated tests) passed CI run [47860019708](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47860019708) on code head `3108fc68bd9d616f5bf0fa1097a03a05d13aa6ed`. Unit tests, debug APK build and artifact upload all succeeded. The artifact was `MeritPrep-debug-apk` (20,609,306 bytes; SHA-256 `1abfda201f254c8348a704e5f79c5c92336e39ead2c5aeca3d34b577aa293d39`; expires 21 December 2026). This run includes the stage-separation correction, WAEC supplemental route guard, new JAMB Growth questions and updated question-bank tests.
 
 ## 6. Duplicate prevention and change control
 
