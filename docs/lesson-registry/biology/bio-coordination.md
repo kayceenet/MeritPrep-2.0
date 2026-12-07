@@ -30,7 +30,7 @@ WAEC practical/theory extensions are kept separate. A current WAEC Nigeria prima
 | Teaching points | 34 |
 | Concept checks | 43 |
 | Distractor explanations | 129 |
-| JAMB practice bank | 14 original objective questions |
+| JAMB practice bank | 21 original objective questions, including seven new sense-organ and vision-correction items |
 | WAEC theory practice | 5 original structured tasks, 41 marks |
 | WAEC practical activity | Sense-organ identification and observation activity |
 | Interactive examples | Reflex-arc investigation, endocrine-feedback investigation and sense-organ defect model |
@@ -50,7 +50,7 @@ The 43 checks include ten WAEC/extension checks. Do not count all 43 as direct J
 | Effects of auxins, gibberellins, cytokinins and ethylene | Objective 6 | `bio-coord-16` to `-18`, `-41` to `-43` | `bio-coord-011` to `-014` |
 | Hormonal homeostasis, blood glucose and water balance | Objectives 7 and 8 | `bio-coord-19` to `-24` | `bio-coord-001`, `-009`, `-010` |
 
-The 14 question IDs are stored in `BiologyQuestionBank.kt`. Each now carries runtime `syllabusObjectiveIds` using the stable IDs `jamb-bio-b9-o1` through `jamb-bio-b9-o8`, plus a specific explanation for each of its three incorrect options. `AssessmentQuestion` retains backward compatibility through default-empty metadata fields; `AssessmentEngine.present()` preserves objective IDs and remaps distractor feedback when it shuffles answer options. The shared lesson quiz displays all supplied distractor explanations after an answer is checked. Objective-filtered practice selection is not yet implemented, and other subject banks have not yet been migrated.
+The 21 question IDs are stored in `BiologyQuestionBank.kt`. Each now carries runtime `syllabusObjectiveIds` using the stable IDs `jamb-bio-b9-o1` through `jamb-bio-b9-o8`, plus a specific explanation for each of its three incorrect options. `AssessmentQuestion` retains backward compatibility through default-empty metadata fields; `AssessmentEngine.present()` preserves objective IDs and remaps distractor feedback when it shuffles answer options. The shared lesson quiz displays all supplied distractor explanations after an answer is checked. Objective-filtered practice selection is not yet implemented, and other subject banks have not yet been migrated.
 
 ## 4. Plant-hormone assessment correction
 
@@ -98,7 +98,7 @@ The WAEC practical activity `WaecSenseOrgansActivity()` provides a guided compar
 - **Context:** `TopicScenarioLibrary` now includes a B9 dehydration scenario. It asks students to explain how increased blood osmolarity after sweating triggers ADH release and water reabsorption; `TopicScenarioActivitiesTest` verifies the explanation.
 - **Virtual Lab:** `LessonVirtualLabWorkspace` invokes `BiologySupplementalLessonActivity` and `WaecBiologyNigeriaSupplementalActivity`; the former contains `ReflexArcExplorer` and `CoordinationPracticalRecord`, while the latter contains the WAEC sense-organ activity.
 - **Project:** `CoordinationHomeostasisProject()` is routed into the Project stage. It investigates evaporative cooling under still-air and airflow conditions as a model for sweating, includes variables, repeatable method, safety, raw-data recording, temperature-drop/cooling-rate calculations, graphing, interpretation and an ADH extension. The 20-mark rubric is visible, and the report is saved locally.
-- **Quiz:** The JAMB objective bank has 14 questions; five WAEC structured theory tasks totalling 41 marks are connected to the Quiz stage.
+- **Quiz:** The JAMB objective bank has 21 questions; five WAEC structured theory tasks totalling 41 marks are connected to the Quiz stage.
 
 ### Duplicate supplemental routing correction
 
@@ -107,7 +107,7 @@ The same `BiologySupplementalLessonActivity("bio-coordination")` block was previ
 ## 7. Regression tests
 
 - `JambBiologyDeepContentTest`: nine objectives, 34 teaching points, 43 unique checks, 129 distractor explanations and semantic plant-hormone point mapping.
-- `BiologyQuestionBankTest`: 14 unique B9 questions, all mapped to stable JAMB objective IDs, each with complete per-option distractor explanations; direct assessment of all four named plant hormones and the 270-question global Biology bank total.
+- `BiologyQuestionBankTest`: 21 unique B9 questions, all mapped to stable JAMB objective IDs, each with complete per-option distractor explanations; direct assessment of all four named plant hormones and the 277-question global Biology bank total.
 - `AssessmentEngineTest`: verifies objective IDs survive presentation and distractor explanations remain attached to the correct options after shuffling.
 - `CoordinationWaecTheoryPracticeTest`: five theory tasks, 41 total marks and exact marking-point totals.
 - `BiologySupplementalActivityPlacementTest`: confirms the B9 supplemental block is excluded from Examples and remains registered for the Virtual Lab dispatcher.
