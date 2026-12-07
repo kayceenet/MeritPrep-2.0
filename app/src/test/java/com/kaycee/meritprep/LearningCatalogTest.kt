@@ -290,7 +290,7 @@ class LearningCatalogTest {
         }
         assertTrue(questions[0].second[questions[0].third].contains("placement bias"))
         assertTrue(questions[1].second[questions[1].third].contains("10 plants/m²"))
-        assertTrue(questions[2].second[questions[2].third].contains("Rooted grass"))
+        assertTrue(questions[2].second[questions[2].third].contains("rooted grass"))
     }
 
     @Test
