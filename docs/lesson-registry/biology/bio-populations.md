@@ -119,8 +119,8 @@ Verify the active lesson activity against the applicable requirements:
 - Adequate number of repeats and treatment of zero counts.
 - Raw-data recording with units.
 - A readable quadrat-by-quadrat results table is now generated from the recorded field counts, retaining zero-count quadrats and their identifiers.
-- Density, frequency and percentage cover are now taught as distinct measures: the EXAMPLES estimator calculates density, occupied-quadrat frequency and gridded cover; the LAB point-intercept activity records hits/misses and calculates cover. The PROJECT now records organism counts and percentage-cover grid-cell observations for each quadrat. It requires matching sample counts and a consistent grid size/scoring rule, then calculates mean cover.
-- A proportional bar chart is now generated from the project raw counts and includes zero-count quadrats. The learner is asked to interpret variation; student-generated graph construction and accessibility on narrow screens still need review.
+- Density, frequency and percentage cover are now taught as distinct measures: the EXAMPLES estimator calculates density, occupied-quadrat frequency and gridded cover; the LAB point-intercept activity records hits/misses and calculates cover. The PROJECT now records one location/distance, organism count and percentage-cover grid-cell count for every quadrat. It validates matching sample counts and locations, applies a consistent grid size/scoring rule, and calculates density, estimated population and mean cover.
+- A proportional bar chart is generated from raw counts and includes zero-count quadrats. The project also instructs learners to draw their own labelled graph using recorded transect distances or sampling positions; the in-app bars are explicitly not a substitute for a correctly labelled graph. Student graph assessment and accessibility on narrow screens still need review.
 - Interpretation, sampling bias, detectability and limitations.
 - Evidence-based conclusion and evaluation/improvements.
 - Clear distinction between simulated values and real field observations.
@@ -129,8 +129,8 @@ Do not create another quadrat lab or succession activity until the current route
 
 - Added check `bio-pop-26`: reproducible grid-cell scoring using a stated cell-centre rule and consistent grid size.
 - Expanded the field project to require at least ten cover-cell counts matching the organism-count quadrats; added validation and mean-cover calculation.
-- The PROJECT rubric now totals 30 marks, including four marks for consistent percentage-cover scoring and calculation.
-- Added regression coverage for field cover parsing, count matching, invalid values, mean cover and the 30-mark rubric.
+- The PROJECT rubric now totals 30 marks: it assesses the question, apparatus/safety, sampling design and variables, raw data and labelled graph, density/population calculations, percentage-cover method, interpretation, conclusion and limitations.
+- Added regression coverage for field cover parsing, quadrat-location/count matching, invalid values, mean cover, JSON save/restore and the 30-mark rubric.
 
 ## 5. Regression and verification
 
@@ -245,12 +245,16 @@ Run [47771436493](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/477714
 - Added unit tests for parsing, bounds, matching sample counts, mean calculation and invalid grid sizes.
 - This captures field measurement evidence rather than relying solely on the separate simulated cover calculator. It still cannot authenticate that the student actually collected the observations; teacher review remains necessary.
 
-### Field-project planning and persistence extension — 7 December 2026
+### Field-project planning and persistence extension
+- Added a required semicolon-separated location/distance entry for each quadrat; validation enforces exactly one nonblank location per organism-count record. The generated raw table now pairs Q-number, recorded location, organism count and occupied cover cells.
+- The graph guidance requires students to construct a correctly labelled graph from their observations, using distance/position as the horizontal axis for a transect and organism count or percentage cover as the response. The in-app bar display is identified as a quick comparison only.
+
+ — 7 December 2026
 
 - Added required investigation-question, apparatus/materials, independent or sampling-gradient, dependent-variable and controlled-factor fields.
 - The form explicitly distinguishes descriptive surveys from experiments; learners may state that no variable is manipulated rather than inventing an independent variable.
 - The worked test fixture now models a systematic transect away from a footpath, with matching 0.5 m × 0.5 m quadrat area and 100-cell cover grid.
-- Added JSON save/restore round-trip coverage for the field record, including percentage-cover observations and the investigation-planning fields. The unit-test environment initially exposed Android's unmocked org.json stub; a JVM JSON implementation was added to the test classpath so the codec can be exercised without weakening the test.
+- Added JSON save/restore round-trip coverage for the field record, including percentage-cover observations, quadrat locations and investigation-planning fields. The unit-test environment initially exposed Android's unmocked org.json stub; a JVM JSON implementation was added to the test classpath so the codec can be exercised without weakening the test.
 - Rubric is 30 marks: aim/question (3), apparatus/site permission/safety (3), sampling design/variables/rationale (4), raw data (4), density/population calculation (4), percentage-cover method (4), interpretation (3), conclusion (3), limitations/improvements (2).
 
 ### Activity-stage audit and correction
