@@ -41,6 +41,7 @@ dependencies {
     implementation("io.coil-kt.coil3:coil-gif:3.0.4")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
 }
 
 // Keep diagnostic output from content-audit tests visible in CI when an assertion fails.
