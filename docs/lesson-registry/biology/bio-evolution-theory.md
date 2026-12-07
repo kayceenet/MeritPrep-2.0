@@ -11,7 +11,7 @@
 - Catalogue identity: `bio-evolution-theory`, “Theories and mechanisms of evolution”, in `LearningCatalog.kt`.
 - Canonical deep content: `JambBiologyEvolutionTheoryContent.kt`, dispatched through `JambBiologyDeepContent.forTopic("bio-evolution-theory")`.
 - Virtual Lab stage: `NaturalSelectionCard()`.
-- Applied Project stage: `EvolutionEvidenceProject()` in `EvolutionLearningActivity.kt`. Despite the legacy function name, this project investigates changes in inherited trait frequency under selection pressure; it is not the separate evolutionary-evidence matrix project.
+- Applied Project stage: `EvolutionSelectionProject()` in `EvolutionLearningActivity.kt`. Despite the legacy function name, this project investigates changes in inherited trait frequency under selection pressure; it is not the separate evolutionary-evidence matrix project.
 - Project rubric: `evolutionSelectionProjectRubric`.
 - Project reasoning checks: `evolutionTheoryProjectVerificationQuestions()` in `LearningCatalog.kt`.
 - Tests: `JambBiologyDeepContentTest.kt`, `EvolutionLearningActivityTest.kt` and `LearningCatalogTest.kt`.
