@@ -299,8 +299,8 @@ class LearningCatalogTest {
     }
 
     @Test
-    fun populationEcologyProjectHasSpecificVerificationAndTwentySixMarkRubric() {
-        assertEquals(26, populationEcologyProjectRubric.sumOf { it.second })
+    fun populationEcologyProjectHasSpecificVerificationAndThirtyMarkRubric() {
+        assertEquals(30, populationEcologyProjectRubric.sumOf { it.second })
         val questions = populationEcologyProjectVerificationQuestions()
         assertEquals(3, questions.size)
         questions.forEach { question ->
