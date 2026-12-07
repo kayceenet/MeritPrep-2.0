@@ -1234,6 +1234,19 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                                     val correct = selectedIndex == question.correctPresentedIndex
                                     Text(if (correct) "Correct" else "Review this explanation", color = if (correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
                                     ScientificContent(question.explanation, style = MaterialTheme.typography.bodyMedium)
+                                    if (question.distractorExplanations.isNotEmpty()) {
+                                        Text("Why the other options are incorrect", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                                        question.distractorExplanations.toSortedMap().forEach { (optionIndex, feedback) ->
+                                            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                                Text(
+                                                    (('A' + optionIndex) + ". " + question.options[optionIndex]),
+                                                    style = MaterialTheme.typography.labelLarge,
+                                                    fontWeight = FontWeight.SemiBold
+                                                )
+                                                ScientificContent(feedback, style = MaterialTheme.typography.bodySmall)
+                                            }
+                                        }
+                                    }
                                     Button(
                                         onClick = {
                                             if (exerciseIndex < practiceQuestions.lastIndex) {
