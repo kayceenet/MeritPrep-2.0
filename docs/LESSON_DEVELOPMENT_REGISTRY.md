@@ -65,7 +65,7 @@ This is an initial inventory based on the current JAMB Biology crosswalk, Biolog
 | Lesson ID | Current lesson title / scope | Main implementation source (initial pointer) | Baseline status | Next required audit |
 |---|---|---|---|---|
 | `bio-cell` | Living organisms and cell organisation | `BiologyCourse.kt`, `LearningCatalog.kt`, `JambBiologyDeepContent.kt` | IMPLEMENTED | Audit each syllabus statement, teaching-point checks, diagrams, microscopy and practical assessment. |
-| `bio-classification` | Classification and diversity of organisms | `BiologyCourse.kt`, `LearningCatalog.kt`, `JambBiologyDeepContent.kt` | IMPLEMENTED | Audit diagnostic features, keys, life histories, taxonomy limits and specimen work. |
+| `bio-classification` | Classification and diversity of organisms | `JambBiologyDeepContent.kt` (dispatcher), `JambBiologyEvolutionContent.kt` (canonical content and `EvolutionClassificationLab`) | IMPLEMENTED | Audit diagnostic features, keys, life histories, taxonomy limits and specimen work; verify the classification activity's actual route. |
 | `bio-adaptation` | Structural, functional and behavioural adaptation | `JambBiologyAdaptationContent.kt` | IMPLEMENTED | Audit every adaptation category, habitat example, interactive scenario and exam mapping. |
 | `bio-plant-anatomy` | Plant and mammalian internal structure | `JambBiologyPlantAnatomyContent.kt` | IMPLEMENTED | Audit transverse sections, tissues, organ positions/functions, diagrams and specimen stations. |
 | `bio-nutrition` | Nutrition | `JambBiologyNutritionContent.kt` | IMPLEMENTED | Audit photosynthesis, mineral nutrition, feeding, digestion, food tests and practical marking. |
@@ -86,7 +86,7 @@ This is an initial inventory based on the current JAMB Biology crosswalk, Biolog
 | `bio-variation` | Variation in populations | `JambBiologyVariationContent.kt` | DRAFT | Audit variation types, distributions, blood groups, identification applications and data tasks. |
 | `bio-heredity` | Heredity and genetics | `JambBiologyHeredityContent.kt` | DRAFT | Audit DNA/chromosomes, meiosis, crosses, probability, sex linkage, inheritance disorders and misconceptions. |
 | `bio-biotechnology` | Biotechnology | `JambBiologyBiotechnologyContent.kt` | DRAFT | Audit JAMB application scope separately from WAEC industrial/microbial extensions and safety. |
-| `bio-evolution-theory` | Theories and mechanisms of evolution | `JambBiologyEvolutionTheoryContent.kt`, `JambBiologyEvolutionContent.kt` | DRAFT | Audit syllabus wording, historical theories, natural selection and modern explanation without invented scope. |
+| `bio-evolution-theory` | Theories and mechanisms of evolution | `JambBiologyEvolutionTheoryContent.kt` | DRAFT | Audit syllabus wording, historical theories, natural selection and modern explanation without invented scope. |
 | `bio-evolution-evidence` | Evidence of evolution | `JambBiologyEvolutionEvidenceContent.kt` | DRAFT | Audit fossils, comparative anatomy/physiology/embryology, trends, genetic evidence and practical interpretation. |
 
 **Inventory caution:** “IMPLEMENTED” for the first 16 means substantial deep-content implementation is recorded; it does not mean all WAEC requirements, every official statement or every release criterion has been verified. “DRAFT” identifies units needing an explicit depth/content audit; it does not mean no implementation exists. Reconfirm all source pointers against the current tree before editing.
@@ -189,6 +189,8 @@ Append one row for every lesson change. Do not overwrite prior entries.
 | YYYY-MM-DD | `bio-growth` | `bio-growth.obj-01.tp-03` | `JambBiologyGrowthContent.kt` | Example: targeted correction | State exact defect or syllabus statement | Reused existing activity / no duplicate resource | Test name and result | Full SHA |
 
 Change types: `NEW`, `EXTEND`, `CORRECT`, `REFACTOR`, `REUSE`, `RETIRE`, `MIGRATE`. Do not call a change NEW if it expands an existing lesson.
+
+| 2026-12-07 | `bio-classification`, `bio-evolution-theory` | Canonical source pointers | `JambBiologyDeepContent.kt`; `JambBiologyEvolutionContent.kt`; `JambBiologyEvolutionTheoryContent.kt` | `CORRECT` | Repository dispatch inspection showed that `JambBiologyDeepContent.forTopic("bio-classification")` delegates to `JambBiologyEvolutionContent.forTopic`, whose canonical content is the classification lesson. Removed that file from the evolution-theory pointer, which is served by `JambBiologyEvolutionTheoryContent.kt`. | Documentation-only pointer correction; no source content or IDs changed. | Re-fetched dispatcher and source file; static feedback scan included `JambBiologyEvolutionContent.kt` (30 checks, no short mapped wrong-option explanations). |
 
 | 2026-12-07 | `bio-populations` | Lesson audit record | `docs/lesson-registry/biology/bio-populations.md` | `EXTEND` | Created a non-empty lesson-level record capturing source scope, implementation inventory, test evidence, practical audit requirements, reuse decisions and outstanding gates. Status remains IN DEVELOPMENT. | Reuses existing lesson and activity IDs; creates no duplicate lesson or learning activity. | Audit record commit `585cfe36c4af28d8c395f7bbbf0c396bd6c188a5`; CI run `47725945540` still requires verification. |
 
