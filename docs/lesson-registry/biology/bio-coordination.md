@@ -123,7 +123,7 @@ The previous CI run `47372667400` covered the earlier 40-check implementation on
 
 1. Complete current-head unit tests and APK build after the B9 assessment, Context, Project and stage-routing changes.
 2. Expand the JAMB question bank's sense-organ practice beyond the current eye-focused item; the concept checks cover more of the sense-organ scope than the objective bank currently does.
-3. Add objective-filtered practice selection using the new runtime syllabus IDs, then migrate the remaining subject question banks to objective IDs and per-option distractor feedback.
+3. Extend the objective-practice UI to other subjects only after their question banks have complete, audited objective IDs; migrate the remaining subject banks to objective IDs and per-option distractor feedback.
 4. Obtain and verify the current WAEC Nigeria Biology primary syllabus before certifying WAEC coverage.
 5. Obtain independent Biology subject-matter review.
 6. Test the complete lesson on phone and tablet, including physical-device installation, saved responses, stage unlocking and navigation.
