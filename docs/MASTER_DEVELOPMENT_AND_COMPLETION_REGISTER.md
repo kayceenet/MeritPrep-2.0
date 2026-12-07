@@ -299,6 +299,8 @@ Append a new entry after each coherent implementation or audit batch. Do not ove
 
 | 2026-12-07 | `516e09fca4b24360a33b4f24798a3f191a8c0235` | Full CI success for the population field table/chart and percentage-cover calculator baseline. | Run [47770774422](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47770774422): unit tests passed, debug APK build passed, artifact upload passed. Artifact `MeritPrep-debug-apk`, 20,584,085 bytes, SHA-256 `b29f10c43649cec995b195afbbfbd8c2bb98faf517d18038a4d41a330757f454`, expires 21 December 2026. | Artifact validates commit 516e09f, not the later stage-corrected dispatcher. | No physical-device install/acceptance. | Retain artifact as a verified baseline; await CI for the later EXAMPLES/LAB route correction. |
 
+| 2026-12-07 | `125d5288d451e0e94e8a8c63d2543a52d5d553a7` | Added a mark–release–recapture virtual investigation to the population LAB stage, with validated Lincoln–Petersen calculations, explicit assumptions and regression tests. Registered the fifth activity ID and updated the lesson route assertion. | CI for this new code/test head has not yet completed; previous run [47771202440](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771202440) predates this activity. | No APK artifact for mark–release–recapture integration yet. | No device-level interaction test. | Verify model tests, route, APK build and field-facing assumptions; keep lesson IN DEVELOPMENT. |
+
 ## 10. Change-control rules
 
 - Update this register whenever a syllabus mapping, lesson, assessment, practical, test, release gate or source-verification status changes.
