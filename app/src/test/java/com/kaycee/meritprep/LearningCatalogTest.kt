@@ -234,7 +234,7 @@ class LearningCatalogTest {
         assertEquals(6, objectives.size)
         assertTrue(JambBiologyEnvironmentContent.forTopic("bio-cell").isEmpty())
         val checks = objectives.flatMap { it.checks }
-        assertEquals(21, checks.size)
+        assertEquals(22, checks.size)
         assertEquals(checks.size, checks.map { it.id }.toSet().size)
         assertTrue(objectives.all { objective ->
             objective.objective.isNotBlank() && objective.points.size == 2 &&
@@ -262,13 +262,32 @@ class LearningCatalogTest {
         listOf("communicable", "non-communicable", "protozoan", "faecal–oral",
             "female anopheles", "vaccination", "antimicrobial resistance",
             "endemic", "onchocerciasis", "schistosomiasis", "simulium",
-            "sedimentation", "activated-sludge", "biological treatment",
+            "sedimentation", "activated-sludge", "biological treatment", "fever, chills", "watery diarrhoea", "night sweats",
             "yankari", "okomu", "eutrophication", "bioaccumulation", "biomagnification",
             "in-situ", "ex-situ", "sustainable").forEach { term ->
             assertTrue("Missing human/environment concept: $term", content.contains(term))
         }
     }
 
+
+    @Test
+    fun communityEnvironmentalHealthProjectHasAssessedRubricAndSpecificVerification() {
+        assertEquals(26, communityEnvironmentalHealthProjectRubric.sumOf { it.second })
+        assertTrue(communityEnvironmentalHealthProjectRubric.all { it.first.isNotBlank() && it.second > 0 })
+
+        val questions = communityEnvironmentalHealthProjectVerificationQuestions()
+        assertEquals(3, questions.size)
+        questions.forEach { question ->
+            assertTrue(question.first.isNotBlank())
+            assertEquals(4, question.second.size)
+            assertEquals(4, question.second.toSet().size)
+            assertTrue(question.third in question.second.indices)
+        }
+        assertTrue(questions[0].first.contains("diarrhoeal illness", ignoreCase = true))
+        assertTrue(questions[0].second[questions[0].third].contains("drinking water"))
+        assertTrue(questions[1].second[questions[1].third].contains("microorganisms"))
+        assertTrue(questions[2].second[questions[2].third].contains("same marked locations"))
+    }
 
     @Test
     fun soilConservationProjectHasACompleteTwentySixMarkRubricAndSpecificVerification() {
