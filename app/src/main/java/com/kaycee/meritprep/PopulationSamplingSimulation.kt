@@ -70,9 +70,20 @@ internal fun populationHabitatGrid(pattern: PopulationHabitatPattern): List<Int>
 
 private fun systematicPopulationSampleIndices(sampleSize: Int): List<Int> {
     require(sampleSize in 1..POPULATION_SIMULATION_CELL_COUNT)
-    if (sampleSize == 1) return listOf(POPULATION_SIMULATION_CELL_COUNT / 2)
-    return (0 until sampleSize).map { index ->
-        index * (POPULATION_SIMULATION_CELL_COUNT - 1) / (sampleSize - 1)
+    return when (sampleSize) {
+        1 -> listOf(POPULATION_SIMULATION_CELL_COUNT / 2)
+        5 -> (0 until POPULATION_SIMULATION_GRID_SIZE).map { row -> row * (POPULATION_SIMULATION_GRID_SIZE + 1) }
+        10 -> (0 until POPULATION_SIMULATION_GRID_SIZE).flatMap { row ->
+            val columns = if (row % 2 == 0) listOf(0, 3) else listOf(1, 4)
+            columns.map { column -> row * POPULATION_SIMULATION_GRID_SIZE + column }
+        }
+        15 -> (0 until POPULATION_SIMULATION_GRID_SIZE).flatMap { row ->
+            listOf(0, 2, 4).map { column -> row * POPULATION_SIMULATION_GRID_SIZE + column }
+        }
+        POPULATION_SIMULATION_CELL_COUNT -> (0 until POPULATION_SIMULATION_CELL_COUNT).toList()
+        else -> (0 until sampleSize).map { index ->
+            index * (POPULATION_SIMULATION_CELL_COUNT - 1) / (sampleSize - 1)
+        }
     }
 }
 
@@ -222,7 +233,7 @@ internal fun PopulationSamplingSimulationCard() {
             }
             Text("Interpretation", fontWeight = FontWeight.SemiBold)
             Text("Random placement reduces deliberate selection bias, but a small sample can still differ from the true population. Clumped organisms are especially easy to over- or under-estimate if sampled quadrats miss or over-represent patches. Increasing sample size and spreading samples across the habitat usually improves precision; it does not guarantee an unbiased estimate.")
-            Text("Systematic sampling places quadrats at fixed intervals and can reveal changes along a transect. A regular pattern can still miss a repeating or patchy distribution, so the sampling design must match the investigation question.")
+            Text("Systematic sampling places quadrats at fixed intervals. This model uses a diagonal transect for five samples and a regular grid spread for larger samples. A regular pattern can still miss a repeating or patchy distribution, so the sampling design must match the investigation question.")
             Text("Model boundary: this is generated teaching data for stationary plants in a 25 m² grid. In real fieldwork the total population is usually unknown; the estimate cannot be checked against a known total. Do not copy these counts into the field-project record.")
         }
     }
