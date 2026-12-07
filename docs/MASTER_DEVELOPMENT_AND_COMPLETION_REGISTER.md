@@ -291,6 +291,8 @@ Append a new entry after each coherent implementation or audit batch. Do not ove
 
 | 2026-12-07 | `a99c774bd86b58ea4741aa03105c8b8432f04eb7` | Added an interactive percentage-cover calculator to the active population Virtual Lab and unit tests for valid and invalid grid counts. | Run [47770705699](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47770705699) was in progress on the calculator model commit; no pass claimed. | No latest-head APK artifact claimed. | Practical percentage-cover field method and independent Biology review remain open. | Verify CI on the subsequent test-correction head; test phone layout. |
 
+| 2026-12-07 | `01c0f14c0c9dea69a17ce743034cd61e63dee6b2` | Connected the existing random/systematic quadrat sampling simulation and point-intercept percentage-cover practical to the active population Virtual Lab, alongside the estimator and succession explorer. Added a registry of activity IDs and a regression assertion for all four. | Latest inspected run [47770814316](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47770814316) predates this dispatcher/test commit; a new CI result for the latest head is still required. | No latest-head APK build or artifact claimed. | Mobile vertical-flow/readability and physical-device acceptance remain unverified. | Verify latest CI; inspect narrow-phone layout and interactions for all four activities. |
+
 ## 10. Change-control rules
 
 - Update this register whenever a syllabus mapping, lesson, assessment, practical, test, release gate or source-verification status changes.
