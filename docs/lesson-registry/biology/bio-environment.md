@@ -25,7 +25,7 @@
 
 Primary source: [JAMB IBASS Biology syllabus PDF](https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf). The current crosswalk maps C7 to this lesson.
 
-The eight objectives address:
+The lesson currently has eight objective blocks: seven mapped to the verified JAMB C7 statements and one separate supplementary drug-abuse block. The seven JAMB-mapped blocks address:
 
 1. Communicable and non-communicable diseases and determinants of health.
 2. Pathogen groups and routes of infectious disease transmission.
@@ -33,10 +33,11 @@ The eight objectives address:
 4. Prevention through sanitation, hygiene, vaccination and responsible medicine use.
 5. Air, water, land, noise, thermal and radioactive pollution, effects and control methods.
 6. Conservation, sustainable practices, biodiversity and human health.
-7. Drug abuse, addiction, health effects and prevention.
-8. Roles of national and international health agencies.
+7. Roles of national and international health agencies.
 
-Specific C7 evidence now includes the named disease groups and examples in the JAMB syllabus: malaria, meningitis, dracunculiasis, schistosomiasis, onchocerciasis, typhoid fever, cholera, poliomyelitis, tuberculosis and sexually transmitted infections including gonorrhoea, syphilis and HIV/AIDS. The teaching distinguishes vector-borne, water-borne, faecal–oral, respiratory and sexual/blood/perinatal transmission and matches prevention to the route. It also covers inoculation/vaccination, drug abuse and addiction, air/water/soil pollution and control, sanitation and sewage, health-agency roles, conservation of renewable and non-renewable resources, desertification prevention, conservation organisations and named Nigerian parks/reserves with locations.
+The separate drug-abuse objective covers misuse, addiction, effects and prevention as supplementary health education. The current official JAMB IBASS Biology PDF available in the repository/source register does not list drug abuse under C7. Some newer third-party syllabus reproductions include it, but without an updated official JAMB source it must not be counted as verified JAMB coverage.
+
+Specific C7 evidence now includes the named disease groups and examples in the official JAMB syllabus: malaria, meningitis, dracunculiasis, schistosomiasis, onchocerciasis, typhoid fever, cholera, poliomyelitis, tuberculosis and sexually transmitted infections including gonorrhoea, syphilis and HIV/AIDS. The teaching distinguishes vector-borne, water-borne, faecal–oral, respiratory and sexual/blood/perinatal transmission and matches prevention to the route. It also covers inoculation/vaccination, air/water/soil pollution and control, sanitation and sewage, health-agency roles, conservation of renewable and non-renewable resources, desertification prevention, conservation organisations and named Nigerian parks/reserves with locations. Drug abuse and addiction are included as a separate supplementary section, not represented as an item in the currently verified official C7 PDF.
 
 ### WAEC Nigeria
 
@@ -50,8 +51,8 @@ Current canonical content:
 
 - 8 objective-level sections.
 - 18 teaching points.
-- 34 concept checks.
-- 102 mapped incorrect-option explanations.
+- 40 concept checks.
+- 120 mapped incorrect-option explanations.
 - Each teaching point has an associated check.
 
 Objective/check map:
