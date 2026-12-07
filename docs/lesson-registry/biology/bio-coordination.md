@@ -50,7 +50,7 @@ The 43 checks include ten WAEC/extension checks. Do not count all 43 as direct J
 | Effects of auxins, gibberellins, cytokinins and ethylene | Objective 6 | `bio-coord-16` to `-18`, `-41` to `-43` | `bio-coord-011` to `-014` |
 | Hormonal homeostasis, blood glucose and water balance | Objectives 7 and 8 | `bio-coord-19` to `-24` | `bio-coord-001`, `-009`, `-010` |
 
-The 14 question IDs are stored in `BiologyQuestionBank.kt`. Their syllabus mapping is documented here and in `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`; the runtime `AssessmentQuestion` model currently stores topic IDs only, so objective-level question filtering is not yet implemented.
+The 14 question IDs are stored in `BiologyQuestionBank.kt`. Their syllabus mapping is documented here and in `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`; the runtime `AssessmentQuestion` model currently stores a topic ID and one overall explanation, but no objective-ID field or per-option distractor explanations. Objective-level filtering and option-specific feedback are therefore not yet implemented for the objective bank.
 
 ## 4. Plant-hormone assessment correction
 
