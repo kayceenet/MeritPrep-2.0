@@ -1203,8 +1203,8 @@ class JambBiologyDeepContentTest {
         val populationTeaching = objectives.flatMap { it.points }
         assertTrue(populationTeaching.any { it.teaching.contains("overcrowding", ignoreCase = true) })
         assertTrue(populationTeaching.any { it.teaching.contains("niche differentiation", ignoreCase = true) })
-        assertTrue(populationTeaching.any { it.teaching.contains("intraspecific", ignoreCase = true) })
-        assertTrue(populationTeaching.any { it.teaching.contains("interspecific", ignoreCase = true) })
+        assertTrue(populationTeaching.any { it.teaching.contains("intra-specific", ignoreCase = true) })
+        assertTrue(populationTeaching.any { it.teaching.contains("inter-specific", ignoreCase = true) })
         assertTrue(populationTeaching.any { it.teaching.contains("drought", ignoreCase = true) })
         assertTrue(populationTeaching.any { it.teaching.contains("climax", ignoreCase = true) })
         assertTrue(populationTeaching.any { it.teaching.contains("percentage cover", ignoreCase = true) })
