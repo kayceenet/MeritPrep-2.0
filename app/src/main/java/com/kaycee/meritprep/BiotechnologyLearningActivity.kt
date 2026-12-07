@@ -36,6 +36,17 @@ internal fun calculateFermentationRate(
     return FermentationRateResult(produced, elapsedMinutes, produced / elapsedMinutes)
 }
 
+internal val biotechnologyIndustryProjectRubric = listOf(
+    "Industry sector, practical need and defined product target" to 2,
+    "Biological agent and scientific rationale" to 3,
+    "Raw material/substrate and preparation" to 3,
+    "Process flow, conditions and biological mechanism" to 4,
+    "Useful product, application and quality specification" to 3,
+    "Contamination control, safety and environmental management" to 4,
+    "Monitoring, data collection and product-quality testing" to 4,
+    "Ethical, economic, sustainability limits and conclusion" to 3
+)
+
 internal fun isBiotechnologyProjectReady(
     industry: String,
     biologicalAgent: String,
@@ -76,6 +87,18 @@ internal fun BiotechnologyIndustryProject() {
                 Text("Project plan ready for teacher or subject-expert review.",fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.primary)
                 Text("Check your work: the agent must match the process; the raw material must supply the required substrate; the product must meet the stated need; and the controls must address contamination, quality and relevant environmental risks.")
                 Text("This check confirms that the plan has the required components. It is not a laboratory safety approval or evidence that the process has been experimentally validated.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
+                    Text("Project assessment rubric — 26 marks",fontWeight=FontWeight.Bold)
+                    biotechnologyIndustryProjectRubric.forEach { (criterion,marks) ->
+                        androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                            Text(criterion,modifier=Modifier.weight(1f),style=MaterialTheme.typography.bodySmall)
+                            Text("$marks",fontWeight=FontWeight.SemiBold)
+                        }
+                    }
+                    Text("Total: ${biotechnologyIndustryProjectRubric.sumOf { it.second }} marks",fontWeight=FontWeight.Bold)
+                }
             }
         }
     }
