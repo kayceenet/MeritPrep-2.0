@@ -1443,12 +1443,46 @@ internal fun communityEnvironmentalHealthProjectVerificationQuestions(): List<Tr
 )
 
 @Composable
+internal fun environmentHealthProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "An environmental audit finds uncovered water containers and standing water around a school. Which response most directly reduces a possible mosquito-borne risk?",
+        listOf(
+            "Give nearby residents antibiotics.",
+            "Arrange safe removal or covering of standing water and appropriate vector-control action with permission.",
+            "Rely only on boiling drinking water.",
+            "Use respiratory masks as the only control."
+        ),
+        1
+    ),
+    Triple(
+        "Which is the most responsible way to document a suspected environmental-health hazard?",
+        listOf(
+            "Record names and private diagnoses of nearby residents.",
+            "Handle the waste to identify its contents.",
+            "Record dated observable evidence and a plausible exposure route without personal identifiers or unsupported diagnosis.",
+            "Assume a disease is present because the site smells unpleasant."
+        ),
+        2
+    ),
+    Triple(
+        "Which follow-up indicator best evaluates a project intended to reduce mosquito breeding opportunities?",
+        listOf(
+            "Count uncovered water containers in the same defined area using the same method on the review date.",
+            "Record the private medical history of residents.",
+            "Count how many people heard about the project.",
+            "Take one undated photograph from a different location."
+        ),
+        0
+    )
+)
+
 fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Unit) {
     val questions = remember(topicId) {
         when (topicId) {
             "bio-support" -> supportMovementProjectVerificationQuestions()
             "bio-reproduction" -> reproductionProjectVerificationQuestions()
             "bio-soil" -> soilConservationProjectVerificationQuestions()
+            "bio-environment" -> environmentHealthProjectVerificationQuestions()
             "bio-environment" -> communityEnvironmentalHealthProjectVerificationQuestions()
             else ->
             listOf(
