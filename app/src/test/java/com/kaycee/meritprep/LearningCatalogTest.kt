@@ -278,6 +278,16 @@ class LearningCatalogTest {
 
 
     @Test
+    fun populationEcologyProjectFeedbackExplainsCorrectAndIncorrectChoices() {
+        assertTrue(populationEcologyProjectFeedback(0, 1).contains("placement bias"))
+        assertTrue(populationEcologyProjectFeedback(0, 0).contains("convenience sampling"))
+        assertTrue(populationEcologyProjectFeedback(1, 1).contains("50 ÷ 5 = 10"))
+        assertTrue(populationEcologyProjectFeedback(1, 2).contains("5 plants per quadrat"))
+        assertTrue(populationEcologyProjectFeedback(2, 2).contains("remain in place"))
+        assertTrue(populationEcologyProjectFeedback(2, 1).contains("Freely moving fish"))
+    }
+
+    @Test
     fun populationEcologyProjectHasSpecificVerificationAndTwentySixMarkRubric() {
         assertEquals(26, populationEcologyProjectRubric.sumOf { it.second })
         val questions = populationEcologyProjectVerificationQuestions()
