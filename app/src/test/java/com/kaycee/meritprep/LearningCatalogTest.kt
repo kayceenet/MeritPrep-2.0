@@ -278,6 +278,24 @@ class LearningCatalogTest {
 
 
     @Test
+    fun heredityBreedingProjectHasAssessedRubricAndSpecificVerification() {
+        assertEquals(26, heredityBreedingProjectRubric.sumOf { it.second })
+        assertTrue(heredityBreedingProjectRubric.all { it.first.isNotBlank() && it.second > 0 })
+
+        val questions = heredityBreedingProjectVerificationQuestions()
+        assertEquals(3, questions.size)
+        questions.forEach { question ->
+            assertTrue(question.first.isNotBlank())
+            assertEquals(4, question.second.size)
+            assertEquals(4, question.second.toSet().size)
+            assertTrue(question.third in question.second.indices)
+        }
+        assertTrue(questions[0].second[questions[0].third].contains("homozygosity"))
+        assertTrue(questions[1].second[questions[1].third].contains("offspring vary"))
+        assertTrue(questions[2].second[questions[2].third].contains("sample size"))
+    }
+
+    @Test
     fun variationPopulationProjectHasAssessedRubricAndSpecificVerification() {
         assertEquals(26, variationPopulationProjectRubric.sumOf { it.second })
         assertTrue(variationPopulationProjectRubric.all { it.first.isNotBlank() && it.second > 0 })
