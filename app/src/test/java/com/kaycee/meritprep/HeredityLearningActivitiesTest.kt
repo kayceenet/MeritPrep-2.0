@@ -22,7 +22,7 @@ class HeredityLearningActivitiesTest {
         assertEquals(45.0, result!!.percentage, 0.000001)
         assertEquals(50.0, result.expectedPercentage!!, 0.000001)
         assertEquals(-5.0, result.differencePercentagePoints!!, 0.000001)
-        assertNull(summariseBreedingSample(18, 40).expectedPercentage)
+        assertNull(summariseBreedingSample(18, 40)?.expectedPercentage)
     }
 
     @Test
