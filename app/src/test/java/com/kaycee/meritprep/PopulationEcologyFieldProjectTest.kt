@@ -1,0 +1,55 @@
+package com.kaycee.meritprep
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class PopulationEcologyFieldProjectTest {
+    private val completeRecord = PopulationFieldProjectRecord(
+        site = "School field, eastern grass plot",
+        species = "A rooted grass species",
+        samplingMethod = "Random",
+        methodRationale = "Random coordinates reduce deliberate selection of dense patches.",
+        habitatAreaM2 = "500",
+        quadratAreaM2 = "0.25",
+        rawCounts = "4, 0, 3, 5, 2, 6, 1, 4, 3, 2",
+        prediction = "Counts may be higher near the moist edge because water is more available.",
+        interpretation = "Counts vary between quadrats, suggesting that individuals are not evenly distributed.",
+        conclusion = "The sampled quadrats estimate the population density for the defined grass plot.",
+        limitation = "Ten quadrats may miss patches; increase sample size and improve spatial coverage."
+    )
+
+    @Test
+    fun acceptsCompleteTenQuadratFieldRecord() {
+        assertTrue(isPopulationFieldProjectRecordComplete(completeRecord))
+        assertEquals(listOf(4, 0, 3, 5, 2, 6, 1, 4, 3, 2), parsePopulationFieldCounts(completeRecord.rawCounts))
+        val estimate = estimatePopulationFromQuadrats(
+            parsePopulationFieldCounts(completeRecord.rawCounts)!!,
+            0.25,
+            500.0
+        )
+        assertNotNull(estimate)
+        assertEquals(30, estimate!!.totalCount)
+        assertEquals(12.0, estimate.densityPerM2, 0.0001)
+        assertEquals(6000.0, estimate.estimatedPopulation, 0.0001)
+    }
+
+    @Test
+    fun rejectsTooFewMalformedOrNegativeQuadratCounts() {
+        assertNull(parsePopulationFieldCounts("1,2,3,4,5,6,7,8,9"))
+        assertNull(parsePopulationFieldCounts("1,2,3,4,5,6,7,8,9,"))
+        assertNull(parsePopulationFieldCounts("1,2,3,4,5,6,7,8,9,ten"))
+        assertNull(parsePopulationFieldCounts("1,2,3,4,5,6,7,8,9,-1"))
+    }
+
+    @Test
+    fun rejectsMissingMethodRationaleAndImpossibleSamplingArea() {
+        assertFalse(isPopulationFieldProjectRecordComplete(completeRecord.copy(methodRationale = "Random.")))
+        assertFalse(isPopulationFieldProjectRecordComplete(completeRecord.copy(quadratAreaM2 = "60")))
+        assertFalse(isPopulationFieldProjectRecordComplete(completeRecord.copy(habitatAreaM2 = "NaN")))
+        assertFalse(isPopulationFieldProjectRecordComplete(completeRecord.copy(samplingMethod = "Convenient")))
+    }
+}
