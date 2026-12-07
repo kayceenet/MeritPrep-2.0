@@ -119,7 +119,7 @@ The previous CI run `47372667400` covered the earlier 40-check implementation on
 
 1. Complete current-head unit tests and APK build after the B9 assessment, Context, Project and stage-routing changes.
 2. Expand the JAMB question bank's sense-organ practice beyond the current eye-focused item; the concept checks cover more of the sense-organ scope than the objective bank currently does.
-3. Add runtime syllabus-objective metadata to assessment questions through a backward-compatible cross-subject design.
+3. Extend `AssessmentQuestion` with backward-compatible syllabus-objective IDs and per-option distractor explanations, update the shared quiz renderer, and migrate question banks incrementally across subjects.
 4. Obtain and verify the current WAEC Nigeria Biology primary syllabus before certifying WAEC coverage.
 5. Obtain independent Biology subject-matter review.
 6. Test the complete lesson on phone and tablet, including physical-device installation, saved responses, stage unlocking and navigation.
