@@ -1,0 +1,259 @@
+# MeritPrep 2.0 — Master Development and Completion Register
+
+**Register version:** 1.0  
+**Baseline reviewed:** 7 December 2026  
+**Repository:** `kayceenet/MeritPrep-2.0`  
+**Working branch:** `content/jamb-syllabus-depth-phase-1`  
+**Baseline branch head:** `5ed0c05fec6f250bb6ed21ef99151e1343660893`  
+**Related pull request:** [PR #6 — Expand JAMB lessons to objective-by-objective syllabus depth](https://github.com/kayceenet/MeritPrep-2.0/pull/6)  
+**Register status:** Initial baseline; must be updated after every implementation or verification batch.
+
+> This is the central progress index, not a replacement for the academic standards, official syllabuses, subject crosswalks, source code, tests or per-run release checklist. A status is only as strong as its linked evidence. An existing lesson, topic count, question count or passing unit test does not by itself prove syllabus mastery.
+
+## 1. How to use this register
+
+At the beginning of every development run:
+
+1. Read `AGENTS.md`, this register, `ACADEMIC_LESSON_MASTERY_STANDARD.md`, `LESSON_RELEASE_CHECKLIST.md` and `OFFICIAL_SYLLABUS_SOURCE_REGISTER.md`.
+2. Confirm the active branch and exact head commit. Do not assume the baseline above is still current.
+3. Read the relevant subject's JAMB and WAEC crosswalks, curriculum map, implementation and tests before editing.
+4. Select the highest-priority evidenced gap below. Check that it has not already been resolved by a later commit.
+5. Implement a coherent learning slice and add/update automated tests.
+6. Complete the release checklist for the work touched, including evidence and unresolved failures.
+7. Update this register in the same development batch. Record commit, CI run, artifact and review evidence only after verifying them.
+8. Never mark a requirement complete based only on planned work, an authored heading, a lesson catalogue entry or an unverified test run.
+
+### Status vocabulary
+
+| Status | Meaning |
+|---|---|
+| NOT AUDITED | No adequate inspection/evidence yet. |
+| GAP | Inspected; a requirement is missing or materially deficient. |
+| IN DEVELOPMENT | Work has started but acceptance evidence is incomplete. |
+| IMPLEMENTED | Content or functionality exists in source; academic/release verification may still be pending. |
+| ASSESSED | Relevant assessment evidence exists and has been checked against the requirement; this does not imply independent academic approval. |
+| MASTERY-READY | Teaching, practice, assessment and remediation meet the documented standard for the mapped requirement. |
+| VERIFIED | Evidence has been checked against the current authoritative syllabus and all required technical/academic gates; reviewer and date are recorded. |
+| BLOCKED | Progress depends on an external source, decision, device, reviewer or other unavailable prerequisite. |
+| N/A | Not relevant, with a written reason. |
+
+Use one status per requirement. Where a requirement has several syllabus statements, track each statement separately in its subject crosswalk. This register summarises; it must not hide statement-level gaps.
+
+## 2. Governing documents and evidence hierarchy
+
+| Document / evidence | Role | Rule |
+|---|---|---|
+| `AGENTS.md` | Mandatory repository and workflow instructions | Governs every run. |
+| `docs/MASTER_PRODUCT_SPEC.md` | Product requirements baseline | Defines agreed product scope. |
+| `docs/ACADEMIC_LESSON_MASTERY_STANDARD.md` | Teaching, practical, assessment and mastery acceptance standard | Mandatory academic acceptance criteria. |
+| `docs/LESSON_RELEASE_CHECKLIST.md` | Per-run/per-lesson release evidence | Complete for every touched batch. |
+| `docs/OFFICIAL_SYLLABUS_SOURCE_REGISTER.md` | Exam-board source authority, versions and verification limits | Official current syllabus is the source of truth. |
+| Subject JAMB/WAEC crosswalks | Statement-to-lesson traceability | Inspect before editing; keep statement-level statuses current. |
+| Subject curriculum/coverage maps | Course organisation and topic inventory | Supporting map; not a substitute for official statement-level traceability. |
+| `docs/ACADEMIC_CONTENT_STANDARD.md` and `docs/ACADEMIC_REVIEW_CHECKLIST.md` | Provenance, review and approval | Required before academic sign-off. |
+| Source code and automated tests | Implementation and regression evidence | Tests prove only what they actually assert. |
+| GitHub Actions run and artifact | CI/build evidence | Record exact commit and successful run; never infer pass from in-progress. |
+| Physical-device test record | Real-device usability evidence | Do not claim device testing without an actual test record. |
+
+### Core academic acceptance
+
+For every official syllabus statement, the subject crosswalk must identify: exact wording/source/version; topic and unique internal lesson ID; prerequisites and measurable outcomes; explanation and worked examples; diagram/animation/model; activity or justified N/A; practical skill and safety where relevant; JAMB objective and WAEC theory/practical assessment; misconceptions/remediation/retrieval; evidence, reviewer, status and last review date.
+
+A requirement cannot be called complete until it has the evidence required by the mastery standard. WAEC secondary-hosted copies remain provisional until checked against a direct current WAEC source.
+
+## 3. Project-wide status
+
+| Workstream | Current baseline | Status | Remaining acceptance work |
+|---|---|---|---|
+| Product scope and architecture | Master product specification and app interaction documents exist; Kotlin/Jetpack Compose architecture is established. | IMPLEMENTED | Continue regression checks; preserve existing navigation, persistence and subject scope. |
+| Android foundation and CI | Debug build and CI workflows exist; previous baseline CI pass is documented in PR history. | IMPLEMENTED | Verify CI for each new head; inspect latest run before claiming current pass. |
+| JAMB syllabus sources | Official IBASS Biology, Chemistry and Physics source PDFs are recorded in source register. | IN DEVELOPMENT | Verify current versions and map every statement, not only topic titles/counts. |
+| WAEC syllabus sources | Official WAEC information pages are recorded; current direct subject PDFs were not located in the source-register review. | BLOCKED | Obtain/verify current direct WAEC syllabus documents for each subject; until then mark derived crosswalks provisional. |
+| Biology course | Significant deep-content work exists; details in Section 4. | IN DEVELOPMENT | Complete statement-level mapping, remaining content/assessment gaps, practical audit, independent review and device verification. |
+| Chemistry course | JAMB topic map and provisional WAEC mapping exist; starter course implementation exists. | IN DEVELOPMENT | Verify every official statement, deepen lessons, practical work, assessments and media; resolve WAEC source blocker. |
+| Physics course | JAMB topic map and provisional WAEC mapping exist; starter course implementation and practical specification exist. | IN DEVELOPMENT | Verify every official statement, deepen lessons, practical work, assessments and media; resolve WAEC source blocker. |
+| Mathematics | `MATHEMATICS_CURRICULUM_AND_COVERAGE_MAP.md` exists. | NOT AUDITED | Confirm official JAMB/WAEC source documents, statement-level crosswalks, implementation depth and assessments. |
+| Other JAMB/WAEC subjects | No complete inventory/crosswalk evidence established in this baseline. | NOT AUDITED | Inventory all required subjects from current official examination requirements; create source register entries and crosswalks before claiming scope coverage. |
+| Science media and virtual labs | Media standard and guided investigation standard exist; selected resources and prototypes are documented in roadmap. | IN DEVELOPMENT | Topic-by-topic media audit, model validation, licence review, offline fallback and practical competency checks. |
+| Examination assessment | Biology objective/theory/practical-style resources and CBT prototypes exist. | IN DEVELOPMENT | Trace assessments to every syllabus statement; validate question quality, marking logic, provenance and skill coverage. |
+| Academic approval | Review standards/checklists exist; independent subject review is pending. | BLOCKED | Obtain qualified independent review and record reviewer, date, findings and resolution. |
+| Release/device acceptance | Automated checks and debug build workflows exist. | IN DEVELOPMENT | Verify latest CI, install exact artifact, test supported phone/tablet layouts and record defects/results. |
+| Governance, privacy and persistence | Governance policy, database and privacy documents exist; roadmap notes some governance integration is incomplete. | IN DEVELOPMENT | Audit publishing/storage integration, migrations, data handling, offline behaviour, backup/sync and privacy controls. |
+
+## 4. Biology detailed baseline
+
+### 4.1 Deep-content units recorded in PR #6
+
+The current PR description records 16 substantially developed JAMB Biology units:
+
+1. Living Organisms and Cell Organisation
+2. Evolution and Classification
+3. Structural, Functional and Behavioural Adaptation
+4. Plant and Mammalian Internal Structure
+5. Nutrition
+6. Transport
+7. Respiration
+8. Excretion and Osmoregulation
+9. Support and Movement
+10. Reproduction
+11. Growth and Seed Germination
+12. Coordination, Sense Organs and Homeostasis
+13. Ecological Factors Affecting Organism Distribution
+14. Symbiotic Interactions, Energy Flow and Nutrient Cycling
+15. Natural Habitats
+16. Nigerian Biomes
+
+The PR records **99 objective blocks and 326 concept checks** for this deep-content batch. These are source-level counts, not proof of complete syllabus coverage. Some mapped Biology topic IDs (including populations, soil, environment, variation, heredity, biotechnology and evolution subareas) are included in broader cross-unit quality audits or other lesson structures; do not assume they are absent or complete without inspecting the actual crosswalk and source.
+
+### 4.2 Biology status by audit area
+
+| Audit area | Baseline status | Evidence / next action |
+|---|---|---|
+| JAMB source | IMPLEMENTED | Official IBASS Biology PDF is recorded in source register. Reconfirm current source/version during next full syllabus audit. |
+| JAMB statement crosswalk | IN DEVELOPMENT | Read `JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`; verify each statement against the current PDF and implementation. |
+| WAEC source | BLOCKED | Current direct WAEC PDF not verified in source register. Third-party copy is provisional only. |
+| WAEC Nigerian crosswalk | IN DEVELOPMENT | `WAEC_BIOLOGY_NIGERIA_PROVISIONAL_CROSSWALK.md`; retain provisional status pending direct-source verification. |
+| Deep lessons | IMPLEMENTED | 16 deep units, 99 objective blocks and 326 checks are recorded in PR #6. Audit all objective teaching-point mappings and remaining topic coverage. |
+| Concept-check delivery | IN DEVELOPMENT | Inline checks are mapped in selected units; PR description says other units still use objective-end checks. Complete teaching-point mapping and feedback quality across all applicable units. |
+| Interactive activities | IMPLEMENTED | Several labs, projects and interactive investigations exist. Verify scientific completeness and avoid counting prototypes as full practical competence. |
+| WAEC practical competence | IN DEVELOPMENT | Audit microscopy, biological drawings, food tests, specimen handling/identification, growth/reproduction experiments, ecology sampling, data tables, graphs, calculations, evaluation and safety. |
+| Objective/theory assessment | IN DEVELOPMENT | Validate statement-level coverage, question provenance, answer rationales, distractors and theory marking points. |
+| Academic review | BLOCKED | Independent subject-specialist review pending. |
+| Device acceptance | BLOCKED | Physical-device layout/interaction testing remains outstanding. |
+
+### 4.3 Biology topic-level audit priorities
+
+These are **audit priorities**, not assertions that no lesson exists:
+
+- Ecology of Populations
+- Soil Ecology
+- Humans and the Environment
+- Variation
+- Heredity and Genetics
+- Biotechnology
+- Evolutionary Theories
+- Evidence of Evolution
+
+For each, inspect the exact official statement, internal topic/lesson IDs, lesson depth, teaching-point checks, activity, JAMB/WAEC assessments and practical relevance. Update the crosswalk with evidence before changing status.
+
+### 4.4 Biology progression and classroom experience
+
+The current lesson progression implementation includes the ordered learning pillars:
+
+**Concepts → Examples → Context → Virtual Lab → Project → Quiz**
+
+The PR records objective completion gates, sequential pillar unlocks, a quiz threshold strictly greater than 80%, next-lesson locking until completion, objective navigation scrolling, a compacting header and removal of duplicated external-media content. Automated tests cover several of these behaviours.
+
+Status: IMPLEMENTED in source with automated coverage recorded. Physical-device usability and regression verification remain outstanding.
+
+## 5. Chemistry, Physics and Mathematics
+
+### Chemistry
+- JAMB crosswalk: `JAMB_CHEMISTRY_STATEMENT_CROSSWALK.md`.
+- WAEC mapping: `WAEC_CHEMISTRY_PROVISIONAL_CROSSWALK.md` and `WAEC_CHEMISTRY_COVERAGE_MAP.md`.
+- JAMB source register records an official IBASS Chemistry PDF and 18 numbered syllabus topics; the 18-to-18 topic count is explicitly not statement-level completeness.
+- Roadmap records starter content and introductory concentration simulation, but not a complete course.
+- Next: verify current source; audit each statement; develop particle-symbolic-macroscopic explanations, worked mole/calculation examples, safe qualitative analysis, titration and other syllabus practicals; map objective/theory/practical assessment; test and review.
+
+**Current status: IN DEVELOPMENT.** WAEC primary-source verification and independent academic approval remain blockers.
+
+### Physics
+- JAMB crosswalk: `JAMB_PHYSICS_STATEMENT_CROSSWALK.md`.
+- WAEC mapping: `WAEC_PHYSICS_PROVISIONAL_CROSSWALK.md`.
+- Additional documents: `PHYSICS_CURRICULUM_AND_COVERAGE_MAP.md`, `WAEC_PHYSICS_PRACTICAL_SPEC.md`.
+- JAMB source register records an official IBASS Physics PDF and a 39-topic ordered map assembled from the base syllabus and five course-extension files. Topic count is not statement-level completeness.
+- Roadmap records introductory Ohm's law simulation; a complete Physics practical and teaching suite is not established by that prototype.
+- Next: verify each statement and topic placement; build stepwise mathematical foundations, diagrams, worked calculations, graphs and practical investigations; assess units, measurement, uncertainty, apparatus, gradients and evaluation.
+
+**Current status: IN DEVELOPMENT.** WAEC primary-source verification and independent academic approval remain blockers.
+
+### Mathematics
+- Existing map: `MATHEMATICS_CURRICULUM_AND_COVERAGE_MAP.md`.
+- No verified statement-level JAMB/WAEC crosswalk or full implementation inventory is established in this baseline.
+- Next: confirm current official sources and required scope; build separate JAMB/WAEC statement-level mappings; audit lessons, worked solutions, practice and remediation.
+
+**Current status: NOT AUDITED.**
+
+## 6. Cross-subject media, practical and assessment gates
+
+These requirements apply to every subject where relevant:
+
+- Every syllabus topic is audited for purposeful diagrams, animations, GIF sequences, interactive models, simulations and practical activities.
+- Every asset has source, creator, licence/terms, attribution, allowed use, review status, size and offline availability recorded.
+- External links are supplementary; core learning has an offline explanation and approved fallback.
+- Each virtual lab follows the relevant parts of the guided investigation standard: briefing, apparatus, safety, variables, method, prediction, execution, observations, repeats, data tables, graphs, calculations, interpretation, evidence-based conclusion, evaluation and assessment.
+- Simulated data and model limitations are labelled. Outputs are not represented as physical measurements.
+- Each syllabus statement has the appropriate JAMB objective and WAEC theory/practical assessment evidence, with feedback, marking logic and remediation.
+- A prototype, interactive control or external link is not sufficient evidence of practical mastery.
+
+Current project status: IN DEVELOPMENT. The roadmap records selected Biology, Chemistry and Physics prototypes and a curated external resource collection; it does not establish complete topic-by-topic coverage.
+
+## 7. Technical and product acceptance gates
+
+Track these independently from academic coverage:
+
+- Kotlin/Jetpack Compose architecture preserved.
+- Existing navigation, database schema and migrations remain compatible.
+- Learner progress, assessment sessions and offline functionality persist correctly.
+- Lesson progression and mastery gates behave as specified.
+- Responsive phone/tablet layouts remain usable; accessibility and readable scientific notation are checked.
+- Calculations and simulation engines have tests for normal, boundary, invalid and non-finite inputs.
+- No crash, regression, data loss, broken navigation or incorrect assessment routing.
+- Android unit tests and debug APK build pass on the exact commit under review.
+- CI artifact exists for that exact run before an APK link is reported.
+- Physical-device installation and interaction results are recorded separately.
+- Privacy, security, data retention, permissions and content governance are reviewed.
+
+Known historical device context: a Huawei JNY-LX1 running Android 10 reported a scientific-notation regex crash in an earlier alpha build. The PR history records a regex correction; do not assume that historical defect is still present or fully resolved without current regression evidence and device testing.
+
+## 8. Current working queue
+
+Re-evaluate this queue against the latest branch before starting. The first item is not automatically the next task if newer evidence has changed the state.
+
+| Priority | Task | Completion evidence |
+|---|---|---|
+| P0 | Verify the latest PR #6 head and CI run, including the cross-unit Biology distractor-feedback test. | Exact head SHA, completed successful workflow, test result and artifact record (if produced). |
+| P0 | Complete and update the Biology cross-unit feedback audit. | All mapped wrong-option explanations satisfy the test and are pedagogically specific; CI passes. |
+| P0 | Establish a complete statement-level Biology JAMB audit. | Each current official statement has a mapped lesson, outcomes, teaching/visual/activity/assessment evidence and status. |
+| P0 | Resolve WAEC primary-source verification. | Current direct WAEC subject PDFs, versions, access dates and statement extraction recorded. |
+| P1 | Complete Biology topic and practical audits. | Crosswalk gaps resolved or explicitly recorded; practical skills and assessment evidence mapped. |
+| P1 | Extend statement-level audits to Chemistry and Physics. | Every current JAMB statement mapped; WAEC mappings updated once authoritative sources verified. |
+| P1 | Establish Mathematics and remaining subject inventories. | Official sources, complete subject list, crosswalks and implementation status. |
+| P1 | Complete media and virtual-practical audit across subjects. | Topic-level asset/activity map, rights evidence, scientific model validation and offline fallback. |
+| P1 | Independent academic review. | Named qualified reviewers, dated findings, resolved corrections and approval records. |
+| P1 | Device and release validation. | Exact APK installed and tested on target phone; responsive layout and interaction record; release checklist complete. |
+| P2 | Complete governance/publishing integration and operational controls. | Provenance/approval checks enforced in publishing/storage workflows; privacy and persistence tests. |
+
+## 9. Per-batch evidence log
+
+Append a new entry after each coherent implementation or audit batch. Do not overwrite prior history.
+
+| Date | Branch / commit | Scope | Tests and CI | APK artifact | Review / device evidence | Remaining issues |
+|---|---|---|---|---|---|---|
+| 2026-12-07 | `content/jamb-syllabus-depth-phase-1` / `5ed0c05fec6f250bb6ed21ef99151e1343660893` | Baseline for this register; PR #6 Biology deep-content batch. | Cross-unit feedback CI run requires fresh verification; do not infer pass from PR narrative. | No artifact recorded for the latest head in this baseline. | Independent academic and physical-device review pending. | See Sections 4 and 8. |
+
+## 10. Change-control rules
+
+- Update this register whenever a syllabus mapping, lesson, assessment, practical, test, release gate or source-verification status changes.
+- Record exact commit SHA and evidence URL for material status changes.
+- Keep old statuses in the evidence log; do not silently rewrite history.
+- A failed or pending test remains visible until rerun and verified.
+- If official syllabus wording or version changes, re-audit affected crosswalk rows and record the new source/version.
+- Keep provisional WAEC evidence visibly provisional.
+- Do not mark a whole subject VERIFIED until every required statement and relevant assessment/practical requirement is verified and independently reviewed.
+- Do not mark the product release-ready while critical technical, privacy, academic or device gates remain open.
+
+## 11. Related documents
+
+- [Master product specification](MASTER_PRODUCT_SPEC.md)
+- [Academic lesson mastery standard](ACADEMIC_LESSON_MASTERY_STANDARD.md)
+- [Per-run lesson release checklist](LESSON_RELEASE_CHECKLIST.md)
+- [Official syllabus source register](OFFICIAL_SYLLABUS_SOURCE_REGISTER.md)
+- [Academic content standard](ACADEMIC_CONTENT_STANDARD.md)
+- [Academic review checklist](ACADEMIC_REVIEW_CHECKLIST.md)
+- [Biology curriculum and teaching standard](BIOLOGY_CURRICULUM_AND_TEACHING_STANDARD.md)
+- [Science media integration standard](SCIENCE_MEDIA_INTEGRATION_STANDARD.md)
+- [Guided virtual investigations](GUIDED_VIRTUAL_INVESTIGATIONS.md)
+- [Product roadmap](PRODUCT_ROADMAP.md)
+- [JAMB Biology statement crosswalk](JAMB_BIOLOGY_STATEMENT_CROSSWALK.md)
+- [Provisional WAEC Biology Nigeria crosswalk](WAEC_BIOLOGY_NIGERIA_PROVISIONAL_CROSSWALK.md)
