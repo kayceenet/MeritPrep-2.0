@@ -305,6 +305,8 @@ Append a new entry after each coherent implementation or audit batch. Do not ove
 
 | 2026-12-07 | `125d5288d451e0e94e8a8c63d2543a52d5d553a7` | Mark–release–recapture integration passed the complete unit-test step, including the Lincoln–Petersen calculation, inverse recapture-count relationship, invalid-input handling and activity registry. | Run [47771436493](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771436493): unit tests passed; debug APK build in progress, artifact upload pending. | No artifact for this newest code until upload succeeds. | No physical-device test or independent academic review. | Verify APK build and upload, then inspect five activities on narrow phone/tablet layouts. |
 
+| 2026-12-07 | `3b70b67fd273a115bf5f8289af89bbfa095df04c` | Full CI success for the corrected EXAMPLES/LAB population activity placement. | Run [47771202440](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771202440): unit tests, debug APK build and upload all passed. Artifact `MeritPrep-debug-apk`, 20,583,306 bytes, SHA-256 `180449038cd0d75cbbedc5066dbb85e856a8c43015a7509253c59738ea715623`, expires 21 December 2026. | Artifact predates mark–release–recapture addition. | No physical-device install or accessibility acceptance. | Use as the verified route-corrected baseline; wait for latest mark–release–recapture run before calling the current source build verified. |
+
 ## 10. Change-control rules
 
 - Update this register whenever a syllabus mapping, lesson, assessment, practical, test, release gate or source-verification status changes.
