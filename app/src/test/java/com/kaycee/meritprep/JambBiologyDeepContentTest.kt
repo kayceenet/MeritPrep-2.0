@@ -1466,6 +1466,36 @@ class JambBiologyDeepContentTest {
 
 
     @Test
+    fun environmentUnitMapsAllSixObjectivesAndTwentyTwoChecksToTeachingPoints() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-environment")
+        val checks = objectives.flatMap { it.checks }
+        val points = objectives.flatMap { it.points }
+
+        assertEquals(6, objectives.size)
+        assertEquals(12, points.size)
+        assertEquals(22, checks.size)
+        assertEquals(66, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(checks.size, checks.map { it.id }.toSet().size)
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.all { objective ->
+            objective.checks.isNotEmpty() &&
+                objective.checks.all { check ->
+                    check.options.size == 4 &&
+                        check.options.toSet().size == 4 &&
+                        check.answer in check.options.indices &&
+                        check.pointIndex != null &&
+                        check.pointIndex in objective.points.indices &&
+                        check.distractorExplanations.keys ==
+                            check.options.indices.filter { it != check.answer }.toSet() &&
+                        check.distractorExplanations.values.all { it.length >= 70 }
+                } &&
+                objective.points.indices.all { pointIndex ->
+                    objective.checks.any { it.pointIndex == pointIndex }
+                }
+        })
+    }
+
+    @Test
     fun everyDeepBiologyUnitProvidesSpecificFeedbackForEveryIncorrectOption() {
         val topicIds = listOf(
             "bio-cell", "bio-classification", "bio-adaptation", "bio-plant-anatomy",
