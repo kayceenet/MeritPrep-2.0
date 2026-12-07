@@ -1494,6 +1494,25 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun malariaSymptomsAreTaughtAsSuggestiveButNotDiagnostic() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-environment")
+        val diseasePoint = objectives[2].points.first { it.heading == "Hosts, reservoirs and vectors" }
+        val teaching = diseasePoint.teaching.lowercase()
+        assertTrue(teaching.contains("fever, chills, headache"))
+        assertTrue(teaching.contains("cholera"))
+        assertTrue(teaching.contains("watery diarrhoea"))
+        assertTrue(teaching.contains("tuberculosis"))
+        assertTrue(teaching.contains("night sweats"))
+        assertTrue(teaching.contains("do not confirm malaria"))
+
+        val check = objectives.flatMap { it.checks }.single { it.id == "bio-environment-22" }
+        assertEquals("Fever, chills and headache", check.options[check.answer])
+        assertTrue(check.explanation.contains("testing", ignoreCase = true))
+        assertEquals(check.options.indices.filter { it != check.answer }.toSet(), check.distractorExplanations.keys)
+        assertTrue(check.distractorExplanations.values.all { it.length >= 70 })
+    }
+
+    @Test
     fun measlesDistractorExplainsWhyItIsCommunicable() {
         val check = JambBiologyDeepContent.forTopic("bio-environment")
             .flatMap { it.checks }
