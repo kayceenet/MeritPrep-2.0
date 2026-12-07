@@ -144,6 +144,28 @@ Relevant commits:
 - JAMB crosswalk update: `15be2a5a895e68218aa481858cdfa5a049a32acc`.
 - WAEC provisional crosswalk update: `55d289e29e36fce1bbc7903ff4fff6c1d2403e16`.
 
+## 7. Assessed population field project — implementation update
+
+**Implementation status:** Integrated in the existing PROJECT stage; lesson remains IN DEVELOPMENT.
+
+- Added PopulationEcologyFieldProject.kt and routed it from the existing bio-populations project stage without creating a new lesson ID.
+- The learner records the site, target organism, sampling rationale, habitat/quadrat area, at least ten raw quadrat counts (including zeros), prediction, interpretation, conclusion and limitation.
+- Supports random or systematic sampling; the brief distinguishes random placement from systematic transects and requires permission and field safety.
+- Uses the existing estimatePopulationFromQuadrats(...) calculation engine. Displays total count, sampled area, density and estimated habitat population; invalid values and sampled area exceeding habitat area are rejected by the shared engine.
+- Adds a 26-mark assessment rubric and three topic-specific project-verification questions on sampling bias, density calculation and suitable quadrat populations.
+- The verification questions now provide option-sensitive explanations for correct and incorrect choices.
+- The project record is saved through the existing local notes store under lesson-project-bio-populations; the field-record completeness check is explicitly not presented as proof that observations are genuine or unbiased.
+
+### Regression coverage added
+
+- PopulationEcologyFieldProjectTest.kt: valid ten-quadrat record and expected arithmetic; rejects too few, malformed and negative counts; rejects missing rationale, unsupported method and impossible sampled-area inputs.
+- LearningCatalogTest.kt: asserts the 26-mark rubric, three four-option verification questions and the topic-specific feedback explanations.
+
+### Latest verification status
+
+- Earlier run [47768759480](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47768759480) failed at Kotlin compilation because of an invalid import of Compose's internal weight symbol. The import was removed.
+- Latest run [47769029111](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47769029111), on code head 3639da958c3f2ef5eea6f1bc167f9652e64a05ad, is in progress at the time of this update. No test pass, APK build or artifact is claimed for this new project yet.
+
 ## 7. Outstanding work and release decision
 
 **Status remains IN DEVELOPMENT.** The new syllabus teaching and assessment content is implemented, but this is not a full lesson verification or academic sign-off.
