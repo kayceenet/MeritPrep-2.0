@@ -53,7 +53,20 @@ Current canonical content:
 - 34 concept checks.
 - 102 mapped incorrect-option explanations.
 - Each teaching point has an associated check.
-- Existing check IDs are preserved; the lesson includes later additions `bio-environment-19`, `bio-environment-20`, `bio-environment-21` and the new symptom-interpretation check `bio-environment-22`.
+
+Objective/check map:
+
+| Objective | Teaching points | Check IDs |
+|---|---|---|
+| Communicable/non-communicable disease and health determinants | Health/disease determinants; communicable and non-communicable diseases | `bio-environment-01` to `-03` |
+| Pathogens and transmission | Pathogen groups; transmission routes and chain of infection | `bio-environment-04` to `-06` |
+| Hosts, reservoirs, vectors and endemic diseases | Host/reservoir/vector roles; ecological conditions and other endemic diseases; malaria life cycle/vector control | `bio-environment-07`, `-08`, `-09`, `-19`, `-22`, `-23`, `-24`, `-25` |
+| Sanitation, hygiene, vaccination and responsible medicine use | Sanitation/safe water/sewage; immunisation/medicines/antimicrobial resistance | `bio-environment-10`, `-11`, `-12`, `-20` |
+| Pollution and effects/control | Air/water/land pollution; pollution control; noise/thermal/radioactive pollution and accumulation | `bio-environment-13`, `-14`, `-15`, `-34` |
+| Conservation and sustainable practices | Biodiversity and conservation; conservation agencies/desertification/protected areas; sustainable resource use | `bio-environment-16`, `-17`, `-18`, `-21`, `-31`, `-32`, `-33` |
+| Drug abuse and addiction | Use/misuse/abuse/addiction; health effects and prevention | `bio-environment-26` to `-28` |
+| National/international health agencies | Public-health agency mandates and coordination | `bio-environment-29`, `-30` |
+- The 22 IDs present before the latest C7 scope extension are preserved; 12 additional checks now use IDs `bio-environment-23` through `bio-environment-34` (with `-22` retained for symptom interpretation).
 
 Key distinctions include:
 
@@ -128,7 +141,7 @@ The existing three project-specific verification questions assess vector-control
 
 Existing tests verify:
 
-- Six objectives, 12 teaching points and 22 unique checks.
+- Eight objectives, 18 teaching points, 34 unique checks and 102 mapped distractor explanations.
 - Every teaching point has mapped concept-check coverage.
 - Four distinct options, a valid answer and complete distractor mappings.
 - Required syllabus terms including endemic disease, malaria vectors, onchocerciasis, schistosomiasis, sewage treatment, pollution, national parks, Yankari, Okomu, in-situ/ex-situ conservation and sustainability.
@@ -139,13 +152,14 @@ New test:
 - `environmentalHealthProjectHasACompleteRubricAndSpecificVerification` verifies the displayed 26-mark rubric and all three project-specific questions.
 - `malariaSymptomsAreTaughtAsSuggestiveButNotDiagnostic` checks the disease-symptom teaching and `bio-environment-22`.
 - `environmentUnitMapsAllEightObjectivesAndThirtyFourChecksToTeachingPoints` checks objective, point and concept-check totals; unique IDs; valid answer/options; complete distractor mappings; minimum feedback length; and point-to-check coverage.
+- `humansHealthEnvironmentDeepLessonCoversEightObjectivesAndAssessesEveryTeachingPoint` verifies the catalogue-level count, variable points per objective and point-to-check mapping.
 
-The prior cross-unit Biology feedback audit passed in [47726189647](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47726189647). The Soil Ecology code batch passed in [47728552100](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47728552100), including unit tests, debug APK build and artifact upload. The first environmental-health project run [47729142415](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729142415) failed Kotlin compilation because a composable annotation was attached to a non-composable helper after inserting the new verification function. The annotation placement was corrected in commit `8ca7056c24dc0601ca46a7c69f339707cfd0c7da`; rerun [47729313503](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729313503) passed unit tests, debug APK build and artifact upload. The exact-count regression test was expanded to eight objectives, 18 teaching points and 34 checks in `fad848b0c32ee6c6f3d8ae6c0d486b9aa3d347dd`; the C7 content and mapping expansion is in `58ee81d631210453e29a079760779755eaafadfc`, `ee236e34289c349b1d578b0dd681594cb895bad0` and `f9ff240cf6f5c3cd8caf5d5ec857f8b7e4d423f1`. Verify the latest CI run before treating the expanded assertions as passing.
+The prior cross-unit Biology feedback audit passed in [47726189647](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47726189647). The Soil Ecology code batch passed in [47728552100](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47728552100), including unit tests, debug APK build and artifact upload. The first environmental-health project run [47729142415](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729142415) failed Kotlin compilation because a composable annotation was attached to a non-composable helper after inserting the new verification function. The annotation placement was corrected in commit `8ca7056c24dc0601ca46a7c69f339707cfd0c7da`; rerun [47729313503](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729313503) passed unit tests, debug APK build and artifact upload for the earlier 22-check version. The expanded C7 content and mappings are in `58ee81d631210453e29a079760779755eaafadfc`, `ee236e34289c349b1d578b0dd681594cb895bad0` and `f9ff240cf6f5c3cd8caf5d5ec857f8b7e4d423f1`; the catalogue-level exact-count test was updated in `986b031b52870fbf7d617674ec8f15d82fdeb824`. Verify current-head CI before treating the 8-objective/34-check version as passed.
 
 ## 6. Change-control and duplicate prevention
 
-- Retained the existing `bio-environment` lesson ID and all 21 pre-existing concept-check IDs.
-- Added one check only: `bio-environment-22`, assessing malaria symptom interpretation without treating symptoms as a diagnosis.
+- Retained the existing `bio-environment` lesson ID and all 22 concept-check IDs from the prior expansion, including `bio-environment-22` for non-diagnostic symptom interpretation.
+- Added 12 stable checks (`bio-environment-23`–`-34`) to cover additional named endemic diseases, pollution controls, conservation agencies/desertification, drug misuse/addiction and health-agency roles.
 - Reused the existing `environmentHealthProjectVerificationQuestions()` function and existing Project-stage route; no second verification helper or project route remains.
 - Added the 26-mark rubric display to the existing community project workspace rather than creating another project.
 - Preserved the existing transmission-chain lab, pollution explorer and guided-investigation routes.
