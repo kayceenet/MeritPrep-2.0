@@ -188,7 +188,7 @@ class BiologyQuestionBankTest {
     @Test
     fun coordinationBankHasUniqueIdsAndValidKeys() {
         val questions = BiologyQuestionBank.coordination
-        assertTrue(questions.size >= 10)
+        assertEquals(14, questions.size)
         assertEquals(questions.size, questions.map { it.id }.toSet().size)
         questions.forEach { question ->
             assertEquals("bio-coordination", question.topicId)
@@ -200,6 +200,24 @@ class BiologyQuestionBankTest {
             assertTrue(question.source.startsWith("MeritPrep original practice item"))
         }
     }
+    @Test
+    fun coordinationBankAssessesAllFourNamedPlantHormones() {
+        val questions = BiologyQuestionBank.coordination.associateBy { it.id }
+        assertTrue(
+            questions.keys.containsAll(
+                setOf("bio-coord-011", "bio-coord-012", "bio-coord-013", "bio-coord-014")
+            )
+        )
+        assertEquals(0, questions.getValue("bio-coord-011").correctOptionIndex)
+        assertEquals(1, questions.getValue("bio-coord-012").correctOptionIndex)
+        assertEquals(2, questions.getValue("bio-coord-013").correctOptionIndex)
+        assertEquals(3, questions.getValue("bio-coord-014").correctOptionIndex)
+        assertTrue(questions.getValue("bio-coord-011").explanation.contains("auxin", ignoreCase = true))
+        assertTrue(questions.getValue("bio-coord-012").explanation.contains("gibberellin", ignoreCase = true))
+        assertTrue(questions.getValue("bio-coord-013").explanation.contains("cytokinin", ignoreCase = true))
+        assertTrue(questions.getValue("bio-coord-014").explanation.contains("ethylene", ignoreCase = true))
+    }
+
     @Test
     fun ecologyFactorsBankHasUniqueIdsAndValidKeys() {
         val questions = BiologyQuestionBank.ecologyFactors
@@ -384,7 +402,7 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem() {
         val questions = BiologyQuestionBank.all
-        assertEquals(266, questions.size)
+        assertEquals(270, questions.size)
         assertEquals(questions.size, questions.map { it.prompt.trim().lowercase() }.toSet().size)
         questions.forEach { question ->
             assertTrue(question.options.all { it.isNotBlank() })
