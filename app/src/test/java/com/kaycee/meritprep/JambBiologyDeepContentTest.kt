@@ -708,8 +708,8 @@ class JambBiologyDeepContentTest {
         ).forEach { term ->
             assertTrue("Coordination teaching is missing: $term", teaching.contains(term))
         }
-        assertEquals(40, objectives.sumOf { it.checks.size })
-        assertEquals(40, objectives.flatMap { it.checks }.map { it.id }.toSet().size)
+        assertEquals(43, objectives.sumOf { it.checks.size })
+        assertEquals(43, objectives.flatMap { it.checks }.map { it.id }.toSet().size)
         assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.isNotEmpty() })
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
@@ -733,10 +733,27 @@ class JambBiologyDeepContentTest {
 
 
     @Test
+    fun coordinationPlantHormoneChecksMapToTheCorrectTeachingPoints() {
+        val checks = JambBiologyDeepContent.forTopic("bio-coordination")
+            .flatMap { it.checks }
+            .associateBy { it.id }
+
+        assertEquals(2, checks.getValue("bio-coord-16").pointIndex) // Ethylene and fruit ripening
+        assertEquals(1, checks.getValue("bio-coord-17").pointIndex) // Gibberellins and cytokinins
+        assertEquals(1, checks.getValue("bio-coord-18").pointIndex) // Gibberellins and cytokinins
+        assertEquals(0, checks.getValue("bio-coord-41").pointIndex) // Auxins and phototropism
+        assertEquals(2, checks.getValue("bio-coord-42").pointIndex) // Ethylene and abscission
+        assertEquals(1, checks.getValue("bio-coord-43").pointIndex) // Gibberellins and flowering
+        assertTrue(checks.getValue("bio-coord-41").prompt.contains("auxin", ignoreCase = true))
+        assertTrue(checks.getValue("bio-coord-42").prompt.contains("abscission", ignoreCase = true))
+        assertTrue(checks.getValue("bio-coord-43").prompt.contains("gibberellin", ignoreCase = true))
+    }
+
+    @Test
     fun coordinationDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
         val checks = JambBiologyDeepContent.forTopic("bio-coordination").flatMap { it.checks }
-        assertEquals(40, checks.size)
-        assertEquals(120, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(43, checks.size)
+        assertEquals(129, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
             assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
