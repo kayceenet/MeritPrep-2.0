@@ -319,7 +319,6 @@ fun RespirationComparisonCard() {
 
 @Composable
 fun BiologyPopulationSamplingCard() {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
     var countsText by remember { mutableStateOf("4, 6, 5, 7, 3") }
     var quadratAreaText by remember { mutableStateOf("1") }
     var habitatAreaText by remember { mutableStateOf("100") }
@@ -381,8 +380,6 @@ fun BiologyPopulationSamplingCard() {
             }
             Text("Sampling quality matters: use quadrats of equal known area, place them randomly or with a clearly described unbiased sampling plan, and sample enough locations to represent the habitat. Record the organism and sampling conditions. This method is unsuitable for organisms that move rapidly in and out of the area. The result is an estimate, not an exact census.", style = MaterialTheme.typography.bodySmall)
         }
-    }
-    PopulationSamplingSimulationCard()
     }
 }
 
