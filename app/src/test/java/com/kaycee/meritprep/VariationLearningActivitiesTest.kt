@@ -43,6 +43,40 @@ class VariationLearningActivitiesTest {
     }
 
     @Test
+    fun buildsFrequencyDistributionForContinuousMeasurements() {
+        val bins = buildVariationFrequencyDistribution(
+            listOf(42.0, 45.0, 47.0, 48.0, 49.0, 50.0, 51.0, 53.0, 55.0, 58.0),
+            5.0
+        )
+
+        assertNotNull(bins)
+        assertEquals(listOf(1, 4, 3, 2), bins!!.map { it.frequency })
+        assertEquals(40.0, bins.first().lowerBound, 0.000001)
+        assertEquals(45.0, bins.first().upperBound, 0.000001)
+        assertTrue(bins.last().upperBoundInclusive)
+        assertTrue(bins.dropLast(1).all { !it.upperBoundInclusive })
+    }
+
+    @Test
+    fun frequencyDistributionPlacesBoundaryValuesInTheNextClass() {
+        val bins = buildVariationFrequencyDistribution(listOf(40.0, 45.0, 50.0), 5.0)
+
+        assertNotNull(bins)
+        assertEquals(listOf(1, 1, 1), bins!!.map { it.frequency })
+        assertEquals(50.0, bins.last().lowerBound, 0.000001)
+    }
+
+    @Test
+    fun frequencyDistributionRejectsInvalidWidthMeasurementsAndExcessiveClasses() {
+        assertNull(buildVariationFrequencyDistribution(emptyList(), 5.0))
+        assertNull(buildVariationFrequencyDistribution(listOf(1.0, 2.0), 0.0))
+        assertNull(buildVariationFrequencyDistribution(listOf(1.0, 2.0), Double.NaN))
+        assertNull(buildVariationFrequencyDistribution(listOf(1.0, -2.0), 1.0))
+        assertNull(buildVariationFrequencyDistribution(listOf(1.0, Double.POSITIVE_INFINITY), 1.0))
+        assertNull(buildVariationFrequencyDistribution(listOf(0.0, 100.0), 1.0))
+    }
+
+    @Test
     fun finiteLargeMeasurementsDoNotOverflowMeanOrMedian() {
         val result = summariseVariationMeasurements(listOf(Double.MAX_VALUE, Double.MAX_VALUE))
 
