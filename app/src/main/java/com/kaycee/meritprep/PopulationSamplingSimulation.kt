@@ -1,6 +1,8 @@
 package com.kaycee.meritprep
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,6 +12,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,6 +21,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -265,6 +269,78 @@ internal fun PopulationSamplingSimulationCard() {
             Text("Random placement reduces deliberate selection bias, but a small sample can still differ from the true population. Clumped organisms are especially easy to over- or under-estimate if sampled quadrats miss or over-represent patches. Increasing sample size and spreading samples across the habitat usually improves precision; it does not guarantee an unbiased estimate.")
             Text("Systematic sampling places quadrats at fixed intervals. This model uses a diagonal transect for five samples and a regular grid spread for larger samples. A regular pattern can still miss a repeating or patchy distribution, so the sampling design must match the investigation question.")
             Text("Model boundary: this is generated teaching data for stationary plants in a 25 m² grid. In real fieldwork the total population is usually unknown; the estimate cannot be checked against a known total. Do not copy these counts into the field-project record.")
+        }
+    }
+}
+
+/** Point-intercept estimate of the proportion of sampled points touched by a species. */
+internal fun calculatePercentageCover(hits: Int, totalPoints: Int): Double {
+    require(totalPoints > 0) { "The number of sample points must be greater than zero." }
+    require(hits in 0..totalPoints) { "Hits must be between zero and the total number of points." }
+    return hits.toDouble() / totalPoints * 100.0
+}
+
+@Composable
+internal fun PercentageCoverPointInterceptLab() {
+    var hitPoints by remember { mutableStateOf(setOf<Int>()) }
+    var selectedAnswer by remember { mutableIntStateOf(-1) }
+    val totalPoints = 25
+    val cover = calculatePercentageCover(hitPoints.size, totalPoints)
+
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Virtual practical: estimate percentage cover", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Imagine lowering a thin vertical pin at each of the 25 marked positions in a quadrat. Tap a point when the pin would touch the canopy of the target plant species; leave it untapped when the pin would miss the species.")
+            Text("Point-intercept grid • tap each point to record a hit or miss", fontWeight = FontWeight.SemiBold)
+            repeat(5) { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                    repeat(5) { column ->
+                        val index = row * 5 + column
+                        val hit = index in hitPoints
+                        Surface(
+                            modifier = Modifier.weight(1f).heightIn(min = 44.dp).clickable {
+                                hitPoints = if (hit) hitPoints - index else hitPoints + index
+                                selectedAnswer = -1
+                            },
+                            color = if (hit) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+                            shape = MaterialTheme.shapes.small
+                        ) {
+                            Box(
+                                Modifier.fillMaxWidth().heightIn(min = 44.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(if (hit) "Hit" else "Miss", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
+                            }
+                        }
+                    }
+                }
+            }
+            Text("Recorded hits: ${hitPoints.size} of $totalPoints points")
+            Text("Estimated percentage cover: ${"%.1f".format(java.util.Locale.UK, cover)}%", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            OutlinedButton(
+                onClick = { hitPoints = emptySet(); selectedAnswer = -1 },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Clear point records") }
+            Text("Method", fontWeight = FontWeight.SemiBold)
+            Text("Place the point grid over the vegetation using a consistent orientation. At each point, lower a vertical pin and record whether it contacts the target species. Percentage cover = (number of points contacting the species ÷ total valid points) × 100. Repeat in several quadrats and report the method and sample size.")
+            Text("Do not confuse the measures: percentage cover estimates the fraction of ground intercepted by the plant's vertical projection; frequency is the percentage of quadrats in which the species occurs; density is the number of individuals per unit area. Different species can overlap vertically, so their separate cover percentages may add to more than 100%.")
+            Text("Interpretation: a cover estimate of 40% means the species was contacted at 40% of the sampled points. It does not mean 40% of the quadrats contained the species, and it does not give the number of individual plants.")
+            Text("Concept check", fontWeight = FontWeight.SemiBold)
+            Text("A survey records 10 hits from 25 valid point-intercepts. What is the estimated percentage cover?")
+            listOf(25, 40, 60, 80).forEach { option ->
+                OutlinedButton(
+                    onClick = { selectedAnswer = option },
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text("$option%") }
+            }
+            if (selectedAnswer != -1) {
+                Text(
+                    if (selectedAnswer == 40) "Correct: (10 ÷ 25) × 100 = 40%."
+                    else "Not quite. Divide the 10 hits by all 25 valid points, then multiply by 100: 40%.",
+                    color = if (selectedAnswer == 40) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
+                )
+            }
+            Text("This is an interactive method demonstration. The hit/miss records are entered by the learner and are not real field observations unless collected from an actual quadrat.")
         }
     }
 }
