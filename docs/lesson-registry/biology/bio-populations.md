@@ -215,6 +215,8 @@ The population field project protocol was also expanded to explain grid-based ra
 **Remaining practical gaps:** the point-intercept percentage-cover method is now taught and assessed in LAB, and the grid-cell method is available in EXAMPLES. The PROJECT does not yet collect actual field percentage-cover records; confirm from the official WAEC practical requirements whether that should be added to the field project. Complete the full practical-method review and independent verification of sampling quality, species identification, raw observations and conclusions. The lesson remains IN DEVELOPMENT.
 
 ### Mark–release–recapture investigation
+**Latest route CI evidence:** Run [47771202440](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771202440) passed unit tests on the stage-corrected route before mark–release–recapture was added; its APK build was still in progress at last inspection. Run [47771436493](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771436493) covers the new mark–release–recapture code and tests and remains in progress. The earlier successful APK artifact from run 47770774422 predates the stage correction and the mark–release–recapture lab; it is not the latest complete build.
+
 
 - Added MarkReleaseRecaptureSimulationCard() to the LAB stage. Students vary the first marked sample (M), second total sample (C) and marked recaptures (R), then see the Lincoln–Petersen estimate (N = MC/R).
 - The model rejects zero/negative inputs and impossible recapture counts (R greater than M or C). It explains the closed-population, mark-retention, harmless-marking, mixing and equal-capture-probability assumptions.
@@ -226,7 +228,7 @@ The population field project protocol was also expanded to explain grid-based ra
 - The random/systematic sampling simulation and point-intercept percentage-cover practical were already connected to the LAB stage in LearningCatalog.kt; they were not newly added by the latest route edit.
 - The population estimator is an interactive worked-calculation activity in EXAMPLES, not a virtual-lab investigation.
 - EcologicalSuccessionCard() had been placed in EXAMPLES. It is now moved to LAB, alongside the sampling and point-intercept investigations, to match its simulation purpose and avoid showing the same activity in two stages.
-- The activity registry and LearningCatalogTest assert the four stable activity identifiers. The stage-specific dispatcher is responsible for rendering the estimator in EXAMPLES and the four investigations in LAB.
+- The activity registry and LearningCatalogTest assert the five stable activity identifiers. The stage-specific dispatcher is responsible for rendering the estimator in EXAMPLES and the four investigations in LAB.
 - Simulated sampling counts and point-intercept demonstrations are model-based. They are not real field observations and must not be copied into the assessed field project.
 
 ### Interactive percentage-cover calculator
