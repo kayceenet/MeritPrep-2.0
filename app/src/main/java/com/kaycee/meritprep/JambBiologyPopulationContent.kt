@@ -93,6 +93,36 @@ A density-dependent factor has an effect that commonly becomes stronger as popul
 A limiting factor restricts population growth, distribution or abundance. Several factors may act together or change in importance across seasons and locations. Do not treat biotic and abiotic influences as isolated: rainfall affects plant growth and food supply, while the abundance of herbivores affects vegetation and competition among plants.""",
                     "A prolonged fall in rainfall can reduce plant growth and food for herbivores; reduced food may lower survival and reproduction, while animals gathering around remaining water can experience greater competition and disease transmission.",
                     "Name the actual factor and explain its effect on survival, reproduction or movement. Distinguish a living influence from a physical or chemical condition."
+                ),
+                JambDeepPoint(
+                    "Human population change and consequences of overcrowding",
+                    """Rapid human population change can result from the balance between births, deaths and migration. A high birth rate, a large proportion of people entering reproductive ages, improved survival and reduced death rates can increase population size. Better healthcare, vaccination, nutrition, safe water and sanitation may reduce mortality. Immigration can increase the population of a town or region, while emigration reduces the population of the place people leave. The relative contribution of each factor depends on the population's age structure, fertility, health and movement.
+
+Overcrowding occurs when the number of people in a place places excessive pressure on available living space, housing, water, food, sanitation, transport and public services. Consequences can include competition for scarce resources, poor housing, inadequate waste disposal, faster transmission of some infectious diseases where contact and sanitation risks increase, pressure on schools and health facilities, pollution and the conversion of natural habitats for settlement. High density alone does not prove overcrowding: planning, infrastructure, resource distribution and living conditions also matter.
+
+Population growth can therefore create serious problems when essential services and resource management do not keep pace. Measures include effective urban and regional planning, accessible education and healthcare, safe water, sanitation, housing, environmental protection and informed reproductive-health services.""",
+                    "If a town's population rises faster than its water supply, housing and sewage systems expand, households may share limited facilities and waste may be poorly managed; the problem is overcrowding relative to infrastructure, not population size alone.",
+                    "Explain demographic causes and link each consequence to pressure on space, resources, services or disease transmission. Do not assume every densely populated settlement is automatically overcrowded."
+                ),
+                JambDeepPoint(
+                    "Intra-specific and inter-specific competition, niche differentiation and succession",
+                    """Competition occurs when organisms require the same limited resource, such as food, water, light, minerals, space, shelter or mates. Intra-specific competition is between individuals of the same species. It can intensify as a population increases, especially when food or space is limited. Inter-specific competition occurs between individuals of different species whose resource requirements overlap. Competition can reduce growth, survival or reproductive success and can therefore influence population size.
+
+Niche differentiation reduces direct competition when species use resources in different ways, places or times. For example, two bird species may feed on insects in different parts of the same tree, or plants may obtain water from different soil depths. This resource partitioning reduces overlap; it does not mean that all competition disappears. If two species depend on exactly the same limiting resource in the same way, one may suppress the other under particular conditions.
+
+Competition also contributes to succession. As pioneer plants modify soil, shade and moisture, later species with different resource requirements may establish. Competition for light, water, minerals and space then helps shape which plants become more abundant. Succession is not caused by competition alone: dispersal, soil development, climate, disturbance and other interactions also influence the sequence.""",
+                    "Seedlings of one tree species may compete strongly with one another for light and water, while two bird species feeding in different canopy zones can reduce inter-specific competition through niche differentiation.",
+                    "Use the words intra-specific and inter-specific precisely. Explain niche differentiation as reduced overlap in resource use, and treat competition as one influence on succession rather than its only cause."
+                ),
+                JambDeepPoint(
+                    "Interactions between biotic and abiotic population factors",
+                    """Population size is affected by interacting living and non-living factors. Biotic influences include food supply, pests, disease, predation, competition and reproductive ability. Abiotic influences include temperature, available space, light, rainfall, topography, atmospheric or water pressure and pH. The same factor may affect different species differently, and a change in one factor can alter several others.
+
+Drought illustrates these interactions. Reduced rainfall lowers water availability and can reduce plant growth. Herbivores may then face food shortages, while animals may gather around the remaining water sources. Concentration in a smaller area can intensify competition for food and space and increase contact between individuals, which may favour transmission of some infectious diseases. Reduced food and water can also lower survival and reproductive success. The population response is therefore produced by a chain of linked abiotic and biotic effects, not by rainfall acting in isolation.
+
+When explaining a population change, identify the initial abiotic or biotic factor, describe the intermediate effects and connect them to births, deaths, immigration or emigration.""",
+                    "During a drought, reduced rainfall can lower grass production, leaving grazing animals with less food and water. Competition may increase around remaining resources, and disease transmission may rise if animals become crowded.",
+                    "Trace the cause-and-effect chain from the physical or chemical condition to food, competition, disease, survival or reproduction; avoid treating interacting factors as independent."
                 )
             ),
             listOf(
