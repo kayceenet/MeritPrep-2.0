@@ -50,7 +50,7 @@ internal data class PopulationSamplingSimulationResult(
 
 internal const val POPULATION_SIMULATION_GRID_SIZE = 5
 internal val populationSamplingVirtualLabTopicIds = setOf("bio-populations")
-internal val populationEcologyVirtualLabActivityIds = setOf(
+internal val populationEcologyInteractiveActivityIds = setOf(
     "population-estimator",
     "quadrat-sampling-simulation",
     "percentage-cover-point-intercept",
