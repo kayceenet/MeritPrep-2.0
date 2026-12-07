@@ -41,6 +41,39 @@ The official PDF organises Biology into Variety of Organisms, Form and Functions
 
 **Scope guard:** The 39-check Growth lesson inventory and 24-question Growth topic bank are not counts of direct JAMB B8 items. Seven concept checks (`bio-growth-01`, `-04`, `-05`, `-28`, `-07`, `-08`, `-09`) and five original practice questions (`bio-grow-001`, `-004`, `-006`, `-023`, `-024`) are currently mapped to the four direct B8 statements/objectives. The remaining checks/questions cover supporting depth, WAEC provisional Growth material or JAMB cross-topic requirements. Root/shoot growth regions and tropic responses must be mapped to B6; meiosis to D2; broader phytohormone effects to B9. Cell-cycle/mitosis, detailed growth measurement and primary/secondary growth must not be claimed as direct B8 coverage.
 
+### Growth topic-bank question-to-syllabus map
+
+The Growth topic bank contains 24 original questions. The `AssessmentQuestion` model currently stores the lesson/topic ID; this table provides the source-controlled statement-level mapping for the Growth bank. Do not treat the topic ID alone as proof that every question assesses B8.
+
+| Question ID | Syllabus statement or extension | Mapping class |
+|---|---|---|
+| `bio-grow-001` | B8 meaning of growth | Direct JAMB B8 |
+| `bio-grow-002` | Cell division and cell-number increase during growth | WAEC Growth extension (provisional) |
+| `bio-grow-003` | B6 identification of root/shoot growth regions and apical meristems | JAMB B6 cross-topic |
+| `bio-grow-004` | B8 seed-germination conditions | Direct JAMB B8 |
+| `bio-grow-005` | Radicle emergence during germination | B8 supporting mechanism; not a separate candidate objective |
+| `bio-grow-006` | Epigeal germination and cotyledon position | Direct JAMB B8 |
+| `bio-grow-007` | Ethylene and fruit ripening | JAMB B9 phytohormone cross-topic |
+| `bio-grow-008` | Auxin, cell elongation and tropic responses | JAMB B6/B9 cross-topic |
+| `bio-grow-009` | Dry-mass measurement of plant growth | WAEC Growth extension (provisional) |
+| `bio-grow-010` | Cytokinin and cell division | JAMB B9 phytohormone cross-topic |
+| `bio-grow-011` | Chromosome structure after DNA replication | JAMB D2 chromosome/DNA supporting detail; not B8 |
+| `bio-grow-012` | Stages of mitosis | WAEC Growth extension (provisional) |
+| `bio-grow-013` | Chromosome-number maintenance in mitosis | WAEC Growth extension (provisional) |
+| `bio-grow-014` | Separation of homologous chromosomes at anaphase I | JAMB D2 meiosis |
+| `bio-grow-015` | Separation of sister chromatids at anaphase II | JAMB D2 meiosis |
+| `bio-grow-016` | Crossing over in prophase I | JAMB D2 meiosis |
+| `bio-grow-017` | Independent assortment at metaphase I | JAMB D2 meiosis |
+| `bio-grow-018` | One DNA-replication phase before the two meiotic divisions | JAMB D2 meiosis/chromosome sequence |
+| `bio-grow-019` | Haploid human gamete chromosome number | JAMB D2 heredity and B7 reproduction context |
+| `bio-grow-020` | Fusion of haploid nuclei at fertilisation restores diploidy | JAMB B7 reproduction |
+| `bio-grow-021` | Mitosis in growth, replacement and tissue repair | WAEC Growth extension (provisional) |
+| `bio-grow-022` | Reduction of chromosome number during meiosis | JAMB D2 meiosis |
+| `bio-grow-023` | Direct comparison of epigeal and hypogeal germination | Direct JAMB B8 |
+| `bio-grow-024` | Apply germination conditions to plant growth: oxygen limitation in waterlogged soil | Direct JAMB B8 application |
+
+**Direct B8 practice items:** `bio-grow-001`, `bio-grow-004`, `bio-grow-006`, `bio-grow-023` and `bio-grow-024`. The other 19 questions are supporting germination content, JAMB cross-topic material or provisional WAEC extensions. The WAEC classifications remain provisional until the current WAEC Nigeria primary syllabus is obtained and reviewed.
+
 Supplementary note: the lesson also contains a separate drug-abuse/addiction teaching block. It is not counted as verified JAMB C7 coverage because the currently verified official IBASS Biology PDF does not list drug abuse under this topic. Reclassify only if a newer official JAMB syllabus confirms it.
 | D1. Variation in populations | Continuous/discontinuous, morphological and physiological variation; height, weight, colour, fingerprints, tongue rolling, PTC tasting and blood groups; frequency distributions; applications to transfusion, paternity and identification. | `bio-variation` (6 objectives, 12 teaching points, 18 checks; frequency-distribution lab with class-width control and frequency bars; 26-mark plant-variation field project with topic-specific verification) |
 | D2. Heredity | Heritable/non-heritable traits; chromosomes and DNA; transmission of characters; segregation during meiosis and recombination at fertilisation; probability, sex determination and sex-linked traits; cross-breeding and breeding practice; sickle-cell and Rhesus context. | `bio-heredity` (10 lesson objectives across JAMB D2 plus separately labelled WAEC/advanced strands, 22 teaching points, 23 checks; six-panel inheritance/DNA/maize lab; 26-mark breeding project with observed-versus-expected analysis and topic-specific verification). The `bio-growth` lesson adds meiosis teaching and cross-topic checks `bio-growth-15` to `bio-growth-19` and `bio-growth-30`; these must be counted under D2, not B8. |
