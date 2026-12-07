@@ -57,7 +57,7 @@ internal val populationEcologyProjectRubric = listOf(
     "Raw counts, repeats, table headings and units" to 4,
     "Correct density and habitat-population calculations" to 4,
     "Consistent percentage-cover grid scoring and calculation" to 4,
-    "Interpretation of variation and sampling pattern" to 4,
+    "Interpretation of variation and sampling pattern" to 3,
     "Evidence-based conclusion linked to the question" to 3,
     "Limitations and realistic improvements" to 2
 )
