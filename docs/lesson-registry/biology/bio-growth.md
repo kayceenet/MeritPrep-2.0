@@ -129,7 +129,7 @@ The dedicated report workspace records germinated and tested seed counts, resear
 
 - WAEC objective bank: 13 original MeritPrep questions, each with four options, one answer, a correct-answer explanation and three distractor explanations. They are explicitly labelled as original practice, not reproduced WAEC past questions.
 - WAEC structured theory: 12 original tasks totalling 85 marks, with per-task marking points and locally saved learner responses. The marking guide is a self-check aid, not automatic teacher grading or an official WAEC marking scheme.
-- The WAEC objective bank previously existed but was not called by the Growth Quiz-stage dispatcher. The route contract and Quiz-stage call were added in commits `f47d4a9ac42da8d4a49872069592470ca42b8431`, `dedd b94274ed79fbfb2d3c7bd3b4fd5a74e92a32` (test), and `fafd002c3db420c6812d03a6ddf58d5f249e3d44` (lesson route). The route contract limits this objective practice to `bio-growth`. Current-head CI for this routing correction must be verified separately from the earlier passing build.
+- The WAEC objective bank previously existed but was not called by the Growth Quiz-stage dispatcher. The route contract and Quiz-stage call were added in commits `f47d4a9ac42da8d4a49872069592470ca42b8431`, `deddb94274ed79fbfb2d3c7bd3b4fd5a74e92a32` (test), and `fafd002c3db420c6812d03a6ddf58d5f249e3d44` (lesson route). The route contract limits this objective practice to `bio-growth`. Current-head CI for this routing correction must be verified separately from the earlier passing build.
 
 ## 5. Regression and verification evidence
 
