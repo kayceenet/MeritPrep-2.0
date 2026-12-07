@@ -169,14 +169,14 @@ Relevant commits:
 - The learner records the site, target organism, sampling rationale, habitat/quadrat area, at least ten raw quadrat counts (including zeros), prediction, interpretation, conclusion and limitation.
 - Supports random or systematic sampling; the brief distinguishes random placement from systematic transects and requires permission and field safety.
 - Uses the existing estimatePopulationFromQuadrats(...) calculation engine. Displays total count, sampled area, density and estimated habitat population; invalid values and sampled area exceeding habitat area are rejected by the shared engine.
-- Adds a 26-mark assessment rubric and three topic-specific project-verification questions on sampling bias, density calculation and suitable quadrat populations.
+- Adds a 30-mark assessment rubric and three topic-specific project-verification questions on sampling bias, density calculation and suitable quadrat populations.
 - The verification questions now provide option-sensitive explanations for correct and incorrect choices.
 - The project record is saved through the existing local notes store under lesson-project-bio-populations; the field-record completeness check is explicitly not presented as proof that observations are genuine or unbiased.
 
 ### Regression coverage added
 
 - PopulationEcologyFieldProjectTest.kt: valid ten-quadrat record and expected arithmetic; rejects too few, malformed and negative counts; rejects missing rationale, unsupported method and impossible sampled-area inputs.
-- LearningCatalogTest.kt: asserts the 26-mark rubric, three four-option verification questions and the topic-specific feedback explanations.
+- LearningCatalogTest.kt: asserts the 30-mark rubric, three four-option verification questions and the topic-specific feedback explanations.
 
 ### Latest verification status
 
