@@ -188,7 +188,7 @@ class BiologyQuestionBankTest {
     @Test
     fun coordinationBankHasUniqueIdsAndValidKeys() {
         val questions = BiologyQuestionBank.coordination
-        assertEquals(14, questions.size)
+        assertEquals(21, questions.size)
         assertEquals(questions.size, questions.map { it.id }.toSet().size)
         questions.forEach { question ->
             assertEquals("bio-coordination", question.topicId)
@@ -219,6 +219,22 @@ class BiologyQuestionBankTest {
     }
 
     @Test
+    fun coordinationBankCoversSkinNoseTongueEarAndVisionDefects() {
+        val questions = BiologyQuestionBank.coordination.associateBy { it.id }
+        val senseOrganIds = (15..21).map { "bio-coord-" + it.toString().padStart(3, '0') }
+        assertTrue(questions.keys.containsAll(senseOrganIds))
+        val senseItems = senseOrganIds.map { questions.getValue(it) }
+        assertTrue(senseItems.all { it.syllabusObjectiveIds == listOf("jamb-bio-b9-o4") })
+        assertTrue(questions.getValue("bio-coord-015").prompt.contains("skin", ignoreCase = true))
+        assertTrue(questions.getValue("bio-coord-016").prompt.contains("smell", ignoreCase = true))
+        assertTrue(questions.getValue("bio-coord-017").prompt.contains("Taste", ignoreCase = true))
+        assertTrue(questions.getValue("bio-coord-018").prompt.contains("sound", ignoreCase = true))
+        assertTrue(questions.getValue("bio-coord-019").explanation.contains("myopia", ignoreCase = true))
+        assertTrue(questions.getValue("bio-coord-020").explanation.contains("hypermetropia", ignoreCase = true))
+        assertTrue(questions.getValue("bio-coord-021").explanation.contains("near vision", ignoreCase = true))
+    }
+
+    @Test
     fun coordinationBankMapsEachQuestionToJambObjectivesAndExplainsEveryDistractor() {
         val expectedObjectives = mapOf(
             "bio-coord-001" to setOf("jamb-bio-b9-o7", "jamb-bio-b9-o8"),
@@ -234,7 +250,14 @@ class BiologyQuestionBankTest {
             "bio-coord-011" to setOf("jamb-bio-b9-o6"),
             "bio-coord-012" to setOf("jamb-bio-b9-o6"),
             "bio-coord-013" to setOf("jamb-bio-b9-o6"),
-            "bio-coord-014" to setOf("jamb-bio-b9-o6")
+            "bio-coord-014" to setOf("jamb-bio-b9-o6"),
+            "bio-coord-015" to setOf("jamb-bio-b9-o4"),
+            "bio-coord-016" to setOf("jamb-bio-b9-o4"),
+            "bio-coord-017" to setOf("jamb-bio-b9-o4"),
+            "bio-coord-018" to setOf("jamb-bio-b9-o4"),
+            "bio-coord-019" to setOf("jamb-bio-b9-o4"),
+            "bio-coord-020" to setOf("jamb-bio-b9-o4"),
+            "bio-coord-021" to setOf("jamb-bio-b9-o4")
         )
         val questions = BiologyQuestionBank.coordination.associateBy { it.id }
         assertEquals(expectedObjectives.keys, questions.keys)
@@ -432,7 +455,7 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem() {
         val questions = BiologyQuestionBank.all
-        assertEquals(270, questions.size)
+        assertEquals(277, questions.size)
         assertEquals(questions.size, questions.map { it.prompt.trim().lowercase() }.toSet().size)
         questions.forEach { question ->
             assertTrue(question.options.all { it.isNotBlank() })
