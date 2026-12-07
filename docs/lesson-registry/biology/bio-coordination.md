@@ -109,7 +109,7 @@ The same `BiologySupplementalLessonActivity("bio-coordination")` block was previ
 - `JambBiologyDeepContentTest`: nine objectives, 34 teaching points, 43 unique checks, 129 distractor explanations and semantic plant-hormone point mapping.
 - `BiologyQuestionBankTest`: 14 unique B9 questions, direct assessment of all four named plant hormones and the 270-question global Biology bank total.
 - `CoordinationWaecTheoryPracticeTest`: five theory tasks, 41 total marks and exact marking-point totals.
-- `BiologySupplementalActivityPlacementTest`: prevents the same B9 supplemental block from appearing in both Examples and Virtual Lab.
+- `BiologySupplementalActivityPlacementTest`: confirms the B9 supplemental block is excluded from Examples and remains registered for the Virtual Lab dispatcher.
 - `TopicScenarioActivitiesTest`: verifies the B9 dehydration/ADH Context scenario.
 - `CoordinationHomeostasisProjectTest`: verifies cooling calculations, invalid-input handling and the 20-mark project rubric.
 
