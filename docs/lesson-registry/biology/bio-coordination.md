@@ -129,3 +129,15 @@ The previous CI run `47372667400` covered the earlier 40-check implementation on
 6. Test the complete lesson on phone and tablet, including physical-device installation, saved responses, stage unlocking and navigation.
 
 **Release decision:** IN DEVELOPMENT. The lesson is not certified syllabus-complete or release-approved.
+
+## 9. CI follow-up — 7 December 2026
+
+The exact-head run [47903587890](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47903587890) compiled the app but failed three unit tests before the APK build: full-bank answer-position balance, the stale global Biology bank count and the WAEC sense-organ coverage wording.
+
+Corrective changes on the active branch:
+
+- Reordered the options in existing Evolution Evidence items `bio-evo-e-006` and `bio-evo-e-007`, preserving each correct answer and its explanation while balancing the 277-item bank. The current source parse confirms A/B/C/D counts of **70/69/69/69**.
+- Updated the global question-bank count assertion from 270 to 277.
+- Clarified the WAEC theory prompt to name the five sense organs explicitly; the assessed content already included their receptor structures and stimuli.
+
+No lesson/check/question IDs were added, removed or renamed. The Coordination lesson remains **IN DEVELOPMENT**. The corrected exact-head CI, APK artifact, independent academic review, primary WAEC syllabus verification and physical-device checks are still pending.
