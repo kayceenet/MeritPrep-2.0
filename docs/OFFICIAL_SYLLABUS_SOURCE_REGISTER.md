@@ -1,6 +1,6 @@
 # Official syllabus source register
 
-**Last checked:** 6 December 2026  
+**Last checked:** 7 December 2026  
 **Purpose:** Keep syllabus mapping tied to primary examination-board sources. This register is a source record, not a claim that every statement has already been mapped or taught.
 
 ## JAMB UTME
@@ -17,6 +17,8 @@ The Chemistry PDF was opened and its detailed syllabus headings and objectives w
 
 The Biology PDF begins with the detailed syllabus section on variety of organisms and specifies learning objectives for living organisms, cell structure, levels of organisation and organism diversity. Biology's current repository map has 24 learning units. These units still require an explicit statement-by-statement crosswalk to the current PDF.
 
+A further direct-source check on 7 December 2026 confirmed the Biology PDF remains accessible at the official IBASS URL. Section B, Topic 8 (printed page 33) specifies the meaning of growth and seed germination/conditions; its candidate objectives are to apply germination conditions to plant growth and differentiate epigeal and hypogeal germination. The Growth crosswalk now records these statements separately from B6 root/shoot growth-region and tropism objectives, B9 phytohormone objectives and D2 meiosis objectives. See `JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`.
+
 The Physics PDF is the source used by the 39-topic ordered map. The 39 topic entries are currently assembled from the base Physics syllabus list and the five course-extension files. The exact objective statements and their placement in lessons still require a full crosswalk and subject review.
 
 ## WAEC WASSCE
@@ -28,7 +30,7 @@ Official WAEC Nigeria pages confirm that examination syllabuses are made availab
 
 **Primary-source limitation:** WAEC Nigeria's official FAQ confirms that subject syllabuses are made available on the Council's website, but the direct current PDFs were not located on the official WAEC domain during this review.
 
-A fresh check on 6 December 2026 again did not locate a current WAEC Biology syllabus PDF on the official WAEC Nigeria site. Official WAEC e-learning examiner materials remain useful primary evidence for the demands of specific past practical and theory questions (for example, the 2022 Biology Paper 3 castor-seed practical), but an examiner report or past paper is not a substitute for the current syllabus. The WAEC Biology crosswalk therefore remains provisional.
+A fresh check on 7 December 2026 again did not locate a current WAEC Biology syllabus PDF on the official WAEC Nigeria site or its current news index. The official pages continue to establish that Biology is an examinable science subject and refer candidates to Council syllabuses, but they do not provide the current Biology syllabus document in the accessible material. The third-party copy therefore remains provisional. Official WAEC e-learning examiner materials remain useful primary evidence for the demands of specific past practical and theory questions (for example, the 2022 Biology Paper 3 castor-seed practical), but an examiner report or past paper is not a substitute for the current syllabus. The WAEC Biology crosswalk therefore remains provisional.
 
 A third-party-hosted copy was also inspected directly: [WAEC_Biology_Syllabus.pdf on schoolingng.com](https://schoolingng.com/wp-content/uploads/2026/10/WAEC_Biology_Syllabus.pdf). Its extracted printed pages 5–6 include the Growth requirements (mitosis, enlargement, differentiation, dry-mass/size/length/cell-number measures, plant growth regions, auxins, tropisms, root/shoot-tip microscopy, and primary/secondary growth) and the examination scheme. The host is not a WAEC domain, and the PDF's upload path/date does not prove that the document is a newly issued 2026/2027 syllabus. It is recorded as a corroborating working copy only, not as primary-source verification.
 
