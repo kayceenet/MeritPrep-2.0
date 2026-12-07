@@ -1251,7 +1251,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                                 }
                             } else {
                                 Text("Assessment result", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                                Text(exerciseScore.toString() + " / " + practiceQuestions.size + " correct", style = MaterialTheme.typography.headlineMedium, color = if (exercisePercent >= 80) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
+                                Text(exerciseScore.toString() + " / " + practiceQuestions.size + " correct", style = MaterialTheme.typography.headlineMedium, color = if (hasPassedLessonMastery(exercisePercent)) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
                                 Text("Score: " + exercisePercent + "%")
                                 Text(if (hasPassedLessonMastery(exercisePercent)) "You have scored above 80% and met the lesson mastery threshold." else "You need a score above 80% to unlock the next lesson. Review the explanations and retake the assessment.")
                                 OutlinedButton(onClick = {
