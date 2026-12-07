@@ -231,6 +231,7 @@ Append a new entry after each coherent implementation or audit batch. Do not ove
 | Date | Branch / commit | Scope | Tests and CI | APK artifact | Review / device evidence | Remaining issues |
 |---|---|---|---|---|---|---|
 | 2026-12-07 | `content/jamb-syllabus-depth-phase-1` / `5ed0c05fec6f250bb6ed21ef99151e1343660893` | Baseline for this register; PR #6 Biology deep-content batch. | Cross-unit feedback CI run requires fresh verification; do not infer pass from PR narrative. | No artifact recorded for the latest head in this baseline. | Independent academic and physical-device review pending. | See Sections 4 and 8. |
+| 2026-12-07 | `content/jamb-syllabus-depth-phase-1` / `abc6197e4991ffa666415914e354e11a4acd1757` | Created this master register and made it mandatory in `AGENTS.md`. | Documentation-only change; no Android test result claimed. | N/A — no APK produced by this documentation change. | Both files fetched again from GitHub after commit to verify content. | The register is an initial baseline; the latest Biology CI run and current branch state still require verification. |
 
 ## 10. Change-control rules
 
