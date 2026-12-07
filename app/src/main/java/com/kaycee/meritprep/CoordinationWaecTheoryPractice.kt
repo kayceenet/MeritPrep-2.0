@@ -53,15 +53,15 @@ internal object CoordinationWaecTheoryBank {
             prompt = "(a) Name one major receptor or specialised structure in each of the eye, ear, skin, nose and tongue, and state the stimulus detected. (5 marks) (b) Explain myopia and state how it is corrected. (2 marks) (c) Explain hypermetropia and state how it is corrected. (2 marks)",
             marks = 9,
             markingPoints = listOf(
-                "[1 mark] Eye: rods/cones in the retina detect light.",
-                "[1 mark] Ear: hair cells in the cochlea detect sound-related vibrations; semicircular canals detect rotational movement.",
-                "[1 mark] Skin: receptors such as Pacinian corpuscles detect pressure/vibration; other receptors detect temperature or pain.",
-                "[1 mark] Nose: olfactory receptors detect airborne chemicals; tongue: taste-bud receptor cells detect dissolved chemicals.",
-                "[1 mark] Myopia: distant images focus in front of the retina; a concave (diverging) lens moves the focus back onto the retina.",
-                "[1 mark] Hypermetropia: near images tend to focus behind the retina; a convex (converging) lens brings the focus forward onto the retina.",
-                "[1 mark] Award the myopia correction only for a correctly identified concave/diverging lens linked to the focal position.",
-                "[1 mark] Award the hypermetropia correction only for a correctly identified convex/converging lens linked to the focal position.",
-                "[1 mark] Use correct terminology for the receptor/structure and the stimulus detected; do not award a sense organ name alone."
+                "[1 mark] Eye: rods and cones in the retina detect light.",
+                "[1 mark] Ear: hair cells in the cochlea detect sound-related vibrations.",
+                "[1 mark] Skin: sensory receptors detect stimuli such as pressure, temperature or pain.",
+                "[1 mark] Nose: olfactory receptors detect airborne chemicals.",
+                "[1 mark] Tongue: taste-bud receptor cells detect dissolved chemicals.",
+                "[1 mark] Myopia: distant images focus in front of the retina.",
+                "[1 mark] Myopia is corrected with a concave (diverging) lens.",
+                "[1 mark] Hypermetropia: near images tend to focus behind the retina.",
+                "[1 mark] Hypermetropia is corrected with a convex (converging) lens."
             )
         ),
         CoordinationWaecTheoryTask(
@@ -88,17 +88,19 @@ internal object CoordinationWaecTheoryBank {
         ),
         CoordinationWaecTheoryTask(
             id = "coordination-waec-05",
-            prompt = "Describe how negative feedback helps regulate blood glucose after a carbohydrate-rich meal. Then state how the body responds when blood glucose falls below its normal range. (8 marks)",
-            marks = 8,
+            prompt = "(a) Explain the negative-feedback control of blood glucose after a carbohydrate-rich meal and when blood glucose falls. (4 marks) (b) Describe two responses when body temperature rises and two when it falls. (4 marks) (c) State how ADH helps conserve water during dehydration. (2 marks)",
+            marks = 10,
             markingPoints = listOf(
-                "[1 mark] Blood glucose rises after digestion and absorption of carbohydrate.",
-                "[1 mark] Pancreatic beta cells detect the rise and release insulin.",
-                "[1 mark] Insulin increases glucose uptake by responsive tissues.",
-                "[1 mark] Insulin promotes conversion of glucose to glycogen in liver and muscle, helping blood glucose fall.",
-                "[1 mark] As blood glucose returns towards its normal range, the stimulus for insulin release decreases: negative feedback.",
-                "[1 mark] When blood glucose falls, pancreatic alpha cells release glucagon.",
-                "[1 mark] Glucagon stimulates glycogen breakdown and glucose release by the liver.",
-                "[1 mark] Blood glucose rises towards its normal range, reducing the stimulus for further glucagon release."
+                "[1 mark] After a meal, rising blood glucose stimulates pancreatic beta cells to release insulin.",
+                "[1 mark] Insulin increases glucose uptake and promotes glycogen formation in the liver and muscles.",
+                "[1 mark] As blood glucose falls towards normal, insulin release decreases through negative feedback.",
+                "[1 mark] Low blood glucose stimulates pancreatic alpha cells to release glucagon, which promotes hepatic glycogen breakdown and glucose release.",
+                "[1 mark] When hot, sweating increases evaporative heat loss.",
+                "[1 mark] Skin arterioles dilate, increasing blood flow near the surface and heat loss.",
+                "[1 mark] When cold, skin arterioles constrict, reducing heat loss.",
+                "[1 mark] Shivering produces heat through repeated skeletal-muscle contractions.",
+                "[1 mark] During dehydration, increased blood osmolarity stimulates ADH release from the posterior pituitary.",
+                "[1 mark] ADH increases water reabsorption in kidney collecting ducts, producing a smaller volume of more concentrated urine."
             )
         )
     )
