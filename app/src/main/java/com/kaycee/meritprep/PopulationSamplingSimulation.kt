@@ -54,6 +54,7 @@ internal val populationEcologyInteractiveActivityIds = setOf(
     "population-estimator",
     "quadrat-sampling-simulation",
     "percentage-cover-point-intercept",
+    "mark-release-recapture",
     "ecological-succession"
 )
 private const val POPULATION_SIMULATION_CELL_COUNT = POPULATION_SIMULATION_GRID_SIZE * POPULATION_SIMULATION_GRID_SIZE
