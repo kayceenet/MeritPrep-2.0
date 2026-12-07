@@ -278,6 +278,36 @@ class LearningCatalogTest {
 
 
     @Test
+    fun evolutionSelectionProjectHasAssessedRubricAndSpecificVerification() {
+        assertEquals(26, evolutionSelectionProjectRubric.sumOf { it.second })
+        val questions = evolutionTheoryProjectVerificationQuestions()
+        assertEquals(3, questions.size)
+        questions.forEach { question ->
+            assertEquals(4, question.second.size)
+            assertEquals(4, question.second.toSet().size)
+            assertTrue(question.third in question.second.indices)
+        }
+        assertTrue(questions[0].second[questions[0].third].contains("reproductive success"))
+        assertTrue(questions[1].second[questions[1].third].contains("survive and reproduce"))
+        assertTrue(questions[2].second[questions[2].third].contains("random change"))
+    }
+
+    @Test
+    fun evolutionEvidenceSynthesisProjectHasAssessedRubricAndSpecificVerification() {
+        assertEquals(26, evolutionEvidenceSynthesisProjectRubric.sumOf { it.second })
+        val questions = evolutionEvidenceProjectVerificationQuestions()
+        assertEquals(3, questions.size)
+        questions.forEach { question ->
+            assertEquals(4, question.second.size)
+            assertEquals(4, question.second.toSet().size)
+            assertTrue(question.third in question.second.indices)
+        }
+        assertTrue(questions[0].second[questions[0].third].contains("homologous structures"))
+        assertTrue(questions[1].second[questions[1].third].contains("lower layer"))
+        assertTrue(questions[2].second[questions[2].third].contains("other evidence"))
+    }
+
+    @Test
     fun biotechnologyIndustryProjectHasTopicSpecificVerification() {
         val questions = biotechnologyIndustryProjectVerificationQuestions()
         assertEquals(3, questions.size)
