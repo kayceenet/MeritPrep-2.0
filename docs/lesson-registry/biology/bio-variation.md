@@ -159,7 +159,7 @@ Relevant test names:
 - `frequencyDistributionRejectsInvalidWidthMeasurementsAndExcessiveClasses`
 - `variationPopulationProjectHasAssessedRubricAndSpecificVerification`
 
-The Variation implementation and new tests require a successful CI run on the latest branch head before being considered verified. No APK or physical-device result is claimed for this batch.
+The Variation implementation and new tests passed unit tests, debug APK build and artifact upload in [47731174890](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731174890). Later Heredity and Biotechnology changes require their own current-head CI. No physical-device or academic-review result is claimed for this batch.
 
 ## 6. Change-control and duplicate prevention
 
