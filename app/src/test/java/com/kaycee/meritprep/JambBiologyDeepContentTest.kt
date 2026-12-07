@@ -539,8 +539,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun evolutionTheoryDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
         val checks = JambBiologyDeepContent.forTopic("bio-evolution-theory").flatMap { it.checks }
-        assertEquals(24, checks.size)
-        assertEquals(72, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(25, checks.size)
+        assertEquals(75, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
             assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
@@ -1241,7 +1241,7 @@ class JambBiologyDeepContentTest {
 
         assertEquals(6, objectives.size)
         assertEquals(15, objectives.sumOf { it.points.size })
-        assertEquals(24, checks.size)
+        assertEquals(25, checks.size)
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.all { objective ->
             objective.points.all { point ->
@@ -1262,12 +1262,14 @@ class JambBiologyDeepContentTest {
         assertTrue(populationTeaching.any { it.teaching.contains("drought", ignoreCase = true) })
         assertTrue(populationTeaching.any { it.teaching.contains("climax", ignoreCase = true) })
         assertTrue(populationTeaching.any { it.teaching.contains("percentage cover", ignoreCase = true) })
+        assertTrue(populationTeaching.any { it.teaching.contains("28 ÷ 100", ignoreCase = true) })
 
         assertEquals(2, checks.getValue("bio-pop-20").pointIndex)
         assertEquals(3, checks.getValue("bio-pop-21").pointIndex)
         assertEquals(4, checks.getValue("bio-pop-22").pointIndex)
         assertEquals(0, checks.getValue("bio-pop-23").pointIndex)
         assertEquals(1, checks.getValue("bio-pop-24").pointIndex)
+        assertEquals(1, checks.getValue("bio-pop-25").pointIndex)
         assertTrue(checks.values.all { check ->
             check.options.size == 4 &&
                 check.answer in check.options.indices &&
