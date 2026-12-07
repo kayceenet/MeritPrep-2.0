@@ -31,6 +31,11 @@ import java.util.Locale
 
 data class PopulationFieldProjectRecord(
     val site: String,
+    val investigationQuestion: String,
+    val apparatus: String,
+    val independentVariable: String,
+    val dependentVariable: String,
+    val controlledVariables: String,
     val species: String,
     val samplingMethod: String,
     val methodRationale: String,
@@ -46,9 +51,9 @@ data class PopulationFieldProjectRecord(
 )
 
 internal val populationEcologyProjectRubric = listOf(
-    "Aim, site description and focused population question" to 2,
-    "Site selection, permission and field safety" to 3,
-    "Suitable quadrat method and sampling rationale" to 4,
+    "Aim, site description and focused population question" to 3,
+    "Apparatus, site permission and field safety" to 3,
+    "Sampling design, variables and method rationale" to 4,
     "Raw counts, repeats, table headings and units" to 4,
     "Correct density and habitat-population calculations" to 4,
     "Consistent percentage-cover grid scoring and calculation" to 4,
@@ -93,6 +98,11 @@ internal fun meanPopulationPercentageCover(occupiedCellCounts: List<Int>, totalG
 /** Completeness check only: it does not certify that field observations are genuine or unbiased. */
 internal fun isPopulationFieldProjectRecordComplete(record: PopulationFieldProjectRecord): Boolean {
     if (record.site.isBlank() || record.species.isBlank()) return false
+    if (record.investigationQuestion.trim().length < 20) return false
+    if (record.apparatus.trim().length < 10) return false
+    if (record.independentVariable.trim().length < 8) return false
+    if (record.dependentVariable.trim().length < 8) return false
+    if (record.controlledVariables.trim().length < 15) return false
     if (record.samplingMethod !in setOf("Random", "Systematic")) return false
     if (record.methodRationale.trim().length < 20) return false
     if (record.prediction.trim().length < 20) return false
@@ -114,6 +124,11 @@ internal fun populationRecordFromJson(raw: String): PopulationFieldProjectRecord
     val json = runCatching { JSONObject(raw) }.getOrElse { JSONObject() }
     return PopulationFieldProjectRecord(
         site = json.optString("site"),
+        investigationQuestion = json.optString("investigationQuestion"),
+        apparatus = json.optString("apparatus"),
+        independentVariable = json.optString("independentVariable"),
+        dependentVariable = json.optString("dependentVariable"),
+        controlledVariables = json.optString("controlledVariables"),
         species = json.optString("species"),
         samplingMethod = json.optString("samplingMethod", "Random"),
         methodRationale = json.optString("methodRationale"),
@@ -131,6 +146,11 @@ internal fun populationRecordFromJson(raw: String): PopulationFieldProjectRecord
 
 internal fun PopulationFieldProjectRecord.toJson(): String = JSONObject()
     .put("site", site)
+    .put("investigationQuestion", investigationQuestion)
+    .put("apparatus", apparatus)
+    .put("independentVariable", independentVariable)
+    .put("dependentVariable", dependentVariable)
+    .put("controlledVariables", controlledVariables)
     .put("species", species)
     .put("samplingMethod", samplingMethod)
     .put("methodRationale", methodRationale)
@@ -153,6 +173,11 @@ internal fun PopulationEcologyFieldProject(
 ) {
     val restored = remember(initialRecord) { populationRecordFromJson(initialRecord) }
     var site by remember(initialRecord) { mutableStateOf(restored.site) }
+    var investigationQuestion by remember(initialRecord) { mutableStateOf(restored.investigationQuestion) }
+    var apparatus by remember(initialRecord) { mutableStateOf(restored.apparatus) }
+    var independentVariable by remember(initialRecord) { mutableStateOf(restored.independentVariable) }
+    var dependentVariable by remember(initialRecord) { mutableStateOf(restored.dependentVariable) }
+    var controlledVariables by remember(initialRecord) { mutableStateOf(restored.controlledVariables) }
     var species by remember(initialRecord) { mutableStateOf(restored.species) }
     var samplingMethod by remember(initialRecord) { mutableStateOf(restored.samplingMethod.ifBlank { "Random" }) }
     var methodRationale by remember(initialRecord) { mutableStateOf(restored.methodRationale) }
@@ -169,7 +194,8 @@ internal fun PopulationEcologyFieldProject(
     var verified by remember(initialRecord) { mutableStateOf(false) }
 
     val record = PopulationFieldProjectRecord(
-        site, species, samplingMethod, methodRationale, habitatArea, quadratArea,
+        site, investigationQuestion, apparatus, independentVariable, dependentVariable, controlledVariables,
+        species, samplingMethod, methodRationale, habitatArea, quadratArea,
         rawCounts, rawCoverCellCounts, totalGridCells, prediction, interpretation, conclusion, limitation
     )
     val complete = isPopulationFieldProjectRecordComplete(record)
@@ -191,10 +217,17 @@ internal fun PopulationEcologyFieldProject(
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Population ecology field investigation", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Text("Investigate the abundance of one plant or slow-moving organism in a defined habitat. This is a real field project: enter observations you collect yourself. Do not present example or invented counts as field measurements.")
+            Text("Plan the investigation before collecting data. State a focused question, identify the variables, list the apparatus and keep measurement procedures consistent. For a descriptive survey, do not invent a manipulated independent variable; describe the sampling gradient or state that none is manipulated.", style = MaterialTheme.typography.bodyMedium)
             Text("Field method and safety", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text("Obtain permission, choose a safe site, identify one species consistently, and use equal-sized quadrats. For random sampling, divide the habitat into a grid, number the possible positions and select coordinates at random; do not choose convenient or visibly dense patches. For systematic sampling, lay a transect and place quadrats at a stated fixed interval, especially when investigating a habitat gradient. Count every quadrat, including zero counts, and repeat sampling where possible. Apply one boundary rule consistently, such as counting organisms touching the top and right edges but excluding those touching the bottom and left edges, so boundary individuals are not counted twice. Avoid damaging organisms or entering unsafe, protected or private areas.")
             OutlinedTextField(site, { site = it; changed() }, modifier = Modifier.fillMaxWidth(), label = { Text("Site and habitat description") }, minLines = 2)
+            OutlinedTextField(investigationQuestion, { investigationQuestion = it; changed() }, modifier = Modifier.fillMaxWidth(), label = { Text("Focused investigation question") }, supportingText = { Text("Example: How do grass density and percentage cover vary with distance from the footpath?") }, minLines = 2)
+            OutlinedTextField(apparatus, { apparatus = it; changed() }, modifier = Modifier.fillMaxWidth(), label = { Text("Apparatus and materials used") }, supportingText = { Text("For example: equal-sized quadrat with grid, measuring tape, random-coordinate method, field guide, record sheet and pencil.") }, minLines = 2)
             OutlinedTextField(species, { species = it; changed() }, modifier = Modifier.fillMaxWidth(), label = { Text("Target species / organism") })
+            Text("Variables and measurement plan", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            OutlinedTextField(independentVariable, { independentVariable = it; changed() }, modifier = Modifier.fillMaxWidth(), label = { Text("Independent variable or sampling gradient") }, supportingText = { Text("State the factor being compared, or write that this is a descriptive survey with no manipulated variable.") }, minLines = 2)
+            OutlinedTextField(dependentVariable, { dependentVariable = it; changed() }, modifier = Modifier.fillMaxWidth(), label = { Text("Dependent variable(s) measured") }, supportingText = { Text("Name the response and units, e.g. individuals/m² and percentage cover.") }, minLines = 2)
+            OutlinedTextField(controlledVariables, { controlledVariables = it; changed() }, modifier = Modifier.fillMaxWidth(), label = { Text("Controlled factors and consistent procedures") }, supportingText = { Text("For example: quadrat area, grid size, cell-centre rule, target species, boundary rule and sampling period.") }, minLines = 2)
             Text("Sampling design", fontWeight = FontWeight.SemiBold)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("Random", "Systematic").forEach { method ->
