@@ -44,6 +44,9 @@ Use one status per requirement. Where a requirement has several syllabus stateme
 | Document / evidence | Role | Rule |
 |---|---|---|
 | `AGENTS.md` | Mandatory repository and workflow instructions | Governs every run. |
+
+| `AI_START_HERE.md` | Universal onboarding and repository-discovery entry point for any AI assistant or developer, including new sessions without prior context | Mandatory first-session bootstrap; follow its discovery sequence and all referenced documents. |
+| `CLAUDE.md` / `GEMINI.md` | Tool-specific pointers to the universal project instructions | Convenience entry points only; `AI_START_HERE.md` remains canonical. |
 | `docs/LESSON_DEVELOPMENT_REGISTRY.md` | Stable lesson IDs, lesson-by-lesson inventory, status model, duplicate/overwrite safeguards and change history | Mandatory before modifying any lesson; update after every lesson-level change. |
 | `docs/MASTER_PRODUCT_SPEC.md` | Product requirements baseline | Defines agreed product scope. |
 | `docs/ACADEMIC_LESSON_MASTERY_STANDARD.md` | Teaching, practical, assessment and mastery acceptance standard | Mandatory academic acceptance criteria. |
@@ -230,6 +233,7 @@ Re-evaluate this queue against the latest branch before starting. The first item
 Append a new entry after each coherent implementation or audit batch. Do not overwrite prior history.
 
 | Date | Branch / commit | Scope | Tests and CI | APK artifact | Review / device evidence | Remaining issues |
+| 2026-12-07 | `content/jamb-syllabus-depth-phase-1` / pending commit verification | Added universal AI/developer onboarding entry point and Claude/Gemini instruction pointers; updated README and AGENTS bootstrap requirements. | Documentation-only change; no Android test result claimed. | N/A. | Files to be re-fetched after commit. | Confirm onboarding files are discoverable from root and maintain one canonical instruction source. |
 |---|---|---|---|---|---|---|
 | 2026-12-07 | `content/jamb-syllabus-depth-phase-1` / `5ed0c05fec6f250bb6ed21ef99151e1343660893` | Baseline for this register; PR #6 Biology deep-content batch. | [Run 47720638585](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47720638585) failed: 553 tests completed, 1 failed in `everyDeepBiologyUnitProvidesSpecificFeedbackForEveryIncorrectOption`; `bio-environment-02`, option 2 feedback is 38 characters, below the 70-character assertion. | APK build and upload were skipped after unit-test failure. | Independent academic and physical-device review pending. | Correct the specific feedback, rerun the cross-unit audit and verify CI. |
 | 2026-12-07 | `content/jamb-syllabus-depth-phase-1` / `abc6197e4991ffa666415914e354e11a4acd1757` | Created master development register and made it mandatory in `AGENTS.md`. | Documentation-only change; no Android test result claimed. | N/A. | Files re-fetched from GitHub. | Initial project-level register established. |
