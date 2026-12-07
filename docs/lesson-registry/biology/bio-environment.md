@@ -23,7 +23,7 @@
 
 ### JAMB Biology — C7 Humans and Environment
 
-Primary source: [JAMB IBASS Biology syllabus PDF](https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf). The current crosswalk maps C7 to this lesson.
+Primary source: [JAMB IBASS Biology syllabus PDF](https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf). The current crosswalk maps C7 to this lesson. The statement-by-statement evidence matrix is [bio-environment-c7-matrix.md](bio-environment-c7-matrix.md); it records each official C7 statement, mapped teaching points, assessment IDs and remaining gaps.
 
 The lesson currently has eight objective blocks: seven mapped to the verified JAMB C7 statements and one separate supplementary drug-abuse block. The seven JAMB-mapped blocks address:
 
