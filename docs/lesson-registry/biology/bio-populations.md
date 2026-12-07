@@ -124,7 +124,7 @@ CI history:
 - Run [47725723140](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725723140) failed with three stale assertions after the lesson expansion: a cell feedback count was accidentally changed, and two population tests still expected 19 checks/two points.
 - Population tests were updated for 24 checks, 72 distractor explanations, variable point counts and objective-relative point indices.
 - Run [47725945540](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725945540) then failed only on the remaining cell test sum (expected 72, actual 57). The cell baseline is now restored to 19 checks / 57 explanations in commit `eb4eb09df21fdf2c1dcdea4cbdf9aa6092368259`.
-- A new CI run on that correction is pending; do not claim success until unit tests, APK build and artifact upload pass.
+- Latest rerun: [47726189647](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47726189647), currently in progress. Do not claim success until unit tests, APK build and artifact upload pass.
 
 No APK build/artifact or physical-device validation is claimed until the latest CI completes and the exact artifact is installed and tested.
 
