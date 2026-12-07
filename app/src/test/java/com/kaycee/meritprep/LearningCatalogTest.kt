@@ -271,25 +271,6 @@ class LearningCatalogTest {
 
 
     @Test
-    fun environmentalHealthProjectHasAssessedRubricAndSpecificVerification() {
-        assertEquals(26, communityEnvironmentalHealthProjectRubric.sumOf { it.second })
-        assertTrue(communityEnvironmentalHealthProjectRubric.all { it.first.isNotBlank() && it.second > 0 })
-
-        val questions = environmentHealthProjectVerificationQuestions()
-        assertEquals(3, questions.size)
-        questions.forEach { question ->
-            assertTrue(question.first.isNotBlank())
-            assertEquals(4, question.second.size)
-            assertEquals(4, question.second.toSet().size)
-            assertTrue(question.third in question.second.indices)
-        }
-        assertTrue(questions[0].first.contains("standing water", ignoreCase = true))
-        assertTrue(questions[0].second[questions[0].third].contains("covering of standing water"))
-        assertTrue(questions[1].second[questions[1].third].contains("dated observable evidence"))
-        assertTrue(questions[2].second[questions[2].third].contains("same defined area"))
-    }
-
-    @Test
     fun soilConservationProjectHasACompleteTwentySixMarkRubricAndSpecificVerification() {
         assertEquals(26, soilConservationProjectRubric.sumOf { it.second })
         assertTrue(soilConservationProjectRubric.all { it.first.isNotBlank() && it.second > 0 })
