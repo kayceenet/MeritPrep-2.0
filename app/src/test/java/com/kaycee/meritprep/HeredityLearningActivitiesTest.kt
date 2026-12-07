@@ -16,6 +16,24 @@ class HeredityLearningActivitiesTest {
     }
 
     @Test
+    fun breedingSampleComparesObservedAndExpectedPercentagesWhenProvided() {
+        val result = summariseBreedingSample(18, 40, 50.0)
+        assertNotNull(result)
+        assertEquals(45.0, result!!.percentage, 0.000001)
+        assertEquals(50.0, result.expectedPercentage!!, 0.000001)
+        assertEquals(-5.0, result.differencePercentagePoints!!, 0.000001)
+        assertNull(summariseBreedingSample(18, 40).expectedPercentage)
+    }
+
+    @Test
+    fun breedingSampleRejectsInvalidExpectedPercentages() {
+        assertNull(summariseBreedingSample(18, 40, -0.1))
+        assertNull(summariseBreedingSample(18, 40, 100.1))
+        assertNull(summariseBreedingSample(18, 40, Double.NaN))
+        assertNull(summariseBreedingSample(18, 40, Double.POSITIVE_INFINITY))
+    }
+
+    @Test
     fun breedingSampleAcceptsZeroObservedTraitButRejectsInvalidCounts() {
         assertEquals(0.0, summariseBreedingSample(0, 12)!!.percentage, 0.000001)
         assertNull(summariseBreedingSample(1, 0))
