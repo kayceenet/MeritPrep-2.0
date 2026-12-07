@@ -1,0 +1,283 @@
+# MeritPrep 2.0 — Lesson Development Registry
+
+**Version:** 1.0  
+**Purpose:** Lesson-level source of truth for ownership, syllabus traceability, development status, change history and duplicate prevention.  
+**Applies to:** Every subject and every individual lesson in MeritPrep 2.0.  
+**Relationship:** This registry complements `MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`; it does not replace subject crosswalks or the academic/release standards.
+
+> **Critical rule:** Never create, replace, rename or substantially rewrite a lesson until its stable ID, current source files, syllabus mappings, existing content, dependencies and history have been inspected. Existing content is presumed intentional until evidence shows otherwise. Improvements should be additive and targeted; destructive replacement requires an explicit reason, a preserved change history and regression evidence.
+
+## 1. The unit of tracking
+
+A lesson is a stable, identifiable learning unit, not merely a screen or a Kotlin file. Each lesson has:
+
+- A permanent `lesson_id` (never recycled).
+- One canonical catalogue entry and learner-facing title.
+- One or more implementation files, which may be shared with other lessons.
+- Exact JAMB/WAEC syllabus statement references.
+- Stable objective IDs and teaching-point/concept IDs.
+- Stage-level records for Concepts, Examples, Context, Virtual Lab, Project and Quiz.
+- Linked visuals, activities, practical tasks, question sets and marking rubrics.
+- Prerequisites, dependent lessons and shared resources.
+- Current content version, last changed commit and change reason.
+- Review, test and release evidence.
+
+A lesson may span several source files. A source file may support several lessons. Therefore, **do not assume file name equals lesson identity**. The canonical ID and catalogue/crosswalk mappings define identity.
+
+## 2. Stable identifiers
+
+Use lowercase, permanent IDs with a subject prefix and meaningful topic slug:
+
+- Biology: `bio-growth`, `bio-cell`, `bio-environment`.
+- Chemistry: `chem-atomic-structure` (follow existing repository naming conventions).
+- Physics: `phys-measurement` (follow existing repository naming conventions).
+- Mathematics: `math-algebra` (follow existing repository naming conventions).
+
+Objective IDs should be stable beneath a lesson, e.g. `bio-growth.obj-01`. Teaching-point IDs should be stable beneath an objective, e.g. `bio-growth.obj-01.tp-03`. Concept checks, activities and questions must carry their own stable IDs and map to the relevant objective/teaching point.
+
+Do not renumber IDs just because content is reordered. Retire an ID with a reason; never silently reuse it. When two lessons are intentionally consolidated, preserve both old IDs as retired/redirected records and document the migration. When one lesson is split, record the source lesson and the new successor IDs.
+
+## 3. Status model
+
+Use the following statuses at the lesson level:
+
+| Status | Meaning |
+|---|---|
+| NOT INVENTORIED | Lesson identity/source not yet inspected. |
+| MAPPED | Syllabus requirements and intended lesson identity are recorded; content audit is pending. |
+| DRAFT | A lesson draft exists but does not yet meet the full teaching standard. |
+| IN DEVELOPMENT | A specific gap is actively being addressed. |
+| IMPLEMENTED | Content/stages exist in source; quality/release evidence may be incomplete. |
+| CONTENT AUDITED | Existing content has been checked for scope, depth, duplication and syllabus traceability. |
+| ASSESSED | Relevant JAMB/WAEC assessments and feedback are mapped and checked. |
+| MASTERY-READY | Instruction, practice, feedback, remediation and learner progression meet the mastery standard. |
+| ACADEMIC REVIEW | Submitted for independent subject review; not yet approved. |
+| VERIFIED | Official syllabus alignment, academic review, relevant tests and release gates have passed with recorded evidence. |
+| BLOCKED | An external source, review, device or unresolved dependency prevents progress. |
+| RETIRED | Lesson has intentionally been replaced/merged; successor and migration are recorded. |
+
+Do not collapse these statuses into a single vague “complete” checkbox. A lesson can be IMPLEMENTED but not ASSESSED, or ASSESSED but awaiting independent review.
+
+## 4. Current Biology inventory baseline
+
+This is an initial inventory based on the current JAMB Biology crosswalk, Biology curriculum map and implementation source inspection. The 24 IDs below are the mapped Biology lesson units. The 16 deep-content units are recorded in the master development register/PR #6; the remaining units have authored drafts/mappings but still require depth and quality audits. **These statuses are not academic sign-off.** Exact per-objective counts and activity links must be refreshed from source when each lesson is next audited.
+
+| Lesson ID | Current lesson title / scope | Main implementation source (initial pointer) | Baseline status | Next required audit |
+|---|---|---|---|---|
+| `bio-cell` | Living organisms and cell organisation | `BiologyCourse.kt`, `LearningCatalog.kt`, `JambBiologyDeepContent.kt` | IMPLEMENTED | Audit each syllabus statement, teaching-point checks, diagrams, microscopy and practical assessment. |
+| `bio-classification` | Classification and diversity of organisms | `BiologyCourse.kt`, `LearningCatalog.kt`, `JambBiologyDeepContent.kt` | IMPLEMENTED | Audit diagnostic features, keys, life histories, taxonomy limits and specimen work. |
+| `bio-adaptation` | Structural, functional and behavioural adaptation | `JambBiologyAdaptationContent.kt` | IMPLEMENTED | Audit every adaptation category, habitat example, interactive scenario and exam mapping. |
+| `bio-plant-anatomy` | Plant and mammalian internal structure | `JambBiologyPlantAnatomyContent.kt` | IMPLEMENTED | Audit transverse sections, tissues, organ positions/functions, diagrams and specimen stations. |
+| `bio-nutrition` | Nutrition | `JambBiologyNutritionContent.kt` | IMPLEMENTED | Audit photosynthesis, mineral nutrition, feeding, digestion, food tests and practical marking. |
+| `bio-transport` | Transport | `JambBiologyTransportContent.kt` | IMPLEMENTED | Audit transport media, circulation, plant transport, osmosis/diffusion and data tasks. |
+| `bio-respiration` | Respiration | `JambBiologyRespirationContent.kt` | IMPLEMENTED | Audit gas exchange, aerobic/anaerobic pathways, experiments, equations and misconception feedback. |
+| `bio-excretion` | Excretion and osmoregulation | `JambBiologyExcretionContent.kt` | IMPLEMENTED | Audit organism structures, kidney function, plant products and practical interpretation. |
+| `bio-support` | Support and movement | `JambBiologySupportContent.kt` | IMPLEMENTED | Audit plant support, skeletons, joints, movement types, specimen practical and theory tasks. |
+| `bio-reproduction` | Reproduction | `JambBiologyReproductionContent.kt` | IMPLEMENTED | Audit plant/mammalian reproduction, development, health, reproductive practicals and WAEC extension. |
+| `bio-growth` | Growth and seed germination | `JambBiologyGrowthContent.kt` | IMPLEMENTED | Reconcile current check counts; audit direct JAMB B8 scope separately from WAEC extensions; verify investigation rubric and safety. |
+| `bio-coordination` | Coordination, sense organs and homeostasis | `JambBiologyCoordinationContent.kt` | IMPLEMENTED | Audit nervous/endocrine control, sensory structures, homeostasis, reflex practical and WAEC extension. |
+| `bio-ecology-factors` | Ecological factors affecting distribution | `JambBiologyEcologyFactorsContent.kt` | IMPLEMENTED | Audit abiotic/biotic factors, instruments, sampling, environmental effects and data interpretation. |
+| `bio-interactions` | Symbiosis, ecosystem processes and energy flow | `JambBiologyInteractionsContent.kt` | IMPLEMENTED | Audit interaction types, food webs, trophic levels and nutrient cycles. |
+| `bio-habitats` | Natural habitats | `JambBiologyHabitatsContent.kt` | IMPLEMENTED | Audit aquatic/terrestrial/arboreal habitat scope, organism examples and adaptation evidence. |
+| `bio-biomes` | Nigerian biomes | `JambBiologyBiomesContent.kt` | IMPLEMENTED | Audit Nigerian distribution, distinguishing features, local examples and map/visual accuracy. |
+| `bio-populations` | Ecology of populations and succession | `JambBiologyPopulationContent.kt` | DRAFT | Audit depth, population calculations, competition, niche, succession and field-study evidence. |
+| `bio-soil` | Soil ecology | `JambBiologySoilContent.kt` | DRAFT | Audit soil properties, organisms, fertility, degradation, conservation and investigation tasks. |
+| `bio-environment` | Humans, health and the environment | `JambBiologyEnvironmentContent.kt` | DRAFT | Audit diseases, vectors, transmission, prevention, pollution, sanitation and conservation. |
+| `bio-variation` | Variation in populations | `JambBiologyVariationContent.kt` | DRAFT | Audit variation types, distributions, blood groups, identification applications and data tasks. |
+| `bio-heredity` | Heredity and genetics | `JambBiologyHeredityContent.kt` | DRAFT | Audit DNA/chromosomes, meiosis, crosses, probability, sex linkage, inheritance disorders and misconceptions. |
+| `bio-biotechnology` | Biotechnology | `JambBiologyBiotechnologyContent.kt` | DRAFT | Audit JAMB application scope separately from WAEC industrial/microbial extensions and safety. |
+| `bio-evolution-theory` | Theories and mechanisms of evolution | `JambBiologyEvolutionTheoryContent.kt`, `JambBiologyEvolutionContent.kt` | DRAFT | Audit syllabus wording, historical theories, natural selection and modern explanation without invented scope. |
+| `bio-evolution-evidence` | Evidence of evolution | `JambBiologyEvolutionEvidenceContent.kt` | DRAFT | Audit fossils, comparative anatomy/physiology/embryology, trends, genetic evidence and practical interpretation. |
+
+**Inventory caution:** “IMPLEMENTED” for the first 16 means substantial deep-content implementation is recorded; it does not mean all WAEC requirements, every official statement or every release criterion has been verified. “DRAFT” identifies units needing an explicit depth/content audit; it does not mean no implementation exists. Reconfirm all source pointers against the current tree before editing.
+
+## 5. Per-lesson development checklist
+
+Copy this checklist into a lesson's audit record or linked issue. A checkbox is only PASS when the evidence location is supplied.
+
+### A. Identity and protection
+- [ ] Stable lesson ID confirmed in catalogue and crosswalk.
+- [ ] No duplicate lesson ID or competing canonical lesson found.
+- [ ] Current title, implementation files, tests and routes recorded.
+- [ ] Existing authored content reviewed before editing.
+- [ ] Shared source files and dependent lessons identified.
+- [ ] Existing activities, visuals, questions and practical routes inventoried.
+- [ ] Current commit and content version recorded.
+- [ ] Scope of proposed edit stated; unrelated sections are out of scope.
+
+### B. Syllabus and objective traceability
+- [ ] Current official JAMB source/version verified.
+- [ ] Current official WAEC source/version verified, or explicitly marked provisional/blocked.
+- [ ] Each exact syllabus statement has a stable reference and source location.
+- [ ] Every statement maps to one or more objective IDs in this lesson.
+- [ ] Every objective is measurable and has teaching evidence.
+- [ ] JAMB-only, WAEC-only and overlapping requirements are distinguished.
+- [ ] Prerequisites and cross-lesson dependencies are mapped.
+- [ ] No objective is counted twice as separate coverage without justification.
+
+### C. Teaching completeness
+For every objective and examinable concept:
+- [ ] Concepts: beginner explanation, formal treatment, mechanism/conditions, examples, exceptions and misconceptions.
+- [ ] Examples: worked reasoning, examination-style and unfamiliar application.
+- [ ] Context: accurate real-life/Nigerian application where appropriate.
+- [ ] Visuals: diagram/animation/model when useful, with scientific validation and rights record.
+- [ ] Virtual Lab: guided investigation when appropriate, otherwise reasoned N/A.
+- [ ] Project: applied task/practical portfolio when appropriate, otherwise reasoned N/A.
+- [ ] Quiz: JAMB objective and WAEC theory/practical/data assessment as appropriate.
+- [ ] Concept checks map to individual teaching points; all examinable points are assessed.
+- [ ] Feedback explains the correct answer and each distractor specifically.
+- [ ] Remediation and fresh transfer practice exist for weak concepts.
+
+### D. Practical and assessment coverage
+- [ ] Practical skill and apparatus requirements identified.
+- [ ] Safety, method, variables, observation, recording and evaluation covered where relevant.
+- [ ] Objective question coverage mapped to statements and cognitive demand.
+- [ ] Theory questions include expected marking points and acceptable equivalents.
+- [ ] Practical/data questions include valid observations, units, calculations and rubrics.
+- [ ] Question provenance is recorded; generated questions are not labelled past questions.
+- [ ] Duplicate and near-duplicate question scan completed.
+- [ ] No question contradicts another lesson's definitions, notation or answer key.
+
+### E. Reuse and redundancy audit
+- [ ] Search existing repository for the same concept before creating new content.
+- [ ] Search question bank, activities, visual catalogues and practical dispatcher for existing equivalents.
+- [ ] Decide explicitly: reuse existing resource, extend it, link to it, or create a genuinely new resource.
+- [ ] Shared foundational explanations have a canonical owner; other lessons reference/recall them rather than copy full explanations.
+- [ ] Repeated syllabus concepts are taught at the correct depth for each context and cross-linked, not duplicated verbatim.
+- [ ] No second lesson, activity or route is introduced for an already-owned ID.
+- [ ] No old implementation is deleted until replacement and dependent routes/tests are verified.
+
+### F. Engineering and regression
+- [ ] Lesson catalogue entry and routing use the stable ID.
+- [ ] Objective, teaching-point, activity, question and media IDs are unique.
+- [ ] Mapping is deterministic; no duplicate or unreachable routing branches.
+- [ ] Unit tests cover identity, mapping, activity routing and content-quality invariants.
+- [ ] Existing learner progress and stored references remain compatible.
+- [ ] Phone/tablet layout and offline behaviour checked where affected.
+- [ ] Relevant unit tests pass.
+- [ ] Android build and CI pass on the exact resulting commit.
+- [ ] Physical-device test status recorded honestly.
+
+### G. Review and release
+- [ ] Content audit complete.
+- [ ] Subject specialist review complete or explicitly pending.
+- [ ] All review comments resolved or documented.
+- [ ] Lesson release checklist completed.
+- [ ] Lesson status updated with evidence.
+- [ ] Change log updated with exact commit and summary.
+- [ ] Master development register updated if subject/project status changes.
+
+## 6. Duplicate and overwrite prevention rules
+
+1. **One canonical owner per concept.** A concept may appear in several lessons when syllabus contexts differ, but the canonical foundational explanation is identified. Other lessons teach the required application and link back; they do not paste a second full copy.
+2. **Search before authoring.** Search stable IDs, exact concept names, synonyms, question stems, activity names and relevant source files before creating a new item.
+3. **Stable IDs are immutable.** Do not generate new IDs to make an existing lesson appear new.
+4. **No blind file replacement.** Fetch the current file and inspect the target block. Apply a narrow change. Never replace a whole lesson file to fix one explanation or add one objective.
+5. **Protect concurrent work.** Re-fetch the target file immediately before writing and use the latest blob SHA. If it changed, inspect and reconcile; do not force an overwrite.
+6. **Keep a change log.** Each edit records date, lesson ID, changed IDs/files, reason, prior state, new state, commit and tests.
+7. **Preserve learner progress.** Content ID changes require an explicit migration/alias plan; do not silently orphan saved progress or assessment history.
+8. **Detect duplicates in CI.** Tests should fail on duplicate lesson IDs, objective IDs, activity IDs and question IDs, and on unresolved crosswalk IDs.
+9. **Do not duplicate shared media or activities.** Reuse a canonical resource ID and route it into multiple lessons only where the teaching context warrants it.
+10. **Retire rather than erase.** Superseded lessons/questions/activities retain a tombstone or redirect record and rationale.
+
+## 7. Change log template
+
+Append one row for every lesson change. Do not overwrite prior entries.
+
+| Date | Lesson ID | Changed objective / teaching-point / resource IDs | Files | Change type | Reason / gap addressed | Duplicate/reuse decision | Tests / review | Commit |
+|---|---|---|---|---|---|---|---|---|
+| YYYY-MM-DD | `bio-growth` | `bio-growth.obj-01.tp-03` | `JambBiologyGrowthContent.kt` | Example: targeted correction | State exact defect or syllabus statement | Reused existing activity / no duplicate resource | Test name and result | Full SHA |
+
+Change types: `NEW`, `EXTEND`, `CORRECT`, `REFACTOR`, `REUSE`, `RETIRE`, `MIGRATE`. Do not call a change NEW if it expands an existing lesson.
+
+## 8. Active lesson work queue
+
+The queue is a work-selection aid; check current source and CI before starting. Do not assume a row remains outstanding after a later commit.
+
+| Priority | Lesson ID | Task | Acceptance evidence |
+|---|---|---|---|
+| P0 | `bio-environment` | Fix the known failing distractor explanation for concept/check `bio-environment-02`, option 2; rerun the full feedback quality test. | Specific scientifically correct feedback meets the asserted standard; test and CI pass. |
+| P1 | `bio-populations` | Audit the complete lesson against the C5 JAMB statements and WAEC extensions; record objective/teaching-point gaps. | Completed lesson checklist and updated crosswalk. |
+| P1 | `bio-soil` | Audit C6 statements, calculations, soil investigations and conservation assessment. | Completed lesson checklist and updated crosswalk. |
+| P1 | `bio-environment` | Complete C7 disease/environment statement coverage and practical/data assessment after P0 test correction. | Completed lesson checklist and updated crosswalk. |
+| P1 | `bio-variation` | Audit D1 concepts, frequency distributions, blood-group applications and data questions. | Completed lesson checklist and updated crosswalk. |
+| P1 | `bio-heredity` | Audit D2 genetics, probability, sex linkage, meiosis and WAEC theory/practical extensions. | Completed lesson checklist and updated crosswalk. |
+| P1 | `bio-biotechnology` | Audit D3 JAMB scope separately from WAEC industrial applications. | Completed lesson checklist and updated crosswalk. |
+| P1 | `bio-evolution-theory` | Audit E1 wording and explanations for scientific/historical accuracy. | Completed lesson checklist and updated crosswalk. |
+| P1 | `bio-evolution-evidence` | Audit E2 evidence types, trends and data interpretation. | Completed lesson checklist and updated crosswalk. |
+| P2 | All Biology lessons | Complete consistent stage, objective, teaching-point and assessment traceability audit across all 24 units. | All lesson records have evidence and no untracked objectives. |
+| P2 | Chemistry / Physics / Mathematics | Build inventories from actual catalogues and syllabus crosswalks using this schema; do not copy Biology IDs or assume identical stage applicability. | Subject registries linked from this document and IDs checked against source. |
+
+## 9. Lesson audit record template
+
+Create one record per lesson under `docs/lesson-registry/<subject>/<lesson-id>.md` when a lesson receives a full audit. Do not create empty records for every topic merely to inflate the file count.
+
+```yaml
+lesson_id: bio-growth
+title: Growth and seed germination
+subject: Biology
+status: IMPLEMENTED
+content_version: 1
+canonical_catalogue_entry: LearningCatalog.kt
+implementation_files:
+  - JambBiologyGrowthContent.kt
+test_files:
+  - JambBiologyDeepContentTest.kt
+syllabus:
+  jamb:
+    source_id: JAMB-BIOLOGY-CURRENT
+    statements: []
+  waec:
+    source_id: WAEC-BIOLOGY-PROVISIONAL
+    statements: []
+objectives: []
+teaching_points: []
+activities: []
+assessments: []
+prerequisites: []
+dependents: []
+canonical_shared_resources: []
+duplicate_audit:
+  searched_on: YYYY-MM-DD
+  search_terms: []
+  reuse_decisions: []
+review:
+  content_audited_by: null
+  academic_reviewer: null
+  reviewed_on: null
+verification:
+  tests: []
+  ci_run: null
+  commit: null
+change_log:
+  - date: YYYY-MM-DD
+    type: CORRECT
+    summary: Describe exact change
+    commit: FULL_SHA
+next_actions: []
+```
+
+For large-scale automation, this YAML schema can later be migrated to a machine-readable JSON/YAML manifest. Do not add a second source of truth until a parser and CI validation are implemented.
+
+## 10. Rules for every future development session
+
+Before changing a lesson, state internally and record in the run evidence:
+
+- Which lesson ID is being worked on?
+- What is its current status and content version?
+- Which exact syllabus statement/objective is the target?
+- Which existing files and resources already cover it?
+- What is the smallest safe change?
+- What must remain untouched?
+- Which IDs, routes, tests and learner progress could be affected?
+- How will duplication/overwriting be ruled out?
+
+After the change:
+
+- Update the lesson checklist/status and change log.
+- Record the exact commit and tests.
+- Update the subject crosswalk if coverage changed.
+- Update the master development register if priorities or subject status changed.
+- Leave unrelated lessons unchanged.
+
+**Definition of done for a lesson-development batch:** the target lesson and statement IDs are explicit; no duplicate owner/resource was created; changes are narrowly scoped; old content and routes remain intact; tests pass; and the registry records what changed and what remains.
