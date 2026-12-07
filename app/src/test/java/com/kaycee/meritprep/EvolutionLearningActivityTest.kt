@@ -7,6 +7,11 @@ import org.junit.Test
 
 class EvolutionLearningActivityTest {
     @Test
+    fun selectionProjectRubricTotalsTwentySixMarks() {
+        assertEquals(26, evolutionSelectionProjectRubric.sumOf { it.second })
+    }
+
+    @Test
     fun projectAcceptsACompleteEvidenceBasedDataset() {
         val result=reviewEvolutionProject(
             population="A beetle population on dark soil",
