@@ -30,7 +30,7 @@ internal val evolutionSelectionProjectRubric = listOf(
 )
 
 @Composable
-internal fun EvolutionEvidenceProject() {
+internal fun EvolutionSelectionProject() {
     var population by remember { mutableStateOf("") }
     var variation by remember { mutableStateOf("") }
     var pressure by remember { mutableStateOf("") }
