@@ -1,0 +1,180 @@
+# Biology lesson audit — Heredity and Genetics
+
+**Lesson ID:** `bio-heredity`  
+**Subject:** Biology  
+**Status:** IN DEVELOPMENT  
+**Audit date:** 7 December 2026  
+**Canonical teaching source:** `app/src/main/java/com/kaycee/meritprep/JambBiologyHeredityContent.kt`
+
+## 1. Identity and source ownership
+
+- Catalogue identity: `bio-heredity`, “Heredity and genetics”, in `LearningCatalog.kt`.
+- Canonical deep lesson content: `JambBiologyHeredityContent.kt`, dispatched through `JambBiologyDeepContent.forTopic("bio-heredity")`.
+- Virtual Lab stage: `HeredityInheritanceLab()` in `HeredityLearningActivities.kt`.
+- Applied Project stage: `HeredityBreedingProject()` in `HeredityLearningActivities.kt`.
+- Project rubric: `heredityBreedingProjectRubric` in `HeredityLearningActivities.kt`.
+- Project reasoning checks: `heredityBreedingProjectVerificationQuestions()` in `LearningCatalog.kt`, dispatched by `TopicMasteryProjectVerification`.
+- Tests: `JambBiologyDeepContentTest.kt`, `HeredityLearningActivitiesTest.kt` and `LearningCatalogTest.kt`.
+
+The stable lesson ID and 23 existing concept-check IDs are preserved. The project workspace is extended in place; no duplicate heredity lesson or second project route is created.
+
+## 2. Syllabus mapping
+
+### JAMB Biology — D2 Heredity
+
+Primary source: [JAMB IBASS Biology syllabus PDF](https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf). The repository crosswalk maps D2 to this lesson.
+
+| JAMB D2 requirement | Lesson evidence |
+|---|---|
+| Heritable and non-heritable characters | Acquired versus inherited traits; genotype, phenotype and environmental influence |
+| DNA, genes, alleles and chromosomes | DNA nucleotide structure, complementary base pairing, gene/locus/allele terminology, homologous chromosomes and chromatids |
+| Transmission and segregation | Meiosis I/II, allele segregation, gamete formation and fertilisation |
+| Recombination and inherited variation | Crossing over between non-sister chromatids, independent assortment and random fertilisation |
+| Genetic probability and crosses | Monohybrid and dihybrid crosses, test crosses, back crosses, genotype/phenotype ratios and probability assumptions |
+| Sex determination and sex linkage | Human XX/XY model, inheritance of X-linked traits and sex-linked cross interpretation |
+| Breeding practice | Inbreeding, outbreeding, cross-breeding, selection, genetic diversity and evaluation of offspring data |
+| Sickle-cell and Rhesus context | HbA/HbS inheritance probability; Rh sensitisation and pregnancy context |
+
+The lesson also includes carefully separated advanced/WAEC teaching on linkage, Mendel's experiments, DNA replication, genetic engineering, recombinant DNA, gene therapy, GMOs and selected medical products. These topics must remain mapped to the correct JAMB/WAEC statements in the crosswalk and must not be used to claim that D2 or D3 is complete without statement-level evidence.
+
+### WAEC Nigeria
+
+Working crosswalk: `docs/WAEC_BIOLOGY_NIGERIA_PROVISIONAL_CROSSWALK.md`.
+
+The WAEC strand includes Mendel's experiments, monohybrid/dihybrid inheritance, test crosses, back crosses, linkage, chromosome observation and DNA replication. The lesson marks these as WAEC-focused or advanced extensions where appropriate. Practical interpretation of maize kernel/offspring data supports ratio analysis and the comparison of observed with expected results.
+
+**Source limitation:** The WAEC crosswalk remains provisional because a current WAEC-issued Biology syllabus PDF has not been directly verified. Do not mark WAEC coverage VERIFIED from a third-party reproduction.
+
+## 3. Teaching and concept-check inventory
+
+Current canonical content:
+
+- 10 objective-level sections.
+- 22 teaching points.
+- 23 concept checks.
+- 69 mapped incorrect-option explanations.
+- Every teaching point has at least one associated concept check.
+- Each check has four distinct answer options, one correct answer and three mapped distractor explanations.
+
+Objective/check map:
+
+| Objective | Teaching points | Check IDs |
+|---|---:|---|
+| Heritable/non-heritable characters and molecular basis | 2 | `bio-heredity-01`, `-02`, `-22` |
+| Chromosome transmission from parents to offspring | 2 | `bio-heredity-03`, `-04` |
+| Random fertilisation, recombination and inherited variation | 2 | `bio-heredity-05`, `-06` |
+| Genetic probability, monohybrid and dihybrid crosses | 2 | `bio-heredity-07`, `-08` |
+| Sex determination and sex-linked inheritance | 2 | `bio-heredity-09`, `-10` |
+| Agricultural inheritance and breeding strategies | 3 | `bio-heredity-11`, `-12`, `-23` |
+| Sickle-cell inheritance and Rhesus incompatibility | 2 | `bio-heredity-13`, `-14` |
+| Genetic engineering, GMOs, gene therapy and biosafety | 2 | `bio-heredity-15`, `-16` |
+| Recombinant DNA and medical applications | 2 | `bio-heredity-17`, `-18` |
+| Mendel, dihybrid inheritance, linkage and chromosome evidence (WAEC strand) | 3 | `bio-heredity-19`, `-20`, `-21` |
+
+Important distinctions include:
+
+- DNA, gene, allele, locus, chromosome and chromatid.
+- Homologous chromosomes versus sister chromatids.
+- Meiosis I segregation versus meiosis II chromatid separation.
+- Crossing over versus independent assortment.
+- Genotype ratio versus phenotype ratio.
+- Test cross versus back cross.
+- Sex determination versus sex-linked inheritance.
+- Inbreeding, outbreeding and cross-breeding.
+- HbAA, HbAS and HbSS probability versus certainty for an individual conception.
+- Rh sensitisation versus ABO incompatibility.
+- Somatic gene therapy versus germline modification.
+- Blood-group evidence can exclude some parentage possibilities but cannot prove paternity.
+
+## 4. Learning activities and project assessment
+
+### Virtual Lab — inheritance models
+
+`HeredityInheritanceLab()` is routed from the Virtual Lab stage and contains six panels:
+
+1. Monohybrid inheritance with selectable parental genotypes and offspring probabilities.
+2. Dihybrid inheritance with a 4×4 gamete grid and the assumptions behind the 9:3:3:1 ratio.
+3. X-linked inheritance.
+4. ABO blood-group inheritance.
+5. DNA complementary-strand/replication model.
+6. Maize kernel data analysis.
+
+The models state their assumptions and limits. Expected ratios are probabilities, not guaranteed counts for a small family or offspring sample. The ABO panel is an educational inheritance model, not a clinical transfusion compatibility tool.
+
+### Applied project — breeding programme
+
+`HeredityBreedingProject()` is routed from the Project stage.
+
+The existing workspace asks learners to choose a crop/livestock example, define a heritable target, select parent lines, choose a breeding method and analyse observed offspring counts. The calculation now supports an optional expected target-trait percentage derived from the learner's cross; it reports the observed-minus-expected difference in percentage points. Invalid expected values outside 0–100 or non-finite inputs are rejected.
+
+The project report requires a research question, hypothesis, inherited trait, parent-selection rationale, expected cross, sample size/raw data, observed-versus-expected comparison, environmental influences, genetic-diversity risks, conclusion and limitations. It uses simulated or approved public data and prohibits collecting private family genetic information.
+
+The displayed rubric totals 26 marks:
+
+| Criterion | Marks |
+|---|---:|
+| Research question, defined heritable target and hypothesis | 2 |
+| Parent-line selection and genetic rationale | 3 |
+| Correct inheritance model/cross and stated assumptions | 4 |
+| Expected genotype and phenotype probabilities | 4 |
+| Sampling plan, raw offspring data and sample size | 3 |
+| Calculations comparing observed and expected proportions | 4 |
+| Evaluation of breeding method, diversity and inbreeding risks | 4 |
+| Environmental influences, ethics, limitations and conclusion | 2 |
+| **Total** | **26** |
+
+Three topic-specific project verification checks assess recessive-risk implications of inbreeding, realistic outcomes of cross-breeding, and interpretation of observed-versus-expected ratios in a finite sample.
+
+## 5. Regression and verification
+
+Tests now verify:
+
+- Ten objective sections, 22 teaching points and 23 unique checks.
+- Every teaching point has a linked check and every check maps to a valid point.
+- Four distinct options and complete distractor mappings for every check.
+- All 69 mapped distractor explanations are specific, distinct and at least 70 characters long.
+- Monohybrid and dihybrid cross outcomes, expected ratios, sex-linked inheritance, ABO model behaviour and DNA complementary-strand validation.
+- Breeding sample percentage calculations, optional expected-versus-observed comparison and invalid expected-percentage rejection.
+- The 26-mark breeding-project rubric and all three topic-specific project verification questions.
+
+Relevant test names:
+
+- `heredityUnitCoversTenObjectivesAndEveryTeachingPointIsAssessed`
+- `heredityDistractorFeedbackExplainsEveryWrongOptionWithSpecificGenetics`
+- `breedingSampleComparesObservedAndExpectedPercentagesWhenProvided`
+- `breedingSampleRejectsInvalidExpectedPercentages`
+- `heredityBreedingProjectHasAssessedRubricAndSpecificVerification`
+
+The heredity project and regression-test extension requires current-head CI before it can be considered verified. No APK or physical-device result is claimed for this batch.
+
+## 6. Change-control and duplicate prevention
+
+- Retained `bio-heredity` and all 23 concept-check IDs.
+- Extended the existing `HeredityBreedingProject()` route; no second breeding project was created.
+- Added an optional expected-percentage comparison without changing existing two-argument calls to `summariseBreedingSample`.
+- Added one 26-mark rubric and one topic-specific verification function.
+- Preserved the six existing Virtual Lab panels and their scientific assumptions.
+- No private family genetic data, human sample collection or medical decision-making is required.
+
+Relevant commits:
+
+- Expected-versus-observed calculation and 26-mark rubric: `fc7f0f87077fde61d2c626ef432070ec45a13c81`.
+- Topic-specific project verification: `fc08cfeeeb9354097a407cbe1bbf0af87b4a0db0`.
+- Breeding comparison tests: `aa09e729a089c8a2e85e3c4af36551706dc378b7`.
+- Exact lesson-coverage test: `397a9070bfa8ac6fafce7e9a715015bf58b03ac0`.
+- Project rubric/verification test: `5f6e200547a49344de250c6c903ac3d2785c2724`.
+
+## 7. Outstanding work and release decision
+
+**Status remains IN DEVELOPMENT.** The lesson has substantial JAMB D2 and WAEC-strand teaching, but it is not independently reviewed or release-approved.
+
+Remaining gates:
+
+1. Verify CI on the latest branch head, including unit tests, debug APK build and artifact upload.
+2. Review every JAMB D2 statement against the primary syllabus and confirm the exact teaching/check evidence.
+3. Verify the current WAEC-issued Biology syllabus and update the provisional crosswalk only from primary-source evidence.
+4. Obtain independent Biology review of Mendelian assumptions, linkage, sex-linked inheritance, sickle-cell probability, Rh sensitisation, genetic engineering and gene therapy.
+5. Validate the breeding project with a Biology teacher using realistic crop/livestock data and ensure the expected-percentage comparison is not mistaken for a statistical significance test.
+6. Complete responsive phone/tablet, offline and physical-device verification.
+
+Do not change this lesson to VERIFIED or MASTERY-READY until these gates have evidence.
