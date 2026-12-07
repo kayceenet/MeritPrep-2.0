@@ -110,7 +110,7 @@ internal fun isPopulationFieldProjectRecordComplete(record: PopulationFieldProje
     return estimatePopulationFromQuadrats(counts, quadratArea, habitatArea) != null
 }
 
-private fun populationRecordFromJson(raw: String): PopulationFieldProjectRecord {
+internal fun populationRecordFromJson(raw: String): PopulationFieldProjectRecord {
     val json = runCatching { JSONObject(raw) }.getOrElse { JSONObject() }
     return PopulationFieldProjectRecord(
         site = json.optString("site"),
@@ -129,7 +129,7 @@ private fun populationRecordFromJson(raw: String): PopulationFieldProjectRecord 
     )
 }
 
-private fun PopulationFieldProjectRecord.toJson(): String = JSONObject()
+internal fun PopulationFieldProjectRecord.toJson(): String = JSONObject()
     .put("site", site)
     .put("species", species)
     .put("samplingMethod", samplingMethod)
