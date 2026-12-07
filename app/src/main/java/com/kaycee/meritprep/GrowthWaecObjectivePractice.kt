@@ -17,6 +17,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
+internal object GrowthWaecAssessmentRoutes {
+    val objectivePracticeTopicIds = setOf("bio-growth")
+
+    fun hasObjectivePractice(topicId: String): Boolean = topicId in objectivePracticeTopicIds
+}
+
 internal data class GrowthWaecObjectiveQuestion(
     val id: String,
     val prompt: String,
