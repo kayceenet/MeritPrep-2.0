@@ -2,6 +2,7 @@ package com.kaycee.meritprep
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BiotechnologyLearningActivityTest {
@@ -17,6 +18,12 @@ class BiotechnologyLearningActivityTest {
         assertEquals(true,isBiotechnologyProjectReady("Food industry","Saccharomyces cerevisiae","Sugar solution","Anaerobic fermentation","Carbon dioxide and raised dough","Clean equipment and safe gas release"))
         assertEquals(false,isBiotechnologyProjectReady("Food","Yeast","Sugar","Fermentation","Bread","Clean"))
         assertEquals(false,isBiotechnologyProjectReady("Food industry","","Sugar solution","Anaerobic fermentation","Raised dough","Clean equipment and safe gas release"))
+    }
+
+    @Test
+    fun biotechnologyIndustryProjectRubricTotalsTwentySixMarks() {
+        assertEquals(26, biotechnologyIndustryProjectRubric.sumOf { it.second })
+        assertTrue(biotechnologyIndustryProjectRubric.all { it.first.isNotBlank() && it.second > 0 })
     }
 
     @Test
