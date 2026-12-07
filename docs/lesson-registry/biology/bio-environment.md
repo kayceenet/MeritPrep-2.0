@@ -29,7 +29,7 @@ The six objectives address:
 
 1. Communicable and non-communicable diseases and determinants of health.
 2. Pathogen groups and routes of infectious disease transmission.
-3. Hosts, reservoirs, vectors and malaria transmission.
+3. Hosts, reservoirs, vectors, malaria transmission and symptom interpretation.
 4. Prevention through sanitation, hygiene, vaccination and responsible medicine use.
 5. Air, water, land, noise, thermal and radioactive pollution and their effects.
 6. Conservation, sustainable practices, biodiversity and human health.
@@ -48,10 +48,10 @@ Current canonical content:
 
 - 6 objective-level sections.
 - 12 teaching points.
-- 21 concept checks.
-- 63 mapped incorrect-option explanations.
+- 22 concept checks.
+- 66 mapped incorrect-option explanations.
 - Each teaching point has an associated check.
-- Existing check IDs are preserved; the lesson includes later additions `bio-environment-19`, `bio-environment-20` and `bio-environment-21`.
+- Existing check IDs are preserved; the lesson includes later additions `bio-environment-19`, `bio-environment-20`, `bio-environment-21` and the new symptom-interpretation check `bio-environment-22`.
 
 Key distinctions include:
 
@@ -66,7 +66,7 @@ Key distinctions include:
 - Bioaccumulation versus biomagnification.
 - In-situ versus ex-situ conservation; national parks versus game reserves.
 
-The content explicitly warns that symptoms alone do not establish a diagnosis and that environmental observations do not prove that a particular disease is present.
+The content now explicitly compares common malaria symptoms (fever, chills and headache), cholera symptoms (profuse watery diarrhoea and dehydration) and pulmonary tuberculosis symptoms (persistent cough, weight loss, fever and night sweats). It warns that these patterns are not diagnostic and require appropriate clinical assessment/testing. Environmental observations do not prove that a particular disease is present.
 
 ## 4. Activities and assessment
 
@@ -134,11 +134,22 @@ Existing tests verify:
 
 New test:
 
-- `environmentalHealthProjectHasACompleteRubricAndSpecificVerification` verifies the 26-mark rubric and all three project-specific questions.
+- `environmentalHealthProjectHasACompleteRubricAndSpecificVerification` verifies the displayed 26-mark rubric and all three project-specific questions.
+- `malariaSymptomsAreTaughtAsSuggestiveButNotDiagnostic` checks the added disease-symptom teaching and the new `bio-environment-22` concept check.
 
 The prior cross-unit Biology feedback audit passed in [47726189647](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47726189647). The Soil Ecology code batch passed in [47728552100](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47728552100), including unit tests, debug APK build and artifact upload. The first environmental-health project run [47729142415](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729142415) failed Kotlin compilation because a composable annotation was attached to a non-composable helper after inserting the new verification function. The annotation placement was corrected in commit `8ca7056c24dc0601ca46a7c69f339707cfd0c7da`; rerun [47729313503](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729313503) is in progress.
 
-## 6. Outstanding work and release decision
+## 6. Change-control and duplicate prevention
+
+- Retained the existing `bio-environment` lesson ID and all 21 pre-existing concept-check IDs.
+- Added one check only: `bio-environment-22`, assessing malaria symptom interpretation without treating symptoms as a diagnosis.
+- Reused the existing `environmentHealthProjectVerificationQuestions()` function and existing Project-stage route; no second verification helper or project route remains.
+- Added the 26-mark rubric display to the existing community project workspace rather than creating another project.
+- Preserved the existing transmission-chain lab, pollution explorer and guided-investigation routes.
+
+Relevant commits: symptom teaching/check `6459331739c2b4ab23021886d54e710923f27ded`; rubric display `c282ba5cbb96d13fa7af66d675e6bc07f3183e63`; symptom regression test `2c7a632aea69aa44d7f861136a2ca636c06acfe0`; project test de-duplication `098c86313e989846803431d643f216c4e502bee9`.
+
+## 7. Outstanding work and release decision
 
 **Status remains IN DEVELOPMENT.** The lesson has substantial JAMB-aligned teaching and activity coverage, but is not independently verified or release-approved.
 
