@@ -54,6 +54,14 @@ class PopulationEcologyFieldProjectTest {
     }
 
     @Test
+    fun fieldRecordSaveRestorePreservesPercentageCoverMeasurements() {
+        val restored = populationRecordFromJson(completeRecord.toJson())
+        assertEquals(completeRecord.rawCoverCellCounts, restored.rawCoverCellCounts)
+        assertEquals(completeRecord.totalGridCells, restored.totalGridCells)
+        assertEquals(completeRecord, restored)
+    }
+
+    @Test
     fun projectRubricAllocatesThirtyMarksIncludingFieldCoverMethod() {
         assertEquals(30, populationEcologyProjectRubric.sumOf { it.second })
         assertTrue(populationEcologyProjectRubric.any { it.first.contains("percentage-cover", ignoreCase = true) && it.second == 4 })
