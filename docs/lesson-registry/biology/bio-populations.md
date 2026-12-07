@@ -1,0 +1,160 @@
+# Biology lesson audit — Ecology of Populations
+
+**Lesson ID:** `bio-populations`  
+**Subject:** Biology  
+**Status:** IN DEVELOPMENT  
+**Audit date:** 7 December 2026  
+**Canonical lesson source:** `app/src/main/java/com/kaycee/meritprep/JambBiologyPopulationContent.kt`
+
+## 1. Identity and implementation
+
+- Catalogue entry: `BiologyCourse.kt`, lesson ID `bio-populations`.
+- Objective content: `JambBiologyPopulationContent.kt`, exposed through `JambBiologyDeepContent.forTopic("bio-populations")`.
+- Virtual-lab dispatcher: `BiologyInteractiveLessonActivities.kt`; the current route dispatches to `BiologyPopulationSamplingCard()` and `EcologicalSuccessionCard()`.
+- Related reusable ecology sampling implementation: `EcologyQuadratSamplingLab.kt`, with `QuadratSamplingAnalysis.summarise(...)` and tests in `QuadratSamplingAnalysisTest.kt`. Its exact connection to the lesson's active Virtual Lab route still needs verification; do not count it as integrated until that route is confirmed.
+- Tests: `JambBiologyDeepContentTest.kt`, `LearningCatalogTest.kt`, `QuadratSamplingAnalysisTest.kt`.
+- Stable lesson ID and existing check IDs were preserved. Five new check IDs were added: `bio-pop-20` through `bio-pop-24`.
+
+## 2. Syllabus sources and scope
+
+### JAMB
+
+Primary source: [JAMB IBASS Biology syllabus](https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf), Section C / Ecology of Populations (printed PDF page 35 in the accessible copy).
+
+The C5 requirements include:
+
+1. Reasons for rapid human population change and consequences of overcrowding.
+2. Calculation of population density as organisms per unit area.
+3. Factors that bring about competition.
+4. Relationship between population increase, disease, food shortage and limited space, and intra-/inter-specific competition.
+5. Niche differentiation and competition.
+6. Relationship between competition and succession.
+7. Biotic factors affecting population size: food, pests, disease, predation, competition and reproductive ability.
+8. Abiotic factors affecting population size: temperature, space, light, rainfall, topography, pressure and pH.
+9. Interactions between biotic and abiotic factors, including drought/water scarcity leading to food shortage, reduced space and increased disease rates.
+10. Primary and secondary succession, tracing community change towards a climax stage of relative stability in plant populations.
+
+**Source wording note:** The accessible IBASS PDF appears to print “intra-specific completion” in the niche-differentiation objective. The surrounding competition context indicates a wording/typographical issue. The lesson distinguishes intra-specific competition (within one species), inter-specific competition (between species) and niche differentiation/resource partitioning. The source wording is retained in the crosswalk note rather than silently changed.
+
+### WAEC Nigeria
+
+Working crosswalk: `docs/WAEC_BIOLOGY_NIGERIA_PROVISIONAL_CROSSWALK.md`.
+
+The provisional Nigerian Section C ecology map includes population size, dominance and density, alongside other basic ecological concepts. The lesson now explains dominance by an explicitly stated measure such as percentage cover.
+
+**Source limitation:** The current WAEC crosswalk remains provisional pending direct verification of the current WAEC-issued Biology syllabus PDF. Do not mark WAEC coverage VERIFIED from the secondary copy.
+
+## 3. Current teaching and assessment inventory
+
+**Current implementation snapshot:**
+
+- 6 objective-level lesson sections.
+- 15 teaching points.
+- 24 concept checks.
+- 72 mapped incorrect-option explanations.
+- Every teaching point is mapped to at least one concept check.
+- Existing check IDs are retained; new checks are `bio-pop-20`–`bio-pop-24`.
+
+The objectives cover:
+
+1. Population definition and boundaries; size, density, dispersion and ecological dominance.
+2. Births, deaths, immigration and emigration; regulating factors; human population change and overcrowding; competition and niche differentiation; biotic/abiotic interactions.
+3. Population abundance estimation, quadrat sampling and mark–release–recapture.
+4. Exponential/logistic growth, growth curves, limiting resources and carrying capacity.
+5. Pioneer species, seral stages, primary/secondary succession and climax stability.
+6. Population/succession data interpretation, disturbance and management.
+
+The 5 new checks assess:
+
+- `bio-pop-20`: human population growth and overcrowding.
+- `bio-pop-21`: niche differentiation and inter-specific competition.
+- `bio-pop-22`: drought-related interaction between abiotic conditions, food availability, crowding and biotic effects.
+- `bio-pop-23`: succession towards a comparatively stable climax plant community.
+- `bio-pop-24`: ecological dominance measured by percentage cover.
+
+## 4. Activities and practical evidence
+
+### Existing lesson activity route
+
+The lesson's current Virtual Lab dispatcher calls `BiologyPopulationSamplingCard()` and `EcologicalSuccessionCard()`. Their full instructional completeness must still be audited against the virtual-practical standard.
+
+### Related quadrat sampling model
+
+`EcologyQuadratSamplingLab.kt` contains:
+
+- A validated quadrat-sampling calculation model.
+- Simulated counts across five quadrats, each 0.25 m².
+- Density and frequency calculations.
+- A worked frequency concept check.
+- A field-project brief using random coordinates or a systematic transect.
+- Explicit labelling that the starting counts are simulated, not real observations.
+
+Its calculation tests cover normal input, zero counts, empty samples, negative counts and invalid quadrat area. Confirm that this lab is actually linked from the lesson before treating it as lesson-level completion evidence.
+
+### Practical audit still required
+
+Verify the active lesson activity against the applicable requirements:
+
+- Aim and sampling question.
+- Apparatus and quadrat setup.
+- Safe field-site selection and precautions.
+- Independent, dependent and controlled variables where appropriate.
+- Random or systematic sampling method and rationale.
+- Adequate number of repeats and treatment of zero counts.
+- Raw-data recording with units.
+- Density, frequency and percentage-cover calculations kept distinct.
+- Suitable tables and graphs.
+- Interpretation, sampling bias, detectability and limitations.
+- Evidence-based conclusion and evaluation/improvements.
+- Clear distinction between simulated values and real field observations.
+
+Do not create another quadrat lab or succession activity until the current route and reusable resources have been inspected.
+
+## 5. Regression and verification
+
+Added/updated tests:
+
+- `populationEcologyCoversPopulationObjectivesAndAssessesEveryTeachingPoint` checks the 6 objectives, 15 teaching points, 24 checks, point-index mapping and new syllabus concepts.
+- `populationEcologyDistractorFeedbackExplainsEveryWrongOptionWithSpecificEcology` now expects 24 checks and 72 mapped distractor explanations.
+- `populationEcologyDeepLessonCoversAllSixSyllabusObjectives` in `LearningCatalogTest.kt` now validates the expanded point count and each objective's own point-index range.
+- `QuadratSamplingAnalysisTest.kt` checks density/frequency arithmetic and invalid inputs.
+
+CI history:
+
+- Run [47725723140](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725723140) failed with three stale assertions after the lesson expansion: a cell feedback count was accidentally changed, and two population tests still expected 19 checks/two points.
+- The cell count was restored to 19. Population tests were updated for 24 checks, variable point counts and objective-relative point indices.
+- Latest rerun: [47725945540](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725945540). Its status must be checked before claiming success.
+
+No APK build/artifact or physical-device validation is claimed until the latest CI completes and the exact artifact is installed and tested.
+
+## 6. Duplicate and change-control decisions
+
+- Extended the existing `bio-populations` lesson; did not create a second population-ecology lesson.
+- Reused the existing check bank and preserved previous check IDs.
+- Added only five new check IDs (`bio-pop-20`–`bio-pop-24`).
+- Existing sampling/succession activity routes were retained; no duplicate activity was created.
+- No learner-progress identifiers were renamed or removed.
+
+Relevant commits:
+
+- Initial population content/check extension: `4e226c842077b7f53e3590b856d4f97358cbe042`.
+- Added the three explicit teaching points: `fcf745fdcfcee372907184a56c39c269467b7c8d`.
+- Population regression-test corrections: `9e36e6935838eed73fb0717a4bc8584688ca7862`, `e925ce543e96ad283c40e27bc7d1f3e30c31f7b0`.
+- JAMB crosswalk update: `15be2a5a895e68218aa481858cdfa5a049a32acc`.
+- WAEC provisional crosswalk update: `55d289e29e36fce1bbc7903ff4fff6c1d2403e16`.
+
+## 7. Outstanding work and release decision
+
+**Status remains IN DEVELOPMENT.** The new syllabus teaching and assessment content is implemented, but this is not a full lesson verification or academic sign-off.
+
+Next actions:
+
+1. Verify CI run 47725945540 and any later run on the current code head.
+2. Inspect the full implementations of `BiologyPopulationSamplingCard()` and `EcologicalSuccessionCard()`; confirm their actual route and learning-stage integration.
+3. Complete the practical/project audit above; add or repair activities only where a demonstrated gap remains.
+4. Map each JAMB C5 statement to the exact teaching point, activity and assessment evidence.
+5. Confirm the WAEC Nigeria source and complete the relevant Section C mapping.
+6. Obtain independent Biology review.
+7. Complete phone/tablet, offline and physical-device verification.
+
+Do not change this lesson to VERIFIED or MASTERY-READY until these gates have evidence.
