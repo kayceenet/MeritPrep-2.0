@@ -28,9 +28,6 @@ fun BiologyInteractiveLessonActivity(topicId: String) {
         "bio-evolution-theory" -> NaturalSelectionInquiryActivity()
         "bio-populations" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if ("population-estimator" in populationEcologyVirtualLabActivityIds) BiologyPopulationSamplingCard()
-            if ("quadrat-sampling-simulation" in populationEcologyVirtualLabActivityIds) PopulationSamplingSimulationCard()
-            if ("percentage-cover-point-intercept" in populationEcologyVirtualLabActivityIds) PercentageCoverPointInterceptLab()
-            if ("ecological-succession" in populationEcologyVirtualLabActivityIds) EcologicalSuccessionCard()
         }
     }
 }
