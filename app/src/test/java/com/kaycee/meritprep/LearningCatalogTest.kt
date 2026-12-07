@@ -288,7 +288,7 @@ class LearningCatalogTest {
     }
 
     @Test
-    fun populationSamplingVirtualLabIsRoutedOnlyToPopulationEcology() {
+    fun populationEcologyActivitiesAreRegisteredForTheirLesson() {
         assertTrue("bio-populations" in populationSamplingVirtualLabTopicIds)
         assertFalse("bio-ecology-factors" in populationSamplingVirtualLabTopicIds)
         assertEquals(
