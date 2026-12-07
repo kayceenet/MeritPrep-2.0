@@ -18,6 +18,17 @@ internal fun reviewEvolutionProject(population:String,variation:String,pressure:
     return EvolutionProjectReview(initial,later,direction)
 }
 
+internal val evolutionSelectionProjectRubric = listOf(
+    "Population, inherited trait and focused research question" to 2,
+    "Source of heritable variation and genotype/phenotype explanation" to 3,
+    "Selection pressure and mechanism affecting reproductive success" to 4,
+    "Initial/later frequency data, units and time interval" to 4,
+    "Interpretation of frequency change across generations" to 4,
+    "Consideration of drift, gene flow, mutation and environmental alternatives" to 4,
+    "Limitations, evidence-based conclusion and improvements" to 3,
+    "Accurate use of real or clearly labelled hypothetical data" to 2
+)
+
 @Composable
 internal fun EvolutionEvidenceProject() {
     var population by remember { mutableStateOf("") }
@@ -47,6 +58,18 @@ internal fun EvolutionEvidenceProject() {
                 Text("Change in frequency: "+String.format(java.util.Locale.US,"%.1f",it.laterFrequency-it.initialFrequency)+" percentage points.")
                 Text("Consider whether the trait is inherited, whether the pressure affects reproductive success, and whether drift or gene flow could also explain the data.")
                 Text("This checks completeness and numerical validity; it does not prove natural selection or validate the dataset.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
+                    Text("Project assessment rubric — 26 marks",fontWeight=FontWeight.Bold)
+                    evolutionSelectionProjectRubric.forEach { (criterion,marks) ->
+                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                            Text(criterion,modifier=Modifier.weight(1f),style=MaterialTheme.typography.bodySmall)
+                            Text("$marks",fontWeight=FontWeight.SemiBold)
+                        }
+                    }
+                    Text("Total: ${evolutionSelectionProjectRubric.sumOf { it.second }} marks",fontWeight=FontWeight.Bold)
+                }
             }
         }
     }
