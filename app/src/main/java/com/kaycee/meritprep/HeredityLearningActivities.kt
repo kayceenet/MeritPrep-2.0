@@ -23,12 +23,36 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
-internal data class BreedingSampleSummary(val observed:Int,val total:Int,val percentage:Double)
-
-internal fun summariseBreedingSample(observed:Int,total:Int):BreedingSampleSummary? {
-    if(total<=0 || observed<0 || observed>total) return null
-    return BreedingSampleSummary(observed,total,observed.toDouble()/total*100.0)
+internal data class BreedingSampleSummary(
+    val observed:Int,
+    val total:Int,
+    val percentage:Double,
+    val expectedPercentage:Double? = null
+) {
+    val differencePercentagePoints:Double? get() = expectedPercentage?.let { percentage - it }
 }
+
+internal fun summariseBreedingSample(
+    observed:Int,
+    total:Int,
+    expectedPercentage:Double? = null
+):BreedingSampleSummary? {
+    if(total<=0 || observed<0 || observed>total ||
+        expectedPercentage?.let { !it.isFinite() || it !in 0.0..100.0 } == true
+    ) return null
+    return BreedingSampleSummary(observed,total,observed.toDouble()/total*100.0,expectedPercentage)
+}
+
+internal val heredityBreedingProjectRubric = listOf(
+    "Research question, defined heritable target and hypothesis" to 2,
+    "Parent-line selection and genetic rationale" to 3,
+    "Correct inheritance model/cross and stated assumptions" to 4,
+    "Expected genotype and phenotype probabilities" to 4,
+    "Sampling plan, raw offspring data and sample size" to 3,
+    "Calculations comparing observed and expected proportions" to 4,
+    "Evaluation of breeding method, diversity and inbreeding risks" to 4,
+    "Environmental influences, ethics, limitations and conclusion" to 2
+)
 
 internal data class DihybridCrossResult(val gametes:List<String>,val offspringGrid:List<List<String>>,val phenotypeCounts:Map<String,Int>)
 
@@ -175,6 +199,7 @@ internal fun HeredityBreedingProject() {
     var parentB by remember { mutableStateOf("High-yielding line") }
     var observed by remember { mutableStateOf("18") }
     var total by remember { mutableStateOf("40") }
+    var expected by remember { mutableStateOf("") }
     var method by remember { mutableStateOf("Cross-breeding") }
     var result by remember { mutableStateOf<BreedingSampleSummary?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -192,15 +217,39 @@ internal fun HeredityBreedingProject() {
             }
             OutlinedTextField(value=observed,onValueChange={observed=it;result=null;error=null},modifier=Modifier.fillMaxWidth(),label={Text("Offspring showing target trait")})
             OutlinedTextField(value=total,onValueChange={total=it;result=null;error=null},modifier=Modifier.fillMaxWidth(),label={Text("Total offspring assessed")})
+            OutlinedTextField(value=expected,onValueChange={expected=it;result=null;error=null},modifier=Modifier.fillMaxWidth(),label={Text("Expected target-trait proportion from your cross (%) — optional")})
             Button(onClick={
                 val n=total.toIntOrNull(); val k=observed.toIntOrNull()
-                val summary=if(n!=null && k!=null) summariseBreedingSample(k,n) else null
+                val expectedValue=if(expected.isBlank()) null else expected.trim().toDoubleOrNull()
+                val expectedInvalid=expected.isNotBlank() && (expectedValue==null || !expectedValue.isFinite() || expectedValue !in 0.0..100.0)
+                val summary=if(n!=null && k!=null && !expectedInvalid) summariseBreedingSample(k,n,expectedValue) else null
                 result=summary
-                error=if(summary==null) "Enter whole numbers with total greater than zero and target-trait count between zero and total." else null
+                error=when {
+                    expectedInvalid -> "Expected percentage must be a number from 0 to 100, or leave it blank."
+                    summary==null -> "Enter whole numbers with total greater than zero and target-trait count between zero and total."
+                    else -> null
+                }
             },modifier=Modifier.fillMaxWidth()) { Text("Analyse offspring sample") }
             error?.let { Text(it,color=MaterialTheme.colorScheme.error) }
-            result?.let { Text("Observed target-trait proportion: ${it.observed}/${it.total} = ${"%.1f".format(it.percentage)}%") }
+            result?.let {
+                Text("Observed target-trait proportion: ${it.observed}/${it.total} = ${"%.1f".format(it.percentage)}%")
+                it.expectedPercentage?.let { expectedValue ->
+                    Text("Expected: ${"%.1f".format(expectedValue)}%; observed difference: ${"%+.1f".format(it.differencePercentagePoints)} percentage points.")
+                }
+            }
             Text("Project report must include: research question; hypothesis; definition of the inherited trait; parent selection rationale; expected cross or breeding strategy; sample size and raw data; observed versus expected result; advantages and disadvantages; environmental influences; genetic-diversity risks; conclusion and limitations.")
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
+                    Text("Project assessment rubric — 26 marks",fontWeight=FontWeight.Bold)
+                    heredityBreedingProjectRubric.forEach { (criterion,marks) ->
+                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                            Text(criterion,modifier=Modifier.weight(1f),style=MaterialTheme.typography.bodySmall)
+                            Text("$marks",fontWeight=FontWeight.SemiBold)
+                        }
+                    }
+                    Text("Total: ${heredityBreedingProjectRubric.sumOf { it.second }} marks",fontWeight=FontWeight.Bold)
+                }
+            }
             Text("Do not infer genotype from phenotype unless the inheritance model supports it. A single small offspring sample cannot prove that a breeding strategy will work in every environment.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
