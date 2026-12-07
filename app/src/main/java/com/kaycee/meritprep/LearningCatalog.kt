@@ -1931,8 +1931,7 @@ private fun TopicVisualisationGallery(topicId: String) {
             "bio-reproduction" -> { FlowerStructureAndPollinationLab(); FertilisationAndDevelopmentSequenceLab(); FlowerReproductionCard() }
             "bio-cell" -> CellDiagramCard()
             "bio-interactions" -> FoodChainDiagramCard()
-            "bio-populations" -> { BiologyPopulationSamplingCard(); EcologicalSuccessionCard() }
-            "bio-heredity" -> PunnettSquareCard()
+                        "bio-heredity" -> PunnettSquareCard()
             "bio-soil" -> SoilWaterInvestigationCard()
             "bio-evolution-theory" -> NaturalSelectionCard()
             "bio-growth" -> { SeedGerminationInvestigationLab(); GerminationTypeComparisonLab(); CellDivisionLessonCard(); CellDivisionKnowledgeCheckCard() }
