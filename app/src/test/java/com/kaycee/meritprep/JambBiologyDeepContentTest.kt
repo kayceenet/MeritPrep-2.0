@@ -744,9 +744,9 @@ class JambBiologyDeepContentTest {
         assertEquals(0, checks.getValue("bio-coord-41").pointIndex) // Auxins and phototropism
         assertEquals(2, checks.getValue("bio-coord-42").pointIndex) // Ethylene and abscission
         assertEquals(1, checks.getValue("bio-coord-43").pointIndex) // Gibberellins and flowering
-        assertTrue(checks.getValue("bio-coord-41").prompt.contains("auxin", ignoreCase = true))
-        assertTrue(checks.getValue("bio-coord-42").prompt.contains("abscission", ignoreCase = true))
-        assertTrue(checks.getValue("bio-coord-43").prompt.contains("gibberellin", ignoreCase = true))
+        assertTrue(checks.getValue("bio-coord-41").question.contains("auxin", ignoreCase = true))
+        assertTrue(checks.getValue("bio-coord-42").question.contains("abscission", ignoreCase = true))
+        assertTrue(checks.getValue("bio-coord-43").question.contains("gibberellin", ignoreCase = true))
     }
 
     @Test
