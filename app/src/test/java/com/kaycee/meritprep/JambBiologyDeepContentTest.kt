@@ -391,6 +391,33 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun heredityUnitCoversTenObjectivesAndEveryTeachingPointIsAssessed() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
+        assertEquals(10, objectives.size)
+        assertEquals(22, objectives.sumOf { it.points.size })
+        val checks = objectives.flatMap { it.checks }
+        assertEquals(23, checks.size)
+        assertEquals(23, checks.map { it.id }.toSet().size)
+        assertEquals(69, checks.sumOf { it.distractorExplanations.size })
+
+        assertTrue(objectives.all { objective ->
+            objective.objective.isNotBlank() && objective.points.isNotEmpty() &&
+                objective.traps.isNotEmpty() && objective.checks.isNotEmpty() &&
+                objective.points.all { point ->
+                    point.heading.isNotBlank() && point.teaching.length >= 250 &&
+                        point.example.isNotBlank() && point.examFocus.isNotBlank()
+                } &&
+                objective.points.indices.all { index -> objective.checks.any { it.pointIndex == index } } &&
+                objective.checks.all { check ->
+                    check.pointIndex != null && check.pointIndex in objective.points.indices &&
+                        check.options.size == 4 && check.options.toSet().size == 4 &&
+                        check.answer in check.options.indices &&
+                        check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }.toSet()
+                }
+        })
+    }
+
+    @Test
     fun heredityDistractorFeedbackExplainsEveryWrongOptionWithSpecificGenetics() {
         val checks = JambBiologyDeepContent.forTopic("bio-heredity").flatMap { it.checks }
         assertEquals(23, checks.size)
