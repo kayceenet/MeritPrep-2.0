@@ -148,11 +148,11 @@ class LearningCatalogTest {
         assertEquals(6, objectives.size)
         assertTrue(JambBiologyPopulationContent.forTopic("bio-cell").isEmpty())
         val checks = objectives.flatMap { it.checks }
-        assertEquals(19, checks.size)
+        assertEquals(24, checks.size)
         assertEquals(checks.size, checks.map { it.id }.toSet().size)
         assertTrue(objectives.all { objective ->
             objective.objective.isNotBlank() &&
-                objective.points.size == 2 &&
+                objective.points.size >= 2 &&
                 objective.traps.isNotEmpty() &&
                 objective.checks.isNotEmpty() &&
                 objective.points.all { point ->
@@ -160,6 +160,9 @@ class LearningCatalogTest {
                         point.teaching.length >= 700 &&
                         point.example.isNotBlank() &&
                         point.examFocus.isNotBlank()
+                } &&
+                objective.checks.all { check ->
+                    check.pointIndex != null && check.pointIndex in objective.points.indices
                 } &&
                 objective.points.indices.all { pointIndex ->
                     objective.checks.any { it.pointIndex == pointIndex }
@@ -171,7 +174,6 @@ class LearningCatalogTest {
                 check.options.toSet().size == 4 &&
                 check.answer in check.options.indices &&
                 check.explanation.isNotBlank() &&
-                check.pointIndex != null && check.pointIndex in 0..1 &&
                 check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }.toSet()
         })
     }
