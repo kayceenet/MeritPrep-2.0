@@ -1444,6 +1444,41 @@ internal fun environmentHealthProjectVerificationQuestions(): List<Triple<String
 
 
 
+
+internal fun biotechnologyIndustryProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "A plant tissue-culture batch repeatedly develops fungal growth. Which change most directly addresses the cause?",
+        listOf(
+            "Use aseptic technique and sterilise the explant, nutrient medium and instruments.",
+            "Add more unsterilised soil to every culture vessel.",
+            "Leave vessels open to increase exposure to airborne organisms.",
+            "Increase light intensity without changing handling procedures."
+        ),
+        0
+    ),
+    Triple(
+        "A microorganism has produced a therapeutic protein such as recombinant insulin. What must happen before the product can be used medically?",
+        listOf(
+            "The live production microorganism is administered directly to patients.",
+            "The product is harvested, purified and tested for identity, potency, quality and safety.",
+            "The culture broth is diluted until its colour becomes clear.",
+            "The product is assumed safe because the host cell grew successfully."
+        ),
+        1
+    ),
+    Triple(
+        "Which statement correctly distinguishes fermentation from pasteurisation in food processing?",
+        listOf(
+            "Both processes are identical forms of microbial respiration.",
+            "Pasteurisation uses selected microbes to produce acid, while fermentation uses heat to kill pathogens.",
+            "Fermentation uses microbial metabolism to transform a substrate; pasteurisation uses controlled heat to reduce harmful microorganisms.",
+            "Fermentation always sterilises food completely, so hygiene controls are unnecessary."
+        ),
+        2
+    )
+)
+
+
 internal fun heredityBreedingProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
     Triple(
         "Why can repeated inbreeding increase the chance that a harmful recessive condition is expressed?",
@@ -1518,6 +1553,7 @@ fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Un
             "bio-support" -> supportMovementProjectVerificationQuestions()
             "bio-reproduction" -> reproductionProjectVerificationQuestions()
             "bio-heredity" -> heredityBreedingProjectVerificationQuestions()
+            "bio-biotechnology" -> biotechnologyIndustryProjectVerificationQuestions()
             "bio-soil" -> soilConservationProjectVerificationQuestions()
             "bio-environment" -> environmentHealthProjectVerificationQuestions()
             "bio-variation" -> variationPopulationProjectVerificationQuestions()
