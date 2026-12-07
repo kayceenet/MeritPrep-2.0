@@ -81,7 +81,7 @@ The population lesson now has stage-specific activity routes:
 
 - **EXAMPLES:** `BiologyInteractiveLessonActivities.kt` renders `BiologyPopulationSamplingCard()`, the editable estimator for population density, occupied-quadrat frequency and gridded-quadrat percentage cover.
 - **LAB:** `LearningCatalog.kt` uses `populationSamplingVirtualLabTopicIds` and `populationEcologyInteractiveActivityIds` to render `PopulationSamplingSimulationCard()` (random/systematic sampling, uniform/clumped distributions, sample-size comparison and sampling error), `PercentageCoverPointInterceptLab()` (25-point hit/miss practical) and `EcologicalSuccessionCard()` (interactive succession-stage explorer).
-- **PROJECT:** `PopulationEcologyFieldProject()` collects real quadrat counts, calculates density/estimated population, records a quadrat table and proportional bar chart, and applies a 26-mark rubric.
+- **PROJECT:** `PopulationEcologyFieldProject()` collects real quadrat counts, calculates density/estimated population, records a quadrat table and proportional bar chart, and applies a 30-mark rubric.
 
 The succession explorer was moved from EXAMPLES to LAB to avoid showing the same simulation in two stages. The older `EcologyQuadratSamplingLab.kt` is not separately routed; its tested analysis model is reused by the active estimator. The field project remains distinct from model-generated Virtual Lab data.
 
@@ -224,6 +224,16 @@ Run [47771436493](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/477714
 - The model rejects zero/negative inputs and impossible recapture counts (R greater than M or C). It explains the closed-population, mark-retention, harmless-marking, mixing and equal-capture-probability assumptions.
 - Added MarkReleaseRecaptureSimulationTest.kt for the worked 40 × 50 ÷ 10 = 200 estimate, inverse response to recapture count, and invalid/impossible inputs.
 - Added the activity ID to the population lesson activity registry and its route test.
+
+### Field percentage-cover practical extension
+
+- Extended the PROJECT record to capture occupied grid-cell counts for each quadrat, alongside organism counts.
+- Requires the same grid size and operational scoring rule across quadrats: count a cell when the vertical projection of the target species covers the cell centre.
+- Requires at least ten cover observations and exactly one cover count for each organism-count quadrat; every count must be between zero and the stated grid-cell total.
+- Calculates per-quadrat cover and the mean percentage cover across equal-sized quadrats. Zero-cover quadrats remain in the mean.
+- Updated the project rubric from 26 to 30 marks, allocating four marks to consistent percentage-cover scoring and calculation.
+- Added unit tests for parsing, bounds, matching sample counts, mean calculation and invalid grid sizes.
+- This captures field measurement evidence rather than relying solely on the separate simulated cover calculator. It still cannot authenticate that the student actually collected the observations; teacher review remains necessary.
 
 ### Activity-stage audit and correction
 
