@@ -322,10 +322,17 @@ fun BiologyPopulationSamplingCard() {
     var countsText by remember { mutableStateOf("4, 6, 5, 7, 3") }
     var quadratAreaText by remember { mutableStateOf("1") }
     var habitatAreaText by remember { mutableStateOf("100") }
+    var occupiedCoverCellsText by remember { mutableStateOf("28") }
+    var totalCoverCellsText by remember { mutableStateOf("100") }
 
     val counts = countsText.split(",").map { it.trim().toIntOrNull() }
     val quadratArea = quadratAreaText.toDoubleOrNull()
     val habitatArea = habitatAreaText.toDoubleOrNull()
+    val occupiedCoverCells = occupiedCoverCellsText.toIntOrNull()
+    val totalCoverCells = totalCoverCellsText.toIntOrNull()
+    val percentageCover = if (occupiedCoverCells != null && totalCoverCells != null) {
+        estimatePercentageCover(occupiedCoverCells, totalCoverCells)
+    } else null
     val validCounts = counts.isNotEmpty() && counts.all { it != null && it >= 0 }
     val samplingSummary = if (validCounts && quadratArea != null) {
         runCatching {
@@ -362,6 +369,30 @@ fun BiologyPopulationSamplingCard() {
                 label = { Text("Total habitat area (m²)") },
                 singleLine = true
             )
+            Text("Estimate percentage cover with a grid", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("Use the same rule for every grid cell. For example, count a cell when the vertical projection of the plant covers the centre of that cell.")
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = occupiedCoverCellsText,
+                    onValueChange = { occupiedCoverCellsText = it },
+                    modifier = Modifier.weight(1f),
+                    label = { Text("Occupied cells") },
+                    singleLine = true
+                )
+                OutlinedTextField(
+                    value = totalCoverCellsText,
+                    onValueChange = { totalCoverCellsText = it },
+                    modifier = Modifier.weight(1f),
+                    label = { Text("Total grid cells") },
+                    singleLine = true
+                )
+            }
+            if (percentageCover != null) {
+                Text("Estimated percentage cover: ${"%.1f".format(java.util.Locale.UK, percentageCover)}%")
+                Text("Percentage cover = (occupied cells ÷ total grid cells) × 100.", style = MaterialTheme.typography.bodySmall)
+            } else {
+                Text("Enter whole-number cells, with total cells greater than zero and occupied cells between zero and the total.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+            }
             if (estimate != null) {
                 Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = MaterialTheme.shapes.medium) {
                     Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
