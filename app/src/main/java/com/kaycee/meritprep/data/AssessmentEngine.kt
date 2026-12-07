@@ -8,7 +8,9 @@ data class PresentedQuestion(
     val prompt: String,
     val options: List<String>,
     val correctPresentedIndex: Int,
-    val explanation: String
+    val explanation: String,
+    val syllabusObjectiveIds: List<String> = emptyList(),
+    val distractorExplanations: Map<Int, String> = emptyMap()
 )
 
 data class AssessmentResult(
@@ -28,7 +30,11 @@ object AssessmentEngine {
             prompt = question.prompt,
             options = indexed.map { it.second },
             correctPresentedIndex = correctIndex,
-            explanation = question.explanation
+            explanation = question.explanation,
+            syllabusObjectiveIds = question.syllabusObjectiveIds,
+            distractorExplanations = indexed.mapIndexedNotNull { presentedIndex, (originalIndex, _) ->
+                question.distractorExplanations[originalIndex]?.let { presentedIndex to it }
+            }.toMap()
         )
     }
 
