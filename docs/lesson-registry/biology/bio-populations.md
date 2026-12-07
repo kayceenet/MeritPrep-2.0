@@ -216,6 +216,7 @@ The population field project protocol was also expanded to explain grid-based ra
 
 ### Mark–release–recapture investigation
 **Latest route CI evidence:** Run [47771202440](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771202440) passed unit tests on the stage-corrected route before mark–release–recapture was added; its APK build was still in progress at last inspection. Run [47771436493](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771436493) covers the new mark–release–recapture code and tests and remains in progress. The earlier successful APK artifact from run 47770774422 predates the stage correction and the mark–release–recapture lab; it is not the latest complete build.
+Run [47771202440](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771202440) has now passed unit tests, debug APK build and artifact upload on stage-corrected commit `3b70b67fd273a115bf5f8289af89bbfa095df04c`. Artifact `MeritPrep-debug-apk` is 20,583,306 bytes, SHA-256 `180449038cd0d75cbbedc5066dbb85e856a8c43015a7509253c59738ea715623`, and expires 21 December 2026. This is a verified build of the EXAMPLES/LAB stage correction, but it predates the mark–release–recapture activity.
 Run [47771436493](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771436493) has passed all unit tests, including the mark–release–recapture calculation/validation tests and population activity registry assertion; its debug APK build is in progress. Artifact upload has not yet completed.
 
 
