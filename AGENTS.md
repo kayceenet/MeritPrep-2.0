@@ -1,3 +1,9 @@
+# Universal AI onboarding requirement
+
+This repository may be continued by ChatGPT, Claude, Gemini, other AI coding agents or human developers. Do not assume prior conversation history or prior knowledge of repository filenames. At the start of every new development session, inspect the repository root, read `README.md` and `AI_START_HERE.md`, then follow the complete discovery and mandatory reading procedure in `AI_START_HERE.md`. This requirement applies even if your tool automatically loads `AGENTS.md`.
+
+The universal entry point defines the cross-agent handover, project scope, user requirements, academic standards, safe editing procedure, verification rules and reporting requirements. Tool-specific files must not create competing sources of truth.
+
 # Mandatory MeritPrep 2.0 instructions
 
 At the start of EVERY run, read this file, `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`, `docs/LESSON_DEVELOPMENT_REGISTRY.md`, `docs/ACADEMIC_LESSON_MASTERY_STANDARD.md`, `docs/LESSON_RELEASE_CHECKLIST.md` and `docs/OFFICIAL_SYLLABUS_SOURCE_REGISTER.md`. Before editing a subject, read its current JAMB and WAEC crosswalk documents in `docs/`. These are mandatory acceptance requirements, not optional guidance.
