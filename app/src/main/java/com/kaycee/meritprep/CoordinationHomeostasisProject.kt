@@ -57,7 +57,7 @@ internal fun parseCoordinationHomeostasisProjectDraft(body: String): Coordinatio
             ?.substringBefore(" °C")
             ?.substringBefore(" minutes")
             ?: fallback
-    val report = body.substringAfter("Report:\\n", "").trimEnd()
+    val report = body.substringAfter("Report:\n", "").trimEnd()
     return CoordinationHomeostasisProjectDraft(
         initialTemperature = value("Initial temperature", "30.0"),
         stillAirFinalTemperature = value("Still-air final temperature", ""),
