@@ -54,6 +54,12 @@ class PopulationEcologyFieldProjectTest {
     }
 
     @Test
+    fun projectRubricAllocatesThirtyMarksIncludingFieldCoverMethod() {
+        assertEquals(30, populationEcologyProjectRubric.sumOf { it.second })
+        assertTrue(populationEcologyProjectRubric.any { it.first.contains("percentage-cover", ignoreCase = true) && it.second == 4 })
+    }
+
+    @Test
     fun acceptsCompleteTenQuadratFieldRecord() {
         assertTrue(isPopulationFieldProjectRecordComplete(completeRecord))
         assertEquals(listOf(4, 0, 3, 5, 2, 6, 1, 4, 3, 2), parsePopulationFieldCounts(completeRecord.rawCounts))
