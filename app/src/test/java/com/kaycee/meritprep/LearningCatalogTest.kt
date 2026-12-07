@@ -229,27 +229,30 @@ class LearningCatalogTest {
 
 
     @Test
-    fun humansHealthEnvironmentDeepLessonCoversSixObjectivesAndAssessesEachTeachingPoint() {
+    fun humansHealthEnvironmentDeepLessonCoversEightObjectivesAndAssessesEveryTeachingPoint() {
         val objectives = JambBiologyEnvironmentContent.forTopic("bio-environment")
-        assertEquals(6, objectives.size)
+        assertEquals(8, objectives.size)
+        assertEquals(18, objectives.sumOf { it.points.size })
         assertTrue(JambBiologyEnvironmentContent.forTopic("bio-cell").isEmpty())
         val checks = objectives.flatMap { it.checks }
-        assertEquals(22, checks.size)
+        assertEquals(34, checks.size)
         assertEquals(checks.size, checks.map { it.id }.toSet().size)
         assertTrue(objectives.all { objective ->
-            objective.objective.isNotBlank() && objective.points.size == 2 &&
+            objective.objective.isNotBlank() && objective.points.isNotEmpty() &&
                 objective.traps.size >= 3 && objective.checks.isNotEmpty() &&
                 objective.points.all { point ->
                     point.heading.isNotBlank() && point.teaching.length >= 700 &&
                         point.example.isNotBlank() && point.examFocus.isNotBlank()
                 } && objective.points.indices.all { index ->
                     objective.checks.any { it.pointIndex == index }
+                } && objective.checks.all { check ->
+                    check.pointIndex != null && check.pointIndex in objective.points.indices
                 }
         })
         assertTrue(checks.all { check ->
             check.question.isNotBlank() && check.options.size == 4 &&
                 check.options.toSet().size == 4 && check.answer in check.options.indices &&
-                check.explanation.isNotBlank() && check.pointIndex != null && check.pointIndex in 0..1 &&
+                check.explanation.isNotBlank() &&
                 check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }.toSet()
         })
     }
@@ -264,7 +267,11 @@ class LearningCatalogTest {
             "endemic", "onchocerciasis", "schistosomiasis", "simulium",
             "sedimentation", "activated-sludge", "biological treatment", "fever, chills", "watery diarrhoea", "night sweats",
             "yankari", "okomu", "eutrophication", "bioaccumulation", "biomagnification",
-            "in-situ", "ex-situ", "sustainable").forEach { term ->
+            "in-situ", "ex-situ", "sustainable", "drug abuse", "addiction", "physical dependence",
+            "opioid overdose", "desertification", "shelterbelts", "nigeria national park service",
+            "federal ministry of health", "who", "unicef", "red cross", "iucn", "wwf",
+            "dracunculiasis", "guinea-worm", "meningococcal meningitis", "typhoid", "poliomyelitis",
+            "gonorrhoea", "syphilis", "hiv").forEach { term ->
             assertTrue("Missing human/environment concept: $term", content.contains(term))
         }
     }
