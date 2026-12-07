@@ -194,6 +194,27 @@ class BiologyQuestionBankTest {
     }
 
     @Test
+    fun growthBankMapsOnlyDirectJambB8QuestionsAndExplainsEveryDistractor() {
+        val expectedObjectives = mapOf(
+            "bio-grow-001" to "jamb-bio-b8-o1",
+            "bio-grow-004" to "jamb-bio-b8-o2",
+            "bio-grow-006" to "jamb-bio-b8-o4",
+            "bio-grow-023" to "jamb-bio-b8-o4",
+            "bio-grow-024" to "jamb-bio-b8-o3"
+        )
+        val questions = BiologyQuestionBank.growth.associateBy { it.id }
+        val mappedQuestions = questions.filterValues { it.syllabusObjectiveIds.isNotEmpty() }
+        assertEquals(expectedObjectives.keys, mappedQuestions.keys)
+        expectedObjectives.forEach { (id, objectiveId) ->
+            val question = questions.getValue(id)
+            assertEquals(listOf(objectiveId), question.syllabusObjectiveIds)
+            assertEquals(question.options.indices.filter { it != question.correctOptionIndex }.toSet(), question.distractorExplanations.keys)
+            assertTrue(question.distractorExplanations.values.all { it.length >= 70 })
+        }
+        assertEquals(19, questions.values.count { it.syllabusObjectiveIds.isEmpty() })
+    }
+
+    @Test
     fun coordinationBankHasUniqueIdsAndValidKeys() {
         val questions = BiologyQuestionBank.coordination
         assertEquals(21, questions.size)

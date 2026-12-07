@@ -28,7 +28,7 @@ import com.kaycee.meritprep.data.AssessmentEngine
 import com.kaycee.meritprep.data.AssessmentQuestion
 
 /**
- * Objective-focused revision for fully mapped question banks.
+ * Objective-focused revision using only questions with explicit syllabus-objective mappings.
  * This practice is deliberately separate from the full-topic mastery quiz:
  * selecting one objective must never reduce the questions used for lesson unlocking.
  */
@@ -50,7 +50,7 @@ internal fun ObjectivePracticePanel(
         ) {
             Text("Practise by syllabus objective", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text(
-                "Choose one mapped objective for focused revision. This practice does not replace the full-topic mastery quiz or unlock the next lesson.",
+                "Only questions with explicit syllabus-objective mappings appear here; unmapped questions remain in the full-topic mastery quiz. This focused practice does not unlock the next lesson.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

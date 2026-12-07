@@ -43,7 +43,7 @@ The official PDF organises Biology into Variety of Organisms, Form and Functions
 
 ### Growth topic-bank question-to-syllabus map
 
-The Growth topic bank contains 24 original questions. The `AssessmentQuestion` model currently stores the lesson/topic ID; this table provides the source-controlled statement-level mapping for the Growth bank. Do not treat the topic ID alone as proof that every question assesses B8.
+The Growth topic bank contains 24 original questions. `AssessmentQuestion` now supports optional syllabus-objective IDs and per-option distractor explanations. The five questions mapped directly to JAMB B8 now carry runtime IDs (`jamb-bio-b8-o1` to `jamb-bio-b8-o4`) and explanations for all three incorrect options. The other 19 questions remain deliberately unmapped in the runtime because they assess supporting mechanisms, JAMB cross-topic material or provisional WAEC extensions; their statement-level classifications remain recorded below. The full-topic quiz still contains all 24 items, while focused objective practice displays only explicitly mapped items. Do not treat the topic ID alone as proof that every question assesses B8.
 
 | Question ID | Syllabus statement or extension | Mapping class |
 |---|---|---|
