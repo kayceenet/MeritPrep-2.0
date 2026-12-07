@@ -219,6 +219,36 @@ class BiologyQuestionBankTest {
     }
 
     @Test
+    fun coordinationBankMapsEachQuestionToJambObjectivesAndExplainsEveryDistractor() {
+        val expectedObjectives = mapOf(
+            "bio-coord-001" to setOf("jamb-bio-b9-o7", "jamb-bio-b9-o8"),
+            "bio-coord-002" to setOf("jamb-bio-b9-o1"),
+            "bio-coord-003" to setOf("jamb-bio-b9-o2"),
+            "bio-coord-004" to setOf("jamb-bio-b9-o3"),
+            "bio-coord-005" to setOf("jamb-bio-b9-o4"),
+            "bio-coord-006" to setOf("jamb-bio-b9-o5"),
+            "bio-coord-007" to setOf("jamb-bio-b9-o7"),
+            "bio-coord-008" to setOf("jamb-bio-b9-o7"),
+            "bio-coord-009" to setOf("jamb-bio-b9-o7"),
+            "bio-coord-010" to setOf("jamb-bio-b9-o8"),
+            "bio-coord-011" to setOf("jamb-bio-b9-o6"),
+            "bio-coord-012" to setOf("jamb-bio-b9-o6"),
+            "bio-coord-013" to setOf("jamb-bio-b9-o6"),
+            "bio-coord-014" to setOf("jamb-bio-b9-o6")
+        )
+        val questions = BiologyQuestionBank.coordination.associateBy { it.id }
+        assertEquals(expectedObjectives.keys, questions.keys)
+        questions.forEach { (id, question) ->
+            assertEquals(expectedObjectives.getValue(id), question.syllabusObjectiveIds.toSet())
+            assertEquals(
+                question.options.indices.filter { it != question.correctOptionIndex }.toSet(),
+                question.distractorExplanations.keys
+            )
+            assertTrue(question.distractorExplanations.values.all { it.length >= 70 })
+        }
+    }
+
+    @Test
     fun ecologyFactorsBankHasUniqueIdsAndValidKeys() {
         val questions = BiologyQuestionBank.ecologyFactors
         assertTrue(questions.size >= 10)
