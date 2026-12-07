@@ -15,6 +15,26 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.PI
 import kotlin.math.sin
 
+internal object GrowthLessonActivityPlacement {
+    val examplesStageActivityIds = setOf(
+        "seed-germination-condition-model",
+        "cell-division-overview",
+        "cell-division-knowledge-check"
+    )
+    val virtualLabActivityIds = setOf(
+        "growth-regions-microscopy",
+        "cell-division-inquiry",
+        "seed-germination-inquiry",
+        "germination-type-comparison",
+        "castor-seed-reserve-practical",
+        "plant-tropism-inquiry",
+        "secondary-growth-tissue-inquiry",
+        "waec-seed-germination-practical"
+    )
+
+    fun showInteractiveDispatcherInExamples(topicId: String): Boolean = topicId != "bio-growth"
+}
+
 /** Guided, offline-capable interactive activities embedded in relevant lessons. */
 @Composable
 fun BiologyInteractiveLessonActivity(topicId: String) {
@@ -22,7 +42,14 @@ fun BiologyInteractiveLessonActivity(topicId: String) {
         "bio-cell" -> CellOrganisationExplorerActivity()
         "bio-transport" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { DiffusionAnimatedLessonActivity(); OsmosisInquiryActivity() }
         "bio-nutrition" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { PhotosynthesisInquiryActivity(); EnzymeInquiryActivity() }
-        "bio-growth" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { CellDivisionInquiryActivity(); SeedGerminationInquiryActivity(); GerminationTypeComparisonLab(); CastorSeedReservePracticalActivity(); PlantTropismInquiryActivity(); SecondaryGrowthTissueInquiry() }
+        "bio-growth" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if ("cell-division-inquiry" in GrowthLessonActivityPlacement.virtualLabActivityIds) CellDivisionInquiryActivity()
+            if ("seed-germination-inquiry" in GrowthLessonActivityPlacement.virtualLabActivityIds) SeedGerminationInquiryActivity()
+            if ("germination-type-comparison" in GrowthLessonActivityPlacement.virtualLabActivityIds) GerminationTypeComparisonLab()
+            if ("castor-seed-reserve-practical" in GrowthLessonActivityPlacement.virtualLabActivityIds) CastorSeedReservePracticalActivity()
+            if ("plant-tropism-inquiry" in GrowthLessonActivityPlacement.virtualLabActivityIds) PlantTropismInquiryActivity()
+            if ("secondary-growth-tissue-inquiry" in GrowthLessonActivityPlacement.virtualLabActivityIds) SecondaryGrowthTissueInquiry()
+        }
         "bio-heredity" -> HeredityInheritanceLab()
         "bio-biotechnology" -> BiotechnologyFermentationInvestigation()
         "bio-evolution-theory" -> NaturalSelectionInquiryActivity()
