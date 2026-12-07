@@ -58,6 +58,17 @@ internal object TopicScenarioLibrary {
             1,
             "Random placement reduces selection bias. A suitable number of quadrats and a representative sampling frame are still needed, especially when organisms are clustered."
         )
+        "bio-coordination" -> TopicScenario(
+            "After a long football practice on a hot afternoon, a student loses water through sweating. Blood osmolarity rises and the student becomes thirsty.",
+            "Which hormonal response most directly helps reduce further water loss?",
+            listOf(
+                "ADH release increases water permeability in kidney collecting ducts, so more water is reabsorbed.",
+                "Insulin release increases glucose uptake and makes the kidneys excrete more water.",
+                "Thyroxine lowers metabolic rate and stops sweating completely."
+            ),
+            0,
+            "Hypothalamic osmoreceptors detect the rise in blood osmolarity. The posterior pituitary releases more ADH, which increases the water permeability of kidney collecting ducts. More water is reabsorbed, urine volume falls and urine becomes more concentrated. Thirst also encourages water intake. As water balance is restored, the stimulus for ADH release decreases through negative feedback."
+        )
         "bio-support" -> TopicScenario(
             "A bean seedling is placed horizontally in a dark, ventilated box. After several days, its root curves downwards while its shoot curves upwards.",
             "Which explanation best accounts for the opposite growth directions?",
