@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.weight
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
@@ -60,7 +59,7 @@ internal fun populationHabitatGrid(pattern: PopulationHabitatPattern): List<Int>
                         add(
                             when {
                                 row in 1..3 && column in 1..3 -> 6
-                                (row == 0 || row == 4) && (column == 0 || column == 2 || column == 4) -> 1
+                                ((row == 0 || row == 4) && column in listOf(0, 2, 4)) || (row == 2 && column in listOf(0, 4)) -> 1
                                 else -> 0
                             }
                         )
@@ -218,6 +217,9 @@ internal fun PopulationSamplingSimulationCard() {
                 }
             }, modifier = Modifier.fillMaxWidth()) { Text("Check prediction") }
             predictionFeedback?.let { Text(it, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold) }
+            if (method == PopulationSamplingMethod.SYSTEMATIC) {
+                Text("Systematic positions follow the same fixed interval rule each time. Switch to Random to draw a new set of locations.", style = MaterialTheme.typography.bodySmall)
+            }
             Text("Interpretation", fontWeight = FontWeight.SemiBold)
             Text("Random placement reduces deliberate selection bias, but a small sample can still differ from the true population. Clumped organisms are especially easy to over- or under-estimate if sampled quadrats miss or over-represent patches. Increasing sample size and spreading samples across the habitat usually improves precision; it does not guarantee an unbiased estimate.")
             Text("Systematic sampling places quadrats at fixed intervals and can reveal changes along a transect. A regular pattern can still miss a repeating or patchy distribution, so the sampling design must match the investigation question.")
