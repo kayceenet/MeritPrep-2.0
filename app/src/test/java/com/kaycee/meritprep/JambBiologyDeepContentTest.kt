@@ -1451,4 +1451,17 @@ class JambBiologyDeepContentTest {
         }
     }
 
+    @Test
+    fun measlesDistractorExplainsWhyItIsCommunicable() {
+        val check = JambBiologyDeepContent.forTopic("bio-environment")
+            .flatMap { it.checks }
+            .single { it.id == "bio-environment-02" }
+
+        assertEquals("Sickle-cell disease", check.options[check.answer])
+        val feedback = check.distractorExplanations.getValue(1).lowercase()
+        assertTrue(feedback.contains("measles virus"))
+        assertTrue(feedback.contains("respiratory particles"))
+        assertTrue(feedback.contains("communicable disease"))
+    }
+
 }
