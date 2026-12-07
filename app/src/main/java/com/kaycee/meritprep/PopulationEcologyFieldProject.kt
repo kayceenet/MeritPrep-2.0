@@ -55,7 +55,7 @@ internal val populationEcologyProjectRubric = listOf(
     "Aim, site description and focused population question" to 3,
     "Apparatus, site permission and field safety" to 3,
     "Sampling design, variables and method rationale" to 4,
-    "Raw counts, repeats, table headings and units" to 4,
+    "Raw counts, repeats, results table and labelled graph" to 4,
     "Correct density and habitat-population calculations" to 4,
     "Consistent percentage-cover grid scoring and calculation" to 4,
     "Interpretation of variation and sampling pattern" to 3,
@@ -291,13 +291,13 @@ internal fun PopulationEcologyFieldProject(
                 }
                 counts.forEachIndexed { index, count ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("Q${index + 1}: ${parsePopulationQuadratLocations(quadratLocations, counts.size)?.getOrNull(index) ?: "location not recorded"}")
+                        Text("Q${index + 1}: ${parsePopulationQuadratLocations(quadratLocations, counts.size)?.getOrNull(index) ?: "location not recorded"}", modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
                         Text("$count / ${coverCounts?.getOrNull(index)?.toString() ?: "—"}")
                     }
                 }
 
                 Text("Bar chart: organisms per quadrat", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text("Each bar represents the count in one equal-sized quadrat. Compare bar lengths to identify variation between sampled locations.", style = MaterialTheme.typography.bodySmall)
+                Text("Each bar represents the count in one equal-sized quadrat. Compare bar lengths to identify variation between sampled locations. For a transect investigation, use the recorded distances as the horizontal axis when drawing your own graph on graph paper; plot organism count or percentage cover, and label both axes with units. The in-app bars are a quick comparison, not a substitute for a correctly labelled graph.", style = MaterialTheme.typography.bodySmall)
                 val maximumCount = counts.maxOrNull() ?: 0
                 counts.forEachIndexed { index, count ->
                     Row(
