@@ -326,9 +326,13 @@ fun BiologyPopulationSamplingCard() {
     val counts = countsText.split(",").map { it.trim().toIntOrNull() }
     val quadratArea = quadratAreaText.toDoubleOrNull()
     val habitatArea = habitatAreaText.toDoubleOrNull()
-    val estimate = if (counts.isNotEmpty() && counts.all { it != null } &&
-        quadratArea != null && habitatArea != null
-    ) {
+    val validCounts = counts.isNotEmpty() && counts.all { it != null && it >= 0 }
+    val samplingSummary = if (validCounts && quadratArea != null) {
+        runCatching {
+            QuadratSamplingAnalysis.summarise(counts.filterNotNull(), quadratArea)
+        }.getOrNull()
+    } else null
+    val estimate = if (validCounts && quadratArea != null && habitatArea != null) {
         estimatePopulationFromQuadrats(counts.filterNotNull(), quadratArea, habitatArea)
     } else null
 
@@ -367,6 +371,9 @@ fun BiologyPopulationSamplingCard() {
                         Text("Mean per quadrat: ${"%.2f".format(java.util.Locale.UK, estimate.meanPerQuadrat)}")
                         Text("Estimated density: ${"%.2f".format(java.util.Locale.UK, estimate.densityPerM2)} organisms/m²")
                         Text("Sampled area: ${"%.2f".format(java.util.Locale.UK, estimate.sampledAreaM2)} m²")
+                        if (samplingSummary != null) {
+                            Text("Frequency: ${"%.1f".format(java.util.Locale.UK, samplingSummary.frequencyPercent)}% (${samplingSummary.occupiedQuadrats} of ${samplingSummary.quadratsSampled} quadrats occupied)")
+                        }
                     }
                 }
                 Text("Follow the calculation", fontWeight = FontWeight.Bold)
@@ -375,6 +382,7 @@ fun BiologyPopulationSamplingCard() {
                 Text("3. Find the mean density: ${estimate.totalCount} ÷ ${"%.2f".format(java.util.Locale.UK, estimate.sampledAreaM2)} = ${"%.2f".format(java.util.Locale.UK, estimate.densityPerM2)} organisms/m².")
                 Text("4. Estimate the habitat population: ${"%.2f".format(java.util.Locale.UK, estimate.densityPerM2)} × ${"%.2f".format(java.util.Locale.UK, estimate.habitatAreaM2)} = ${"%.1f".format(java.util.Locale.UK, estimate.estimatedPopulation)} organisms.")
                 Text("Formula: estimated population = (total organisms counted ÷ total sampled area) × habitat area.", fontWeight = FontWeight.SemiBold)
+                Text("Frequency = (number of quadrats containing the species ÷ total quadrats sampled) × 100. Density measures individuals per unit area; frequency measures how widely the species occurs among samples. A quadrat with zero individuals remains in the frequency denominator and sampled-area total.", style = MaterialTheme.typography.bodySmall)
             } else {
                 Text("Enter whole-number counts of zero or more, and positive area values. Separate each quadrat count with a comma. The combined quadrat area must not exceed the habitat area.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }
