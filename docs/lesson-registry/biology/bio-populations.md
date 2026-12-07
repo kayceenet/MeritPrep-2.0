@@ -216,6 +216,7 @@ The population field project protocol was also expanded to explain grid-based ra
 
 ### Mark–release–recapture investigation
 **Latest route CI evidence:** Run [47771202440](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771202440) passed unit tests on the stage-corrected route before mark–release–recapture was added; its APK build was still in progress at last inspection. Run [47771436493](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771436493) covers the new mark–release–recapture code and tests and remains in progress. The earlier successful APK artifact from run 47770774422 predates the stage correction and the mark–release–recapture lab; it is not the latest complete build.
+Run [47771436493](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771436493) has passed all unit tests, including the mark–release–recapture calculation/validation tests and population activity registry assertion; its debug APK build is in progress. Artifact upload has not yet completed.
 
 
 - Added MarkReleaseRecaptureSimulationCard() to the LAB stage. Students vary the first marked sample (M), second total sample (C) and marked recaptures (R), then see the Lincoln–Petersen estimate (N = MC/R).
