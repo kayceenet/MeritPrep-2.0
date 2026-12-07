@@ -89,14 +89,27 @@ internal fun CommunityEnvironmentalHealthProject() {
     var indicator by remember { mutableStateOf("") }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-            Text("Community environmental-health audit", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Text("Investigate one accessible school or neighbourhood site. Do not handle sewage, medical waste, sharp objects or unknown chemicals. Observe from a safe distance and obtain permission.")
-            OutlinedTextField(value = site, onValueChange = { site = it }, modifier = Modifier.fillMaxWidth(), label = { Text("Site and observation date") }, minLines = 1)
-            OutlinedTextField(value = observation, onValueChange = { observation = it }, modifier = Modifier.fillMaxWidth(), label = { Text("Observed environmental-health concern") }, minLines = 2)
-            OutlinedTextField(value = evidence, onValueChange = { evidence = it }, modifier = Modifier.fillMaxWidth(), label = { Text("Evidence recorded (counts, photos with permission, measurements)") }, minLines = 2)
-            OutlinedTextField(value = intervention, onValueChange = { intervention = it }, modifier = Modifier.fillMaxWidth(), label = { Text("Proposed intervention and why it matches the hazard") }, minLines = 2)
-            OutlinedTextField(value = indicator, onValueChange = { indicator = it }, modifier = Modifier.fillMaxWidth(), label = { Text("Measurable follow-up indicator and review date") }, minLines = 2)
-            Text("Submit a short report with the hazard, likely exposure route, evidence, proposed control, responsible persons and limitations. Do not diagnose people or collect identifiable health information.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Community environmental-health audit", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Investigation question: what environmental hazard can be observed safely at the selected site, how could people or other organisms be exposed, and which practical control would reduce that exposure?")
+            Text("Choose one accessible school or neighbourhood site. Obtain permission and observe from a safe distance. Never handle sewage, medical waste, sharp objects, stagnant water, unknown chemicals or suspected contaminated materials.")
+
+            Text("Examples of hazards and possible pathways", fontWeight = FontWeight.SemiBold)
+            Text("Uncovered refuse may attract flies or rodents; standing water in containers may provide mosquito breeding sites; open burning produces smoke and fine particles that can be inhaled; sewage entering a water source may create a faecal–oral exposure risk. These observations identify possible hazards, not proof that a particular disease is present.")
+
+            Text("Field record", fontWeight = FontWeight.SemiBold)
+            OutlinedTextField(value = site, onValueChange = { site = it }, modifier = Modifier.fillMaxWidth(), label = { Text("Site description and observation date") }, minLines = 1)
+            OutlinedTextField(value = observation, onValueChange = { observation = it }, modifier = Modifier.fillMaxWidth(), label = { Text("Observed hazard and likely source") }, minLines = 2)
+            OutlinedTextField(value = evidence, onValueChange = { evidence = it }, modifier = Modifier.fillMaxWidth(), label = { Text("Evidence: counts, safe measurements, sketch or permitted photographs") }, minLines = 2)
+            OutlinedTextField(value = intervention, onValueChange = { intervention = it }, modifier = Modifier.fillMaxWidth(), label = { Text("Proposed control, responsible person and why it matches the exposure route") }, minLines = 2)
+            OutlinedTextField(value = indicator, onValueChange = { indicator = it }, modifier = Modifier.fillMaxWidth(), label = { Text("Baseline indicator, repeat method and review date") }, minLines = 2)
+
+            Text("Investigation method", fontWeight = FontWeight.SemiBold)
+            Text("1. Record the date, general site location, weather and land use without collecting personal identifiers. 2. Describe only what you can observe safely and distinguish direct evidence from an inference. 3. Trace a plausible source → pathway → exposed organism or population. 4. Select a control that interrupts the source or exposure route. 5. Define one measurable baseline indicator and repeat the same observation method at the planned review date. Examples include the number of uncovered water containers in a fixed area or the number of refuse piles visible along a fixed route.")
+            Text("Do not ask residents to disclose diagnoses, record names or photograph identifiable people. Do not enter unsafe locations or attempt to test unknown substances.")
+
+            Text("Project report", fontWeight = FontWeight.SemiBold)
+            Text("Submit the question, site description, method, evidence table or labelled sketch, hazard and exposure pathway, justified intervention, responsible persons, follow-up indicator, conclusion and at least two limitations. A before-and-after change does not by itself prove that the intervention caused the result.")
+
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Text("Project assessment rubric — 26 marks", fontWeight = FontWeight.Bold)
@@ -109,6 +122,7 @@ internal fun CommunityEnvironmentalHealthProject() {
                     Text("Total: ${communityEnvironmentalHealthProjectRubric.sumOf { it.second }} marks", fontWeight = FontWeight.Bold)
                 }
             }
+            Text("Safety and ethics: observe only from safe public or approved areas, use no personal health records, do not handle hazardous materials and refer serious hazards to a responsible adult or appropriate authority.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
