@@ -148,7 +148,7 @@ class LearningCatalogTest {
         assertEquals(6, objectives.size)
         assertTrue(JambBiologyPopulationContent.forTopic("bio-cell").isEmpty())
         val checks = objectives.flatMap { it.checks }
-        assertEquals(24, checks.size)
+        assertEquals(25, checks.size)
         assertEquals(checks.size, checks.map { it.id }.toSet().size)
         assertTrue(objectives.all { objective ->
             objective.objective.isNotBlank() &&
@@ -186,7 +186,7 @@ class LearningCatalogTest {
             }.lowercase()
         listOf(
             "births + immigration", "deaths + emigration", "carrying capacity",
-            "mark–release–recapture", "lincoln–petersen", "frequency",
+            "mark–release–recapture", "lincoln–petersen", "frequency", "percentage cover", "point-intercept",
             "quadrats", "primary succession", "secondary succession",
             "density-dependent", "density-independent"
         ).forEach { term -> assertTrue("Missing population ecology concept: $term", content.contains(term)) }
