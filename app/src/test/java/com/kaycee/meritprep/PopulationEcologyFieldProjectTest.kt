@@ -10,6 +10,11 @@ import org.junit.Test
 class PopulationEcologyFieldProjectTest {
     private val completeRecord = PopulationFieldProjectRecord(
         site = "School field, eastern grass plot",
+        investigationQuestion = "How do grass density and percentage cover vary with distance from the footpath?",
+        apparatus = "One-metre quadrat with 100-cell grid, measuring tape, random-coordinate list, field guide, clipboard and pencil.",
+        independentVariable = "Distance from the footpath, recorded at each quadrat position.",
+        dependentVariable = "Grass abundance in individuals per square metre and percentage cover.",
+        controlledVariables = "Same quadrat area, 100-cell grid, cell-centre scoring rule, target species, boundary rule and sampling period.",
         species = "A rooted grass species",
         samplingMethod = "Random",
         methodRationale = "Random coordinates reduce deliberate selection of dense patches.",
@@ -44,6 +49,15 @@ class PopulationEcologyFieldProjectTest {
         assertNull(parsePopulationCoverCounts("1,2,3,4,5,6,7,8,9,-1", 100))
         assertNull(parsePopulationCoverCounts("1,2,3,4,5,6,7,8,9,0", 0))
         assertNull(meanPopulationPercentageCover(listOf(1, 2, 3), 100))
+    }
+
+    @Test
+    fun rejectsFieldRecordMissingQuestionApparatusOrVariablePlan() {
+        assertFalse(isPopulationFieldProjectRecordComplete(completeRecord.copy(investigationQuestion = "")))
+        assertFalse(isPopulationFieldProjectRecordComplete(completeRecord.copy(apparatus = "Tape")))
+        assertFalse(isPopulationFieldProjectRecordComplete(completeRecord.copy(independentVariable = "")))
+        assertFalse(isPopulationFieldProjectRecordComplete(completeRecord.copy(dependentVariable = "")))
+        assertFalse(isPopulationFieldProjectRecordComplete(completeRecord.copy(controlledVariables = "Same")))
     }
 
     @Test
