@@ -145,7 +145,7 @@ Relevant test names:
 - `breedingSampleRejectsInvalidExpectedPercentages`
 - `heredityBreedingProjectHasAssessedRubricAndSpecificVerification`
 
-The heredity project and regression-test extension requires current-head CI before it can be considered verified. No APK or physical-device result is claimed for this batch.
+The heredity project and regression-test extension requires current-head CI [47731174890](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731174890), currently in progress, before it can be considered verified. No APK or physical-device result is claimed for this batch.
 
 ## 6. Change-control and duplicate prevention
 
@@ -162,7 +162,7 @@ Relevant commits:
 - Topic-specific project verification: `fc08cfeeeb9354097a407cbe1bbf0af87b4a0db0`.
 - Breeding comparison tests: `aa09e729a089c8a2e85e3c4af36551706dc378b7`.
 - Exact lesson-coverage test: `397a9070bfa8ac6fafce7e9a715015bf58b03ac0`.
-- Project rubric/verification test: `5f6e200547a49344de250c6c903ac3d2785c2724`.
+- Project rubric/verification test: `5f6e200547a49344de250c6c903ac3d2785c2724`; nullable test correction: `845db39c1e73516b749a6e30b4ea0a60cd212f28`.
 
 ## 7. Outstanding work and release decision
 
