@@ -130,7 +130,7 @@ Do not create another quadrat lab or succession activity until the current route
 
 Added/updated tests:
 
-- `populationEcologyCoversPopulationObjectivesAndAssessesEveryTeachingPoint` checks the 6 objectives, 15 teaching points, 24 checks, point-index mapping and new syllabus concepts.
+- `populationEcologyCoversPopulationObjectivesAndAssessesEveryTeachingPoint` checks the 6 objectives, 15 teaching points, 25 checks, point-index mapping and new syllabus concepts.
 - `populationEcologyDistractorFeedbackExplainsEveryWrongOptionWithSpecificEcology` now expects 25 checks and 75 mapped distractor explanations.
 - `populationEcologyDeepLessonCoversAllSixSyllabusObjectives` in `LearningCatalogTest.kt` now validates the expanded point count and each objective's own point-index range.
 - `QuadratSamplingAnalysisTest.kt` checks density/frequency arithmetic and invalid inputs.
@@ -140,7 +140,7 @@ CI history:
 - Run [47725723140](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725723140) failed with three stale assertions after the lesson expansion: a cell feedback count was accidentally changed, and two population tests still expected 19 checks/two points.
 - Population tests were updated for 24 checks, 72 distractor explanations, variable point counts and objective-relative point indices.
 - Run [47725945540](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725945540) then failed only on the remaining cell test sum (expected 72, actual 57). The cell baseline is now restored to 19 checks / 57 explanations in commit `eb4eb09df21fdf2c1dcdea4cbdf9aa6092368259`.
-- A later run [47769918933](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47769918933) passed its unit-test step on commit `222471c3cd3c97e263cdd3331b3539aa6c025915`, but predates the field-data chart and percentage-cover lesson expansion. Run [47770445688](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47770445688) failed at the unit-test stage (592 tests, one failure): a broad test-count edit had changed the unrelated evolution-theory baseline from 24/72 to 25/75. The unrelated test baseline was restored in commit `516e09fca4b24360a33b4f24798a3f191a8c0235`; population ecology remains at 25/75. Run [47770774422](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47770774422) passed all unit tests, debug APK build and artifact upload on commit `516e09fca4b24360a33b4f24798a3f191a8c0235`. Artifact `MeritPrep-debug-apk` (20,584,085 bytes) is available until 21 December 2026. This build includes the population field table/chart and percentage-cover calculator, but predates the final EXAMPLES/LAB stage correction. The route-correction runs [47771133286](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771133286) and [47771202440](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771202440) are still pending/in progress at last inspection. Do not treat the older APK as the latest route-corrected build.
+- A later run [47769918933](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47769918933) passed its unit-test step on commit `222471c3cd3c97e263cdd3331b3539aa6c025915`, but predates the field-data chart and percentage-cover lesson expansion. Run [47770445688](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47770445688) failed at the unit-test stage (592 tests, one failure): a broad test-count edit had changed the unrelated evolution-theory baseline from 24/72 to 25/75. The unrelated test baseline was restored in commit `516e09fca4b24360a33b4f24798a3f191a8c0235`; population ecology remains at 25/75. Run [47770774422](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47770774422) passed all unit tests, debug APK build and artifact upload on commit `516e09fca4b24360a33b4f24798a3f191a8c0235`. Artifact `MeritPrep-debug-apk` (20,584,085 bytes) is available until 21 December 2026. This build includes the population field table/chart and percentage-cover calculator, but predates the final EXAMPLES/LAB stage correction. The stage-correction run [47771202440](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771202440) passed unit tests and was building the debug APK at last inspection. Run [47771436493](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47771436493) checks the added mark–release–recapture lab and its tests. The older APK is not the latest complete build.
 
 No APK build/artifact or physical-device validation is claimed until the latest CI completes and the exact artifact is installed and tested.
 
@@ -149,7 +149,7 @@ No APK build/artifact or physical-device validation is claimed until the latest 
 - Extended the existing `bio-populations` lesson; did not create a second population-ecology lesson.
 - Reused the existing check bank and preserved previous check IDs.
 - Added six new check IDs (`bio-pop-20`–`bio-pop-25`).
-- Existing sampling/succession activity routes were retained; no duplicate activity was created.
+- Existing quadrat sampling and point-intercept LAB routes were retained; the succession explorer was moved from EXAMPLES to LAB to avoid duplicate display. The population estimator remains in EXAMPLES.
 - No learner-progress identifiers were renamed or removed.
 
 Relevant commits:
