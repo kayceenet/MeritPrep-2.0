@@ -384,41 +384,157 @@ fun BiologyPopulationSamplingCard() {
 }
 
 
+internal data class EcologicalSuccessionStage(
+    val name: String,
+    val description: String,
+    val ecologicalChange: String
+)
+
+internal val primarySuccessionStages = listOf(
+    EcologicalSuccessionStage(
+        "Bare substrate",
+        "Newly exposed rock, lava or another surface with no developed soil.",
+        "There is little or no soil, so most larger plants cannot establish immediately."
+    ),
+    EcologicalSuccessionStage(
+        "Pioneer colonisation",
+        "Hardy pioneer organisms such as lichens, algae and microbes colonise suitable surfaces.",
+        "Organisms weather the substrate; dead organic material begins to accumulate."
+    ),
+    EcologicalSuccessionStage(
+        "Early soil formation",
+        "Weathered mineral particles mix with organic matter; thin soil pockets develop.",
+        "Water and nutrients become more available, allowing mosses and small plants to establish."
+    ),
+    EcologicalSuccessionStage(
+        "Herb and grass community",
+        "Grasses and herbs establish where soil depth and moisture permit.",
+        "Roots add organic matter and help stabilise the developing soil."
+    ),
+    EcologicalSuccessionStage(
+        "Shrub community",
+        "Shrubs and young woody plants become established.",
+        "Shade, litter and competition alter light, moisture and habitat conditions."
+    ),
+    EcologicalSuccessionStage(
+        "Developed woodland or local mature community",
+        "Trees and other long-lived species may become prominent where the climate and substrate support them.",
+        "The community may approach a locally characteristic, relatively stable composition, but it remains subject to change."
+    )
+)
+
+internal val secondarySuccessionStages = listOf(
+    EcologicalSuccessionStage(
+        "Disturbed habitat with soil remaining",
+        "Fire, cultivation, flooding or another disturbance removes much vegetation while soil remains.",
+        "Stored nutrients, soil organisms, seeds, roots or nearby seed sources may survive."
+    ),
+    EcologicalSuccessionStage(
+        "Rapid colonisation",
+        "Annual herbs, grasses and other fast-colonising plants establish.",
+        "Existing soil and surviving propagules often allow recovery to begin sooner than on bare rock."
+    ),
+    EcologicalSuccessionStage(
+        "Perennial grass and herb community",
+        "Longer-lived grasses and herbs increase where conditions permit.",
+        "Vegetation cover and root systems increase; competition changes as plants grow."
+    ),
+    EcologicalSuccessionStage(
+        "Shrub community",
+        "Shrubs and young woody plants become established.",
+        "Shade and litter modify the microclimate and soil surface."
+    ),
+    EcologicalSuccessionStage(
+        "Young woodland or later community",
+        "Trees and other later colonisers may increase.",
+        "Species composition changes as competition, disturbance and environmental conditions act."
+    ),
+    EcologicalSuccessionStage(
+        "Developed local community",
+        "The habitat may approach a locally characteristic mature community.",
+        "This is not a guaranteed permanent endpoint; fire, grazing, climate and human activity can redirect succession."
+    )
+)
+
 @Composable
 fun EcologicalSuccessionCard() {
+    var primarySelected by remember { mutableStateOf(true) }
+    var primaryIndex by remember { mutableStateOf(0) }
+    var secondaryIndex by remember { mutableStateOf(0) }
+    val stages = if (primarySelected) primarySuccessionStages else secondarySuccessionStages
+    val index = if (primarySelected) primaryIndex else secondaryIndex
+    val stage = stages[index]
+
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Ecological succession: how communities change", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text("Succession is a gradual change in the species composition and structure of an ecological community over time.")
-
+            Text("Explore ecological succession", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Advance through the stages to see how a plant community changes. The sequence is a teaching model: real communities may skip, repeat or follow different pathways depending on climate, soil, disturbance and available species.")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    selected = primarySelected,
+                    onClick = { primarySelected = true },
+                    label = { Text("Primary") }
+                )
+                FilterChip(
+                    selected = !primarySelected,
+                    onClick = { primarySelected = false },
+                    label = { Text("Secondary") }
+                )
+            }
+            Text(
+                if (primarySelected) "PRIMARY SUCCESSION • begins without developed soil"
+                else "SECONDARY SUCCESSION • soil remains after disturbance",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                stages.forEachIndexed { stageIndex, _ ->
+                    Surface(
+                        modifier = Modifier.weight(1f).height(9.dp),
+                        color = if (stageIndex <= index) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
+                        shape = MaterialTheme.shapes.small
+                    ) {}
+                }
+            }
+            Text("Stage ${index + 1} of ${stages.size}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = MaterialTheme.shapes.medium) {
-                Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    Text("PRIMARY SUCCESSION", fontWeight = FontWeight.Bold)
-                    Text("Bare rock or a newly exposed surface")
-                    Text("↓ Pioneer organisms such as lichens and mosses")
-                    Text("↓ Weathering and organic matter help soil develop")
-                    Text("↓ Grasses, herbs, shrubs and later trees may establish")
-                    Text("It begins where developed soil is absent, so soil formation is a major early process.")
+                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(stage.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(stage.description)
+                    Text("What changes:", fontWeight = FontWeight.SemiBold)
+                    Text(stage.ecologicalChange)
                 }
             }
-
-            Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.medium) {
-                Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    Text("SECONDARY SUCCESSION", fontWeight = FontWeight.Bold)
-                    Text("A disturbed area where soil remains")
-                    Text("↓ Grasses and other fast-colonising plants")
-                    Text("↓ Shrubs and young trees may establish")
-                    Text("↓ A more complex community may develop")
-                    Text("It often proceeds faster because soil, nutrients, seeds or roots may remain after the disturbance.")
-                }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(
+                    onClick = {
+                        if (primarySelected) primaryIndex = (primaryIndex - 1).coerceAtLeast(0)
+                        else secondaryIndex = (secondaryIndex - 1).coerceAtLeast(0)
+                    },
+                    enabled = index > 0,
+                    modifier = Modifier.weight(1f)
+                ) { Text("Previous") }
+                Button(
+                    onClick = {
+                        if (primarySelected) primaryIndex = (primaryIndex + 1).coerceAtMost(stages.lastIndex)
+                        else secondaryIndex = (secondaryIndex + 1).coerceAtMost(stages.lastIndex)
+                    },
+                    enabled = index < stages.lastIndex,
+                    modifier = Modifier.weight(1f)
+                ) { Text(if (index == stages.lastIndex) "End of model" else "Next stage") }
             }
-
-            Text("Key comparison", fontWeight = FontWeight.Bold)
-            Text("The presence or absence of developed soil is the main distinction. The sequence and final community depend on climate, soil, disturbance, seed sources and other local conditions; succession does not always follow one fixed path.")
+            OutlinedButton(
+                onClick = {
+                    if (primarySelected) primaryIndex = 0 else secondaryIndex = 0
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Restart this sequence") }
+            Text("Compare the starting conditions", fontWeight = FontWeight.Bold)
+            Text("Primary succession starts where developed soil is absent, so soil formation is an early limiting process. Secondary succession starts after disturbance where soil remains; surviving seeds, roots, nutrients and soil organisms can speed recolonisation.")
+            Text("A climax community is a traditional term for a relatively stable community under prevailing conditions. It does not mean that succession stops forever or that every habitat must end in forest.")
         }
     }
 }
-
 
 @Composable
 fun AdaptationTypesCard() {
