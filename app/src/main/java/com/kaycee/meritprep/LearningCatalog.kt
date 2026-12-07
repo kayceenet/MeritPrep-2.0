@@ -1416,7 +1416,8 @@ fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Un
         when (topicId) {
             "bio-support" -> supportMovementProjectVerificationQuestions()
             "bio-reproduction" -> reproductionProjectVerificationQuestions()
-            "bio-soil" -> soilConservationProjectVerificationQuestions()\n            else ->
+            "bio-soil" -> soilConservationProjectVerificationQuestions()
+            else ->
             listOf(
                 Triple("A scientific claim is strongest when it is:", listOf("Supported by a relevant principle and evidence", "Repeated several times", "Based only on personal opinion", "Presented without qualification"), 0),
                 Triple("To investigate the effect of one factor on a result, you should:", listOf("Change every factor together", "Change the independent variable and control relevant factors", "Ignore measurement units", "Record only expected outcomes"), 1),
