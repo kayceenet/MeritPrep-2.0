@@ -1409,7 +1409,6 @@ internal fun soilConservationProjectVerificationQuestions(): List<Triple<String,
     )
 )
 
-@Composable
 internal fun environmentHealthProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
     Triple(
         "An environmental audit finds uncovered water containers and standing water around a school. Which response most directly reduces a possible mosquito-borne risk?",
@@ -1443,6 +1442,7 @@ internal fun environmentHealthProjectVerificationQuestions(): List<Triple<String
     )
 )
 
+@Composable
 fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Unit) {
     val questions = remember(topicId) {
         when (topicId) {
