@@ -166,6 +166,18 @@ Relevant commits:
 - Earlier run [47768759480](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47768759480) failed at Kotlin compilation because of an invalid import of Compose's internal weight symbol. The import was removed.
 - Latest run [47769029111](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47769029111), on code head 3639da958c3f2ef5eea6f1bc167f9652e64a05ad, is in progress at the time of this update. No test pass, APK build or artifact is claimed for this new project yet.
 
+## 8. Interactive succession simulation — implementation update
+
+- Replaced the static primary/secondary succession comparison with an interactive stage-by-stage model in BiologyVisuals.kt.
+- Learners can switch between primary and secondary succession, advance and move back through six stages in each model, and restart the selected sequence.
+- Each stage describes the community and the ecological changes taking place. The model distinguishes bare substrate and pioneer colonisation from secondary succession where soil, nutrients, seeds, roots or soil organisms may remain.
+- The activity explicitly avoids a universal fixed timeline or a claim that every habitat must reach a permanent forest climax.
+- Added EcologicalSuccessionSimulationTest.kt to check the two ordered stage sequences, key ecological distinctions and qualified treatment of climax communities.
+
+The population field project protocol was also expanded to explain grid-based random coordinates, systematic transects, fixed intervals and a consistent quadrat boundary rule.
+
+**Latest app-code verification:** Run [47769285381](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47769285381) was queued on code head 0834cc6a44ceae6dcd12c012f0241a440b328aa at the time of this update. Do not claim test/build success until this run completes.
+
 ## 7. Outstanding work and release decision
 
 **Status remains IN DEVELOPMENT.** The new syllabus teaching and assessment content is implemented, but this is not a full lesson verification or academic sign-off.
