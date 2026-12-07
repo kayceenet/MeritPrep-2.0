@@ -1182,7 +1182,7 @@ class JambBiologyDeepContentTest {
 
     @Test
     fun populationEcologyCoversPopulationObjectivesAndAssessesEveryTeachingPoint() {
-        val objectives = JambDeepContent.forTopic("bio-populations")
+        val objectives = JambBiologyDeepContent.forTopic("bio-populations")
         val checks = objectives.flatMap { it.checks }.associateBy { it.id }
 
         assertEquals(6, objectives.size)
