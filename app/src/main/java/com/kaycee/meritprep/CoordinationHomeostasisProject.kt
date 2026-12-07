@@ -39,6 +39,35 @@ internal fun calculateEvaporativeCoolingMetrics(
     return EvaporativeCoolingMetrics(drop, drop / durationMinutes)
 }
 
+internal data class CoordinationHomeostasisProjectDraft(
+    val initialTemperature: String = "30.0",
+    val stillAirFinalTemperature: String = "",
+    val airflowFinalTemperature: String = "",
+    val durationMinutes: String = "5",
+    val report: String = "",
+    val hasSavedData: Boolean = false
+)
+
+internal fun parseCoordinationHomeostasisProjectDraft(body: String): CoordinationHomeostasisProjectDraft {
+    if (body.isBlank()) return CoordinationHomeostasisProjectDraft()
+    fun value(label: String, fallback: String): String =
+        body.lineSequence().firstOrNull { it.startsWith("$label:") }
+            ?.substringAfter(":")
+            ?.trim()
+            ?.substringBefore(" °C")
+            ?.substringBefore(" minutes")
+            ?: fallback
+    val report = body.substringAfter("Report:\\n", "").trimEnd()
+    return CoordinationHomeostasisProjectDraft(
+        initialTemperature = value("Initial temperature", "30.0"),
+        stillAirFinalTemperature = value("Still-air final temperature", ""),
+        airflowFinalTemperature = value("Airflow final temperature", ""),
+        durationMinutes = value("Duration", "5"),
+        report = report,
+        hasSavedData = true
+    )
+}
+
 internal object CoordinationHomeostasisProjectSpec {
     val rubric = listOf(
         "Aim and testable hypothesis" to 2,
@@ -57,13 +86,13 @@ fun CoordinationHomeostasisProject() {
     val context = LocalContext.current
     val database = remember(context) { MeritDatabase(context) }
     val noteId = "lesson-project-bio-coordination-homeostasis"
-    val restored = remember { database.getNoteBody(noteId).orEmpty() }
-    var initialTemperature by remember { mutableStateOf("30.0") }
-    var stillAirFinal by remember { mutableStateOf("") }
-    var airflowFinal by remember { mutableStateOf("") }
-    var duration by remember { mutableStateOf("5") }
-    var report by remember { mutableStateOf(restored) }
-    var saved by remember { mutableStateOf(restored.isNotBlank()) }
+    val restored = remember { parseCoordinationHomeostasisProjectDraft(database.getNoteBody(noteId).orEmpty()) }
+    var initialTemperature by remember { mutableStateOf(restored.initialTemperature) }
+    var stillAirFinal by remember { mutableStateOf(restored.stillAirFinalTemperature) }
+    var airflowFinal by remember { mutableStateOf(restored.airflowFinalTemperature) }
+    var duration by remember { mutableStateOf(restored.durationMinutes) }
+    var report by remember { mutableStateOf(restored.report) }
+    var saved by remember { mutableStateOf(restored.hasSavedData) }
 
     val initial = initialTemperature.toDoubleOrNull()
     val still = stillAirFinal.toDoubleOrNull()
@@ -135,6 +164,7 @@ fun CoordinationHomeostasisProject() {
                     appendLine("Duration: $duration minutes")
                     appendLine("Still-air result: $stillMetrics")
                     appendLine("Airflow result: $airflowMetrics")
+                    appendLine("Report:")
                     appendLine(report)
                 }
                 database.saveNote(noteId, "bio-coordination", "Evaporative cooling and homeostasis project", savedText)
