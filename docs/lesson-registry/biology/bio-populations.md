@@ -13,7 +13,7 @@
 - Activity routes: `BiologyInteractiveLessonActivities.kt` places `BiologyPopulationSamplingCard()` in the EXAMPLES stage. `LearningCatalog.kt` places `PopulationSamplingSimulationCard()`, `PercentageCoverPointInterceptLab()`, `MarkReleaseRecaptureSimulationCard()` and `EcologicalSuccessionCard()` in the LAB stage.
 - Related reusable ecology sampling implementation: `EcologyQuadratSamplingLab.kt`, with `QuadratSamplingAnalysis.summarise(...)` and tests in `QuadratSamplingAnalysisTest.kt`. Its exact connection to the lesson's active Virtual Lab route still needs verification; do not count it as integrated until that route is confirmed.
 - Tests: `JambBiologyDeepContentTest.kt`, `LearningCatalogTest.kt`, `QuadratSamplingAnalysisTest.kt`.
-- Stable lesson ID and existing check IDs were preserved. Five new check IDs were added: `bio-pop-20` through `bio-pop-24`.
+- Stable lesson ID and existing check IDs were preserved. Seven new check IDs are now present: `bio-pop-20` through `bio-pop-26`.
 
 ## 2. Syllabus sources and scope
 
@@ -53,7 +53,7 @@ The provisional Nigerian Section C ecology map includes population size, dominan
 - 26 concept checks.
 - 78 mapped incorrect-option explanations.
 - Every teaching point is mapped to at least one concept check.
-- Existing check IDs are retained; new checks are `bio-pop-20`–`bio-pop-25`.
+- Existing check IDs are retained; seven new checks are `bio-pop-20`–`bio-pop-26`.
 
 The objectives cover:
 
@@ -64,7 +64,7 @@ The objectives cover:
 5. Pioneer species, seral stages, primary/secondary succession and climax stability.
 6. Population/succession data interpretation, disturbance and management.
 
-The 6 new checks assess:
+The 7 new checks assess:
 
 - `bio-pop-20`: human population growth and overcrowding.
 - `bio-pop-21`: niche differentiation and inter-specific competition.
