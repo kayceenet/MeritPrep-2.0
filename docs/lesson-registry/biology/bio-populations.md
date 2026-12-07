@@ -150,6 +150,8 @@ CI history:
 
 - Run [47775082758](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47775082758) exposed a Kotlin syntax error after adding `bio-pop-26`: a missing comma between two concept-check entries. The separator has been corrected in commit `4081ca362e5a030241d755d0646a25ae2b572b21`. A new run must verify the corrected content and expanded field-project rubric tests; no current-head pass is claimed.
 
+- The compile issue was corrected in `4081ca362e5a030241d755d0646a25ae2b572b21`; a subsequent project audit caught and corrected a stale UI label that still displayed “26 marks” after the rubric increased to 30 (`bae913f6dd04291198f6e06ca0047f7d607eeee3`). The field-project regression test now asserts the rubric totals 30 and allocates four marks to cover methodology (`9838ab1e8eb70c111efc307f1c5594f9ba7ca8bb`). Runs [47775636854](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47775636854) and [47775613769](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47775613769) cover earlier source/test heads; the current UI-label correction requires its own CI result.
+
 No APK build/artifact or physical-device validation is claimed until the latest CI completes and the exact artifact is installed and tested.
 
 ## 6. Duplicate and change-control decisions
@@ -262,7 +264,7 @@ Run [47771436493](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/477714
 
 - Expanded the ecological-dominance teaching point with the definition of percentage cover, gridded-quadrat and point-intercept estimation methods, a worked 28/100 example, and a distinction between cover and frequency.
 - Added concept check `bio-pop-25`, assessing percentage-cover calculation with four plausible options and individual explanations for all incorrect options.
-- Updated the deep-content and lesson tests to require 25 checks and 75 distractor explanations, and to assert the new calculation is mapped to the existing ecological-dominance teaching point.
+- Updated the deep-content and lesson tests to require 26 checks and 78 distractor explanations, and to assert the new calculation is mapped to the existing ecological-dominance teaching point.
 - This is a WAEC-relevant extension in the provisional crosswalk; it does not change the six JAMB objective count or add a new objective.
 
 ### Verification update — 7 December 2026
