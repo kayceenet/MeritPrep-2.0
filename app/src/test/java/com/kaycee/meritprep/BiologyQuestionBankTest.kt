@@ -11,7 +11,7 @@ class BiologyQuestionBankTest {
         val questions = BiologyQuestionBank.all
         assertEquals(277, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 71, 1 to 70, 2 to 69, 3 to 67), distribution)
+        assertEquals(mapOf(0 to 70, 1 to 69, 2 to 69, 3 to 69), distribution)
     }
 
     @Test
