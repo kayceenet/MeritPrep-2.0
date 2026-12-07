@@ -1241,7 +1241,7 @@ class JambBiologyDeepContentTest {
 
         assertEquals(6, objectives.size)
         assertEquals(15, objectives.sumOf { it.points.size })
-        assertEquals(25, checks.size)
+        assertEquals(26, checks.size)
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.all { objective ->
             objective.points.all { point ->
@@ -1271,6 +1271,7 @@ class JambBiologyDeepContentTest {
         assertEquals(0, checks.getValue("bio-pop-23").pointIndex)
         assertEquals(1, checks.getValue("bio-pop-24").pointIndex)
         assertEquals(1, checks.getValue("bio-pop-25").pointIndex)
+        assertEquals(1, checks.getValue("bio-pop-26").pointIndex)
         assertTrue(checks.values.all { check ->
             check.options.size == 4 &&
                 check.answer in check.options.indices &&
@@ -1282,8 +1283,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun populationEcologyDistractorFeedbackExplainsEveryWrongOptionWithSpecificEcology() {
         val checks = JambBiologyDeepContent.forTopic("bio-populations").flatMap { it.checks }
-        assertEquals(25, checks.size)
-        assertEquals(75, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(26, checks.size)
+        assertEquals(78, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
             assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
