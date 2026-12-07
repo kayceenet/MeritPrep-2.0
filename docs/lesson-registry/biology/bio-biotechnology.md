@@ -134,7 +134,7 @@ Relevant test names:
 - `biotechnologyIndustryProjectRubricTotalsTwentySixMarks`
 - `biotechnologyIndustryProjectHasTopicSpecificVerification`
 
-The rubric and verification extension requires current-head CI before it can be considered verified. No APK or physical-device result is claimed for this batch.
+The rubric and verification extension passed unit tests, debug APK build and artifact upload in [47731690778](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731690778). No physical-device or independent subject-review result is claimed for this batch.
 
 ## 6. Change-control and duplicate prevention
 
