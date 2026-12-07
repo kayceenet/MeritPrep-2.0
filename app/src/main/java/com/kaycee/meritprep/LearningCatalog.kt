@@ -1122,6 +1122,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     if (topicId in populationSamplingVirtualLabTopicIds) {
                         if ("quadrat-sampling-simulation" in populationEcologyInteractiveActivityIds) PopulationSamplingSimulationCard()
                         if ("percentage-cover-point-intercept" in populationEcologyInteractiveActivityIds) PercentageCoverPointInterceptLab()
+                        if ("mark-release-recapture" in populationEcologyInteractiveActivityIds) MarkReleaseRecaptureSimulationCard()
                         if ("ecological-succession" in populationEcologyInteractiveActivityIds) EcologicalSuccessionCard()
                     }
                     LessonVirtualLabWorkspace(topicId, topic.subjectCode)
