@@ -6,6 +6,18 @@ import org.junit.Test
 
 class TopicScenarioActivitiesTest {
     @Test
+    fun coordinationContextConnectsDehydrationToAdhAndNegativeFeedback() {
+        val scenario = TopicScenarioLibrary.find("bio-coordination")
+        requireNotNull(scenario)
+        assertEquals(3, scenario.options.size)
+        assertEquals(0, scenario.answer)
+        listOf("osmolarity", "ADH", "posterior pituitary", "collecting ducts", "negative feedback").forEach { term ->
+            assertTrue("Coordination context is missing: $term", scenario.explanation.contains(term, ignoreCase = true))
+        }
+        assertTrue(scenario.setting.contains("sweating", ignoreCase = true))
+    }
+
+    @Test
     fun supportContextDistinguishesRootAndShootGravitropismFromTaxis() {
         val scenario = TopicScenarioLibrary.find("bio-support")
         requireNotNull(scenario)
