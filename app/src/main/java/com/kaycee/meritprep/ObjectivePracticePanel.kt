@@ -1,0 +1,168 @@
+package com.kaycee.meritprep
+
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.kaycee.meritprep.data.AssessmentEngine
+import com.kaycee.meritprep.data.AssessmentQuestion
+
+/**
+ * Objective-focused revision for fully mapped question banks.
+ * This practice is deliberately separate from the full-topic mastery quiz:
+ * selecting one objective must never reduce the questions used for lesson unlocking.
+ */
+@Composable
+internal fun ObjectivePracticePanel(
+    topicId: String,
+    questions: List<AssessmentQuestion>
+) {
+    if (questions.isEmpty() || questions.any { it.syllabusObjectiveIds.isEmpty() }) return
+
+    val objectiveIds = remember(questions) { AssessmentEngine.objectiveIds(questions) }
+    if (objectiveIds.isEmpty()) return
+
+    var selectedObjectiveId by remember(topicId) { mutableStateOf(objectiveIds.first()) }
+    Card(Modifier.fillMaxWidth()) {
+        Column(
+            Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Text("Practise by syllabus objective", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(
+                "Choose one mapped objective for focused revision. This practice does not replace the full-topic mastery quiz or unlock the next lesson.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Row(
+                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                objectiveIds.forEach { objectiveId ->
+                    val number = objectiveId.substringAfterLast("-o", missingDelimiterValue = objectiveId)
+                    val label = if (objectiveId.startsWith("jamb-bio-")) "JAMB • Objective $number" else "Objective $number"
+                    FilterChip(
+                        selected = selectedObjectiveId == objectiveId,
+                        onClick = { selectedObjectiveId = objectiveId },
+                        label = { Text(label) }
+                    )
+                }
+            }
+            val selectedQuestions = remember(questions, selectedObjectiveId) {
+                AssessmentEngine.forObjective(questions, selectedObjectiveId)
+            }
+            key(topicId, selectedObjectiveId) {
+                ObjectivePracticeSession(selectedQuestions)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ObjectivePracticeSession(questions: List<AssessmentQuestion>) {
+    val presentedQuestions = remember(questions) {
+        questions.shuffled().map { AssessmentEngine.present(it) }
+    }
+    var questionIndex by remember { mutableIntStateOf(0) }
+    var selectedOption by remember { mutableIntStateOf(-1) }
+    var answerChecked by remember { mutableStateOf(false) }
+    var correctAnswers by remember { mutableIntStateOf(0) }
+    var finished by remember { mutableStateOf(false) }
+
+    if (presentedQuestions.isEmpty()) {
+        Text("No questions are currently mapped to this objective.")
+        return
+    }
+
+    if (finished) {
+        Text("Objective practice complete", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+        Text("$correctAnswers / ${presentedQuestions.size} correct")
+        OutlinedButton(onClick = {
+            questionIndex = 0
+            selectedOption = -1
+            answerChecked = false
+            correctAnswers = 0
+            finished = false
+        }) { Text("Practise this objective again") }
+        return
+    }
+
+    val question = presentedQuestions[questionIndex]
+    Text("Question ${questionIndex + 1} of ${presentedQuestions.size}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+    ScientificContent(question.prompt, style = MaterialTheme.typography.bodyLarge)
+    question.options.forEachIndexed { index, option ->
+        OutlinedButton(
+            onClick = { if (!answerChecked) selectedOption = index },
+            enabled = !answerChecked,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            ScientificText(
+                (('A' + index) + ".  " + option),
+                modifier = Modifier.fillMaxWidth(),
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
+    }
+    if (answerChecked) {
+        val correct = selectedOption == question.correctPresentedIndex
+        Text(
+            if (correct) "Correct" else "Review the explanation",
+            color = if (correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+            fontWeight = FontWeight.Bold
+        )
+        ScientificContent(question.explanation, style = MaterialTheme.typography.bodyMedium)
+        if (question.distractorExplanations.isNotEmpty()) {
+            Text("Why the other options are incorrect", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            question.distractorExplanations.toSortedMap().forEach { (optionIndex, feedback) ->
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(
+                        (('A' + optionIndex) + ". " + question.options[optionIndex]),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    ScientificContent(feedback, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+        Button(
+            onClick = {
+                if (questionIndex < presentedQuestions.lastIndex) {
+                    questionIndex++
+                    selectedOption = -1
+                    answerChecked = false
+                } else {
+                    finished = true
+                }
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) { Text(if (questionIndex == presentedQuestions.lastIndex) "Finish objective practice" else "Next question") }
+    } else {
+        Button(
+            onClick = {
+                if (selectedOption == question.correctPresentedIndex) correctAnswers++
+                answerChecked = true
+            },
+            enabled = selectedOption >= 0,
+            modifier = Modifier.fillMaxWidth()
+        ) { Text("Check answer") }
+    }
+}
