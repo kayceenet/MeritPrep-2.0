@@ -1,7 +1,7 @@
 # JAMB UTME Biology — topic and statement crosswalk
 
 **Primary source:** [JAMB IBASS Biology syllabus PDF](https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf)  
-**Source checked:** 25 November 2026  
+**Source checked:** 7 December 2026  
 **Repository map:** `BiologyCurriculum.units` and `LearningCatalog`.
 
 The official PDF organises Biology into Variety of Organisms, Form and Functions, Ecology, Heredity and Variations, and Evolution. The repository has 24 mapped learning units. The map is checked for unit-to-lesson linkage by `BiologyLearningCatalogTest`; this crosswalk records the main syllabus statements that must be evidenced within each lesson. It is not independent academic sign-off.
