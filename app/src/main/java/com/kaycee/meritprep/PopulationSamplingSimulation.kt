@@ -178,6 +178,7 @@ internal fun PopulationSamplingSimulationCard() {
                 }
             }
             Text("Habitat grid • highlighted squares were sampled", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+            Text("Colour shows the distribution pattern. Exact counts are revealed only for sampled squares.", style = MaterialTheme.typography.bodySmall)
             grid.chunked(POPULATION_SIMULATION_GRID_SIZE).forEachIndexed { rowIndex, row ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     row.forEachIndexed { columnIndex, count ->
@@ -185,7 +186,12 @@ internal fun PopulationSamplingSimulationCard() {
                         val selected = index in sampled
                         Surface(
                             modifier = Modifier.weight(1f).heightIn(min = 46.dp),
-                            color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+                            color = when {
+                                selected -> MaterialTheme.colorScheme.primaryContainer
+                                count >= 5 -> MaterialTheme.colorScheme.tertiaryContainer
+                                count > 0 -> MaterialTheme.colorScheme.secondaryContainer
+                                else -> MaterialTheme.colorScheme.surfaceVariant
+                            },
                             shape = MaterialTheme.shapes.small
                         ) {
                             Column(
@@ -193,7 +199,7 @@ internal fun PopulationSamplingSimulationCard() {
                                 horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.Center
                             ) {
-                                Text(count.toString(), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                                Text(if (selected) count.toString() else " ", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
                                 Text(if (selected) "sample" else " ", style = MaterialTheme.typography.labelSmall)
                             }
                         }
