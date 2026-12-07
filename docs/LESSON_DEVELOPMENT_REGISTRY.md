@@ -190,6 +190,8 @@ Append one row for every lesson change. Do not overwrite prior entries.
 
 Change types: `NEW`, `EXTEND`, `CORRECT`, `REFACTOR`, `REUSE`, `RETIRE`, `MIGRATE`. Do not call a change NEW if it expands an existing lesson.
 
+| 2026-12-07 | `bio-environment` | `bio-environment-02` option 2 | `JambBiologyEnvironmentContent.kt`; `JambBiologyDeepContentTest.kt` | `CORRECT` + regression test | Explain that measles virus spreads person-to-person through respiratory particles, so it is communicable; address the cross-unit feedback quality failure. | Reused the existing check and feedback slot; no new lesson, question ID or activity created. | `measlesDistractorExplainsWhyItIsCommunicable`; full `everyDeepBiologyUnitProvidesSpecificFeedbackForEveryIncorrectOption` and CI pending. | Source `2df831ef7d6be15564e2029fab4869aa2886cb15`; test `36c599e5fbb5e62f691f2363e0b7e1187184e081` |
+
 ## 8. Active lesson work queue
 
 The queue is a work-selection aid; check current source and CI before starting. Do not assume a row remains outstanding after a later commit.
