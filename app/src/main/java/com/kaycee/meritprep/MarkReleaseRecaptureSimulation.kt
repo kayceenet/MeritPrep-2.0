@@ -47,15 +47,18 @@ internal fun markReleaseRecaptureConceptFeedback(questionIndex: Int, selectedInd
     if (questionIndex !in markReleaseRecaptureConceptChecks.indices) return "Unknown question."
     val question = markReleaseRecaptureConceptChecks[questionIndex]
     if (selectedIndex !in question.second.indices) return "Choose one of the available answers."
-    return if (selectedIndex == question.third) {
-        when (questionIndex) {
-            0 -> "Correct: with M and C fixed, a smaller R makes M × C ÷ R larger."
-            else -> "Correct: immigration or emigration changes the population between samples, violating the closed-population assumption."
+    return when (questionIndex) {
+        0 -> when (selectedIndex) {
+            1 -> "Correct: with M and C fixed, a smaller R makes M × C ÷ R larger."
+            0 -> "A smaller denominator makes the quotient larger, not smaller."
+            2 -> "The estimate changes because R is the denominator; it does not remain constant."
+            else -> "For positive M, C and R, the estimate remains positive; it does not become zero."
         }
-    } else {
-        when (questionIndex) {
-            0 -> "Remember that R is the denominator. With M and C fixed, a smaller R produces a larger estimate."
-            else -> "The population should remain approximately closed between samples; immigration or emigration changes its size."
+        else -> when (selectedIndex) {
+            2 -> "Correct: immigration or emigration changes the population between samples, violating the closed-population assumption."
+            0 -> "Visible marks are required so marked animals can still be recognised at recapture."
+            1 -> "Marked animals must mix back into the population before the second sample."
+            else -> "A similar chance of capture for each animal is an assumption of the method, not a violation."
         }
     }
 }
