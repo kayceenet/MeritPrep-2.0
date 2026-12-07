@@ -132,15 +132,15 @@ internal fun PopulationSamplingSimulationCard() {
     var prediction by remember { mutableStateOf("Close to actual") }
     var predictionFeedback by remember { mutableStateOf<String?>(null) }
 
-    val result = remember(pattern, method, sampleSize, seed) {
-        simulatePopulationQuadratSample(pattern, method, sampleSize, seed)
-    }
-    val sampled = result.sampledCellIndices.toSet()
+    var result by remember { mutableStateOf<PopulationSamplingSimulationResult?>(null) }
+    val sampled = result?.sampledCellIndices?.toSet().orEmpty()
     val grid = remember(pattern) { populationHabitatGrid(pattern) }
-    val outcome = when {
-        result.percentageError <= 10.0 -> "Close to actual"
-        result.estimatedPopulation < result.actualPopulation -> "Below actual"
-        else -> "Above actual"
+    val outcome = result?.let {
+        when {
+            it.percentageError <= 10.0 -> "Close to actual"
+            it.estimatedPopulation < it.actualPopulation -> "Below actual"
+            else -> "Above actual"
+        }
     }
 
     Card(Modifier.fillMaxWidth()) {
@@ -152,7 +152,7 @@ internal fun PopulationSamplingSimulationCard() {
                 PopulationHabitatPattern.entries.forEach { option ->
                     FilterChip(
                         selected = pattern == option,
-                        onClick = { pattern = option; predictionFeedback = null },
+                        onClick = { pattern = option; result = null; predictionFeedback = null },
                         label = { Text(option.label) }
                     )
                 }
@@ -162,7 +162,7 @@ internal fun PopulationSamplingSimulationCard() {
                 PopulationSamplingMethod.entries.forEach { option ->
                     FilterChip(
                         selected = method == option,
-                        onClick = { method = option; predictionFeedback = null },
+                        onClick = { method = option; result = null; predictionFeedback = null },
                         label = { Text(option.label) }
                     )
                 }
@@ -172,7 +172,7 @@ internal fun PopulationSamplingSimulationCard() {
                 listOf(5, 10, 15, 25).forEach { count ->
                     FilterChip(
                         selected = sampleSize == count,
-                        onClick = { sampleSize = count; predictionFeedback = null },
+                        onClick = { sampleSize = count; result = null; predictionFeedback = null },
                         label = { Text(count.toString()) }
                     )
                 }
@@ -200,18 +200,17 @@ internal fun PopulationSamplingSimulationCard() {
                     }
                 }
             }
-            Text("Sample counts: " + result.sampledCounts.joinToString(", "))
-            Text("Total counted in sample: ${result.sampledTotal} plants across ${result.sampledAreaM2} m²")
-            Text("Estimated density: ${"%.2f".format(java.util.Locale.UK, result.estimatedDensityPerM2)} plants/m²")
-            Text("Estimated habitat population: ${"%.1f".format(java.util.Locale.UK, result.estimatedPopulation)} plants", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Text("Known model population: ${result.actualPopulation} plants")
-            Text("Percentage error: ${"%.1f".format(java.util.Locale.UK, result.percentageError)}%")
-            Button(
-                onClick = { if (method == PopulationSamplingMethod.RANDOM) seed += 1; predictionFeedback = null },
-                enabled = method == PopulationSamplingMethod.RANDOM,
-                modifier = Modifier.fillMaxWidth()
-            ) { Text("Draw another random sample") }
-            Text("Predict before checking", fontWeight = FontWeight.SemiBold)
+            if (result == null) {
+                Text("Make a prediction about the estimate, then run the sample to reveal the sampled quadrats and results.")
+            } else {
+                Text("Sample counts: " + result!!.sampledCounts.joinToString(", "))
+                Text("Total counted in sample: ${result!!.sampledTotal} plants across ${result!!.sampledAreaM2} m²")
+                Text("Estimated density: ${"%.2f".format(java.util.Locale.UK, result!!.estimatedDensityPerM2)} plants/m²")
+                Text("Estimated habitat population: ${"%.1f".format(java.util.Locale.UK, result!!.estimatedPopulation)} plants", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text("Known model population: ${result!!.actualPopulation} plants")
+                Text("Percentage error: ${"%.1f".format(java.util.Locale.UK, result!!.percentageError)}%")
+            }
+            Text("Predict before sampling", fontWeight = FontWeight.SemiBold)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf("Below actual", "Close to actual", "Above actual").forEach { option ->
                     FilterChip(
@@ -221,13 +220,37 @@ internal fun PopulationSamplingSimulationCard() {
                     )
                 }
             }
-            Button(onClick = {
-                predictionFeedback = if (prediction == outcome) {
-                    "Correct. The estimate is $outcome for this sample."
-                } else {
-                    "Not quite. The estimate is $outcome; compare ${"%.1f".format(java.util.Locale.UK, result.estimatedPopulation)} with the model total of ${result.actualPopulation}."
-                }
-            }, modifier = Modifier.fillMaxWidth()) { Text("Check prediction") }
+            Button(
+                onClick = {
+                    val sample = simulatePopulationQuadratSample(pattern, method, sampleSize, seed)
+                    result = sample
+                    if (method == PopulationSamplingMethod.RANDOM) seed += 1
+                    predictionFeedback = null
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    when {
+                        result == null && method == PopulationSamplingMethod.RANDOM -> "Run random sample"
+                        result == null -> "Run systematic sample"
+                        method == PopulationSamplingMethod.RANDOM -> "Draw another random sample"
+                        else -> "Repeat systematic sample"
+                    }
+                )
+            }
+            Button(
+                onClick = {
+                    val sampleOutcome = outcome ?: return@Button
+                    predictionFeedback = if (prediction == sampleOutcome) {
+                        "Correct. The estimate is $sampleOutcome for this sample."
+                    } else {
+                        val sample = result ?: return@Button
+                        "Not quite. The estimate is $sampleOutcome; compare ${"%.1f".format(java.util.Locale.UK, sample.estimatedPopulation)} with the model total of ${sample.actualPopulation}."
+                    }
+                },
+                enabled = result != null,
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Check prediction") }
             predictionFeedback?.let { Text(it, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold) }
             if (method == PopulationSamplingMethod.SYSTEMATIC) {
                 Text("Systematic positions follow the same fixed interval rule each time. Switch to Random to draw a new set of locations.", style = MaterialTheme.typography.bodySmall)
