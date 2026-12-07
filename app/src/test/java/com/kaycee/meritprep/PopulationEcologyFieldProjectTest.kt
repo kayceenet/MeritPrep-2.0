@@ -16,6 +16,8 @@ class PopulationEcologyFieldProjectTest {
         habitatAreaM2 = "500",
         quadratAreaM2 = "0.25",
         rawCounts = "4, 0, 3, 5, 2, 6, 1, 4, 3, 2",
+        rawCoverCellCounts = "20, 0, 30, 40, 20, 60, 10, 40, 30, 20",
+        totalGridCells = "100",
         prediction = "Counts may be higher near the moist edge because water is more available.",
         interpretation = "Counts vary between quadrats, suggesting that individuals are not evenly distributed.",
         conclusion = "The sampled quadrats estimate the population density for the defined grass plot.",
@@ -30,6 +32,25 @@ class PopulationEcologyFieldProjectTest {
         assertEquals(0f, populationCountBarFraction(8, 0), 0.0001f)
         assertEquals(0f, populationCountBarFraction(-2, 8), 0.0001f)
         assertEquals(1f, populationCountBarFraction(12, 8), 0.0001f)
+    }
+
+    @Test
+    fun parsesAndAveragesPercentageCoverForMatchingQuadrats() {
+        val coverCounts = parsePopulationCoverCounts("20,0,30,40,20,60,10,40,30,20", 100)
+        assertEquals(listOf(20, 0, 30, 40, 20, 60, 10, 40, 30, 20), coverCounts)
+        assertEquals(27.0, meanPopulationPercentageCover(coverCounts!!, 100)!!, 0.0001)
+        assertNull(parsePopulationCoverCounts("1,2,3,4,5,6,7,8,9", 100))
+        assertNull(parsePopulationCoverCounts("1,2,3,4,5,6,7,8,9,101", 100))
+        assertNull(parsePopulationCoverCounts("1,2,3,4,5,6,7,8,9,-1", 100))
+        assertNull(parsePopulationCoverCounts("1,2,3,4,5,6,7,8,9,0", 0))
+        assertNull(meanPopulationPercentageCover(listOf(1, 2, 3), 100))
+    }
+
+    @Test
+    fun rejectsFieldRecordWhenCoverCountsDoNotMatchQuadratCount() {
+        assertFalse(isPopulationFieldProjectRecordComplete(completeRecord.copy(rawCoverCellCounts = "1,2,3,4,5,6,7,8,9,10,11")))
+        assertFalse(isPopulationFieldProjectRecordComplete(completeRecord.copy(rawCoverCellCounts = "1,2,3,4,5,6,7,8,9,101")))
+        assertFalse(isPopulationFieldProjectRecordComplete(completeRecord.copy(totalGridCells = "0")))
     }
 
     @Test
