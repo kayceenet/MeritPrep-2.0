@@ -77,7 +77,13 @@ The 6 new checks assess:
 
 ### Existing lesson activity route
 
-The lesson's current Virtual Lab dispatcher calls `BiologyPopulationSamplingCard()` and `EcologicalSuccessionCard()`. Their full instructional completeness must still be audited against the virtual-practical standard.
+The population lesson now has stage-specific activity routes:
+
+- **EXAMPLES:** `BiologyInteractiveLessonActivities.kt` renders `BiologyPopulationSamplingCard()`, the editable estimator for population density, occupied-quadrat frequency and gridded-quadrat percentage cover.
+- **LAB:** `LearningCatalog.kt` uses `populationSamplingVirtualLabTopicIds` and `populationEcologyInteractiveActivityIds` to render `PopulationSamplingSimulationCard()` (random/systematic sampling, uniform/clumped distributions, sample-size comparison and sampling error), `PercentageCoverPointInterceptLab()` (25-point hit/miss practical) and `EcologicalSuccessionCard()` (interactive succession-stage explorer).
+- **PROJECT:** `PopulationEcologyFieldProject()` collects real quadrat counts, calculates density/estimated population, records a quadrat table and proportional bar chart, and applies a 26-mark rubric.
+
+The succession explorer was moved from EXAMPLES to LAB to avoid showing the same simulation in two stages. The older `EcologyQuadratSamplingLab.kt` is not separately routed; its tested analysis model is reused by the active estimator. The field project remains distinct from model-generated Virtual Lab data.
 
 ### Related quadrat sampling model
 
@@ -111,9 +117,9 @@ Verify the active lesson activity against the applicable requirements:
 - Random or systematic sampling method and rationale.
 - Adequate number of repeats and treatment of zero counts.
 - Raw-data recording with units.
-- A readable quadrat-by-quadrat results table in the student project (currently the field project accepts comma-separated counts; a formatted results table is still a GAP).
-- Density, frequency and percentage-cover calculations kept distinct. The active virtual calculator now teaches density and frequency; percentage-cover practice still needs evidence.
-- Suitable tables and graphs (the project still needs a student-generated or interpretable graph, so do not close this requirement).
+- A readable quadrat-by-quadrat results table is now generated from the recorded field counts, retaining zero-count quadrats and their identifiers.
+- Density, frequency and percentage cover are now taught as distinct measures: the EXAMPLES estimator calculates density, occupied-quadrat frequency and gridded cover; the LAB point-intercept activity records hits/misses and calculates cover. The PROJECT currently records population counts, not actual field percentage-cover measurements.
+- A proportional bar chart is now generated from the project raw counts and includes zero-count quadrats. The learner is asked to interpret variation; student-generated graph construction and accessibility on narrow screens still need review.
 - Interpretation, sampling bias, detectability and limitations.
 - Evidence-based conclusion and evaluation/improvements.
 - Clear distinction between simulated values and real field observations.
@@ -206,7 +212,7 @@ The population field project protocol was also expanded to explain grid-based ra
 - Added graph interpretation guidance: compare the highest and lowest counts, describe variation, and do not claim an environmental cause unless it was measured and alternative explanations were considered.
 - Added unit tests for graph scaling, including zero, negative and above-maximum inputs. The field project still distinguishes record completeness from authentic field evidence and teacher verification.
 
-**Remaining practical gaps:** percentage-cover field measurement needs a practical protocol and assessment; percentage-cover calculation is now taught and assessed. The project also needs a complete practical-method review and independent verification of sampling quality, species identification, raw observations and conclusions. The lesson remains IN DEVELOPMENT.
+**Remaining practical gaps:** the point-intercept percentage-cover method is now taught and assessed in LAB, and the grid-cell method is available in EXAMPLES. The PROJECT does not yet collect actual field percentage-cover records; confirm from the official WAEC practical requirements whether that should be added to the field project. Complete the full practical-method review and independent verification of sampling quality, species identification, raw observations and conclusions. The lesson remains IN DEVELOPMENT.
 
 ### Mark–release–recapture investigation
 
@@ -243,8 +249,8 @@ The population field project protocol was also expanded to explain grid-based ra
 
 Next actions:
 
-1. Verify run 47770563166 through unit tests, debug APK build and artifact upload; inspect any failure before further edits.
-2. Complete the practical-method audit, including percentage-cover field measurement, apparatus, variables, recording and evaluation.
+1. Verify route-correction CI run 47771133286 through unit tests, debug APK build and artifact upload. Its unit-test step has passed; the APK build is still in progress.
+2. Complete the practical-method audit, including apparatus, field-site safety, controlled variables, repeats, species identification, sampling bias and evaluation; decide whether actual percentage-cover field records are required in the PROJECT by the official WAEC practical specification.
 3. Map each JAMB C5 statement to exact teaching points, concept checks, activities and assessment evidence.
 4. Confirm the WAEC Nigeria source and complete the relevant Section C mapping; the current crosswalk is provisional.
 5. Obtain independent Biology review.
