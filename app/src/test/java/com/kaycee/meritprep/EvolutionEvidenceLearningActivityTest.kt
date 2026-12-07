@@ -9,6 +9,11 @@ import org.junit.Test
 
 class EvolutionEvidenceLearningActivityTest {
     @Test
+    fun evidenceSynthesisProjectRubricTotalsTwentySixMarks() {
+        assertEquals(26, evolutionEvidenceSynthesisProjectRubric.sumOf { it.second })
+    }
+
+    @Test
     fun stratigraphyAcceptsNumericallyConsistentUndisturbedLayers() {
         val result=reviewStratigraphy("120","80",true)
         assertNotNull(result)
