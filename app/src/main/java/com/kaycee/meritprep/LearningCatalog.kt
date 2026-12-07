@@ -1383,12 +1383,40 @@ private fun TopicConceptQuickCheck(topic: LearningTopic, alreadyCompleted: Boole
 }
 
 @Composable
-private fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Unit) {
+private internal fun soilConservationProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "A quadrat contains 25 equal cells. Vegetation covers more than half of 18 cells. What is the estimated vegetation cover?",
+        listOf("18%", "72%", "75%", "82%"),
+        1
+    ),
+    Triple(
+        "Which statement correctly distinguishes leaching from erosion?",
+        listOf(
+            "Both describe wind transporting dry soil.",
+            "Leaching removes whole soil particles, while erosion only moves dissolved nutrients.",
+            "Leaching carries dissolved substances downward through soil; erosion detaches and transports soil particles.",
+            "Both terms describe the compression of soil pores."
+        ),
+        2
+    ),
+    Triple(
+        "Why should the same quadrat size and counting rule be used when monitoring a conservation site again?",
+        listOf(
+            "To make the soil texture identical at every sampling point.",
+            "To compare observations using a consistent method and reduce avoidable sampling differences.",
+            "To prove that the conservation measure caused every observed change.",
+            "To avoid recording the date, location and units."
+        ),
+        1
+    )
+)
+
+fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Unit) {
     val questions = remember(topicId) {
         when (topicId) {
             "bio-support" -> supportMovementProjectVerificationQuestions()
             "bio-reproduction" -> reproductionProjectVerificationQuestions()
-            else ->
+            "bio-soil" -> soilConservationProjectVerificationQuestions()\n            else ->
             listOf(
                 Triple("A scientific claim is strongest when it is:", listOf("Supported by a relevant principle and evidence", "Repeated several times", "Based only on personal opinion", "Presented without qualification"), 0),
                 Triple("To investigate the effect of one factor on a result, you should:", listOf("Change every factor together", "Change the independent variable and control relevant factors", "Ignore measurement units", "Record only expected outcomes"), 1),
