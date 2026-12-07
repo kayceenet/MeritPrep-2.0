@@ -50,8 +50,8 @@ The provisional Nigerian Section C ecology map includes population size, dominan
 
 - 6 objective-level lesson sections.
 - 15 teaching points.
-- 24 concept checks.
-- 72 mapped incorrect-option explanations.
+- 25 concept checks.
+- 75 mapped incorrect-option explanations.
 - Every teaching point is mapped to at least one concept check.
 - Existing check IDs are retained; new checks are `bio-pop-20`–`bio-pop-24`.
 
@@ -64,13 +64,14 @@ The objectives cover:
 5. Pioneer species, seral stages, primary/secondary succession and climax stability.
 6. Population/succession data interpretation, disturbance and management.
 
-The 5 new checks assess:
+The 6 new checks assess:
 
 - `bio-pop-20`: human population growth and overcrowding.
 - `bio-pop-21`: niche differentiation and inter-specific competition.
 - `bio-pop-22`: drought-related interaction between abiotic conditions, food availability, crowding and biotic effects.
 - `bio-pop-23`: succession towards a comparatively stable climax plant community.
 - `bio-pop-24`: ecological dominance measured by percentage cover.
+- `bio-pop-25`: percentage-cover calculation from occupied grid cells.
 
 ## 4. Activities and practical evidence
 
@@ -124,7 +125,7 @@ Do not create another quadrat lab or succession activity until the current route
 Added/updated tests:
 
 - `populationEcologyCoversPopulationObjectivesAndAssessesEveryTeachingPoint` checks the 6 objectives, 15 teaching points, 24 checks, point-index mapping and new syllabus concepts.
-- `populationEcologyDistractorFeedbackExplainsEveryWrongOptionWithSpecificEcology` now expects 24 checks and 72 mapped distractor explanations.
+- `populationEcologyDistractorFeedbackExplainsEveryWrongOptionWithSpecificEcology` now expects 25 checks and 75 mapped distractor explanations.
 - `populationEcologyDeepLessonCoversAllSixSyllabusObjectives` in `LearningCatalogTest.kt` now validates the expanded point count and each objective's own point-index range.
 - `QuadratSamplingAnalysisTest.kt` checks density/frequency arithmetic and invalid inputs.
 
@@ -133,7 +134,7 @@ CI history:
 - Run [47725723140](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725723140) failed with three stale assertions after the lesson expansion: a cell feedback count was accidentally changed, and two population tests still expected 19 checks/two points.
 - Population tests were updated for 24 checks, 72 distractor explanations, variable point counts and objective-relative point indices.
 - Run [47725945540](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47725945540) then failed only on the remaining cell test sum (expected 72, actual 57). The cell baseline is now restored to 19 checks / 57 explanations in commit `eb4eb09df21fdf2c1dcdea4cbdf9aa6092368259`.
-- Latest rerun: [47726189647](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47726189647), currently in progress. Do not claim success until unit tests, APK build and artifact upload pass.
+- A later run [47769918933](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47769918933) passed its unit-test step on commit `222471c3cd3c97e263cdd3331b3539aa6c025915`, but predates the field-data chart and percentage-cover lesson expansion. Runs [47770389584](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47770389584) and [47770414613](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47770414613) were in progress on older heads at last inspection. The latest source/test commit `f3c90e7e31b502280634af2973dc99c990a8d1ef` has no verified CI result yet. Do not claim success until unit tests, APK build and artifact upload pass.
 
 No APK build/artifact or physical-device validation is claimed until the latest CI completes and the exact artifact is installed and tested.
 
@@ -206,6 +207,13 @@ The population field project protocol was also expanded to explain grid-based ra
 - Added unit tests for graph scaling, including zero, negative and above-maximum inputs. The field project still distinguishes record completeness from authentic field evidence and teacher verification.
 
 **Remaining practical gaps:** percentage-cover assessment, full practical-method review, and independent verification of the student's sampling, species identification and conclusions. The lesson remains IN DEVELOPMENT.
+
+## 10. Percentage-cover teaching and assessment update
+
+- Expanded the ecological-dominance teaching point with the definition of percentage cover, gridded-quadrat and point-intercept estimation methods, a worked 28/100 example, and a distinction between cover and frequency.
+- Added concept check `bio-pop-25`, assessing percentage-cover calculation with four plausible options and individual explanations for all incorrect options.
+- Updated the deep-content and lesson tests to require 25 checks and 75 distractor explanations, and to assert the new calculation is mapped to the existing ecological-dominance teaching point.
+- This is a WAEC-relevant extension in the provisional crosswalk; it does not change the six JAMB objective count or add a new objective.
 
 ## 7. Outstanding work and release decision
 
