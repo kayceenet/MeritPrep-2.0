@@ -141,9 +141,10 @@ The dedicated report workspace records germinated and tested seed counts, resear
 
 ### Quiz and examination assessment
 
+- JAMB original topic-specific practice bank: 24 Growth questions. Five are mapped directly to B8: `bio-grow-001` (growth meaning), `bio-grow-004` (general germination conditions), `bio-grow-006` (epigeal germination), `bio-grow-023` (direct epigeal/hypogeal comparison) and `bio-grow-024` (waterlogged-soil/oxygen application). The remaining 19 Growth questions cover supporting germination mechanisms, JAMB B6/B9/D2/B7 cross-topic material or WAEC extensions; they must not be presented as 19 additional B8 items. The complete Biology question bank now contains 266 original items across 24 mapped units. These are original MeritPrep practice questions, not reproduced official past questions.
 - WAEC objective bank: 13 original MeritPrep questions, each with four options, one answer, a correct-answer explanation and three distractor explanations. They are explicitly labelled as original practice, not reproduced WAEC past questions.
 - WAEC structured theory: 12 original tasks totalling 85 marks, with per-task marking points and locally saved learner responses. The marking guide is a self-check aid, not automatic teacher grading or an official WAEC marking scheme.
-- The WAEC objective bank previously existed but was not called by the Growth Quiz-stage dispatcher. The route contract and Quiz-stage call were added in commits `f47d4a9ac42da8d4a49872069592470ca42b8431`, `deddb94274ed79fbfb2d3c7bd3b4fd5a74e92a32` (test), and `fafd002c3db420c6812d03a6ddf58d5f249e3d44` (lesson route). The route contract limits this objective practice to `bio-growth`. Current-head CI for this routing correction must be verified separately from the earlier passing build.
+- The WAEC objective bank previously existed but was not called by the Growth Quiz-stage dispatcher. The route contract and Quiz-stage call were added in commits `f47d4a9ac42da8d4a49872069592470ca42b8431`, `deddb94274ed79fbfb2d3c7bd3b4fd5a74e92a32` (test), and `fafd002c3db420c6812d03a6ddf58d5f249e3d44` (lesson route). CI run [47857479563](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47857479563) passed unit tests, APK build and artifact upload on that route commit. The separate WAEC seed-germination practical is also now guarded by the Growth Virtual Lab activity-placement registry.
 
 ## 5. Regression and verification evidence
 
@@ -156,6 +157,7 @@ Growth-specific tests currently require:
 - Required concepts such as dry mass, seed germination, mitosis/meiosis, root/shoot growth regions, cambium, auxin and tropisms.
 - The 26-mark controlled germination project, reproducible method, raw-results table, graph, radicle-based germination criterion, safety and scientific limitations.
 - Project report save/restore and percentage-germination boundary validation.
+- 24 unique Growth topic-bank items, with a regression test for the five direct JAMB B8 question IDs and the global 266-item Biology bank total.
 - 13 unique WAEC objective questions with complete feedback.
 - WAEC theory-task structure and marking-point totals.
 - Growth inclusion in the WAEC supplemental activity route.
@@ -163,7 +165,9 @@ Growth-specific tests currently require:
 
 Earlier exact-head CI run [47776905287](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47776905287) passed unit tests, debug APK build and artifact upload on commit `09a826eb1938756f685ed8db9aeb5b05a58a683f`. Its APK artifact was `MeritPrep-debug-apk` (20,606,028 bytes; SHA-256 `dd20b5c349a64870f4a3888b5ac437768785485be1a28fee60e044a885f0efba`; expires 21 December 2026).
 
-That successful run predates the later WAEC objective-practice route commits. It must not be used as proof that the new route compiles. The current route head is `fafd002c3db420c6812d03a6ddf58d5f249e3d44`; current-head CI and a fresh APK artifact are pending verification.
+The WAEC objective-practice route then passed exact-head CI [47857479563](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47857479563) on commit `fafd002c3db420c6812d03a6ddf58d5f249e3d44`: unit tests, debug APK build and artifact upload all succeeded. Its artifact was `MeritPrep-debug-apk` (20,606,614 bytes; SHA-256 `dc22e287d6986ffc4ba21e49b3afe80e1ef2be789104d7b4d035ce4610f35801`; expires 21 December 2026).
+
+The later stage-separation run [47858581704](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47858581704) passed unit tests on code head `0cc571064864c5a1e2b635c107236f96f3b21607`; its APK build was still in progress at last inspection. That run does not include the later WAEC supplemental route guard or the new JAMB Growth practice questions/tests. The latest source changes (WAEC practical route guard, two new JAMB practice questions, bank-total regression updates and documentation) therefore still require current-head CI and a fresh APK artifact.
 
 ## 6. Duplicate prevention and change control
 
@@ -179,7 +183,7 @@ That successful run predates the later WAEC objective-practice route commits. It
 
 **Status remains IN DEVELOPMENT.** The lesson has substantial teaching, activity, project and assessment content, but it is not syllabus-verified, independently reviewed or release-approved.
 
-1. Verify the new JAMB B8 statement matrix against the official IBASS PDF and complete objective-level mapping for the JAMB question bank; retain the seven direct B8 check IDs separately from supporting/extension checks.
+1. Obtain independent Biology review of the JAMB B8 statement matrix, seven direct concept-check IDs and five direct question-bank IDs; retain supporting and cross-topic checks/questions separately from B8 coverage.
 2. Complete the statement-level WAEC Growth mapping using a current WAEC-issued primary syllabus; retain the third-party syllabus copy as provisional only.
 3. Audit the full WAEC practical scope: root/shoot-tip microscopy, observation of division/elongation/differentiation/maturation regions, castor-seed structure and food-reserve tests, tropism investigations, and primary/secondary growth evidence.
 4. Confirm every related Growth activity is routed in the correct six-stage lesson section and does not duplicate another stage.
