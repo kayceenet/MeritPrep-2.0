@@ -25,16 +25,18 @@
 
 Primary source: [JAMB IBASS Biology syllabus PDF](https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf). The current crosswalk maps C7 to this lesson.
 
-The six objectives address:
+The eight objectives address:
 
 1. Communicable and non-communicable diseases and determinants of health.
 2. Pathogen groups and routes of infectious disease transmission.
-3. Hosts, reservoirs, vectors, malaria transmission and symptom interpretation.
+3. Hosts, reservoirs, vectors, malaria and other endemic-disease transmission and symptom interpretation.
 4. Prevention through sanitation, hygiene, vaccination and responsible medicine use.
-5. Air, water, land, noise, thermal and radioactive pollution and their effects.
+5. Air, water, land, noise, thermal and radioactive pollution, effects and control methods.
 6. Conservation, sustainable practices, biodiversity and human health.
+7. Drug abuse, addiction, health effects and prevention.
+8. Roles of national and international health agencies.
 
-Specific syllabus evidence includes disease agents and symptoms, malaria and other locally relevant vector-borne diseases, faecal–oral and respiratory transmission, sanitation/sewage treatment, vaccination, antimicrobial resistance, pollution control, national parks and game reserves, and in-situ/ex-situ conservation.
+Specific C7 evidence now includes the named disease groups and examples in the JAMB syllabus: malaria, meningitis, dracunculiasis, schistosomiasis, onchocerciasis, typhoid fever, cholera, poliomyelitis, tuberculosis and sexually transmitted infections including gonorrhoea, syphilis and HIV/AIDS. The teaching distinguishes vector-borne, water-borne, faecal–oral, respiratory and sexual/blood/perinatal transmission and matches prevention to the route. It also covers inoculation/vaccination, drug abuse and addiction, air/water/soil pollution and control, sanitation and sewage, health-agency roles, conservation of renewable and non-renewable resources, desertification prevention, conservation organisations and named Nigerian parks/reserves with locations.
 
 ### WAEC Nigeria
 
@@ -46,10 +48,10 @@ Relevant provisional scope includes microorganisms, disease and public health, f
 
 Current canonical content:
 
-- 6 objective-level sections.
-- 12 teaching points.
-- 22 concept checks.
-- 66 mapped incorrect-option explanations.
+- 8 objective-level sections.
+- 18 teaching points.
+- 34 concept checks.
+- 102 mapped incorrect-option explanations.
 - Each teaching point has an associated check.
 - Existing check IDs are preserved; the lesson includes later additions `bio-environment-19`, `bio-environment-20`, `bio-environment-21` and the new symptom-interpretation check `bio-environment-22`.
 
@@ -79,7 +81,7 @@ The model is qualitative, not a numerical prediction of infection risk. It expla
 ### Supplemental interactive and guided investigation
 
 - `PollutionExplorer()` traces cause-and-effect pathways for selected pollution sources.
-- The existing `bio-environment` guided-investigation profile currently models an environmental gradient and organism distribution using transects and quadrats. This is a useful ecology investigation, but it is not a direct human-health hazard investigation and must not be presented as evidence for disease transmission or public-health risk. The community project above remains the dedicated C7 field task.
+- The existing `bio-environment` guided-investigation profile models an environmental gradient and organism distribution using transects and quadrats. This is an ecology investigation, not a direct human-health hazard investigation; it must not be presented as evidence for disease transmission or public-health risk. The community project above is the dedicated C7 field task.
 - WAEC Nigeria supplemental activities are routed through the lesson lab workspace.
 
 ### External labs
@@ -120,7 +122,7 @@ The existing project rubric totals 26 marks:
 | Conclusion, limitations, ethics and safety | 2 |
 | **Total** | **26** |
 
-The existing three project-specific verification questions assess vector-control response, ethical evidence collection and a repeatable follow-up indicator; this extension preserves that canonical set. They are separate from the lesson's 22 concept checks.
+The existing three project-specific verification questions assess vector-control response, ethical evidence collection and a repeatable follow-up indicator; this extension preserves that canonical set. They are separate from the lesson's 34 concept checks.
 
 ## 5. Regression and verification
 
@@ -135,9 +137,10 @@ Existing tests verify:
 New test:
 
 - `environmentalHealthProjectHasACompleteRubricAndSpecificVerification` verifies the displayed 26-mark rubric and all three project-specific questions.
-- `malariaSymptomsAreTaughtAsSuggestiveButNotDiagnostic` checks the added disease-symptom teaching and the new `bio-environment-22` concept check.
+- `malariaSymptomsAreTaughtAsSuggestiveButNotDiagnostic` checks the disease-symptom teaching and `bio-environment-22`.
+- `environmentUnitMapsAllEightObjectivesAndThirtyFourChecksToTeachingPoints` checks objective, point and concept-check totals; unique IDs; valid answer/options; complete distractor mappings; minimum feedback length; and point-to-check coverage.
 
-The prior cross-unit Biology feedback audit passed in [47726189647](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47726189647). The Soil Ecology code batch passed in [47728552100](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47728552100), including unit tests, debug APK build and artifact upload. The first environmental-health project run [47729142415](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729142415) failed Kotlin compilation because a composable annotation was attached to a non-composable helper after inserting the new verification function. The annotation placement was corrected in commit `8ca7056c24dc0601ca46a7c69f339707cfd0c7da`; rerun [47729313503](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729313503) passed unit tests, debug APK build and artifact upload. A new explicit six-objective/12-point/22-check regression test was added in `ece69105b832fe9e2b87e1f20854a824e2df2f95`; its CI run must be verified before treating that assertion as passing.
+The prior cross-unit Biology feedback audit passed in [47726189647](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47726189647). The Soil Ecology code batch passed in [47728552100](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47728552100), including unit tests, debug APK build and artifact upload. The first environmental-health project run [47729142415](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729142415) failed Kotlin compilation because a composable annotation was attached to a non-composable helper after inserting the new verification function. The annotation placement was corrected in commit `8ca7056c24dc0601ca46a7c69f339707cfd0c7da`; rerun [47729313503](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729313503) passed unit tests, debug APK build and artifact upload. The exact-count regression test was expanded to eight objectives, 18 teaching points and 34 checks in `fad848b0c32ee6c6f3d8ae6c0d486b9aa3d347dd`; the C7 content and mapping expansion is in `58ee81d631210453e29a079760779755eaafadfc`, `ee236e34289c349b1d578b0dd681594cb895bad0` and `f9ff240cf6f5c3cd8caf5d5ec857f8b7e4d423f1`. Verify the latest CI run before treating the expanded assertions as passing.
 
 ## 6. Change-control and duplicate prevention
 
@@ -155,7 +158,7 @@ Relevant commits: symptom teaching/check `6459331739c2b4ab23021886d54e710923f27d
 
 Remaining gates:
 
-1. Verify all JAMB C7 statements against the current official PDF and map each to exact teaching, activity and assessment evidence.
+1. Complete a statement-by-statement C7 evidence matrix, including a separate assessment item for each named disease, pollution-control method, health agency and conservation body; confirm every statement is taught and assessed.
 2. Verify the current WAEC-issued Biology syllabus PDF and update the provisional crosswalk only from primary-source evidence.
 3. Review the new project method and 26-mark rubric with a Biology/public-health educator.
 4. Verify external resource availability and rights metadata before release.
