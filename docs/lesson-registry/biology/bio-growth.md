@@ -35,7 +35,7 @@ Primary source: [JAMB IBASS Biology syllabus](https://ibass.jamb.gov.ng/assets/u
 
 Germination stages and mechanisms provide the necessary teaching depth for those outcomes.
 
-**Critical scope boundary:** Do not count all seven lesson objectives or all 39 checks as direct JAMB B8 coverage. Cell cycle/mitosis, meiosis, detailed growth measurement, meristems, plant growth regulators, secondary growth and tropisms are taught as WAEC or cross-topic extensions. The current crosswalk maps meiosis to D2 Heredity (with reproductive context in B7), tropic movements to B6 Support and Movement, and phytohormones to B9 Coordination and Control. Mitosis, meristems, detailed growth measurement and secondary growth must be labelled against the appropriate WAEC requirements or other verified JAMB entries, not silently counted under B8.
+**Critical scope boundary:** Do not count all seven lesson objectives or all 39 checks as direct JAMB B8 coverage. The current statement-level crosswalk identifies seven direct B8 concept checks: `bio-growth-01`, `bio-growth-04`, `bio-growth-05`, `bio-growth-28`, `bio-growth-07`, `bio-growth-08` and `bio-growth-09`. Supporting checks `bio-growth-02`, `bio-growth-39`, `bio-growth-03`, `bio-growth-06`, `bio-growth-seed-dormancy-01`, `bio-growth-36` and `bio-growth-37` deepen the teaching but are not additional literal B8 outcomes. Cell-cycle/mitosis, detailed growth measurement and primary/secondary growth are not direct B8 requirements. Meiosis maps to JAMB D2 Heredity; root/shoot growth regions and tropic responses map to B6 Support and Movement; broader phytohormone effects map to B9 Coordination and Control. Keep WAEC-only material provisional until a current WAEC-issued primary syllabus is verified. See `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md` for the statement-to-check matrix.
 
 ### WAEC Nigeria — provisional working scope
 
@@ -179,7 +179,7 @@ That successful run predates the later WAEC objective-practice route commits. It
 
 **Status remains IN DEVELOPMENT.** The lesson has substantial teaching, activity, project and assessment content, but it is not syllabus-verified, independently reviewed or release-approved.
 
-1. Reconcile the JAMB B8 crosswalk to the current 39-check source inventory and map the exact B8 statements only to their relevant teaching points/checks.
+1. Verify the new JAMB B8 statement matrix against the official IBASS PDF and complete objective-level mapping for the JAMB question bank; retain the seven direct B8 check IDs separately from supporting/extension checks.
 2. Complete the statement-level WAEC Growth mapping using a current WAEC-issued primary syllabus; retain the third-party syllabus copy as provisional only.
 3. Audit the full WAEC practical scope: root/shoot-tip microscopy, observation of division/elongation/differentiation/maturation regions, castor-seed structure and food-reserve tests, tropism investigations, and primary/secondary growth evidence.
 4. Confirm every related Growth activity is routed in the correct six-stage lesson section and does not duplicate another stage.
