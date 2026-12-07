@@ -87,3 +87,10 @@ See:
 - `docs/MISTAKE_NOTEBOOK_SPEC.md`
 - `docs/STUDY_PLANNER_SPEC.md`
 - `docs/LOCAL_DATABASE_SCHEMA.md`
+
+
+## AI and developer onboarding
+
+New AI assistants and developers must begin with [AI_START_HERE.md](AI_START_HERE.md). It explains how to discover repository instructions even without prior knowledge of filenames, which governing documents to read, how to verify the current project state, and how to work safely across multiple AI assistants.
+
+Tool-specific instruction files (`AGENTS.md`, `CLAUDE.md` and `GEMINI.md`) point to the same universal requirements. Do not rely on automatic instruction-file loading; explicitly inspect and read the entry point before making changes.
