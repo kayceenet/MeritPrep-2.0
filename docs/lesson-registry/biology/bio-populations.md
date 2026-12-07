@@ -111,11 +111,11 @@ Its calculation tests cover normal input, zero counts, empty samples, negative c
 
 Verify the active lesson activity against the applicable requirements:
 
-- Aim and sampling question.
-- Apparatus and quadrat setup.
-- Safe field-site selection and precautions.
-- Independent, dependent and controlled variables where appropriate.
-- Random or systematic sampling method and rationale.
+- A focused investigation question is now captured as a required field; the form gives a distance-from-footpath example.
+- Apparatus and materials are captured as a required field, with a quadrat, tape, field guide and recording materials as examples.
+- Safe field-site selection, permission and precautions are explained in the field-method instructions.
+- Independent/sampling-gradient, dependent and controlled variables are captured as required fields. Descriptive surveys are explicitly allowed to state that no variable is manipulated.
+- Random or systematic sampling is selected explicitly, and a rationale is required. The example test record uses a systematic transect for a distance gradient.
 - Adequate number of repeats and treatment of zero counts.
 - Raw-data recording with units.
 - A readable quadrat-by-quadrat results table is now generated from the recorded field counts, retaining zero-count quadrats and their identifiers.
@@ -245,6 +245,14 @@ Run [47771436493](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/477714
 - Added unit tests for parsing, bounds, matching sample counts, mean calculation and invalid grid sizes.
 - This captures field measurement evidence rather than relying solely on the separate simulated cover calculator. It still cannot authenticate that the student actually collected the observations; teacher review remains necessary.
 
+### Field-project planning and persistence extension — 7 December 2026
+
+- Added required investigation-question, apparatus/materials, independent or sampling-gradient, dependent-variable and controlled-factor fields.
+- The form explicitly distinguishes descriptive surveys from experiments; learners may state that no variable is manipulated rather than inventing an independent variable.
+- The worked test fixture now models a systematic transect away from a footpath, with matching 0.5 m × 0.5 m quadrat area and 100-cell cover grid.
+- Added JSON save/restore round-trip coverage for the field record, including percentage-cover observations and the investigation-planning fields. The unit-test environment initially exposed Android's unmocked org.json stub; a JVM JSON implementation was added to the test classpath so the codec can be exercised without weakening the test.
+- Rubric is 30 marks: aim/question (3), apparatus/site permission/safety (3), sampling design/variables/rationale (4), raw data (4), density/population calculation (4), percentage-cover method (4), interpretation (3), conclusion (3), limitations/improvements (2).
+
 ### Activity-stage audit and correction
 
 - The random/systematic sampling simulation and point-intercept percentage-cover practical were already connected to the LAB stage in LearningCatalog.kt; they were not newly added by the latest route edit.
@@ -282,7 +290,7 @@ Run [47771436493](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/477714
 Next actions:
 
 1. The exact latest branch head `a47c1304e9dcd11166cc369a639e856388b8c77a` passed Android CI run [47772071110](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47772071110): unit tests, debug APK build and artifact upload all succeeded. Artifact `MeritPrep-debug-apk` is available from that run. This is CI verification, not physical-device acceptance.
-2. Complete the practical-method audit, including apparatus, field-site safety, controlled variables, repeats, species identification, sampling bias and evaluation; decide whether actual percentage-cover field records are required in the PROJECT by the official WAEC practical specification.
+2. Complete the remaining practical-method audit: verify field safety, repeats, species identification, sampling bias, graph construction/accessibility and evaluation against the official WAEC practical requirements. Question, apparatus, variable plan and actual per-quadrat cover records are now implemented but still need academic/device review.
 3. Map each JAMB C5 statement to exact teaching points, concept checks, activities and assessment evidence.
 4. Confirm the WAEC Nigeria source and complete the relevant Section C mapping; the current crosswalk is provisional.
 5. Obtain independent Biology review.
