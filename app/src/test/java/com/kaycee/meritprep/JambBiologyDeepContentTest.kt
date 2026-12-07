@@ -32,8 +32,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun coreCellBiologyDistractorFeedbackExplainsEveryWrongOptionSpecifically() {
         val checks = JambBiologyDeepContent.forTopic("bio-cell").flatMap { it.checks }
-        assertEquals(19, checks.size)
-        assertEquals(57, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(24, checks.size)
+        assertEquals(72, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
             assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
@@ -1179,6 +1179,48 @@ class JambBiologyDeepContentTest {
         assertEquals(2, checks.getValue("bio-repro-29").pointIndex)
     }
 
+
+    @Test
+    fun populationEcologyCoversPopulationObjectivesAndAssessesEveryTeachingPoint() {
+        val objectives = JambDeepContent.forTopic("bio-populations")
+        val checks = objectives.flatMap { it.checks }.associateBy { it.id }
+
+        assertEquals(6, objectives.size)
+        assertEquals(15, objectives.sumOf { it.points.size })
+        assertEquals(24, checks.size)
+        assertTrue(objectives.all { it.traps.isNotEmpty() })
+        assertTrue(objectives.all { objective ->
+            objective.points.all { point ->
+                point.heading.isNotBlank() && point.teaching.length >= 250 &&
+                    point.example.isNotBlank() && point.examFocus.isNotBlank()
+            } && objective.points.indices.all { pointIndex ->
+                objective.checks.any { it.pointIndex == pointIndex }
+            } && objective.checks.all { check ->
+                check.pointIndex != null && check.pointIndex in objective.points.indices
+            }
+        })
+
+        val populationTeaching = objectives.flatMap { it.points }
+        assertTrue(populationTeaching.any { it.teaching.contains("overcrowding", ignoreCase = true) })
+        assertTrue(populationTeaching.any { it.teaching.contains("niche differentiation", ignoreCase = true) })
+        assertTrue(populationTeaching.any { it.teaching.contains("intraspecific", ignoreCase = true) })
+        assertTrue(populationTeaching.any { it.teaching.contains("interspecific", ignoreCase = true) })
+        assertTrue(populationTeaching.any { it.teaching.contains("drought", ignoreCase = true) })
+        assertTrue(populationTeaching.any { it.teaching.contains("climax", ignoreCase = true) })
+        assertTrue(populationTeaching.any { it.teaching.contains("percentage cover", ignoreCase = true) })
+
+        assertEquals(2, checks.getValue("bio-pop-20").pointIndex)
+        assertEquals(3, checks.getValue("bio-pop-21").pointIndex)
+        assertEquals(4, checks.getValue("bio-pop-22").pointIndex)
+        assertEquals(0, checks.getValue("bio-pop-23").pointIndex)
+        assertEquals(1, checks.getValue("bio-pop-24").pointIndex)
+        assertTrue(checks.values.all { check ->
+            check.options.size == 4 &&
+                check.answer in check.options.indices &&
+                check.explanation.isNotBlank() &&
+                check.distractorExplanations.keys == check.options.indices.filter { it != check.answer }.toSet()
+        })
+    }
 
     @Test
     fun populationEcologyDistractorFeedbackExplainsEveryWrongOptionWithSpecificEcology() {
