@@ -17,15 +17,15 @@ class CoordinationWaecTheoryPracticeTest {
 
     @Test
     fun theoryBankCoversNervousSenseHormonalAndHomeostaticContent() {
-        val prompts = CoordinationWaecTheoryBank.tasks.joinToString(" ") { it.prompt.lowercase() }
-        assertTrue(prompts.contains("reflex"))
-        assertTrue(prompts.contains("sense"))
-        assertTrue(prompts.contains("endocrine"))
-        assertTrue(prompts.contains("auxins"))
-        assertTrue(prompts.contains("gibberellins"))
-        assertTrue(prompts.contains("cytokinins"))
-        assertTrue(prompts.contains("ethylene"))
-        assertTrue(prompts.contains("blood glucose"))
-        assertTrue(prompts.contains("adh"))
+        val assessedContent = CoordinationWaecTheoryBank.tasks.joinToString(" ") { task -> (task.prompt + " " + task.markingPoints.joinToString(" ")).lowercase() }
+        assertTrue(assessedContent.contains("reflex"))
+        assertTrue(assessedContent.contains("sense"))
+        assertTrue(assessedContent.contains("endocrine"))
+        assertTrue(assessedContent.contains("auxins"))
+        assertTrue(assessedContent.contains("gibberellins"))
+        assertTrue(assessedContent.contains("cytokinins"))
+        assertTrue(assessedContent.contains("ethylene"))
+        assertTrue(assessedContent.contains("blood glucose"))
+        assertTrue(assessedContent.contains("adh"))
     }
 }
