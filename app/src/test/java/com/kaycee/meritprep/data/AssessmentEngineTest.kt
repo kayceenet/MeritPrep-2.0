@@ -34,6 +34,28 @@ class AssessmentEngineTest {
         assertEquals(0, result.percentage)
         assertTrue(result.answers.isEmpty())
     }
+    @Test fun presentationRetainsObjectiveIdsAndRemapsDistractorFeedbackAfterShuffling() {
+        val mappedQuestion = question.copy(
+            syllabusObjectiveIds = listOf("bio-b9-o1", "bio-b9-o3"),
+            distractorExplanations = mapOf(
+                1 to "A ribosome synthesises proteins; it is not the main site of aerobic respiration.",
+                2 to "A cell wall provides support and protection; it does not carry out aerobic respiration.",
+                3 to "The nucleus stores genetic material and controls cell activities; it is not the principal site of aerobic respiration."
+            )
+        )
+
+        val presented = AssessmentEngine.present(mappedQuestion, Random(91))
+
+        assertEquals(mappedQuestion.syllabusObjectiveIds, presented.syllabusObjectiveIds)
+        assertEquals(3, presented.distractorExplanations.size)
+        presented.options.forEachIndexed { presentedIndex, option ->
+            val originalIndex = mappedQuestion.options.indexOf(option)
+            val expectedFeedback = mappedQuestion.distractorExplanations[originalIndex]
+            assertEquals(expectedFeedback, presented.distractorExplanations[presentedIndex])
+        }
+        assertTrue(presented.distractorExplanations.keys.none { it == presented.correctPresentedIndex })
+    }
+
     @Test fun presentedQuestionRetainsItsSyllabusTopicId() {
         val presented = AssessmentEngine.present(question, Random(7))
         assertEquals(question.topicId, presented.topicId)
