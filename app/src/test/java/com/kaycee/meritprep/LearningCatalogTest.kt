@@ -292,7 +292,7 @@ class LearningCatalogTest {
         assertTrue("bio-populations" in populationSamplingVirtualLabTopicIds)
         assertFalse("bio-ecology-factors" in populationSamplingVirtualLabTopicIds)
         assertEquals(
-            setOf("population-estimator", "quadrat-sampling-simulation", "percentage-cover-point-intercept", "ecological-succession"),
+            setOf("population-estimator", "quadrat-sampling-simulation", "percentage-cover-point-intercept", "mark-release-recapture", "ecological-succession"),
             populationEcologyInteractiveActivityIds
         )
         assertTrue(LearningCatalog.find("bio-populations") != null)
