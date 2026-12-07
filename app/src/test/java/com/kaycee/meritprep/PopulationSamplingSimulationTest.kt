@@ -92,6 +92,20 @@ class PopulationSamplingSimulationTest {
     }
 
     @Test
+    fun pointInterceptCoverUsesHitsOverAllValidPoints() {
+        assertEquals(0.0, calculatePercentageCover(0, 25), 0.0001)
+        assertEquals(40.0, calculatePercentageCover(10, 25), 0.0001)
+        assertEquals(100.0, calculatePercentageCover(25, 25), 0.0001)
+    }
+
+    @Test
+    fun pointInterceptCoverRejectsImpossibleHitAndPointCounts() {
+        assertThrows(IllegalArgumentException::class.java) { calculatePercentageCover(-1, 25) }
+        assertThrows(IllegalArgumentException::class.java) { calculatePercentageCover(26, 25) }
+        assertThrows(IllegalArgumentException::class.java) { calculatePercentageCover(0, 0) }
+    }
+
+    @Test
     fun rejectsSampleSizesOutsideTheHabitatGrid() {
         assertThrows(IllegalArgumentException::class.java) {
             simulatePopulationQuadratSample(PopulationHabitatPattern.UNIFORM, PopulationSamplingMethod.RANDOM, 0, 1)
