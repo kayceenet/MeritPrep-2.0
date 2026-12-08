@@ -18,6 +18,7 @@ class VariationLearningActivitiesTest {
         assertEquals(1.0, result.minimum, 0.000001)
         assertEquals(9.0, result.maximum, 0.000001)
         assertEquals(8.0, result.range, 0.000001)
+        assertTrue(result.modes.isEmpty())
     }
 
     @Test
@@ -31,6 +32,21 @@ class VariationLearningActivitiesTest {
         assertEquals(1.0, result.minimum, 0.000001)
         assertEquals(7.0, result.maximum, 0.000001)
         assertEquals(6.0, result.range, 0.000001)
+        assertTrue(result.modes.isEmpty())
+    }
+
+
+    @Test
+    fun calculatesSingleAndMultipleModesAndReportsNoModeForUniqueValues() {
+        val singleMode = summariseVariationMeasurements(listOf(12.0, 14.0, 14.0, 16.0, 19.0))
+        assertNotNull(singleMode)
+        assertEquals(listOf(14.0), singleMode!!.modes)
+        val multipleModes = summariseVariationMeasurements(listOf(1.0, 1.0, 2.0, 2.0, 3.0))
+        assertNotNull(multipleModes)
+        assertEquals(listOf(1.0, 2.0), multipleModes!!.modes)
+        val noMode = summariseVariationMeasurements(listOf(3.0, 1.0, 4.0, 2.0))
+        assertNotNull(noMode)
+        assertTrue(noMode!!.modes.isEmpty())
     }
 
     @Test

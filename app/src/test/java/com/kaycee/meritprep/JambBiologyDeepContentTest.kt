@@ -253,7 +253,7 @@ class JambBiologyDeepContentTest {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
                 it.example.isNotBlank() && it.examFocus.isNotBlank()
         })
-        assertEquals(18, objectives.sumOf { it.checks.size })
+        assertEquals(20, objectives.sumOf { it.checks.size })
         assertTrue(objectives.flatMap { it.checks }.all {
             it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
                 it.pointIndex != null &&
@@ -272,8 +272,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun nutritionDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
         val checks = JambBiologyDeepContent.forTopic("bio-nutrition").flatMap { it.checks }
-        assertEquals(18, checks.size)
-        assertEquals(54, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(20, checks.size)
+        assertEquals(60, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             assertEquals(3, check.distractorExplanations.size)
             assertEquals(check.options.indices.filter { it != check.answer }.toSet(), check.distractorExplanations.keys)
@@ -1173,7 +1173,7 @@ class JambBiologyDeepContentTest {
         })
         val teaching = objectives.joinToString(" ") { it.objective + " " + it.points.joinToString(" ") { point -> point.teaching } }.lowercase()
         listOf("continuous variation","discontinuous variation","morphological","physiological","mutation","crossing over",
-            "independent assortment","environmental variation","frequency distribution","histogram","mean","range",
+            "independent assortment","environmental variation","frequency distribution","histogram","mean","median","mode","range",
             "codominant","rhesus","fingerprint","ptc","paternity","dna").forEach { term ->
             assertTrue("Missing variation teaching concept: $term", teaching.contains(term))
         }
@@ -1185,6 +1185,8 @@ class JambBiologyDeepContentTest {
         val checks = JambBiologyDeepContent.forTopic("bio-variation").flatMap { it.checks }
         assertEquals(18, checks.size)
         assertEquals(54, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(setOf("bio-variation-19", "bio-variation-20"), checks.filter { it.id == "bio-variation-19" || it.id == "bio-variation-20" }.map { it.id }.toSet())
+        assertTrue(checks.filter { it.id == "bio-variation-19" || it.id == "bio-variation-20" }.all { it.pointIndex == 1 })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
             assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)

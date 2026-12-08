@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
@@ -17,13 +19,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
-internal data class VariationSummary(val count:Int,val mean:Double,val median:Double,val minimum:Double,val maximum:Double) {
+internal data class VariationSummary(val count:Int,val mean:Double,val median:Double,val minimum:Double,val maximum:Double,val modes:List<Double>) {
     val range:Double get() = maximum - minimum
 }
 
@@ -35,7 +38,10 @@ internal fun summariseVariationMeasurements(values:List<Double>):VariationSummar
     val mean=sorted.sumOf { it / sorted.size }
     val median=if(sorted.size%2==1) sorted[sorted.size/2] else
         sorted[sorted.size/2-1] / 2.0 + sorted[sorted.size/2] / 2.0
-    return VariationSummary(sorted.size,mean,median,sorted.first(),sorted.last())
+    val frequencies=sorted.groupingBy { it }.eachCount()
+    val maximumFrequency=frequencies.values.maxOrNull() ?: 1
+    val modes=if(maximumFrequency < 2) emptyList() else frequencies.filterValues { it == maximumFrequency }.keys.sorted()
+    return VariationSummary(sorted.size,mean,median,sorted.first(),sorted.last(),modes)
 }
 
 internal data class VariationFrequencyClass(
@@ -132,21 +138,22 @@ internal fun VariationFrequencyVirtualLab() {
                 Text("Sample size: ${it.count}",fontWeight=FontWeight.SemiBold)
                 Text("Mean: ${"%.2f".format(it.mean)} mm")
                 Text("Median: ${"%.2f".format(it.median)} mm")
+                Text(if (it.modes.isEmpty()) "Mode: No repeated value" else "Mode: ${it.modes.joinToString(", ") { mode -> "%.2f".format(mode) }} mm")
                 Text("Range: ${"%.2f".format(it.range)} mm")
                 Text("Minimum: ${it.minimum} mm • Maximum: ${it.maximum} mm")
                 if (distribution.isNotEmpty()) {
-                    Text("Frequency distribution",fontWeight=FontWeight.SemiBold)
+                    Text("Histogram: continuous class intervals",fontWeight=FontWeight.SemiBold)
                     val maximumFrequency=distribution.maxOf { bin -> bin.frequency }.coerceAtLeast(1)
-                    Row(Modifier.fillMaxWidth().height(124.dp),horizontalArrangement=Arrangement.spacedBy(6.dp),verticalAlignment=Alignment.Bottom) {
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).height(124.dp),horizontalArrangement=Arrangement.spacedBy(0.dp),verticalAlignment=Alignment.Bottom) {
                         distribution.forEach { bin ->
-                            Column(Modifier.weight(1f),verticalArrangement=Arrangement.Bottom,horizontalAlignment=Alignment.CenterHorizontally) {
+                            Column(Modifier.width(56.dp),verticalArrangement=Arrangement.Bottom,horizontalAlignment=Alignment.CenterHorizontally) {
                                 Text(bin.frequency.toString(),style=MaterialTheme.typography.labelSmall)
                                 Box(Modifier.fillMaxWidth().height((72.0 * bin.frequency / maximumFrequency).dp).background(MaterialTheme.colorScheme.primaryContainer))
                                 Text("${formatVariationBound(bin.lowerBound)}–${formatVariationBound(bin.upperBound)}",style=MaterialTheme.typography.labelSmall)
                             }
                         }
                     }
-                    Text("Intervals use a lower-inclusive boundary; the final interval includes its upper boundary. Bar height represents frequency.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Frequency is shown on the vertical axis; measurement intervals (mm) run along the horizontal axis. Adjacent bars touch because the measurements are continuous. Intervals are lower-inclusive; the final interval includes its upper boundary.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Text("Interpretation: the range describes the spread between the smallest and largest observed leaves. A larger sample and fair sampling improve the usefulness of comparisons.")
             }

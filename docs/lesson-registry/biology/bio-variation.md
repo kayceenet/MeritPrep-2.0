@@ -54,8 +54,8 @@ Current canonical content:
 
 - 6 objective-level sections.
 - 12 teaching points.
-- 18 concept checks.
-- 54 mapped incorrect-option explanations.
+- 20 concept checks.
+- 60 mapped incorrect-option explanations.
 - Every teaching point has at least one associated check.
 - Four distinct answer options, one correct answer and three mapped distractor explanations per check.
 
@@ -66,7 +66,7 @@ Objective/check map:
 | Explain variation and distinguish continuous/discontinuous variation | Meaning and biological importance; continuous and discontinuous variation | `bio-variation-01` to `-03` |
 | Distinguish morphological and physiological variation | Morphological form/structure; physiological function/internal processes | `bio-variation-04` to `-06` |
 | Explain genetic, environmental and interacting causes | Mutation, meiosis and fertilisation; environmental and gene–environment effects | `bio-variation-07` to `-09` |
-| Interpret frequency distributions and statistical summaries | Collecting/tabulating/summarising; frequency tables, histograms and distribution shape | `bio-variation-10` to `-12` |
+| Interpret frequency distributions and statistical summaries | Collecting/tabulating/summarising; frequency tables, histograms and distribution shape | `bio-variation-10` to `-12`, `-19`, `-20` |
 | Explain human blood-group variation and medical relevance | ABO antigens, antibodies and inheritance; Rh factor and transfusion compatibility | `bio-variation-13` to `-15` |
 | Relate variation to identification and applications | Fingerprints, PTC tasting and identification; blood groups, paternity and population inference | `bio-variation-16` to `-18` |
 
@@ -83,6 +83,21 @@ Important scientific distinctions include:
 - Blood groups may exclude some impossible parentage combinations but cannot prove paternity.
 - PTC tasting is a limited physiological example, not an intelligence, ancestry or diagnostic test.
 
+
+### D1 teaching-to-assessment traceability audit
+
+| D1 requirement | Teaching points | Direct assessment |
+|---|---|---|
+| Meaning and importance; continuous/discontinuous variation | Meaning and biological importance; continuous and discontinuous variation | `bio-variation-01`–`-03` |
+| Morphological and physiological examples | Morphological form/structure; physiological function/internal processes | `bio-variation-04`–`-06` |
+| Genetic, environmental and interacting causes | Mutation/meiosis/fertilisation; environmental and gene–environment effects | `bio-variation-07`–`-09` |
+| Frequency distributions and graph selection | Collecting/tabulating; frequency tables, histograms and distribution shape | `bio-variation-03`, `-12` |
+| Mean, median, mode and range calculations | Collecting, tabulating and summarising measurements | `bio-variation-10`, `-11`, `-19`, `-20` |
+| ABO/Rh variation and medical relevance | ABO antigens/antibodies/inheritance; Rhesus factor and transfusion compatibility | `bio-variation-13`–`-15` |
+| Fingerprints, PTC, identification and paternity limitations | Fingerprints/PTC; blood groups, paternity and population inference | `bio-variation-16`–`-18` |
+
+The 18 original check IDs remain unchanged. Checks `bio-variation-19` and `-20` directly assess mode and median; each has four options and three option-specific distractor explanations. This table records source-level traceability, not independent academic approval.
+
 ## 4. Learning activities and project assessment
 
 ### Virtual Lab — frequency distribution and measurement
@@ -91,11 +106,12 @@ Important scientific distinctions include:
 
 The activity now supports:
 
+- Mean, median, mode (including tied modes and no repeated value), range, minimum and maximum.
 - A comma-separated sample of leaf lengths in millimetres.
 - User-selected positive finite class width.
 - Sample size, mean, median, minimum, maximum and range.
 - Frequency classes with lower-inclusive boundaries and a final upper-inclusive boundary.
-- A frequency table represented with labelled bars whose heights show class frequency.
+- A frequency table and a true histogram-style display with adjacent bars, labelled measurement intervals and frequency heights.
 - Validation of empty, negative, non-finite and excessively wide distributions; the activity limits the generated distribution to 50 classes.
 
 The default sample is an illustrative practice dataset, not a claim about a real population. The interface states that sample summaries do not identify whether differences are genetic or environmental and reminds learners to record species, sampling location, leaf maturity and measurement method.
@@ -141,10 +157,11 @@ Existing teaching tests verify:
 
 Activity tests now cover:
 
-- Odd/even sample summaries and correct median calculations.
+- Odd/even sample summaries, correct median calculations, single/multiple modes and explicit no-mode cases.
 - Rejection of empty, negative and non-finite measurements.
 - Protection against overflow in large finite means/medians.
 - Expected frequency counts for the illustrative sample.
+- Mode detection for repeated, tied and all-unique measurements.
 - Class-boundary handling.
 - Invalid class widths and excessive interval counts.
 
@@ -159,13 +176,13 @@ Relevant test names:
 - `frequencyDistributionRejectsInvalidWidthMeasurementsAndExcessiveClasses`
 - `variationPopulationProjectHasAssessedRubricAndSpecificVerification`
 
-The Variation implementation and new tests passed unit tests, debug APK build and artifact upload in [47731174890](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731174890). Later Heredity and Biotechnology changes require their own current-head CI. No physical-device or academic-review result is claimed for this batch.
+The earlier Variation implementation passed unit tests, debug APK build and artifact upload in [47731174890](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731174890). The current mode/histogram extension is awaiting exact-head CI. No physical-device or academic-review result is claimed.
 
 ## 6. Change-control and duplicate prevention
 
 - Retained the existing `bio-variation` lesson ID and all 18 concept-check IDs.
 - Reused the existing Virtual Lab and Project routes; extended the existing frequency-analysis activity rather than creating another variation lab.
-- Added frequency-distribution calculation and visual frequency bars without changing the lesson's 18 concept checks.
+- Added frequency-distribution calculation and visual frequency bars; the current D1 audit extension adds mode/median assessment and a continuous-data histogram display. The lesson now has 20 concept checks.
 - Added a project rubric and three topic-specific project checks to the existing project route.
 - Kept human biological data out of the field investigation and preserved existing safety warnings.
 - No duplicate project verification helper or duplicate test remains.

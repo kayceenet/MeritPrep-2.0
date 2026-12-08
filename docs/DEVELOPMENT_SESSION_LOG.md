@@ -73,3 +73,19 @@ This is an append-only handover record. Do not delete prior entries or silently 
 
 
 | 2026-12-08 | `BIO-C7-EXACT-HEAD-VERIFICATION-001` / compile failure correction | Exact-head CI [47990258185](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47990258185) failed during Kotlin compilation at line 118 of `JambBiologyEnvironmentContent.kt`. The diagnostic traced to a missing comma after the existing `bio-environment-30` check, before the new `bio-environment-41` check. Added the separator in commit `12f482e313b41889fa73256351fc3ffcb7aedb07`; no lesson wording, IDs or assessment logic were otherwise changed. | The failed run did not complete unit tests, APK build or artifact upload. Fresh CI for the correction commit is pending and must be checked against the exact current branch head. | No C7 APK artifact is verified for this batch. | C7 remains IN DEVELOPMENT. The targeted 51-check source/test inventory is implemented; WAEC primary-source confirmation, independent academic review, practical-method review, rights validation and device acceptance remain open. | Next: verify unit tests, debug APK build and artifact upload on the exact corrected head; fix only reproducible failures, then continue the next unfinished Biology syllabus requirement. |
+ 
+## 2026-12-08 — C7 exact-head verification and D1 Variation assessment audit
+
+- Agent/contributor: ChatGPT development session
+- Repository / branch: `kayceenet/MeritPrep-2.0` / `content/jamb-syllabus-depth-phase-1`
+- Starting HEAD: `e6fe2bcc7fda5818aef41aed9cc82de1324b3892`
+- Completed task: `BIO-C7-EXACT-HEAD-VERIFICATION-001`
+- CI evidence: Android CI run [48098365243](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48098365243) completed successfully on the exact starting HEAD. The run uploaded `MeritPrep-debug-apk`, artifact ID `16184607390`, size 20,707,320 bytes, SHA-256 `5a5d13d5e6283f114b1026018d27b3d4864beccbcaa64abbf6cb32303e752c3e`. This verifies the C7 code/test batch technically; it does not constitute academic or device acceptance.
+- New task: `BIO-D1-ASSESSMENT-AUDIT-001` — Variation in Populations.
+- Audit evidence: inspected `JambBiologyVariationContent.kt`, `VariationLearningActivities.kt`, corresponding tests, lesson registry and JAMB crosswalk. The lesson taught mean, median, mode and range, but the activity calculated only mean/median/range; direct checks assessed mean/range/histogram selection but not median or mode. The visual frequency bars had gaps, so the display did not accurately represent a histogram of continuous class intervals.
+- Exact gap addressed: add two non-duplicative concept checks for mode and median; calculate/display mode including tied/no-mode cases; make histogram bars adjacent and horizontally scrollable for wider distributions.
+- Existing IDs, six objectives, twelve teaching points, lab route, field-project route and rubric are preserved.
+- Tests updated: assert 20 checks / 60 distractor explanations; validate the new stable IDs and teaching-point mapping; test single mode, tied modes and no-mode cases; retain existing summary/frequency-boundary/invalid-input tests.
+- CI for D1 extension: pending; no test or APK pass claimed until exact-head workflow completes.
+- Academic/device status: independent Biology review, WAEC primary-source verification and physical-device acceptance remain open.
+- Next action: run exact-head Android CI for the D1 extension; resolve only reproducible failures and update the lesson/crosswalk/master state with exact evidence.
