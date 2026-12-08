@@ -3,7 +3,7 @@
 **Lesson ID:** `bio-variation`  
 **Subject:** Biology  
 **Status:** IN DEVELOPMENT  
-**Audit date:** 7 December 2026  
+**Audit date:** 8 December 2026  
 **Canonical teaching source:** `app/src/main/java/com/kaycee/meritprep/JambBiologyVariationContent.kt`
 
 ## 1. Identity and source ownership
@@ -18,7 +18,7 @@
 - Teaching and check tests: `JambBiologyDeepContentTest.kt`.
 - Project verification tests: `LearningCatalogTest.kt`.
 
-The stable lesson ID and all 18 existing concept-check IDs are retained. The frequency-distribution activity and project assessment extend existing lesson routes; no second Variation lesson is created.
+The stable lesson ID and all 20 existing concept-check IDs are retained; five new checks extend the same six objective sections without changing the lesson route. The frequency-distribution activity and project assessment extend existing lesson routes; no second Variation lesson is created.
 
 ## 2. Syllabus mapping
 
@@ -68,7 +68,7 @@ Objective/check map:
 | Explain genetic, environmental and interacting causes | Mutation, meiosis and fertilisation; environmental and gene–environment effects | `bio-variation-07` to `-09` |
 | Interpret frequency distributions and statistical summaries | Collecting/tabulating/summarising; frequency tables, histograms and distribution shape | `bio-variation-10` to `-12`, `-19`, `-20` |
 | Explain human blood-group variation and medical relevance | ABO antigens, antibodies and inheritance; Rh factor and transfusion compatibility | `bio-variation-13` to `-15` |
-| Relate variation to identification and applications | Fingerprints, PTC tasting and identification; blood groups, paternity and population inference | `bio-variation-16` to `-18` |
+| Relate variation to identification and applications | Fingerprints, PTC tasting and identification; blood groups, paternity and population inference | `bio-variation-16` to `-18`, `-22`, `-24` and `-25` |
 
 Important scientific distinctions include:
 
@@ -96,7 +96,7 @@ Important scientific distinctions include:
 | ABO/Rh variation and medical relevance | ABO antigens/antibodies/inheritance; Rhesus factor and transfusion compatibility | `bio-variation-13`–`-15` |
 | Fingerprints, PTC, identification and paternity limitations | Fingerprints/PTC; blood groups, paternity and population inference | `bio-variation-16`–`-18` |
 
-The 18 original check IDs remain unchanged. Checks `bio-variation-19` and `-20` directly assess mode and median; each has four options and three option-specific distractor explanations. This table records source-level traceability, not independent academic approval.
+The 20 existing check IDs remain unchanged. Checks `bio-variation-19` and `-20` directly assess mode and median. New checks `-21` to `-25` assess colour-pattern recording, tongue-rolling classification, transfusion compatibility, applied fingerprint classification and the limits of categorical evidence in crime detection. Each check has four options and three option-specific distractor explanations. This table records source-level traceability, not independent academic approval.
 
 ## 4. Learning activities and project assessment
 
@@ -107,14 +107,14 @@ The 18 original check IDs remain unchanged. Checks `bio-variation-19` and `-20` 
 The activity now supports:
 
 - Mean, median, mode (including tied modes and no repeated value), range, minimum and maximum.
-- A comma-separated sample of leaf lengths in millimetres.
+- A comma-separated sample of leaf lengths in millimetres.\n- Synthetic same-age pupil height (cm) and weight (kg) datasets, with support for approved anonymised classroom values.
 - User-selected positive finite class width.
 - Sample size, mean, median, minimum, maximum and range.
 - Frequency classes with lower-inclusive boundaries and a final upper-inclusive boundary.
 - A frequency table and a true histogram-style display with adjacent bars, labelled measurement intervals and frequency heights.
 - Validation of empty, negative, non-finite and excessively wide distributions; the activity limits the generated distribution to 50 classes.
 
-The default sample is an illustrative practice dataset, not a claim about a real population. The interface states that sample summaries do not identify whether differences are genetic or environmental and reminds learners to record species, sampling location, leaf maturity and measurement method.
+The default samples are illustrative synthetic datasets, not claims about a real population or health targets. Human measurement guidance requires school approval and appropriate consent/assent, coded records without identifiers, no public ranking or shaming, and no medical interpretation of height or weight.\n- A colour-observation record captures specimen, body part, colour/pattern and habitat/context for plants and animals.\n- A schematic fingerprint classification activity distinguishes loops, whorls, arches and the compound extension. It does not collect or store real biometric prints; broad classes alone do not establish identity or guilt.
 
 ### Applied project — population variation field investigation
 
@@ -176,7 +176,7 @@ Relevant test names:
 - `frequencyDistributionRejectsInvalidWidthMeasurementsAndExcessiveClasses`
 - `variationPopulationProjectHasAssessedRubricAndSpecificVerification`
 
-The earlier Variation implementation passed unit tests, debug APK build and artifact upload in [47731174890](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731174890). The current mode/histogram extension is awaiting exact-head CI. No physical-device or academic-review result is claimed.
+The earlier Variation implementation passed unit tests, debug APK build and artifact upload in [47731174890](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731174890). The mode/histogram extension passed exact-head CI on `cead0cbd7bf4fa95cfb2794f97a0aa42a5666ba3` (run [48102459536](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48102459536)). The new D1 practical extension is awaiting exact-head CI. No physical-device or academic-review result is claimed.
 
 ## 6. Change-control and duplicate prevention
 
