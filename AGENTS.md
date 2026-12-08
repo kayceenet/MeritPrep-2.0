@@ -6,7 +6,7 @@ The universal entry point defines the cross-agent handover, project scope, user 
 
 # Mandatory MeritPrep 2.0 instructions
 
-At the start of EVERY run, read this file, `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`, `docs/LESSON_DEVELOPMENT_REGISTRY.md`, `docs/ACADEMIC_LESSON_MASTERY_STANDARD.md`, `docs/LESSON_RELEASE_CHECKLIST.md` and `docs/OFFICIAL_SYLLABUS_SOURCE_REGISTER.md`. Before editing a subject, read its current JAMB and WAEC crosswalk documents in `docs/`. These are mandatory acceptance requirements, not optional guidance.
+At the start of every continuation, read this file and `docs/AI_WORK_STATE.md` first. Confirm the actual branch/HEAD and read the active task in `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`. Then load only the relevant lesson-registry entry, syllabus crosswalk statements, source files, tests and standards for that task. Do NOT reread every subject's files on every run. Use the full onboarding pack (`AI_START_HERE.md`, complete master register, lesson registry, academic standard, release checklist, syllabus source register and product specification) for a new project takeover, major audit, or when the live state is missing, stale or contradictory. Follow `docs/DEVELOPMENT_CONTROL_PROTOCOL.md`.
 
 The master development and completion register is the central progress index. Check the current branch/head against its last recorded baseline, verify evidence before relying on a status, and update the register after every implementation or verification batch. Do not leave it stale when work is committed.
 
@@ -52,3 +52,11 @@ Do not claim physical-device testing unless performed. Do not invent sources, sy
 ## Development-control enforcement (mandatory)
 
 Before any edit, follow `docs/DEVELOPMENT_CONTROL_PROTOCOL.md`. It requires a repository/branch/HEAD audit, duplicate search, explicit task classification, a written acceptance contract, smallest-safe-change implementation, same-batch register updates and exact-commit verification. A task already implemented and verified is frozen unless a documented new requirement, regression or review finding justifies reopening it. A task must not be called NOT IMPLEMENTED merely because the current assistant has not seen it. Append every coherent batch to `docs/DEVELOPMENT_SESSION_LOG.md`. The master register owns the single active work queue; do not create a competing queue.
+
+
+## Live work-state requirement
+- Treat `docs/AI_WORK_STATE.md` as the first-read handover pointer on every continuation.
+- Update it whenever a task starts, advances to another topic/objective/lesson, reaches a coherent milestone, becomes blocked, completes or is handed over.
+- Record exact subject, stable lesson/topic/objective IDs, current subtopic, completed work, unfinished work, next action, files changed, commit SHA, tests and CI status.
+- For lesson work, update the canonical lesson registry and relevant syllabus crosswalk in the same batch. The live state points to these records; it does not replace them.
+- Never redo completed/verified work without a documented reopening trigger. Leave one exact next action for the next AI.
