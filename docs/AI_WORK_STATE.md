@@ -4,19 +4,19 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Last confirmed repository HEAD:** `cf2ca6002ae8436c69389e504f00fccfcbf7245a`  
+**Last confirmed repository HEAD before current D2 batch:** `6aad25581f9c08a2f230abb631c23b0e0d4dfa92`  
 **Related PR:** [#6](https://github.com/kayceenet/MeritPrep-2.0/pull/6)  
 **State record:** Current snapshot; confirm actual branch HEAD before relying on it.
 
 ## Current work item
 
-- **Task ID:** `BIO-D1-PRACTICAL-COVERAGE-002`
+- **Task ID:** `BIO-D2-STATEMENT-AUDIT-001`
 - **Status:** IMPLEMENTED; exact-head technical CI VERIFIED — the current D1 extension adds same-age pupil height/weight datasets and frequency graphs, structured colour-pattern recording, schematic fingerprint classification and six new direct concept checks, including habitat/genetic-constitution investigation. Exact-head Android CI [48132556436](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48132556436) passed on `cf2ca6002ae8436c69389e504f00fccfcbf7245a`: unit tests, debug APK build and artifact upload all succeeded. Artifact `MeritPrep-debug-apk`, ID `16200666349`, 20,732,758 bytes; uploaded archive SHA-256 `96c5eae90acdd5a0bb8db99a16770ff1a489c7307710be2e65daecd512fea25c`.
-- **Area:** Biology academic assessment / JAMB D1 statement traceability.
+- **Area:** Biology academic content / JAMB D2 statement traceability.
 - **Current subject:** Biology.
-- **Current lesson:** `bio-variation` — Variation in Populations.
-- **Current topic:** JAMB D1 — Variation in Populations.
-- **Current objectives:** D1 practical skills: continuous measurement and frequency distributions; morphological colour-pattern observation; fingerprint classification; physiological variation and applications.
+- **Current lesson:** `bio-heredity` — Heredity and Genetics.
+- **Current topic:** JAMB D2 — Heredity.
+- **Current objectives:** Directly assess the specified recombinant-DNA medical-product examples (insulin, interferons and therapeutic enzymes) while preserving the existing inheritance evidence and WAEC/advanced separation.
 - **Completed lesson extension:** Added eleven stable checks, `bio-environment-41`–`bio-environment-51`, for meningitis, schistosomiasis, used-oil/soil pollution control, Nigerian health/environment ministry mandates, Federal Ministry of Environment, Nigeria National Park Service, WWF/UNEP, renewable/non-renewable resource conservation decisions, and Cross River, Gashaka-Gumti and Old Oyo protected-area locations/importance.
 - **Completed C7 inventory:** 8 objective blocks (7 JAMB-mapped and 1 supplementary); 18 teaching points; 51 concept checks; 153 mapped distractor explanations. Exact-head CI [48098365243](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48098365243) passed on `e6fe2bcc7fda5818aef41aed9cc82de1324b3892`; APK artifact `16184607390` uploaded.
 - **D1 verified predecessor:** Mode/median checks `bio-variation-19` and `-20`, mode calculations (including tied/no-mode cases) and adjacent-bar histogram passed exact-head CI [48102459536](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48102459536) on `cead0cbd7bf4fa95cfb2794f97a0aa42a5666ba3`.
@@ -27,9 +27,9 @@
 - **C5 verification completed:** Android CI run [47989483535](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47989483535) passed unit tests, debug APK build and artifact upload on exact baseline `811194cfa437a654427d93e5508656abcf771bab`. This run predates the C7 extension.
 - **C7 CI status:** Exact-head run [48098365243](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48098365243) passed on `e6fe2bcc7fda5818aef41aed9cc82de1324b3892`; APK artifact uploaded (ID `16184607390`, SHA-256 `5a5d13d5e6283f114b1026018d27b3d4864beccbcaa64abbf6cb32303e752c3e`).
 - **Files changed in the current D1 batch:** `VariationLearningActivities.kt`; `JambBiologyVariationContent.kt`; `VariationLearningActivitiesTest.kt`; `JambBiologyDeepContentTest.kt`; `bio-variation.md`; `JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`; `MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`; `AI_WORK_STATE.md`; `DEVELOPMENT_SESSION_LOG.md`.
-- **Current D1 change:** Extend practical and applied coverage in the existing lesson; run exact-head CI on the complete source/test/documentation batch. Keep independent academic review, WAEC primary-source verification, practical-method review, resource-rights validation and physical-device acceptance open.
+- **Current D2 change:** Add direct assessment for the named recombinant-DNA medical-product examples in the existing Heredity lesson. The lesson now targets 24 checks / 72 distractor explanations; exact-head CI is pending. Keep independent Biology review, WAEC primary-source verification and physical-device acceptance open.
 - **External acceptance still open:** WAEC primary-source confirmation, independent Biology/public-health review, practical-method review, external-resource rights validation and physical-device acceptance.
-- **Next action:** Begin the next Biology syllabus audit at D2 Heredity: inspect the official JAMB statements, current lesson source/tests and crosswalk; identify one concrete teaching/assessment gap before editing. Keep WAEC primary-source confirmation, independent Biology review, practical-method review, resource-rights validation and physical-device acceptance open.
+- **Next action:** Run exact-head Android CI for the D2 recombinant-product assessment extension; resolve only proven failures, then continue the statement-level D2 audit. Keep WAEC primary-source confirmation, independent Biology review, practical-method review, resource-rights validation and physical-device acceptance open.
 
 ## Handover snapshot
 

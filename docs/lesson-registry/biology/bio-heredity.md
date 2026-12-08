@@ -35,7 +35,7 @@ Primary source: [JAMB IBASS Biology syllabus PDF](https://ibass.jamb.gov.ng/asse
 | Breeding practice | Inbreeding, outbreeding, cross-breeding, selection, genetic diversity and evaluation of offspring data |
 | Sickle-cell and Rhesus context | HbA/HbS inheritance probability; Rh sensitisation and pregnancy context |
 
-The lesson also includes carefully separated advanced/WAEC teaching on linkage, Mendel's experiments, DNA replication, genetic engineering, recombinant DNA, gene therapy, GMOs and selected medical products. These topics must remain mapped to the correct JAMB/WAEC statements in the crosswalk and must not be used to claim that D2 or D3 is complete without statement-level evidence.
+The lesson also includes carefully separated advanced/WAEC teaching on linkage, Mendel's experiments, DNA replication, genetic engineering, recombinant DNA, gene therapy, GMOs and selected medical products. Check `bio-heredity-24` directly assesses the three named recombinant-DNA medical-product examples: insulin, interferons and therapeutic enzymes. These topics must remain mapped to the correct JAMB/WAEC statements in the crosswalk and must not be used to claim that D2 or D3 is complete without statement-level evidence.
 
 ### WAEC Nigeria
 
@@ -51,8 +51,8 @@ Current canonical content:
 
 - 10 objective-level sections.
 - 22 teaching points.
-- 23 concept checks.
-- 69 mapped incorrect-option explanations.
+- 24 concept checks.
+- 72 mapped incorrect-option explanations.
 - Every teaching point has at least one associated concept check.
 - Each check has four distinct answer options, one correct answer and three mapped distractor explanations.
 
@@ -68,7 +68,7 @@ Objective/check map:
 | Agricultural inheritance and breeding strategies | 3 | `bio-heredity-11`, `-12`, `-23` |
 | Sickle-cell inheritance and Rhesus incompatibility | 2 | `bio-heredity-13`, `-14` |
 | Genetic engineering, GMOs, gene therapy and biosafety | 2 | `bio-heredity-15`, `-16` |
-| Recombinant DNA and medical applications | 2 | `bio-heredity-17`, `-18` |
+| Recombinant DNA and medical applications | 2 | `bio-heredity-17`, `-24` (named insulin/interferon/therapeutic-enzyme examples); `-18` assesses the separate blood-group parentage limitation |
 | Mendel, dihybrid inheritance, linkage and chromosome evidence (WAEC strand) | 3 | `bio-heredity-19`, `-20`, `-21` |
 
 Important distinctions include:
@@ -129,10 +129,10 @@ Three topic-specific project verification checks assess recessive-risk implicati
 
 Tests now verify:
 
-- Ten objective sections, 22 teaching points and 23 unique checks.
+- Ten objective sections, 22 teaching points and 24 unique checks.
 - Every teaching point has a linked check and every check maps to a valid point.
 - Four distinct options and complete distractor mappings for every check.
-- All 69 mapped distractor explanations are specific, distinct and at least 70 characters long.
+- All 72 mapped distractor explanations are specific, distinct and at least 70 characters long.
 - Monohybrid and dihybrid cross outcomes, expected ratios, sex-linked inheritance, ABO model behaviour and DNA complementary-strand validation.
 - Breeding sample percentage calculations, optional expected-versus-observed comparison and invalid expected-percentage rejection.
 - The 26-mark breeding-project rubric and all three topic-specific project verification questions.
@@ -149,7 +149,7 @@ The heredity project and regression-test extension passed unit tests, debug APK 
 
 ## 6. Change-control and duplicate prevention
 
-- Retained `bio-heredity` and all 23 concept-check IDs.
+- Retained `bio-heredity` and all 23 pre-existing concept-check IDs; added `bio-heredity-24` without renumbering earlier checks.
 - Extended the existing `HeredityBreedingProject()` route; no second breeding project was created.
 - Added an optional expected-percentage comparison without changing existing two-argument calls to `summariseBreedingSample`.
 - Added one 26-mark rubric and one topic-specific verification function.

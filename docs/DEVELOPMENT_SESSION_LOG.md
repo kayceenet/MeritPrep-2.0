@@ -131,3 +131,16 @@ This is an append-only handover record. Do not delete prior entries or silently 
 - D1 inventory: six objectives, twelve teaching points, twenty-six concept checks and seventy-eight mapped distractor explanations. Technical CI verification does not confer academic approval or device acceptance.
 - Remaining D1 gates: independent Biology review, practical-method validation, WAEC primary-source confirmation, resource-rights validation where relevant and physical-device acceptance.
 - Next active content task: `BIO-D2-STATEMENT-AUDIT-001` — audit Heredity statement-by-statement against official JAMB D2 and identify the next concrete teaching/assessment gap.
+
+
+## 2026-12-08 — D2 Heredity named recombinant-product assessment
+
+- Repository / branch: `kayceenet/MeritPrep-2.0` / `content/jamb-syllabus-depth-phase-1`
+- Starting HEAD: `6aad25581f9c08a2f230abb631c23b0e0d4dfa92`
+- Task ID: `BIO-D2-STATEMENT-AUDIT-001`
+- Primary syllabus basis: JAMB IBASS Biology D2 Heredity learning outcome asks candidates to describe the significance of recombinant-DNA materials in producing medical products such as insulin, interferon and enzymes. Official source: https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf (D2; PDF page 11). The indexed official PDF text was retrieved in the current audit; the official PDF viewer itself serves a JavaScript shell.
+- Gap: existing teaching point already explained recombinant production of insulin, interferons and therapeutic enzymes, but the existing check assessed the general application mainly through insulin. A direct check was needed to assess the complete named set.
+- Change: added stable check `bio-heredity-24` to the existing recombinant-DNA medical-products point. It asks learners to identify insulin, interferons and selected therapeutic enzymes, with three distinct distractor explanations.
+- Updated the lesson test to require 24 unique checks, 72 distractor explanations, and a direct mapping of the new check to the medical-products teaching point. Updated the lesson audit, JAMB D2 crosswalk, live work state and master queue.
+- Current lesson inventory: 10 objectives, 22 teaching points, 24 checks and 72 distractor explanations. Technical CI is pending for this new batch.
+- Next action: verify exact-head Android CI; inspect any failure before continuing D2 statement coverage.
