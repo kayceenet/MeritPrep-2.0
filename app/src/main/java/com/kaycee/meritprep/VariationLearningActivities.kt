@@ -226,8 +226,11 @@ internal fun VariationD1PracticalExtension() {
             }, modifier = Modifier.fillMaxWidth()) { Text("Calculate and plot frequency distribution") }
             error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             summary?.let { result ->
-                Text("n = " + result.count + " • Mean = " + "%.2f".format(result.mean) + " " + selected.unit)
-                Text("Median = " + "%.2f".format(result.median) + " " + selected.unit + " • Range = " + "%.2f".format(result.range) + " " + selected.unit)
+                Text("Sample size (n): " + result.count)
+                Text("Mean = " + "%.2f".format(result.mean) + " " + selected.unit)
+                Text("Median = " + "%.2f".format(result.median) + " " + selected.unit)
+                Text(if (result.modes.isEmpty()) "Mode: no repeated value" else "Mode = " + result.modes.joinToString(", ") { "%.2f".format(it) } + " " + selected.unit)
+                Text("Range = " + "%.2f".format(result.range) + " " + selected.unit)
             }
             if (bins.isNotEmpty()) {
                 val maxFrequency = bins.maxOf { it.frequency }.coerceAtLeast(1)
@@ -239,6 +242,13 @@ internal fun VariationD1PracticalExtension() {
                             Box(Modifier.fillMaxWidth().height((72.0 * bin.frequency / maxFrequency).dp).background(MaterialTheme.colorScheme.primaryContainer))
                             Text(formatVariationBound(bin.lowerBound) + "–" + formatVariationBound(bin.upperBound), style = MaterialTheme.typography.labelSmall)
                         }
+                    }
+                }
+                Text("Frequency table", fontWeight = FontWeight.SemiBold)
+                bins.forEach { bin ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(formatVariationBound(bin.lowerBound) + "–" + formatVariationBound(bin.upperBound) + " " + selected.unit)
+                        Text(bin.frequency.toString())
                     }
                 }
                 Text("Frequency is on the vertical axis; " + selected.unit + " class intervals are on the horizontal axis. Adjacent bars touch because these are continuous measurements.",
