@@ -171,6 +171,7 @@ class BiologyQuestionBankTest {
         val questions = BiologyQuestionBank.support.associateBy { it.id }
         assertEquals(expectedObjectives.keys, questions.keys)
         assertEquals((1..8).map { "jamb-bio-b7-o$it" }.toSet(), expectedObjectives.values.toSet())
+        assertEquals((1..8).map { "jamb-bio-b7-o$it" }.toSet(), expectedObjectives.values.toSet())
         assertEquals((1..9).map { "jamb-bio-b6-o$it" }.toSet(), questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
         expectedObjectives.forEach { (id, objectiveId) ->
             val question = questions.getValue(id)
