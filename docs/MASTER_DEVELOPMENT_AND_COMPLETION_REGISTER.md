@@ -10,6 +10,15 @@
 
 > This is the central progress index, not a replacement for the academic standards, official syllabuses, subject crosswalks, source code, tests or per-run release checklist. A status is only as strong as its linked evidence. An existing lesson, topic count, question count or passing unit test does not by itself prove syllabus mastery.
 
+
+## Development control and anti-repetition
+
+- Mandatory workflow: [Development Control Protocol](DEVELOPMENT_CONTROL_PROTOCOL.md). Every assistant/developer must complete its session-start audit and task classification before editing.
+- Cross-session handover log: [Development Session Log](DEVELOPMENT_SESSION_LOG.md). Append one dated entry per coherent batch; do not erase prior evidence.
+- Single active queue: this master register. Keep exactly one explicit next task, plus in-progress, awaiting-verification and blocked items. Do not create competing task queues.
+- Freeze tasks already implemented and verified. Reopen only for a new syllabus version/requirement, reproducible regression, specific academic-review finding or invalidated verification, and record the trigger.
+- Every implementation batch must update this register, the lesson registry/crosswalk where applicable, and the session log before handover. CI evidence must identify the exact commit SHA.
+
 ## 1. How to use this register
 
 At the beginning of every development run:
