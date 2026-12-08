@@ -423,9 +423,9 @@ class JambBiologyDeepContentTest {
         assertEquals(10, objectives.size)
         assertEquals(22, objectives.sumOf { it.points.size })
         val checks = objectives.flatMap { it.checks }
-        assertEquals(27, checks.size)
-        assertEquals(27, checks.map { it.id }.toSet().size)
-        assertEquals(81, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(29, checks.size)
+        assertEquals(29, checks.map { it.id }.toSet().size)
+        assertEquals(87, checks.sumOf { it.distractorExplanations.size })
         val recombinantProductsCheck = checks.single { it.id == "bio-heredity-24" }
         assertEquals(0, recombinantProductsCheck.pointIndex)
         val namedProductsAnswer = recombinantProductsCheck.options[recombinantProductsCheck.answer].lowercase()
@@ -445,6 +445,20 @@ class JambBiologyDeepContentTest {
         assertTrue(breedingComparisonAnswer.contains("homozygosity"))
         assertTrue(breedingComparisonAnswer.contains("heterozygosity"))
         assertTrue(breedingComparisonAnswer.contains("harmful recessive alleles"))
+
+        val biosafetyCheck = checks.single { it.id == "bio-heredity-28" }
+        assertEquals(1, biosafetyCheck.pointIndex)
+        val biosafetyAnswer = biosafetyCheck.options[biosafetyCheck.answer].lowercase()
+        assertTrue(biosafetyAnswer.contains("gene flow"))
+        assertTrue(biosafetyAnswer.contains("non-target effects"))
+        assertTrue(biosafetyAnswer.contains("monitoring"))
+
+        val counsellingCheck = checks.single { it.id == "bio-heredity-29" }
+        assertEquals(0, counsellingCheck.pointIndex)
+        val counsellingAnswer = counsellingCheck.options[counsellingCheck.answer].lowercase()
+        assertTrue(counsellingAnswer.contains("abo/rh"))
+        assertTrue(counsellingAnswer.contains("haemoglobin-genotype testing"))
+        assertTrue(counsellingAnswer.contains("sickle-cell risk"))
 
         val sexLinkedExamplesCheck = checks.single { it.id == "bio-heredity-25" }
         assertEquals(1, sexLinkedExamplesCheck.pointIndex)
@@ -474,8 +488,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun heredityDistractorFeedbackExplainsEveryWrongOptionWithSpecificGenetics() {
         val checks = JambBiologyDeepContent.forTopic("bio-heredity").flatMap { it.checks }
-        assertEquals(27, checks.size)
-        assertEquals(81, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(29, checks.size)
+        assertEquals(87, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
             assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
