@@ -4,20 +4,20 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest code/test batch:** `04fa327bc39eb71ce62f24e26b443bcf59616809` (random-fertilisation assessment plus topic-specific regression-count correction).  
+**Latest code/test batch:** `ba60bcd63996a69dd82f856c04ee693ae3ae6dc3` (includes inbreeding/outbreeding assessment `bio-heredity-27` and updated regression tests).  
 **Related PR:** [#6](https://github.com/kayceenet/MeritPrep-2.0/pull/6)
 
 ## Current work item
 
 - **Task ID:** `BIO-D2-STATEMENT-AUDIT-001`
-- **Status:** IN DEVELOPMENT. Baseline `affa184900e35741df95b1914317948638860afa` passed Android CI [48140051442](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48140051442). Code/content/test commit `3cb6258c109ae6c4da2511a55c70c5959f8eddd1` was picked up by Android CI [48141457512](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48141457512), but the run was **cancelled during unit tests**; no test pass, APK build or artifact upload is established. Latest branch HEAD is docs-only commit `8be44992a672a677f757fd78e4ba399d36e1413a`.
+- **Status:** IN DEVELOPMENT. Baseline `affa184900e35741df95b1914317948638860afa` passed Android CI [48140051442](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48140051442). Code/test commit `3cb6258c109ae6c4da2511a55c70c5959f8eddd1` failed CI [48141457512](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48141457512): 639 tests ran and one failed because the Heredity distractor-feedback test still expected 24 checks rather than 25. The corrected test-scope commit `95051bd4bfdb72ed6807fe137dcc056d2b35de93` has CI [48142878130](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48142878130) running; it does not include the latest check 27 commits. Latest code/test HEAD before documentation reconciliation is `ba60bcd63996a69dd82f856c04ee693ae3ae6dc3`; a new exact-head CI run is required.
 - **Subject / lesson:** Biology / `bio-heredity` — Heredity and Genetics.
 - **Syllabus topic:** JAMB D2 — Heredity.
-- **Current subtask:** Directly assess standard X-linked recessive examples and distinguish them from sex-influenced common pattern baldness.
-- **Implemented content:** Stable check `bio-heredity-25` assesses haemophilia A and red-green colour-vision deficiency as standard X-linked recessive examples and common pattern baldness as usually sex-influenced and often polygenic. New check `bio-heredity-26` directly assesses the random union of genetically varied gametes at fertilisation; it is attached to Objective 3 teaching point index 1. Earlier check IDs are preserved.
-- **Lesson inventory:** 10 objective sections, 22 teaching points, 26 concept checks and 78 distractor explanations.
-- **CI failure diagnosis:** `JambBiologyDeepContentTest.heredityUnitCoversTenObjectivesAndEveryTeachingPointIsAssessed` incorrectly searched for “interferons” and “therapeutic enzymes” in the question stem, although those examples are in the correct answer option. `JambBiologyHeredityContentTest.heredityUnitCoversTenObjectivesAndEveryTeachingPointHasAnInlineCheck` still expected 23 checks. The correction asserts the three named examples in the correct answer option and updates the stale count to 24.
-- **Outstanding acceptance:** Exact-head CI after correction; statement-by-statement D2 review; WAEC primary-source confirmation; independent Biology review; project/practical-method review; external-resource rights validation; physical-device acceptance.
+- **Current subtask:** Compare inbreeding and outbreeding benefits/risks with a direct assessment mapped to the third teaching point of the agriculture objective.
+- **Implemented content:** Stable check `bio-heredity-25` assesses haemophilia A and red-green colour-vision deficiency as standard X-linked recessive examples and common pattern baldness as usually sex-influenced and often polygenic. Check `bio-heredity-26` directly assesses random union of genetically varied gametes at fertilisation (Objective 3, point index 1). New check `bio-heredity-27` compares inbreeding and outbreeding, including homozygosity, heterozygosity, harmful recessive expression and loss of locally useful combinations (Objective 6, point index 2). All earlier IDs are preserved.
+- **Lesson inventory:** 10 objective sections, 22 teaching points, 27 concept checks and 81 distractor explanations.
+- **CI failure diagnosis:** Run 48141457512 failed one test: `heredityDistractorFeedbackExplainsEveryWrongOptionWithSpecificGenetics` expected 24 checks but found 25. The test was corrected to expect 26/78 after check 26, and the separate Evolution Theory and Biotechnology 24/72 baselines were restored. The latest assessment adds check 27 and updates Heredity-only totals to 27/81.
+- **Outstanding acceptance:** Exact-head CI for check 27; statement-by-statement D2 review; WAEC primary-source confirmation; independent Biology review; project/practical-method review; external-resource rights validation; physical-device acceptance.
 - **Files in correction batch:** `app/src/test/java/com/kaycee/meritprep/JambBiologyDeepContentTest.kt`, `app/src/test/java/com/kaycee/meritprep/JambBiologyHeredityContentTest.kt`, `docs/lesson-registry/biology/bio-heredity.md`, `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`, `docs/AI_WORK_STATE.md`, `docs/DEVELOPMENT_SESSION_LOG.md`.
 - **Next action:** Verify changed counts and mappings, commit this batch, then run exact-head Android CI.
 
@@ -28,9 +28,9 @@
 | Last verified lesson batch | D1 Variation: 6 objectives, 12 teaching points, 26 checks, 78 distractor explanations; exact-head CI [48132556436](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48132556436) passed on `cf2ca6002ae8436c69389e504f00fccfcbf7245a`. |
 | Current task | `BIO-D2-STATEMENT-AUDIT-001` — continue JAMB D2 statement-level teaching/assessment audit after CI rerun. |
 | Current totals | `bio-heredity`: 10 objectives, 22 teaching points, 26 checks, 78 distractor explanations. |
-| Latest CI evidence | Run [48141457512](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48141457512), code SHA `3cb6258c109ae6c4da2511a55c70c5959f8eddd1`: cancelled during unit tests; no test result or APK artifact. Latest docs HEAD `8be44992a672a677f757fd78e4ba399d36e1413a`. |
+| Latest CI evidence | Run [48142878130](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48142878130) is running on preceding SHA `95051bd4bfdb72ed6807fe137dcc056d2b35de93`; it does not include check 27. Latest code/test SHA is `ba60bcd63996a69dd82f856c04ee693ae3ae6dc3`; exact-head CI pending. |
 | Blockers | Corrected-head CI; WAEC primary source; independent academic review; project/practical review; device acceptance. |
-| Next action | Exact-head Android CI for the current branch head is pending. Require unit tests, debug APK build and artifact upload. The prior retry [48141457512](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48141457512) failed during unit tests; the topic-specific 24/72 assertions for Evolution Theory and Biotechnology have been restored, while Heredity alone expects 26/78. Then add a direct comparison check for inbreeding/outbreeding advantages and disadvantages. |
+| Next action | Trigger exact-head Android CI for the check-27 batch. Require unit tests, debug APK build and artifact upload. Then continue the D2 source-to-teaching-to-assessment matrix and verify the WAEC strand against a current primary syllabus. |
 
 ## Rules for keeping this state live
 
