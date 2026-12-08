@@ -93,6 +93,17 @@ class VariationLearningActivitiesTest {
     }
 
     @Test
+    fun practicePresetsCoverSameAgePupilHeightAndWeight() {
+        assertEquals(listOf("Pupil height", "Pupil weight"), variationMeasurementPracticePresets.map { it.name })
+        assertEquals(listOf("cm", "kg"), variationMeasurementPracticePresets.map { it.unit })
+        assertTrue(variationMeasurementPracticePresets.all { preset ->
+            preset.values.size >= 10 && preset.values.all { it.isFinite() && it >= 0.0 } &&
+                buildVariationFrequencyDistribution(preset.values, 5.0) != null
+        })
+        assertTrue(variationMeasurementPracticePresets.all { it.context.contains("same-age") })
+    }
+
+    @Test
     fun finiteLargeMeasurementsDoNotOverflowMeanOrMedian() {
         val result = summariseVariationMeasurements(listOf(Double.MAX_VALUE, Double.MAX_VALUE))
 
