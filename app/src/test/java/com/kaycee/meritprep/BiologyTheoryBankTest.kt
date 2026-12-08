@@ -37,6 +37,13 @@ class BiologyTheoryBankTest {
     }
 
     @Test
+    fun topicFilteredTheoryPracticeReturnsOnlyTheMappedSupportTask() {
+        val tasks = BiologyTheoryBank.forTopic("bio-support")
+        assertEquals(listOf("theory-support-22"), tasks.map { it.id })
+        assertTrue(BiologyTheoryBank.forTopic("unknown-topic").isEmpty())
+    }
+
+    @Test
     fun supportAndMovementTheoryTaskCoversPlantAndAnimalSupportMaterials() {
         val task = BiologyTheoryBank.all.single { it.topicId == "bio-support" }
         assertEquals(10, task.marks)
