@@ -3,8 +3,6 @@ name: Android CI
 on:
   push:
     branches: [main, 'content/jamb-syllabus-depth-phase-1']
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
