@@ -463,6 +463,8 @@ private fun PlantTropismComparisonGraph(treatments: List<PlantTropismTreatment>)
         MaterialTheme.colorScheme.tertiary,
         MaterialTheme.colorScheme.secondary
     )
+    val gridColor = MaterialTheme.colorScheme.outlineVariant
+    val axisColor = MaterialTheme.colorScheme.onSurface
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text("Mean curvature over time", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Canvas(Modifier.fillMaxWidth().height(180.dp)) {
@@ -472,13 +474,12 @@ private fun PlantTropismComparisonGraph(treatments: List<PlantTropismTreatment>)
             val bottom = size.height - 10.dp.toPx()
             val plotWidth = right - left
             val plotHeight = bottom - top
-            val grid = MaterialTheme.colorScheme.outlineVariant
             for (tick in 0..5) {
                 val y = bottom - (tick / 5f) * plotHeight
-                drawLine(grid, Offset(left, y), Offset(right, y), strokeWidth = 1.dp.toPx())
+                drawLine(gridColor, Offset(left, y), Offset(right, y), strokeWidth = 1.dp.toPx())
             }
-            drawLine(MaterialTheme.colorScheme.onSurface, Offset(left, top), Offset(left, bottom), strokeWidth = 1.5.dp.toPx())
-            drawLine(MaterialTheme.colorScheme.onSurface, Offset(left, bottom), Offset(right, bottom), strokeWidth = 1.5.dp.toPx())
+            drawLine(axisColor, Offset(left, top), Offset(left, bottom), strokeWidth = 1.5.dp.toPx())
+            drawLine(axisColor, Offset(left, bottom), Offset(right, bottom), strokeWidth = 1.5.dp.toPx())
             treatments.forEachIndexed { index, treatment ->
                 val path = Path()
                 treatment.readings.forEachIndexed { pointIndex, reading ->
