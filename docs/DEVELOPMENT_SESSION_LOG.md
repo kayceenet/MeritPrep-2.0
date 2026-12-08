@@ -214,3 +214,14 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - CI evidence: run [48142878130](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48142878130) is against preceding SHA `95051bd4bfdb72ed6807fe137dcc056d2b35de93), so it does not validate check 27. Exact-head CI for this batch remains required.
 - Remaining gates: full JAMB D2 statement audit, current WAEC primary syllabus verification, independent Biology review, practical/project review and physical-device acceptance.
 - Next action: trigger Android CI on the final documentation-updated branch head and inspect all test/build/artifact steps.
+
+
+### D2 GMO biosafety and genetic-counselling assessments — 8 December 2026
+
+- Added bio-heredity-28 to the GMO/gene-therapy objective, teaching point index 1. It directly assesses case-specific biosafety review: inserted trait and exposure, gene flow, non-target effects, resistance development and monitoring.
+- Expanded the sickle-cell/genetic-counselling teaching point to distinguish ABO/Rh blood-group typing from haemoglobin-genotype testing in pre-marital/family counselling. Added bio-heredity-29 to Objective 7, point index 0.
+- Added distinct option-specific feedback and regression assertions for both checks. The focused Heredity test now expects 29 checks; the deep-content tests expect 29 unique checks and 87 mapped distractor explanations.
+- Updated the lesson registry, JAMB D2 crosswalk's 11-outcome matrix, master register and live work state. The inbreeding/outbreeding comparison (-27), biosafety (-28) and counselling distinction (-29) now each have direct assessment evidence.
+- Latest code/test commit: 1525be5c6fe9a1c721c92ab65de28622dd9e6025. The currently running CI [48143504760](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48143504760) targets the preceding 27-check SHA fd3e8b7b35306d4cbcb6313d9114b72a265cb72a and does not validate checks 28–29. A new exact-head CI run is required.
+- Remaining gates: exact-head CI; full D2 source-to-teaching-to-assessment review; WAEC primary-syllabus verification; independent Biology review; project/practical review; physical-device acceptance.
+- Next action: trigger and inspect Android CI for the final documentation-updated 29-check branch head.
