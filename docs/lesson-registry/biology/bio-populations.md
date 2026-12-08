@@ -291,6 +291,19 @@ Run [47771436493](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/477714
 
 **Status remains IN DEVELOPMENT.** The new syllabus teaching and assessment content is implemented, but this is not a full lesson verification or academic sign-off.
 
+### JAMB C5 statement-level audit — 8 December 2026
+
+The ten C5 requirements have now been mapped in `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md` to the existing objectives, teaching-point headings and stable concept-check IDs. The audit confirms teaching coverage across all ten requirements. Direct assessment is **PARTIAL** for four requirements:
+
+- Competition-producing limiting resources are taught but not directly checked as a distinct concept.
+- The combined relationship among population increase, disease, food shortage, limited space and intra-/inter-specific competition is represented across separate checks but lacks a distinct integrated assessment.
+- The biotic factor list is taught, but pests, predation and reproductive ability lack direct concept-check assessment.
+- The abiotic factor list is taught, but temperature, light, topography, pressure and pH are not directly sampled by a concept check.
+
+The other six requirements have direct assessment evidence recorded in the crosswalk. Existing lesson IDs, all 26 concept-check IDs and the six-objective structure are unchanged by this audit. This is a traceability review, not academic sign-off.
+
+**Next targeted change:** add a small number of new checks to the existing second objective for the four partial requirements, without duplicating existing checks or changing the current Virtual Lab/Project routes. Reuse the existing quadrat and succession activities; do not create parallel activities.
+
 Next actions:
 
 1. The exact latest branch head `a47c1304e9dcd11166cc369a639e856388b8c77a` passed Android CI run [47772071110](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47772071110): unit tests, debug APK build and artifact upload all succeeded. Artifact `MeritPrep-debug-apk` is available from that run. This is CI verification, not physical-device acceptance.
