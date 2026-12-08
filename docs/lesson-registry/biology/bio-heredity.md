@@ -16,7 +16,7 @@
 - Project reasoning checks: `heredityBreedingProjectVerificationQuestions()` in `LearningCatalog.kt`, dispatched by `TopicMasteryProjectVerification`.
 - Tests: `JambBiologyDeepContentTest.kt`, `HeredityLearningActivitiesTest.kt` and `LearningCatalogTest.kt`.
 
-The stable lesson ID and 23 existing concept-check IDs are preserved. The project workspace is extended in place; no duplicate heredity lesson or second project route is created.
+The stable lesson ID and all 23 pre-existing concept-check IDs are preserved; `bio-heredity-24` is added without renumbering earlier checks. The project workspace is extended in place; no duplicate heredity lesson or second project route is created.
 
 ## 2. Syllabus mapping
 

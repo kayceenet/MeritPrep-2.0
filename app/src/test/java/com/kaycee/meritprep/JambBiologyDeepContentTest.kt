@@ -428,8 +428,10 @@ class JambBiologyDeepContentTest {
         assertEquals(72, checks.sumOf { it.distractorExplanations.size })
         val recombinantProductsCheck = checks.single { it.id == "bio-heredity-24" }
         assertEquals(0, recombinantProductsCheck.pointIndex)
-        assertTrue(recombinantProductsCheck.question.contains("interferons"))
-        assertTrue(recombinantProductsCheck.question.contains("therapeutic enzymes"))
+        val namedProductsAnswer = recombinantProductsCheck.options[recombinantProductsCheck.answer].lowercase()
+        assertTrue(namedProductsAnswer.contains("insulin"))
+        assertTrue(namedProductsAnswer.contains("interferons"))
+        assertTrue(namedProductsAnswer.contains("therapeutic enzymes"))
 
         assertTrue(objectives.all { objective ->
             objective.objective.isNotBlank() && objective.points.isNotEmpty() &&

@@ -144,3 +144,15 @@ This is an append-only handover record. Do not delete prior entries or silently 
 - Updated the lesson test to require 24 unique checks, 72 distractor explanations, and a direct mapping of the new check to the medical-products teaching point. Updated the lesson audit, JAMB D2 crosswalk, live work state and master queue.
 - Current lesson inventory: 10 objectives, 22 teaching points, 24 checks and 72 distractor explanations. Technical CI is pending for this new batch.
 - Next action: verify exact-head Android CI; inspect any failure before continuing D2 statement coverage.
+
+
+## 2026-12-08 — D2 recombinant-product assessment CI failure diagnosis and test correction
+
+- Repository / branch: `kayceenet/MeritPrep-2.0` / `content/jamb-syllabus-depth-phase-1`
+- Failed exact-head commit: `bd3620087e2cec1a34f1990a6606355f43d7f3c7`; Android CI run [48138958891](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48138958891).
+- Result: 639 unit tests executed; 637 passed and two failed in Heredity tests. Kotlin production and test compilation succeeded. APK build and upload were skipped because the unit-test step failed.
+- Failure 1: the deep-content test searched for “interferons” and “therapeutic enzymes” in the question stem, but those named examples correctly appear in the correct answer option. The test now validates the actual correct answer option.
+- Failure 2: the focused Heredity test retained the old expected count of 23 after `bio-heredity-24` was added. The expected count is corrected to 24.
+- No production lesson wording, stable IDs, teaching-point mapping, virtual lab or project route is changed in this repair.
+- Lesson inventory remains 10 objectives, 22 teaching points, 24 checks and 72 distractor explanations.
+- Next action: run exact-head Android CI for this correction commit. Do not proceed to another D2 requirement until this regression is resolved and the exact head passes.
