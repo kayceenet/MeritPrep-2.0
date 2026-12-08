@@ -89,3 +89,20 @@ This is an append-only handover record. Do not delete prior entries or silently 
 - CI for D1 extension: pending; no test or APK pass claimed until exact-head workflow completes.
 - Academic/device status: independent Biology review, WAEC primary-source verification and physical-device acceptance remain open.
 - Next action: run exact-head Android CI for the D1 extension; resolve only reproducible failures and update the lesson/crosswalk/master state with exact evidence.
+
+
+## 2026-12-08 — Extend D1 Variation practical coverage
+
+- Agent/contributor: ChatGPT development session
+- Repository / branch: `kayceenet/MeritPrep-2.0` / `content/jamb-syllabus-depth-phase-1`
+- Starting HEAD: `cead0cbd7bf4fa95cfb2794f97a0aa42a5666ba3`
+- Task ID: `BIO-D1-PRACTICAL-COVERAGE-002`
+- Target lesson: `bio-variation` — JAMB D1 Variation in Populations.
+- Source audit: JAMB IBASS Biology syllabus, Section D, Variation in Population. It requires measuring heights and weights of pupils in the same age group, plotting frequency distributions, recording colour patterns in plants and animals, classifying fingerprints for identity detection, categorising physiological variation and applying blood groups/discontinuous variation to transfusion, paternity and crime detection. Source: https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf
+- Existing work preserved: all six objectives, twelve teaching points, twenty existing checks, mode/median calculations, adjacent-bar histogram, plant field project, rubric and existing lesson route.
+- Changes: add synthetic same-age pupil height and weight datasets; allow anonymised classroom measurements; add human-data privacy and anti-stigma safeguards; add a structured colour-pattern observation record; add schematic loop/whorl/arch/compound fingerprint classification without collecting real biometric prints; add checks `bio-variation-21`–`-25` for colour records, tongue rolling, transfusion compatibility, applied fingerprint classification and crime-detection limitations.
+- Planned inventory: six objectives, twelve teaching points, twenty-five checks and seventy-five distractor explanations.
+- Files changed: `VariationLearningActivities.kt`, `JambBiologyVariationContent.kt`, `VariationLearningActivitiesTest.kt`, `JambBiologyDeepContentTest.kt`, `bio-variation.md`, `JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`, `MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`, `AI_WORK_STATE.md`, and this log.
+- Tests/CI: Pending exact-head CI. No build, APK, device or academic-review claim is made for this batch.
+- Remaining acceptance: verify WAEC requirements against a current WAEC-issued primary source; independent Biology review; practical-method/safety review; physical-device acceptance.
+- Next task: run exact-head Android CI for this complete batch, fix any reproducible failures, and record the exact final SHA and artifact evidence.
