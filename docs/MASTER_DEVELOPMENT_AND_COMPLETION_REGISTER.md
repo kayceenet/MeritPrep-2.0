@@ -22,8 +22,9 @@
 ### Active development queue
 
 - **NEXT TASK — GOV-RECONCILE-001:** Reconcile all conflicting progress counts and stale baselines against the actual current branch, source files, lesson registry, PR diff and CI runs. Do not rewrite lesson content during this audit. Update this register with one evidenced next implementation task after reconciliation.
-- **IN PROGRESS:** Development-control safeguards have been added; final-head CI verification is pending.
-- **AWAITING VERIFICATION:** Governance documentation batch — inspect GitHub Actions for the exact latest commit after the session-log and register updates.
+- **IN PROGRESS:** None recorded. Start the next task from `docs/AI_WORK_STATE.md` and verify the actual branch HEAD first.
+- **COMPLETED THIS BATCH — GOV-LIVE-STATE-001:** Added `docs/AI_WORK_STATE.md` as the live cross-agent handover pointer; changed `AGENTS.md`, `AI_START_HERE.md` and `docs/DEVELOPMENT_CONTROL_PROTOCOL.md` to require staged reading and live updates. No course lesson content changed.
+- **AWAITING VERIFICATION:** Governance documentation batch — check CI against the final commit SHA after all state/register/log updates.
 - **BLOCKED:** WAEC primary-source confirmation, independent academic review and physical-device acceptance remain external verification gates as recorded in the subject sections.
 - **FREEZE RULE:** Do not reopen any implemented and verified lesson solely to recount or reformat it. Reopen only with a documented trigger under `DEVELOPMENT_CONTROL_PROTOCOL.md`.
 
