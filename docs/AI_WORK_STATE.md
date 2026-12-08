@@ -4,44 +4,43 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Last confirmed repository HEAD before this state refresh:** `d6fef9bf826389e9769335ce8702bc8419728e07`  
+**Last confirmed repository HEAD before this state refresh:** `36e65f6fb4d7690b0471658e8f11948aa5860e00`  
 **Related PR:** [#6](https://github.com/kayceenet/MeritPrep-2.0/pull/6)  
 **State record:** Current snapshot; confirm actual branch HEAD before relying on it.
 
 ## Current work item
 
-- **Task ID:** `BIO-C5-EXACT-HEAD-VERIFICATION-001`
-- **Status:** IMPLEMENTED — lesson extension and test corrections are committed; exact-head CI is running.
-- **Area:** Biology academic assessment / JAMB syllabus traceability.
+- **Task ID:** `BIO-C7-EXACT-HEAD-VERIFICATION-001`
+- **Status:** IMPLEMENTED — targeted C7 assessment extension and regression tests committed; exact-head CI is queued for verification.
+- **Area:** Biology academic assessment / JAMB C7 statement traceability.
 - **Current subject:** Biology.
-- **Current lesson:** `bio-populations` — Ecology of populations and succession.
-- **Current topic:** JAMB C5 — Ecology of Populations.
-- **Current objective:** Existing Objective 2 — population change and regulation.
-- **Completed lesson extension:** Added four stable checks: `bio-pop-27` limiting resources and competition; `bio-pop-28` biotic factors; `bio-pop-29` abiotic factors; `bio-pop-30` integrated population increase, limited resources, intraspecific competition and density-dependent disease. Existing six objectives and 15 teaching points remain unchanged.
-- **Current lesson inventory:** 6 objectives; 15 teaching points; 30 concept checks; 90 mapped distractor explanations. Eleven checks were added in the `bio-pop-20`–`bio-pop-30` range.
-- **Syllabus mapping:** All ten JAMB C5 requirements have direct concept-check evidence in `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`. This is implementation/traceability evidence, not independent academic approval or proof of student mastery.
-- **Preserved:** Existing check IDs, activity routes, Examples/Lab/Project/Quiz stages and learner-facing content except the targeted four-check addition.
-- **First exact-head CI result:** Run [47986564207](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47986564207) on `a9f275907fc3a1a369a9be3b43f3cc4f9da6b174` compiled production and test sources, then failed 3 of 637 tests. Failures were stale test maintenance: Biomes count expected 30 instead of 26; Population Ecology expected 26 instead of 30; a question-stem assertion looked for resource wording located in the options. APK build/upload were skipped.
-- **Corrected tests:** Per-lesson assertions now expect Biomes 26 checks / 78 explanations and Population Ecology 30 / 90. The `bio-pop-27` assertion checks its answer options for "limited" rather than the question stem. Final test correction commit: `c8b7af89a041f0908fdec7de280dd04ff99b37ef`.
-- **Documentation reconciliation:** C5 crosswalk records 30/90; lesson registry records eleven added checks, `bio-pop-20`–`bio-pop-30`. Commits: `6f945eaa5cfdcc7267ecd44052d547507cf635df`, `dea4229191f1005041503bf441683ffce0c5d37c`.
-- **Current CI:** Run [47989342484](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47989342484) is running on exact code/test commit `c8b7af89a041f0908fdec7de280dd04ff99b37ef`. The run must pass unit tests, debug APK build and artifact upload. Later documentation-only commits are recorded separately; verify the final branch HEAD before closing the task.
-- **Files changed in this batch:** `app/src/test/java/com/kaycee/meritprep/JambBiologyDeepContentTest.kt`; `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`; `docs/lesson-registry/biology/bio-populations.md`; `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`; `docs/DEVELOPMENT_SESSION_LOG.md`; `docs/AI_WORK_STATE.md`.
-- **Outstanding:** Complete run 47989342484; fix only any reproducible failures it reports; verify tests, debug APK build and upload on the exact final head. Then proceed to JAMB C6.
-- **External acceptance still open:** WAEC primary-source confirmation, independent Biology review, practical-method review and physical-device acceptance.
-- **Next action:** Inspect the result of Android CI run 47989342484 and verify its unit-test, APK-build and artifact-upload stages.
+- **Current lesson:** `bio-environment` — Humans, Health and the Environment.
+- **Current topic:** JAMB C7 — Humans and Environment.
+- **Current objectives:** Disease ecology/transmission; pollution control; conservation/resource management; public-health and environmental agency roles.
+- **Completed lesson extension:** Added eleven stable checks, `bio-environment-41`–`bio-environment-51`, for meningitis, schistosomiasis, used-oil/soil pollution control, Nigerian health/environment ministry mandates, Federal Ministry of Environment, Nigeria National Park Service, WWF/UNEP, renewable/non-renewable resource conservation decisions, and Cross River, Gashaka-Gumti and Old Oyo protected-area locations/importance.
+- **Current lesson inventory:** 8 objective blocks (7 JAMB-mapped and 1 supplementary); 18 teaching points; 51 concept checks; 153 mapped distractor explanations. The eleven new checks use existing teaching points and do not add duplicate objectives or project routes.
+- **Syllabus mapping:** The C7 statement matrix now marks all audited rows COVERED with direct assessment IDs. This is implementation/traceability evidence, not independent academic approval or proof of student mastery.
+- **Preserved:** Existing lesson ID, prior stable check IDs, transmission-chain virtual lab, Pollution Explorer, guided investigation, community environmental-health project and 26-mark rubric.
+- **Regression tests updated:** `JambBiologyDeepContentTest.environmentUnitMapsAllEightObjectivesAndFiftyOneChecksToTeachingPoints` expects 51/153 and validates the new stable ID range, unique IDs, four distinct options, valid answers, complete distractor mappings, minimum feedback length and teaching-point indices. `LearningCatalogTest.humansHealthEnvironmentDeepLessonCoversEightObjectivesAndAssessesEveryTeachingPoint` now expects 51 checks.
+- **C5 verification completed:** Android CI run [47989483535](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47989483535) passed unit tests, debug APK build and artifact upload on exact baseline `811194cfa437a654427d93e5508656abcf771bab`. This run predates the C7 extension.
+- **C7 CI status:** A run was queued for documentation/source head `36e65f6fb4d7690b0471658e8f11948aa5860e00` as run [47990184154](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47990184154). Confirm the final branch HEAD and exact-head run after this tracker update; earlier runs on intermediate commits were cancelled by subsequent pushes and are not verification.
+- **Files changed in this batch:** `app/src/main/java/com/kaycee/meritprep/JambBiologyEnvironmentContent.kt`; `app/src/test/java/com/kaycee/meritprep/JambBiologyDeepContentTest.kt`; `app/src/test/java/com/kaycee/meritprep/LearningCatalogTest.kt`; `docs/lesson-registry/biology/bio-environment-c7-matrix.md`; `docs/lesson-registry/biology/bio-environment.md`; `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`; `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`; `docs/DEVELOPMENT_SESSION_LOG.md`; `docs/AI_WORK_STATE.md`.
+- **Outstanding:** Verify all 637+ unit tests, debug APK build and artifact upload on the exact final branch HEAD. Correct only reproducible failures.
+- **External acceptance still open:** WAEC primary-source confirmation, independent Biology/public-health review, practical-method review, external-resource rights validation and physical-device acceptance.
+- **Next action:** Inspect Android CI for the exact current branch HEAD; once all stages pass, proceed to the next unfinished Biology syllabus requirement in the master register.
 
 ## Handover snapshot
 
 | Field | Current value |
 |---|---|
-| Last completed task | `BIO-C5-ASSESSMENT-GAPS-001` — four targeted checks added; all ten C5 requirements mapped |
-| Current task | `BIO-C5-EXACT-HEAD-VERIFICATION-001` — exact-head CI running |
-| Subject / lesson | Biology / `bio-populations` |
-| Topic / objective | JAMB C5 Ecology of Populations / existing Objective 2 |
-| Current totals | 6 objectives; 15 teaching points; 30 checks; 90 distractor explanations |
-| Verification | First CI: 637 tests, 3 stale assertion failures. Corrected tests committed; run 47989342484 is in progress on exact code/test SHA |
-| Current blockers | Await current CI result; WAEC primary-source confirmation, independent review and device acceptance remain open |
-| Next action | Verify run 47989342484; do not proceed to C6 until all required CI stages pass |
+| Last completed task | `BIO-C5-EXACT-HEAD-VERIFICATION-001` — CI passed all stages |
+| Current task | `BIO-C7-EXACT-HEAD-VERIFICATION-001` — C7 extension implemented; exact-head CI pending |
+| Subject / lesson | Biology / `bio-environment` |
+| Topic / objectives | JAMB C7 Humans and Environment; disease ecology, pollution control, conservation, agency roles |
+| Current totals | 8 objective blocks; 18 teaching points; 51 checks; 153 distractor explanations |
+| Verification | C5 CI run 47989483535 passed all stages on its exact SHA. C7 CI is queued/pending; no C7 test or APK claim yet. |
+| Current blockers | C7 exact-head CI; WAEC primary-source confirmation, independent review, practical-method review, rights validation and device acceptance |
+| Next action | Verify latest exact-head Android CI; do not start another lesson until the C7 source/test batch passes |
 
 ## Rules for keeping this state live
 
@@ -58,7 +57,7 @@
 
 - `GOV-DEV-CONTROL-001`: governance protocol implemented; exact final commit `1a49c5b6fe61002f02149239d51b4177aea80513`.
 - `GOV-LIVE-STATE-001`: live tracker and staged-reading rules implemented; initial completion commit `e28fada221d109fe9e44d17bb72d963a3514a0e5`.
-- `GOV-RECONCILE-001`: reconciled Biology deep-content count to 326, Growth to 39 checks, and Biology question-bank test expectation to 297. See master register and session log.
-- `BIO-JAMB-STATEMENT-AUDIT-001`: audited JAMB C5; initial six of ten requirements had direct assessment, four were partial. The detailed crosswalk audit is retained.
-- `BIO-C5-ASSESSMENT-GAPS-001`: added `bio-pop-27`–`bio-pop-30`, bringing the lesson to 30 checks / 90 distractor explanations; all ten C5 requirements now have direct concept-check evidence.
-- `BIO-C5-EXACT-HEAD-VERIFICATION-001`: first CI exposed stale per-lesson test expectations. Corrected Biomes to 26/78, Population Ecology to 30/90, and the resource-wording assertion. Exact-head run 47989342484 is now in progress.
+- `GOV-RECONCILE-001`: reconciled Biology deep-content count to 326, Growth to 39 checks, and Biology question-bank test expectation to 297.
+- `BIO-C5-ASSESSMENT-GAPS-001`: added `bio-pop-27`–`bio-pop-30`; all ten C5 requirements mapped to direct checks.
+- `BIO-C5-EXACT-HEAD-VERIFICATION-001`: corrected stale per-lesson feedback assertions; exact-head run 47989483535 passed unit tests, debug APK build and artifact upload.
+- `BIO-C7-ASSESSMENT-GAPS-001`: added `bio-environment-41`–`bio-environment-51`; updated lesson regression tests, statement matrix, lesson registry, JAMB crosswalk and master queue. Awaiting exact-head CI.
