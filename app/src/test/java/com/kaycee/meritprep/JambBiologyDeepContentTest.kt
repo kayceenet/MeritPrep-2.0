@@ -559,8 +559,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun evolutionTheoryDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
         val checks = JambBiologyDeepContent.forTopic("bio-evolution-theory").flatMap { it.checks }
-        assertEquals(26, checks.size)
-        assertEquals(78, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(24, checks.size)
+        assertEquals(72, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
             assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
@@ -1051,8 +1051,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun biotechnologyDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
         val checks = JambBiologyDeepContent.forTopic("bio-biotechnology").flatMap { it.checks }
-        assertEquals(26, checks.size)
-        assertEquals(78, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(24, checks.size)
+        assertEquals(72, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
             assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)

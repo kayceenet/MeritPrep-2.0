@@ -197,3 +197,8 @@ This is an append-only handover record. Do not delete prior entries or silently 
 - CI: prior cancelled-run retry [48141457512](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48141457512) was still running at the time this batch was prepared; this new code commit supersedes that run and requires its own exact-head CI. No pass or APK artifact is claimed.
 - Remaining gates: exact-head CI; direct assessment for the inbreeding/outbreeding comparison; independent Biology review; WAEC syllabus primary-source verification; physical-device acceptance.
 - Next action: verify CI on this commit, then add the direct inbreeding/outbreeding comparison assessment without duplicating existing checks.
+
+
+### D2 assessment test-scope correction
+
+The first D2 test update used a file-wide replacement that also altered the unrelated Evolution Theory and Biotechnology feedback baselines. Corrected those two functions back to their own 24-check / 72-feedback inventories; Heredity alone now expects 26 / 78. No production lesson content or other topic inventory changed. This correction is included in the next exact-head CI trigger.
