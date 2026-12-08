@@ -4,43 +4,42 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Last confirmed repository HEAD before this state refresh:** `9e5c08419ddbbc6ff9dfebd0ee942744162d1e9f`  
+**Last confirmed repository HEAD before this state refresh:** `5fe23866cb048d818dca1dbf23c76f237bbff2df`  
 **Related PR:** [#6](https://github.com/kayceenet/MeritPrep-2.0/pull/6)  
 **State record:** Current snapshot; confirm actual branch HEAD before relying on it.
 
 ## Current work item
 
-- **Task ID:** `BIO-C5-ASSESSMENT-GAPS-001`
-- **Status:** READY — statement-level audit completed; implementation not yet started.
-- **Area:** Biology academic coverage / JAMB syllabus traceability.
+- **Task ID:** `BIO-C5-EXACT-HEAD-VERIFICATION-001`
+- **Status:** IMPLEMENTED — targeted source and test updates are committed; automated verification is pending.
+- **Area:** Biology academic assessment / JAMB syllabus traceability.
 - **Current subject:** Biology.
 - **Current lesson:** `bio-populations` — Ecology of populations and succession.
 - **Current topic:** JAMB C5 — Ecology of Populations.
 - **Current objective:** Existing Objective 2 — population change and regulation.
-- **Exact next subtopics:** (1) limiting resources that produce competition; (2) biotic factors including food, pests, disease, predation, competition and reproductive ability; (3) abiotic factors including temperature, space, light, rainfall, topography, pressure and pH; (4) integrated population-pressure relationship only if a distinct assessment gap remains.
-- **Completed:** Added a ten-row statement-to-teaching-to-assessment matrix in `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`. Six requirements have direct assessment evidence; four are PARTIAL. Corrected the lesson registry to 26 checks / 78 distractor explanations and a 30-mark project rubric, matching the detailed lesson record and current source/test history.
-- **Work in progress:** None. The next implementation batch has not begun.
-- **Outstanding:** Add targeted checks for the four partial C5 requirements without duplicating existing IDs or rewriting the lesson. Preserve the six-objective structure and existing Examples/Lab/Project routes. Update relevant tests, crosswalk, lesson audit and registry.
-- **Files changed in the completed audit:** `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`, `docs/lesson-registry/biology/bio-populations.md`, `docs/LESSON_DEVELOPMENT_REGISTRY.md`, `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`, `docs/DEVELOPMENT_SESSION_LOG.md`.
-- **Tests:** No automated tests run; the audit changed documentation only. Source and test assertions were inspected.
-- **CI:** Exact-head CI passed on pre-audit commit `e28fada221d109fe9e44d17bb72d963a3514a0e5` in [run 47985446437](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47985446437). No run is available for the newer documentation-only head; do not claim current-head CI verification.
-- **Academic/device gates:** Independent Biology review, WAEC primary-source confirmation, practical validation and physical-device acceptance remain open.
-- **Next action:** Implement the targeted C5 Objective 2 checks described above; keep all existing IDs and activity routes intact.
+- **Completed in the implementation batch:** Added four stable checks: `bio-pop-27` limiting resources and competition; `bio-pop-28` biotic factors; `bio-pop-29` abiotic factors; `bio-pop-30` integrated population increase, limited resources, intraspecific competition and density-dependent disease. Updated tests and C5 crosswalk/audit/registry to 30 checks and 90 distractor explanations.
+- **Preserved:** All prior concept-check IDs; six lesson objectives; 15 teaching points; existing Examples, Virtual Lab, Project and Quiz routes; existing activity implementations.
+- **Work in progress:** Exact-head verification only. No further lesson content changes until tests/build are checked.
+- **Outstanding:** Run the population-specific tests, full unit-test suite and Android debug APK build on the exact current branch HEAD. Fix only reproducible failures introduced by this batch. Record the exact run and artifact before proceeding.
+- **Static checks performed:** Current source contains 30 `bio-pop` check declarations and 30 unique IDs. The four new checks each have four feedback strings (all 116–174 characters). Test source asserts 30 checks / 90 distractor explanations and point-index mappings for the new checks. These are source inspections, not executed tests.
+- **Automated tests:** NOT RUN in this environment.
+- **CI:** No exact-head workflow run is currently available for the latest commits. Previous run [47985446437](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47985446437) passed on older head `e28fada221d109fe9e44d17bb72d963a3514a0e5`; it does not verify this implementation.
+- **Files changed:** `app/src/main/java/com/kaycee/meritprep/JambBiologyPopulationContent.kt`; `app/src/test/java/com/kaycee/meritprep/JambBiologyDeepContentTest.kt`; `app/src/test/java/com/kaycee/meritprep/LearningCatalogTest.kt`; `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`; `docs/lesson-registry/biology/bio-populations.md`; `docs/LESSON_DEVELOPMENT_REGISTRY.md`; `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`; `docs/DEVELOPMENT_SESSION_LOG.md`.
+- **Key implementation commits:** source `f69651409d959f2c006cc76bf605fd4b971f95eb`; deep-content tests `621239444d0ee7361b81c95b55da67409dfe4ec5`; catalogue test `33119985ff6a7e9bbceb18f19254bfbefcfa4041`; crosswalk `53ba5e1cded8c9948f0625fba00aa1c1fdb0c168`; lesson audit `a7459e11888c86bd0583d0feef309d51961c32af`; registry `8274e92b74556de9c948f6b0a02fc580614b8295`; master register `7807cce916c828d2649752356c3953d9ad5efff5`; session log `5fe23866cb048d818dca1dbf23c76f237bbff2df`.
+- **Next action:** Verify the exact current branch HEAD with automated tests and Android build. Do not proceed to the next syllabus area until this batch is verified or the blocker is explicitly recorded.
 
 ## Handover snapshot
 
 | Field | Current value |
 |---|---|
-| Last completed task | `BIO-JAMB-STATEMENT-AUDIT-001` — C5 statement-level matrix completed; six COVERED and four PARTIAL |
-| Current task | `BIO-C5-ASSESSMENT-GAPS-001` — ready to implement |
+| Last completed task | `BIO-C5-ASSESSMENT-GAPS-001` — four targeted checks added and all ten C5 statements mapped to assessment evidence |
+| Current task | `BIO-C5-EXACT-HEAD-VERIFICATION-001` — awaiting tests and Android build |
 | Subject / lesson | Biology / `bio-populations` |
 | Topic / objective | JAMB C5 Ecology of Populations / existing Objective 2 |
-| Current subtopic | Competition-producing resources; biotic factors; abiotic factors; integrated population-pressure scenario if needed |
-| Completed work | C5 ten-statement matrix; corrected registry counts 26/78 and project rubric 30 marks; no source IDs changed |
-| Outstanding work | Targeted checks for four PARTIAL C5 assessment requirements, plus test and documentation updates |
-| Verification | Documentation/source inspection only; no automated tests; exact-head CI for the latest documentation head unavailable |
-| Latest audit commits | Crosswalk `b0a105e7b05f7f2bd76d77b52d1d6939f69b0c2d`; lesson audit `e9a3ee96b460e10c3cf957b7ea165fd650413094`; lesson registry `9a89063e0bf0ee77a25e56b705fb04d76f141f3d`; master register `cd8ecb667ad8c2669f7a6b8e1448df7684933c60`; session log `9e5c08419ddbbc6ff9dfebd0ee942744162d1e9f` |
-| Known blockers | WAEC primary-source confirmation, independent academic review, practical validation, physical-device acceptance and exact-head CI for documentation changes |
+| Current totals | 6 objectives; 15 teaching points; 30 checks; 90 distractor explanations |
+| Verification | Static source inspection only; tests and build not run; exact-head CI unavailable |
+| Current blockers | Need a CI run or local Android build/test environment; WAEC primary-source verification, independent academic review and device acceptance remain open |
+| Next action | Run targeted population tests, full unit tests and debug APK build against exact branch HEAD |
 
 ## Rules for keeping this state live
 
@@ -59,3 +58,4 @@
 - `GOV-LIVE-STATE-001`: implemented. Added this tracker and staged-reading/live-update requirements to the control protocol, `AGENTS.md`, `AI_START_HERE.md`, master register and session log. Implementation commit sequence culminated in `e28fada221d109fe9e44d17bb72d963a3514a0e5`.
 - `GOV-RECONCILE-001`: completed as a documentation/evidence audit. Master register corrected to 326 concept checks (current PR description; 329 was stale); Growth count confirmed at 39; current Biology question-bank test asserts 297. Audit log entry and register updates committed in `987626e268407c60c20b4a9b4335483bd7ad9f29` and `d70c54145177ed932050af06b01980e3bdb86fcf`. Android CI passed on the pre-reconciliation head `e28fada221d109fe9e44d17bb72d963a3514a0e5`; the final documentation head still requires its own exact-head check.
 - `BIO-JAMB-STATEMENT-AUDIT-001`: completed the C5 Ecology of Populations statement-level mapping. Six of ten requirements have direct assessment evidence; four remain PARTIAL. Corrected the lesson registry's stale 25/75 count and 26-mark rubric to 26/78 and 30 marks. Commits: crosswalk `b0a105e7b05f7f2bd76d77b52d1d6939f69b0c2d`, lesson audit `e9a3ee96b460e10c3cf957b7ea165fd650413094`, registry `9a89063e0bf0ee77a25e56b705fb04d76f141f3d`, master register `cd8ecb667ad8c2669f7a6b8e1448df7684933c60`, session log `9e5c08419ddbbc6ff9dfebd0ee942744162d1e9f`. No application source changed; current-head CI remains pending.
+- `BIO-C5-ASSESSMENT-GAPS-001`: implemented four checks `bio-pop-27`–`bio-pop-30`; updated the test expectations and C5 mapping to 30 checks/90 distractor explanations. Source/test/docs commits are listed in the current task section. Automated tests and exact-head CI remain pending.
