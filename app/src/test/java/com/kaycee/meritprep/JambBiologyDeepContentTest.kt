@@ -1159,7 +1159,7 @@ class JambBiologyDeepContentTest {
         val objectives = JambBiologyDeepContent.forTopic("bio-variation")
         assertEquals(6, objectives.size)
         assertEquals(12, objectives.sumOf { it.points.size })
-        assertEquals(20, objectives.sumOf { it.checks.size })
+        assertEquals(25, objectives.sumOf { it.checks.size })
         assertTrue(objectives.all { it.traps.isNotEmpty() && it.points.size == 2 })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 && it.example.isNotBlank() && it.examFocus.isNotBlank()
