@@ -13,9 +13,9 @@ The repository crosswalk and source currently identify:
 - 8 lesson objectives.
 - 28 teaching points.
 - 29 concept checks.
-- 10 original JAMB-style questions in the `bio-reproduction` topic bank.
-- All 10 existing bank questions now have one explicit B7 objective ID and three specific distractor explanations each (30 total).
-- The existing concept checks and the question bank are separate assessment sets. The ten-item bank is not a substitute for the 29 lesson concept checks or a full B7 examination assessment.
+- 13 original JAMB-style questions in the `bio-reproduction` topic bank.
+- All 13 bank questions now have one explicit B7 objective ID and three specific distractor explanations each (39 total).
+- The existing concept checks and the question bank are separate assessment sets. The 13-item bank is not a substitute for the 29 lesson concept checks or a full B7 examination assessment.
 
 The lesson source and runtime routing remain in the existing `bio-reproduction` lesson. No duplicate lesson ID or route was introduced.
 
@@ -48,20 +48,23 @@ Keep the following distinctions explicit in teaching and assessment: sexual repr
 | `bio-rep-008` | Usual site of human fertilisation | `jamb-bio-b7-o7` |
 | `bio-rep-009` | Luteinising hormone and ovulation | `jamb-bio-b7-o8` |
 | `bio-rep-010` | Placenta and maternal–foetal exchange | `jamb-bio-b7-o8` |
+| `bio-rep-011` | Natural vegetative propagation by strawberry runners | `jamb-bio-b7-o3` |
+| `bio-rep-012` | Artificial vegetative propagation by grafting | `jamb-bio-b7-o4` |
+| `bio-rep-013` | Definition and outcome of cross-pollination | `jamb-bio-b7-o6` |
 
-Each question includes a specific explanation for every incorrect option. Automated regression coverage checks the exact ten IDs, their objective assignments, and complete distractor-feedback keys and minimum explanation length.
+Each question includes a specific explanation for every incorrect option. Automated regression coverage checks the exact 13 IDs, all eight B7 objective IDs, their objective assignments, and complete distractor-feedback keys and minimum explanation length.
 
-**Coverage limitation:** The ten existing bank questions represent only five of the eight B7 objectives: o1, o2, o5, o7 and o8. Objectives o3 (natural vegetative propagation), o4 (artificial vegetative propagation) and o6 (cross-pollination, placentation and fruit formation) do not yet have a corresponding item in this bank. Do not describe the bank as complete B7 coverage. The full lesson's concept checks may cover these areas, but question-bank representation remains incomplete.
+**Question-bank objective representation:** The 13 items now represent all eight B7 objectives. The three added questions address natural vegetative propagation by runners (o3), grafting and scion/rootstock roles (o4), and cross-pollination (o6). Objective representation is now complete at the ID level, but breadth and difficulty remain limited: the bank has only one item each for o3, o4 and o6, and the o6 item does not independently assess placentation or fruit classifications. Do not treat objective-ID representation as proof of full syllabus assessment coverage.
 
 ## 4. Verification and release boundaries
 
-The source-level question mapping and regression test have been added. Exact-head Android CI for the current branch must pass before this migration is considered technically verified. The full academic review, syllabus statement-by-statement review, WAEC primary-source verification and phone/tablet acceptance remain open.
+The source-level question mapping and regression test have been expanded to all eight objective IDs. Exact-head Android CI for the current branch must pass before this migration is considered technically verified. The full academic review, syllabus statement-by-statement review, WAEC primary-source verification and phone/tablet acceptance remain open.
 
 The ten questions are original MeritPrep practice items, not reproduced official JAMB past questions. Their mapping does not certify academic correctness or mastery.
 
 ## 5. Next work
 
-1. Add original assessment items for B7 objectives o3, o4 and o6, with authentic agricultural and plant-reproduction applications.
+1. Expand assessment depth for o3, o4 and o6, especially placentation, fruit types and comparative applications of vegetative propagation.
 2. Review the existing ten questions for scientific precision and alignment with the exact official syllabus statements.
 3. Audit every teaching point and concept check against the JAMB statement crosswalk; retain any WAEC-only extension separately.
 4. Confirm that plant and mammalian reproductive practicals have distinct, purposeful Virtual Lab activities and are not duplicated across lesson stages.
