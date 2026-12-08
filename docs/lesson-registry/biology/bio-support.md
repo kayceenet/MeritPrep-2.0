@@ -61,7 +61,7 @@ The additional items `bio-sup-011` to `bio-sup-015` close the former direct-prac
 - Presence of all nine stable B6 objective IDs.
 - Three distractor explanations for every question, attached only to incorrect option indices.
 - Minimum feedback length of 70 characters to reject empty or generic placeholders.
-- Global Biology question-bank total of 282.
+- Global Biology question-bank total of 289.
 - Balanced correct-answer positions: 71, 71, 70 and 70 for indices 0–3.
 
 The shared `AssessmentEngine` already preserves objective IDs and remaps distractor explanations when answer options are shuffled. The existing objective-practice route can therefore display only mapped questions without changing the full-topic quiz or the strict above-80% mastery/unlock gate.
