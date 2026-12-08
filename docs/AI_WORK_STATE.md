@@ -4,22 +4,22 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Last confirmed branch HEAD before this correction batch:** `bd3620087e2cec1a34f1990a6606355f43d7f3c7`  
+**Last verified baseline HEAD:** `affa184900e35741df95b1914317948638860afa`  
 **Related PR:** [#6](https://github.com/kayceenet/MeritPrep-2.0/pull/6)
 
 ## Current work item
 
 - **Task ID:** `BIO-D2-STATEMENT-AUDIT-001`
-- **Status:** IMPLEMENTED; exact-head CI FAILED on `bd3620087e2cec1a34f1990a6606355f43d7f3c7` and is being repaired. Run [48138958891](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48138958891) executed 639 unit tests; 637 passed and two Heredity assertions failed. No APK was built or uploaded for that run.
+- **Status:** IN DEVELOPMENT. Baseline commit `affa184900e35741df95b1914317948638860afa` passed exact-head Android CI [48140051442](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48140051442), including unit tests, debug APK build and artifact upload. The new sex-linked assessment batch is not yet CI-verified.
 - **Subject / lesson:** Biology / `bio-heredity` — Heredity and Genetics.
 - **Syllabus topic:** JAMB D2 — Heredity.
-- **Current subtask:** Correct the test assertions for the newly added direct recombinant-DNA medical-product assessment, then rerun exact-head Android CI.
-- **Implemented content:** Stable check `bio-heredity-24` assesses the named examples insulin, interferons and selected therapeutic enzymes. It is attached to the existing recombinant-DNA medical-products teaching point; existing lesson routes and prior check IDs are retained.
-- **Lesson inventory:** 10 objective sections, 22 teaching points, 24 concept checks and 72 distractor explanations.
+- **Current subtask:** Directly assess standard X-linked recessive examples and distinguish them from sex-influenced common pattern baldness.
+- **Implemented content:** Stable check `bio-heredity-25` assesses haemophilia A and red-green colour-vision deficiency as standard X-linked recessive examples and common pattern baldness as usually sex-influenced and often polygenic. It is attached to Objective 5 teaching point index 1. Checks `bio-heredity-01` through `-24` are preserved.
+- **Lesson inventory:** 10 objective sections, 22 teaching points, 25 concept checks and 75 distractor explanations.
 - **CI failure diagnosis:** `JambBiologyDeepContentTest.heredityUnitCoversTenObjectivesAndEveryTeachingPointIsAssessed` incorrectly searched for “interferons” and “therapeutic enzymes” in the question stem, although those examples are in the correct answer option. `JambBiologyHeredityContentTest.heredityUnitCoversTenObjectivesAndEveryTeachingPointHasAnInlineCheck` still expected 23 checks. The correction asserts the three named examples in the correct answer option and updates the stale count to 24.
 - **Outstanding acceptance:** Exact-head CI after correction; statement-by-statement D2 review; WAEC primary-source confirmation; independent Biology review; project/practical-method review; external-resource rights validation; physical-device acceptance.
 - **Files in correction batch:** `app/src/test/java/com/kaycee/meritprep/JambBiologyDeepContentTest.kt`, `app/src/test/java/com/kaycee/meritprep/JambBiologyHeredityContentTest.kt`, `docs/lesson-registry/biology/bio-heredity.md`, `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`, `docs/AI_WORK_STATE.md`, `docs/DEVELOPMENT_SESSION_LOG.md`.
-- **Next action:** Run Android CI for the correction commit. If it passes, continue the remaining D2 statement audit from the next requirement not yet directly assessed; if it fails, inspect the actual failing assertion before changing source.
+- **Next action:** Verify changed counts and mappings, commit this batch, then run exact-head Android CI.
 
 ## Handover snapshot
 

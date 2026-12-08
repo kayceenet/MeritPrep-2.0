@@ -423,15 +423,23 @@ class JambBiologyDeepContentTest {
         assertEquals(10, objectives.size)
         assertEquals(22, objectives.sumOf { it.points.size })
         val checks = objectives.flatMap { it.checks }
-        assertEquals(24, checks.size)
-        assertEquals(24, checks.map { it.id }.toSet().size)
-        assertEquals(72, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(25, checks.size)
+        assertEquals(25, checks.map { it.id }.toSet().size)
+        assertEquals(75, checks.sumOf { it.distractorExplanations.size })
         val recombinantProductsCheck = checks.single { it.id == "bio-heredity-24" }
         assertEquals(0, recombinantProductsCheck.pointIndex)
         val namedProductsAnswer = recombinantProductsCheck.options[recombinantProductsCheck.answer].lowercase()
         assertTrue(namedProductsAnswer.contains("insulin"))
         assertTrue(namedProductsAnswer.contains("interferons"))
         assertTrue(namedProductsAnswer.contains("therapeutic enzymes"))
+
+        val sexLinkedExamplesCheck = checks.single { it.id == "bio-heredity-25" }
+        assertEquals(1, sexLinkedExamplesCheck.pointIndex)
+        val sexLinkedAnswer = sexLinkedExamplesCheck.options[sexLinkedExamplesCheck.answer].lowercase()
+        assertTrue(sexLinkedAnswer.contains("haemophilia a"))
+        assertTrue(sexLinkedAnswer.contains("red-green colour-vision deficiency"))
+        assertTrue(sexLinkedAnswer.contains("sex-influenced"))
+        assertTrue(sexLinkedAnswer.contains("polygenic"))
 
         assertTrue(objectives.all { objective ->
             objective.objective.isNotBlank() && objective.points.isNotEmpty() &&

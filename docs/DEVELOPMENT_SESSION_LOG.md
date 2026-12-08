@@ -156,3 +156,17 @@ This is an append-only handover record. Do not delete prior entries or silently 
 - No production lesson wording, stable IDs, teaching-point mapping, virtual lab or project route is changed in this repair.
 - Lesson inventory remains 10 objectives, 22 teaching points, 24 checks and 72 distractor explanations.
 - Next action: run exact-head Android CI for this correction commit. Do not proceed to another D2 requirement until this regression is resolved and the exact head passes.
+
+
+## 2026-12-08 — D2 sex-linked-character assessment extension
+
+- Repository / branch: `kayceenet/MeritPrep-2.0` / `content/jamb-syllabus-depth-phase-1`
+- Verified starting commit: `affa184900e35741df95b1914317948638860afa`; exact-head CI [48140051442](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48140051442) passed unit tests, debug APK build and artifact upload.
+- Task: `BIO-D2-STATEMENT-AUDIT-001`; lesson `bio-heredity`; JAMB D2.
+- Gap: teaching already distinguished X-linked inheritance from sex-influenced traits, but existing checks assessed chromosomal sex determination and paternal X/Y transmission, not the named X-linked examples or common-pattern-baldness distinction.
+- Change: added stable check `bio-heredity-25` to the second teaching point of the sex-linked objective. It assesses haemophilia A and red-green colour-vision deficiency as standard X-linked recessive examples and common pattern baldness as usually sex-influenced and often polygenic. Three option-specific distractor explanations added.
+- Existing checks `bio-heredity-01` through `-24`, all ten objectives, 22 teaching points, Virtual Lab and breeding-project routes are retained.
+- Current inventory: 10 objectives, 22 teaching points, 25 checks and 75 distractor explanations.
+- Regression tests updated for totals, terminology, unique IDs and exact teaching-point mapping. Lesson registry, JAMB crosswalk, master register and live work state updated.
+- This new batch is prepared but not yet committed or CI-verified. WAEC primary-source confirmation, independent Biology review, practical review and device acceptance remain open.
+- Next action: verify the diff, commit the batch, then run exact-head Android CI.

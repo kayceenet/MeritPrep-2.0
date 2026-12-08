@@ -10,7 +10,7 @@ class JambBiologyHeredityContentTest {
         val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
         assertEquals(10, objectives.size)
         assertEquals(22, objectives.sumOf { it.points.size })
-        assertEquals(24, objectives.sumOf { it.checks.size })
+        assertEquals(25, objectives.sumOf { it.checks.size })
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
@@ -40,7 +40,7 @@ class JambBiologyHeredityContentTest {
             "heritable", "non-heritable", "dna", "double helix", "chromosome", "secondary oocyte", "metaphase ii", "second polar body",
             "meiosis", "segregation", "fertilisation", "probability", "cross-breeding",
             "inbreeding", "outbreeding", "sickle-cell", "rhesus", "haemophilia",
-            "colour-vision", "genetically modified", "gene therapy", "biosafety",
+            "colour-vision", "baldness", "sex-influenced", "red-green", "genetically modified", "gene therapy", "biosafety",
             "recombinant dna", "insulin", "interferons", "enzymes", "mendel", "dihybrid", "linkage", "back cross", "gene replication", "root tips", "semi-conservative", "9:3:3:1", "waec", "homozygous", "heterozygous", "genotype", "phenotype", "cross-fertilisation"
         ).forEach { term -> assertTrue("Missing syllabus concept: $term", text.contains(term)) }
     }

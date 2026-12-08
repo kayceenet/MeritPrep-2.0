@@ -16,7 +16,7 @@
 - Project reasoning checks: `heredityBreedingProjectVerificationQuestions()` in `LearningCatalog.kt`, dispatched by `TopicMasteryProjectVerification`.
 - Tests: `JambBiologyDeepContentTest.kt`, `HeredityLearningActivitiesTest.kt` and `LearningCatalogTest.kt`.
 
-The stable lesson ID and all 23 pre-existing concept-check IDs are preserved; `bio-heredity-24` is added without renumbering earlier checks. The project workspace is extended in place; no duplicate heredity lesson or second project route is created.
+The stable lesson ID and all 24 pre-existing concept-check IDs are preserved; `bio-heredity-25` is added without renumbering earlier checks. The project workspace is extended in place; no duplicate heredity lesson or second project route is created.
 
 ## 2. Syllabus mapping
 
@@ -35,7 +35,7 @@ Primary source: [JAMB IBASS Biology syllabus PDF](https://ibass.jamb.gov.ng/asse
 | Breeding practice | Inbreeding, outbreeding, cross-breeding, selection, genetic diversity and evaluation of offspring data |
 | Sickle-cell and Rhesus context | HbA/HbS inheritance probability; Rh sensitisation and pregnancy context |
 
-The lesson also includes carefully separated advanced/WAEC teaching on linkage, Mendel's experiments, DNA replication, genetic engineering, recombinant DNA, gene therapy, GMOs and selected medical products. Check `bio-heredity-24` directly assesses the three named recombinant-DNA medical-product examples: insulin, interferons and therapeutic enzymes. These topics must remain mapped to the correct JAMB/WAEC statements in the crosswalk and must not be used to claim that D2 or D3 is complete without statement-level evidence.
+The lesson also includes carefully separated advanced/WAEC teaching on linkage, Mendel's experiments, DNA replication, genetic engineering, recombinant DNA, gene therapy, GMOs and selected medical products. Check `bio-heredity-24` directly assesses the three named recombinant-DNA medical-product examples: insulin, interferons and therapeutic enzymes. Check `bio-heredity-25` directly distinguishes standard X-linked recessive examples (haemophilia A and red-green colour-vision deficiency) from common pattern baldness as a sex-influenced, often polygenic trait. These topics must remain mapped to the correct JAMB/WAEC statements in the crosswalk and must not be used to claim that D2 or D3 is complete without statement-level evidence.
 
 ### WAEC Nigeria
 
@@ -51,7 +51,7 @@ Current canonical content:
 
 - 10 objective-level sections.
 - 22 teaching points.
-- 24 concept checks.
+- 25 concept checks.
 - 72 mapped incorrect-option explanations.
 - Every teaching point has at least one associated concept check.
 - Each check has four distinct answer options, one correct answer and three mapped distractor explanations.
@@ -64,7 +64,7 @@ Objective/check map:
 | Chromosome transmission from parents to offspring | 2 | `bio-heredity-03`, `-04` |
 | Random fertilisation, recombination and inherited variation | 2 | `bio-heredity-05`, `-06` |
 | Genetic probability, monohybrid and dihybrid crosses | 2 | `bio-heredity-07`, `-08` |
-| Sex determination and sex-linked inheritance | 2 | `bio-heredity-09`, `-10` |
+| Sex determination and sex-linked inheritance | 3 | `bio-heredity-09`, `-10`, `-25` (`-25` assesses X-linked examples and the sex-influenced baldness distinction) |
 | Agricultural inheritance and breeding strategies | 3 | `bio-heredity-11`, `-12`, `-23` |
 | Sickle-cell inheritance and Rhesus incompatibility | 2 | `bio-heredity-13`, `-14` |
 | Genetic engineering, GMOs, gene therapy and biosafety | 2 | `bio-heredity-15`, `-16` |
@@ -149,7 +149,7 @@ The heredity project and regression-test extension passed unit tests, debug APK 
 
 ## 6. Change-control and duplicate prevention
 
-- Retained `bio-heredity` and all 23 pre-existing concept-check IDs; added `bio-heredity-24` without renumbering earlier checks.
+- Retained `bio-heredity` and all 24 pre-existing concept-check IDs; added `bio-heredity-25` without renumbering earlier checks.
 - Extended the existing `HeredityBreedingProject()` route; no second breeding project was created.
 - Added an optional expected-percentage comparison without changing existing two-argument calls to `summariseBreedingSample`.
 - Added one 26-mark rubric and one topic-specific verification function.
