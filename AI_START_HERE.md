@@ -64,13 +64,12 @@ These are project requirements, not optional stylistic suggestions:
 
 Before selecting work:
 
-- Confirm repository identity, active branch and exact latest commit SHA. Check whether the working branch has moved since the register baseline.
-- Inspect uncommitted changes if you have a local clone. Do not discard or overwrite another agent's work.
-- Read the master register's queue, but verify each item against current source, tests, commits and CI. A stale queue entry is not proof that a defect remains.
-- Inspect the target lesson's stable ID, source files, content version, syllabus statements, objectives, teaching points, resources, dependencies, tests and change history.
-- Inspect relevant GitHub Actions runs and their exact commit SHAs. A historical pass does not prove the current head passes.
-- Check open pull requests and recent commits for overlapping work. Do not merge a pull request unless the user explicitly authorises it.
-- If another AI/developer has made changes, review those changes and update the shared records. GitHub commits and the registries are the cross-agent handover mechanism; private chat memory is not.
+- Read `docs/AI_WORK_STATE.md` first and confirm its branch/HEAD against GitHub. This is the normal continuation path.
+- Inspect only the active task's source, relevant lesson-registry records, crosswalk statements, tests and dependencies. Check recent commits/PRs and CI for overlapping work.
+- Verify the queued next action against evidence; a stale queue entry is not proof that a defect remains.
+- Expand to a full repository audit only if this is a new takeover, a major release/completion audit, the live state is missing/stale/contradictory, or unexplained concurrent work is detected.
+- Do not discard or overwrite another agent's work. Do not merge a pull request unless the user explicitly authorises it.
+- When the work moves to another subject/lesson, load that target's records then—not at the beginning of every run.
 
 The register is a navigation aid, not proof. Source code, official syllabus evidence, tests, review records and exact CI results must support every status.
 
@@ -153,3 +152,17 @@ Before any implementation, read and follow `docs/DEVELOPMENT_CONTROL_PROTOCOL.md
 The master completion register remains the only authoritative project-wide work queue. The lesson registry remains the canonical lesson identity and inventory. The development control protocol governs the workflow; it does not create a competing status system. If these records disagree, stop and reconcile them against source, Git history, tests and CI before proceeding.
 
 **No-go rule:** If the contributor cannot identify what is already implemented, what precise gap remains and how the proposed change will be verified, do not edit. Continue the audit until those facts are established.
+
+
+## 11. Live state is updated as work happens
+
+The mandatory live handover file is `docs/AI_WORK_STATE.md`. Every AI must maintain it as the work progresses:
+
+- On task start: record exact subject, stable lesson ID, topic/objective IDs, current subtopic, task status and immediate next action.
+- On each meaningful transition: mark the previous subtopic/objective/stage complete or still in progress and identify the new current item.
+- On a coherent batch completion: record what changed, what remains, exact files, commit SHA, tests and CI status.
+- Before a stop or handover: leave one precise next action so another AI can resume without asking what was done or starting again.
+- For lesson work, also update the canonical lesson registry and relevant syllabus crosswalk. Do not use the live state as a replacement for them.
+- Completed/verified items are not repeated unless a documented defect, new requirement, review finding or invalidated verification requires reopening.
+
+The master register owns the project-wide priority queue; the lesson registry owns stable lesson inventory; crosswalks own syllabus traceability; source/tests/CI provide evidence. The live state links these records and tells the next AI exactly where to resume.
