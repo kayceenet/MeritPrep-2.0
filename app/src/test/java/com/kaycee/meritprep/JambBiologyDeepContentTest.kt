@@ -929,8 +929,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun nigerianBiomesDistractorFeedbackExplainsEveryWrongOptionSpecifically() {
         val checks = JambBiologyDeepContent.forTopic("bio-biomes").flatMap { it.checks }
-        assertEquals(26, checks.size)
-        assertEquals(78, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(30, checks.size)
+        assertEquals(90, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
             assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
@@ -1258,7 +1258,8 @@ class JambBiologyDeepContentTest {
 
         assertEquals(6, objectives.size)
         assertEquals(15, objectives.sumOf { it.points.size })
-        assertEquals(26, checks.size)
+        assertEquals(30, checks.size)
+        assertEquals(30, checks.values.map { it.id }.toSet().size)
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.all { objective ->
             objective.points.all { point ->
@@ -1289,6 +1290,14 @@ class JambBiologyDeepContentTest {
         assertEquals(1, checks.getValue("bio-pop-24").pointIndex)
         assertEquals(1, checks.getValue("bio-pop-25").pointIndex)
         assertEquals(1, checks.getValue("bio-pop-26").pointIndex)
+        assertEquals(3, checks.getValue("bio-pop-27").pointIndex)
+        assertEquals(1, checks.getValue("bio-pop-28").pointIndex)
+        assertEquals(1, checks.getValue("bio-pop-29").pointIndex)
+        assertEquals(3, checks.getValue("bio-pop-30").pointIndex)
+        assertTrue(checks.getValue("bio-pop-27").question.contains("limited", ignoreCase = true))
+        assertTrue(checks.getValue("bio-pop-28").question.contains("biotic", ignoreCase = true))
+        assertTrue(checks.getValue("bio-pop-29").question.contains("abiotic", ignoreCase = true))
+        assertTrue(checks.getValue("bio-pop-30").question.contains("increases rapidly", ignoreCase = true))
         assertTrue(checks.values.all { check ->
             check.options.size == 4 &&
                 check.answer in check.options.indices &&
