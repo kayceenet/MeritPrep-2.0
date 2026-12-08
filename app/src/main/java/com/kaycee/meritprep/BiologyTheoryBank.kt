@@ -601,4 +601,8 @@ object BiologyTheoryBank {
         ),
 
     )
+
+    fun forTopic(topicId: String): List<BiologyTheoryTask> =
+        all.filter { it.topicId == topicId }
+
 }
