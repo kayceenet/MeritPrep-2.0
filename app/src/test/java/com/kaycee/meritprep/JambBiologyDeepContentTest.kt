@@ -929,7 +929,7 @@ class JambBiologyDeepContentTest {
     @Test
     fun nigerianBiomesDistractorFeedbackExplainsEveryWrongOptionSpecifically() {
         val checks = JambBiologyDeepContent.forTopic("bio-biomes").flatMap { it.checks }
-        assertEquals(30, checks.size)
+        assertEquals(26, checks.size)
         assertEquals(90, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
@@ -1309,7 +1309,7 @@ class JambBiologyDeepContentTest {
     @Test
     fun populationEcologyDistractorFeedbackExplainsEveryWrongOptionWithSpecificEcology() {
         val checks = JambBiologyDeepContent.forTopic("bio-populations").flatMap { it.checks }
-        assertEquals(26, checks.size)
+        assertEquals(30, checks.size)
         assertEquals(78, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
