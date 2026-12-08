@@ -25,10 +25,6 @@ class JambBiologyDeepContentTest {
                 it.distractorExplanations.keys == it.options.indices.filter { option -> option != it.answer }.toSet() &&
                 it.distractorExplanations.values.all(String::isNotBlank)
         })
-        val recombinantProductsCheck = checks.single { it.id == "bio-heredity-24" }
-        assertEquals(0, recombinantProductsCheck.pointIndex)
-        assertTrue(recombinantProductsCheck.question.contains("interferons"))
-        assertTrue(recombinantProductsCheck.question.contains("therapeutic enzymes"))
         assertTrue(objectives.all { objective -> objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } } })
         assertTrue(objectives.all { objective -> objective.checks.all { it.pointIndex != null && it.pointIndex in objective.points.indices } })
     }
@@ -430,6 +426,10 @@ class JambBiologyDeepContentTest {
         assertEquals(24, checks.size)
         assertEquals(24, checks.map { it.id }.toSet().size)
         assertEquals(72, checks.sumOf { it.distractorExplanations.size })
+        val recombinantProductsCheck = checks.single { it.id == "bio-heredity-24" }
+        assertEquals(0, recombinantProductsCheck.pointIndex)
+        assertTrue(recombinantProductsCheck.question.contains("interferons"))
+        assertTrue(recombinantProductsCheck.question.contains("therapeutic enzymes"))
 
         assertTrue(objectives.all { objective ->
             objective.objective.isNotBlank() && objective.points.isNotEmpty() &&
