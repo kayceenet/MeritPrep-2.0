@@ -4,9 +4,9 @@
 **Baseline reviewed:** 8 December 2026  
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Last verified baseline head:** `25b1487b33591e96d9ace4bd0cbb26a3de4adc64`  
+**Last audited application/content baseline:** `557f82b8ec0efb153d343f746abd0be6538532a1`  
 **Related pull request:** [PR #6 — Expand JAMB lessons to objective-by-objective syllabus depth](https://github.com/kayceenet/MeritPrep-2.0/pull/6)  
-**Register status:** Active; exact-head CI [47980867280](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47980867280) passed on `25b1487b33591e96d9ace4bd0cbb26a3de4adc64`. Since then, B6 has expanded to 23 mapped original JAMB questions, gained a data-driven tropism investigation and had its original WAEC-style theory task embedded in the Quiz stage. The first expanded-bank run exposed two stale total-count assertions; both were corrected. CI for the current code and documentation head is pending.
+**Register status:** Active. The audited application/content baseline is `557f82b8ec0efb153d343f746abd0be6538532a1`; subsequent governance-only commits are recorded in `DEVELOPMENT_SESSION_LOG.md`. The current documentation head must be checked for CI before any verification claim. The prior CI pass on `25b1487b33591e96d9ace4bd0cbb26a3de4adc64` is historical, not evidence for the current head.
 
 > This is the central progress index, not a replacement for the academic standards, official syllabuses, subject crosswalks, source code, tests or per-run release checklist. A status is only as strong as its linked evidence. An existing lesson, topic count, question count or passing unit test does not by itself prove syllabus mastery.
 
@@ -18,6 +18,15 @@
 - Single active queue: this master register. Keep exactly one explicit next task, plus in-progress, awaiting-verification and blocked items. Do not create competing task queues.
 - Freeze tasks already implemented and verified. Reopen only for a new syllabus version/requirement, reproducible regression, specific academic-review finding or invalidated verification, and record the trigger.
 - Every implementation batch must update this register, the lesson registry/crosswalk where applicable, and the session log before handover. CI evidence must identify the exact commit SHA.
+
+### Active development queue
+
+- **NEXT TASK — GOV-RECONCILE-001:** Reconcile all conflicting progress counts and stale baselines against the actual current branch, source files, lesson registry, PR diff and CI runs. Do not rewrite lesson content during this audit. Update this register with one evidenced next implementation task after reconciliation.
+- **IN PROGRESS:** Development-control safeguards have been added; final-head CI verification is pending.
+- **AWAITING VERIFICATION:** Governance documentation batch — inspect GitHub Actions for the exact latest commit after the session-log and register updates.
+- **BLOCKED:** WAEC primary-source confirmation, independent academic review and physical-device acceptance remain external verification gates as recorded in the subject sections.
+- **FREEZE RULE:** Do not reopen any implemented and verified lesson solely to recount or reformat it. Reopen only with a documented trigger under `DEVELOPMENT_CONTROL_PROTOCOL.md`.
+
 
 ## 1. How to use this register
 
