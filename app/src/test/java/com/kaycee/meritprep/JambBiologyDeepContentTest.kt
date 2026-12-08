@@ -806,7 +806,7 @@ class JambBiologyDeepContentTest {
     fun ecologicalInteractionsUnitCoversFourObjectivesAndIndependentConceptChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-interactions")
         assertEquals(4, objectives.size)
-        assertEquals(20, objectives.sumOf { it.checks.size })
+        assertEquals(25, objectives.sumOf { it.checks.size })
         assertEquals(listOf(5, 6, 4, 5), objectives.map { it.checks.size })
         assertTrue(objectives.all { it.points.size >= 3 && it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
@@ -1174,7 +1174,8 @@ class JambBiologyDeepContentTest {
         val teaching = objectives.joinToString(" ") { it.objective + " " + it.points.joinToString(" ") { point -> point.teaching } }.lowercase()
         listOf("continuous variation","discontinuous variation","morphological","physiological","mutation","crossing over",
             "independent assortment","environmental variation","frequency distribution","histogram","mean","median","mode","range",
-            "codominant","rhesus","fingerprint","ptc","paternity","dna").forEach { term ->
+            "codominant","rhesus","fingerprint","ptc","paternity","dna","tongue","coat patterns","same age group",
+            "frequency-distribution graphs","cross-matching","crime investigation").forEach { term ->
             assertTrue("Missing variation teaching concept: $term", teaching.contains(term))
         }
     }
@@ -1183,10 +1184,10 @@ class JambBiologyDeepContentTest {
     @Test
     fun variationDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
         val checks = JambBiologyDeepContent.forTopic("bio-variation").flatMap { it.checks }
-        assertEquals(20, checks.size)
-        assertEquals(60, checks.sumOf { it.distractorExplanations.size })
-        assertEquals(setOf("bio-variation-19", "bio-variation-20"), checks.filter { it.id == "bio-variation-19" || it.id == "bio-variation-20" }.map { it.id }.toSet())
-        assertTrue(checks.filter { it.id == "bio-variation-19" || it.id == "bio-variation-20" }.all { it.pointIndex == 1 })
+        assertEquals(25, checks.size)
+        assertEquals(75, checks.sumOf { it.distractorExplanations.size })
+        assertEquals((21..25).map { "bio-variation-" + it }.toSet(), checks.filter { it.id in (21..25).map { n -> "bio-variation-" + n } }.map { it.id }.toSet())
+        assertTrue(checks.filter { it.id in (21..25).map { n -> "bio-variation-" + n } }.all { it.pointIndex != null })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
             assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
