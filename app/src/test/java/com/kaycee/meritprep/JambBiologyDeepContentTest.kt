@@ -1159,7 +1159,7 @@ class JambBiologyDeepContentTest {
         val objectives = JambBiologyDeepContent.forTopic("bio-variation")
         assertEquals(6, objectives.size)
         assertEquals(12, objectives.sumOf { it.points.size })
-        assertEquals(18, objectives.sumOf { it.checks.size })
+        assertEquals(20, objectives.sumOf { it.checks.size })
         assertTrue(objectives.all { it.traps.isNotEmpty() && it.points.size == 2 })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 && it.example.isNotBlank() && it.examFocus.isNotBlank()
@@ -1183,8 +1183,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun variationDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
         val checks = JambBiologyDeepContent.forTopic("bio-variation").flatMap { it.checks }
-        assertEquals(18, checks.size)
-        assertEquals(54, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(20, checks.size)
+        assertEquals(60, checks.sumOf { it.distractorExplanations.size })
         assertEquals(setOf("bio-variation-19", "bio-variation-20"), checks.filter { it.id == "bio-variation-19" || it.id == "bio-variation-20" }.map { it.id }.toSet())
         assertTrue(checks.filter { it.id == "bio-variation-19" || it.id == "bio-variation-20" }.all { it.pointIndex == 1 })
         checks.forEach { check ->
