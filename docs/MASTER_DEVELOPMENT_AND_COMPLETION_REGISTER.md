@@ -21,10 +21,10 @@
 
 ### Active development queue
 
-- **NEXT TASK — GOV-RECONCILE-001:** Reconcile all conflicting progress counts and stale baselines against the actual current branch, source files, lesson registry, PR diff and CI runs. Do not rewrite lesson content during this audit. Update this register with one evidenced next implementation task after reconciliation.
-- **IN PROGRESS:** None recorded. Start the next task from `docs/AI_WORK_STATE.md` and verify the actual branch HEAD first.
-- **COMPLETED THIS BATCH — GOV-LIVE-STATE-001:** Added `docs/AI_WORK_STATE.md` as the live cross-agent handover pointer; changed `AGENTS.md`, `AI_START_HERE.md` and `docs/DEVELOPMENT_CONTROL_PROTOCOL.md` to require staged reading and live updates. No course lesson content changed.
-- **AWAITING VERIFICATION:** Governance documentation batch — check CI against the final commit SHA after all state/register/log updates.
+- **NEXT TASK — BIO-JAMB-STATEMENT-AUDIT-001:** Continue the statement-by-statement JAMB Biology audit from the first unresolved or partial row in `JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`. Verify its official wording, mapped lesson, teaching evidence and assessment evidence before deciding whether a targeted implementation is required. Do not create duplicate lesson content. Update this register with one evidenced next implementation task after reconciliation.
+- **IN PROGRESS:** None. `GOV-RECONCILE-001` completed as a documentation/evidence reconciliation batch; the next task is `BIO-JAMB-STATEMENT-AUDIT-001`.
+- **COMPLETED THIS BATCH — GOV-RECONCILE-001:** Reconciled the master Biology deep-content count from stale 329 to the current PR description's 326; confirmed Growth and Development at 39 checks from the registry, crosswalk and topic test; confirmed the current Biology question-bank regression test expects 297 questions. No lesson content changed. The 16-unit aggregate check remains a test-quality improvement, not a reason to rewrite lessons.
+- **CI VERIFIED:** Governance documentation batch — Android CI run [47985446437](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47985446437) passed on exact head `e28fada221d109fe9e44d17bb72d963a3514a0e5` (push event). No pull-request-event run was returned; the push run is the recorded exact-head result.
 - **BLOCKED:** WAEC primary-source confirmation, independent academic review and physical-device acceptance remain external verification gates as recorded in the subject sections.
 - **FREEZE RULE:** Do not reopen any implemented and verified lesson solely to recount or reformat it. Reopen only with a documented trigger under `DEVELOPMENT_CONTROL_PROTOCOL.md`.
 
@@ -126,7 +126,7 @@ The current PR description records 16 substantially developed JAMB Biology units
 15. Natural Habitats
 16. Nigerian Biomes
 
-The PR records **99 objective blocks and 329 concept checks** for this deep-content batch. These are source-level counts, not proof of complete syllabus coverage. Some mapped Biology topic IDs (including populations, soil, environment, variation, heredity, biotechnology and evolution subareas) are included in broader cross-unit quality audits or other lesson structures; do not assume they are absent or complete without inspecting the actual crosswalk and source.
+The current PR description records **99 objective blocks and 326 concept checks** for this 16-unit deep-content batch. The previous 329 figure in this register was stale and has been corrected. Topic-level tests assert individual lesson counts; there is not yet a single aggregate regression assertion for the 16-unit total. These are source-level counts, not proof of complete syllabus coverage. Some mapped Biology topic IDs (including populations, soil, environment, variation, heredity, biotechnology and evolution subareas) are included in broader cross-unit quality audits or other lesson structures; do not assume they are absent or complete without inspecting the actual crosswalk and source.
 
 ### 4.2 Biology status by audit area
 
@@ -136,7 +136,7 @@ The PR records **99 objective blocks and 329 concept checks** for this deep-cont
 | JAMB statement crosswalk | IN DEVELOPMENT | Read `JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`; verify each statement against the current PDF and implementation. |
 | WAEC source | BLOCKED | Current direct WAEC PDF not verified in source register. Third-party copy is provisional only. |
 | WAEC Nigerian crosswalk | IN DEVELOPMENT | `WAEC_BIOLOGY_NIGERIA_PROVISIONAL_CROSSWALK.md`; retain provisional status pending direct-source verification. |
-| Deep lessons | IMPLEMENTED | 16 deep units, 99 objective blocks and 329 checks are recorded in PR #6. Audit all objective teaching-point mappings and remaining topic coverage. |
+| Deep lessons | IMPLEMENTED | 16 deep units, 99 objective blocks and 326 checks are recorded in the current PR #6 description; aggregate count is not yet enforced by one cross-unit test. Audit all objective teaching-point mappings and remaining topic coverage. |
 | Concept-check delivery | IN DEVELOPMENT | Inline checks are mapped in selected units; PR description says other units still use objective-end checks. Complete teaching-point mapping and feedback quality across all applicable units. |
 | Interactive activities | IMPLEMENTED | Several labs, projects and interactive investigations exist. Verify scientific completeness and avoid counting prototypes as full practical competence. |
 | WAEC practical competence | IN DEVELOPMENT | Audit microscopy, biological drawings, food tests, specimen handling/identification, growth/reproduction experiments, ecology sampling, data tables, graphs, calculations, evaluation and safety. |
