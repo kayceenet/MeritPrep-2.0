@@ -119,3 +119,15 @@ This is an append-only handover record. Do not delete prior entries or silently 
 - Planned D1 inventory: six objectives, twelve teaching points, twenty-six concept checks and seventy-eight mapped distractor explanations.
 - Tests/CI: corrected exact-head run pending. No build, APK, device, independent academic-review or WAEC acceptance claim is made for this batch.
 - Next action: run exact-head Android CI; resolve any further reproducible failure and record the final SHA and artifact evidence.
+
+
+## 2026-12-08 — D1 practical coverage exact-head verification and handover
+
+- Repository / branch: `kayceenet/MeritPrep-2.0` / `content/jamb-syllabus-depth-phase-1`
+- Verified commit: `cf2ca6002ae8436c69389e504f00fccfcbf7245a`
+- Task: `BIO-D1-PRACTICAL-COVERAGE-002`.
+- CI: Android CI run [48132556436](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48132556436) completed successfully on the exact commit. Unit-test step, debug APK build and artifact upload all succeeded. The earlier failure [48130739088](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48130739088) was traced to a stale Ecology expected-count assertion (25 instead of the actual 20); the correction and D1 habitat assessment passed together.
+- Artifact: `MeritPrep-debug-apk`, ID `16200666349`, 20,732,758 bytes. Uploaded archive SHA-256: `96c5eae90acdd5a0bb8db99a16770ff1a489c7307710be2e65daecd512fea25c`. This digest is for the uploaded artifact archive, not a separately downloaded APK checksum.
+- D1 inventory: six objectives, twelve teaching points, twenty-six concept checks and seventy-eight mapped distractor explanations. Technical CI verification does not confer academic approval or device acceptance.
+- Remaining D1 gates: independent Biology review, practical-method validation, WAEC primary-source confirmation, resource-rights validation where relevant and physical-device acceptance.
+- Next active content task: `BIO-D2-STATEMENT-AUDIT-001` — audit Heredity statement-by-statement against official JAMB D2 and identify the next concrete teaching/assessment gap.

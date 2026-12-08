@@ -18,7 +18,7 @@
 - Teaching and check tests: `JambBiologyDeepContentTest.kt`.
 - Project verification tests: `LearningCatalogTest.kt`.
 
-The stable lesson ID and all 20 existing concept-check IDs are retained; six new checks extend the same six objective sections without changing the lesson route. The frequency-distribution activity and project assessment extend existing lesson routes; no second Variation lesson is created.
+The stable lesson ID and all 20 pre-existing concept-check IDs are retained; six new checks extend the same six objective sections without changing the lesson route. The frequency-distribution activity and project assessment extend existing lesson routes; no second Variation lesson is created.
 
 ## 2. Syllabus mapping
 
@@ -185,7 +185,7 @@ Relevant test names:
 - `frequencyDistributionRejectsInvalidWidthMeasurementsAndExcessiveClasses`
 - `variationPopulationProjectHasAssessedRubricAndSpecificVerification`
 
-The earlier Variation implementation passed unit tests, debug APK build and artifact upload in [47731174890](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731174890). The mode/histogram extension passed exact-head CI on `cead0cbd7bf4fa95cfb2794f97a0aa42a5666ba3` (run [48102459536](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48102459536)). The new D1 practical extension is awaiting exact-head CI. No physical-device or academic-review result is claimed.
+The earlier Variation implementation passed unit tests, debug APK build and artifact upload in [47731174890](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731174890). The mode/histogram extension passed exact-head CI on `cead0cbd7bf4fa95cfb2794f97a0aa42a5666ba3` (run [48102459536](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48102459536)). Exact-head Android CI [48132556436](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48132556436) passed on `cf2ca6002ae8436c69389e504f00fccfcbf7245a`: unit tests, debug APK build and artifact upload all succeeded. Artifact `MeritPrep-debug-apk`, ID `16200666349`, 20,732,758 bytes; uploaded archive SHA-256 `96c5eae90acdd5a0bb8db99a16770ff1a489c7307710be2e65daecd512fea25c`. No physical-device or independent academic-review result is claimed.
 
 ## 6. Change-control and duplicate prevention
 
@@ -210,11 +210,10 @@ Relevant commits:
 
 Remaining gates:
 
-1. Verify CI on the latest branch head, including unit tests, debug APK build and artifact upload.
-2. Review every JAMB D1 statement against the primary syllabus and confirm exact assessment evidence.
-3. Verify the current WAEC-issued Biology syllabus and update the provisional crosswalk only from primary-source evidence.
-4. Obtain independent Biology review of blood-group/transfusion explanations, Rh pregnancy relevance, paternity limitations and PTC safety.
-5. Validate the frequency table/histogram and field project with a Biology teacher using real classroom sample data.
-6. Complete responsive phone/tablet, offline and physical-device verification.
+1. Review every JAMB D1 statement against the primary syllabus and confirm exact assessment evidence.
+2. Verify the current WAEC-issued Biology syllabus and update the provisional crosswalk only from primary-source evidence.
+3. Obtain independent Biology review of blood-group/transfusion explanations, Rh pregnancy relevance, paternity limitations and PTC safety.
+4. Validate the frequency table/histogram and field project with a Biology teacher using real classroom sample data.
+5. Complete responsive phone/tablet, offline and physical-device verification.
 
 Do not change this lesson to VERIFIED or MASTERY-READY until these gates have evidence.
