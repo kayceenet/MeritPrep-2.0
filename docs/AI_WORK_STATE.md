@@ -4,13 +4,13 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Last verified baseline HEAD:** `affa184900e35741df95b1914317948638860afa`  
+**Latest branch HEAD inspected:** `8be44992a672a677f757fd78e4ba399d36e1413a` (documentation reconciliation commit; code batch is `3cb6258c109ae6c4da2511a55c70c5959f8eddd1`).  
 **Related PR:** [#6](https://github.com/kayceenet/MeritPrep-2.0/pull/6)
 
 ## Current work item
 
 - **Task ID:** `BIO-D2-STATEMENT-AUDIT-001`
-- **Status:** IN DEVELOPMENT. Baseline commit `affa184900e35741df95b1914317948638860afa` passed exact-head Android CI [48140051442](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48140051442), including unit tests, debug APK build and artifact upload. The new sex-linked assessment batch is not yet CI-verified.
+- **Status:** IN DEVELOPMENT. Baseline `affa184900e35741df95b1914317948638860afa` passed Android CI [48140051442](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48140051442). Code/content/test commit `3cb6258c109ae6c4da2511a55c70c5959f8eddd1` was picked up by Android CI [48141457512](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48141457512), but the run was **cancelled during unit tests**; no test pass, APK build or artifact upload is established. Latest branch HEAD is docs-only commit `8be44992a672a677f757fd78e4ba399d36e1413a`.
 - **Subject / lesson:** Biology / `bio-heredity` — Heredity and Genetics.
 - **Syllabus topic:** JAMB D2 — Heredity.
 - **Current subtask:** Directly assess standard X-linked recessive examples and distinguish them from sex-influenced common pattern baldness.
@@ -26,11 +26,11 @@
 | Field | Current value |
 |---|---|
 | Last verified lesson batch | D1 Variation: 6 objectives, 12 teaching points, 26 checks, 78 distractor explanations; exact-head CI [48132556436](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48132556436) passed on `cf2ca6002ae8436c69389e504f00fccfcbf7245a`. |
-| Current task | `BIO-D2-STATEMENT-AUDIT-001` — Heredity named recombinant-DNA medical products assessment and exact-head test repair. |
-| Current totals | `bio-heredity`: 10 objectives, 22 teaching points, 24 checks, 72 distractor explanations. |
-| Latest CI evidence | Run [48138958891](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48138958891), SHA `bd3620087e2cec1a34f1990a6606355f43d7f3c7`: 639 tests, 2 failed; APK build/upload skipped. |
+| Current task | `BIO-D2-STATEMENT-AUDIT-001` — continue JAMB D2 statement-level teaching/assessment audit after CI rerun. |
+| Current totals | `bio-heredity`: 10 objectives, 22 teaching points, 25 checks, 75 distractor explanations. |
+| Latest CI evidence | Run [48141457512](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48141457512), code SHA `3cb6258c109ae6c4da2511a55c70c5959f8eddd1`: cancelled during unit tests; no test result or APK artifact. Latest docs HEAD `8be44992a672a677f757fd78e4ba399d36e1413a`. |
 | Blockers | Corrected-head CI; WAEC primary source; independent academic review; project/practical review; device acceptance. |
-| Next action | Verify the correction commit with exact-head Android CI, then continue D2 statement-level audit. |
+| Next action | Rerun Android CI for the cancelled code batch; verify unit tests, debug APK build and artifact upload, then continue D2 statement-level audit. |
 
 ## Rules for keeping this state live
 
