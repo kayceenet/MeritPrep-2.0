@@ -9,9 +9,9 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(277, questions.size)
+        assertEquals(282, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 70, 1 to 69, 2 to 69, 3 to 69), distribution)
+        assertEquals(mapOf(0 to 71, 1 to 71, 2 to 70, 3 to 70), distribution)
     }
 
     @Test
@@ -149,6 +149,39 @@ class BiologyQuestionBankTest {
             assertTrue(question.source.startsWith("MeritPrep original practice item"))
         }
     }
+    @Test
+    fun supportBankMapsAllNineJambB6ObjectivesAndExplainsEveryDistractor() {
+        val expectedObjectives = mapOf(
+            "bio-sup-001" to "jamb-bio-b6-o2",
+            "bio-sup-002" to "jamb-bio-b6-o4",
+            "bio-sup-003" to "jamb-bio-b6-o4",
+            "bio-sup-004" to "jamb-bio-b6-o1",
+            "bio-sup-005" to "jamb-bio-b6-o6",
+            "bio-sup-006" to "jamb-bio-b6-o1",
+            "bio-sup-007" to "jamb-bio-b6-o1",
+            "bio-sup-008" to "jamb-bio-b6-o9",
+            "bio-sup-009" to "jamb-bio-b6-o8",
+            "bio-sup-010" to "jamb-bio-b6-o7",
+            "bio-sup-011" to "jamb-bio-b6-o3",
+            "bio-sup-012" to "jamb-bio-b6-o3",
+            "bio-sup-013" to "jamb-bio-b6-o3",
+            "bio-sup-014" to "jamb-bio-b6-o5",
+            "bio-sup-015" to "jamb-bio-b6-o5"
+        )
+        val questions = BiologyQuestionBank.support.associateBy { it.id }
+        assertEquals(expectedObjectives.keys, questions.keys)
+        assertEquals((1..9).map { "jamb-bio-b6-o$it" }.toSet(), questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
+        expectedObjectives.forEach { (id, objectiveId) ->
+            val question = questions.getValue(id)
+            assertEquals(listOf(objectiveId), question.syllabusObjectiveIds)
+            assertEquals(
+                question.options.indices.filter { it != question.correctOptionIndex }.toSet(),
+                question.distractorExplanations.keys
+            )
+            assertTrue(question.distractorExplanations.values.all { it.length >= 70 })
+        }
+    }
+
     @Test
     fun reproductionBankHasUniqueIdsAndValidKeys() {
         val questions = BiologyQuestionBank.reproduction
