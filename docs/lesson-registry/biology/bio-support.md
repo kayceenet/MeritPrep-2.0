@@ -35,34 +35,33 @@ Each objective has three linked concept checks. The concept-check inventory is n
 
 ## 3. JAMB practice-bank traceability
 
-The Support bank contains 15 original MeritPrep questions. All carry one explicit B6 objective ID and three option-specific explanations for the incorrect choices.
+The Support bank now contains 23 original MeritPrep questions. All carry one explicit B6 objective ID and three option-specific explanations for the incorrect choices, for 69 mapped distractor explanations in total.
 
 | Objective ID | Question IDs | Assessment focus |
 |---|---|---|
 | `jamb-bio-b6-o1` | `bio-sup-004`, `bio-sup-006`, `bio-sup-007` | Hydrostatic support; ligament and tendon roles in support/movement |
-| `jamb-bio-b6-o2` | `bio-sup-001` | Flexible support by collenchyma |
+| `jamb-bio-b6-o2` | `bio-sup-001`, `bio-sup-016` | Flexible support by collenchyma; lignified xylem fibres and their strengthening role |
 | `jamb-bio-b6-o3` | `bio-sup-011`–`bio-sup-013` | Supporting-tissue distribution in stems, roots and leaves |
-| `jamb-bio-b6-o4` | `bio-sup-002`, `bio-sup-003` | Definition of tropism and positive shoot phototropism |
-| `jamb-bio-b6-o5` | `bio-sup-014`, `bio-sup-015` | Root apical cell division and auxin-mediated shoot phototropism |
-| `jamb-bio-b6-o6` | `bio-sup-005` | Chitinous insect exoskeleton |
-| `jamb-bio-b6-o7` | `bio-sup-010` | Axial versus appendicular skeleton |
-| `jamb-bio-b6-o8` | `bio-sup-009` | Articular cartilage and synovial-joint function |
-| `jamb-bio-b6-o9` | `bio-sup-008` | Triceps action in elbow extension |
+| `jamb-bio-b6-o4` | `bio-sup-002`, `bio-sup-003`, `bio-sup-017`, `bio-sup-018` | Tropism and positive phototropism; touch-triggered thigmonasty; positive hydrotropism |
+| `jamb-bio-b6-o5` | `bio-sup-014`, `bio-sup-015`, `bio-sup-019` | Root apical cell division; shoot phototropism; differential auxin effects in root gravitropism |
+| `jamb-bio-b6-o6` | `bio-sup-005`, `bio-sup-020` | Chitinous insect exoskeleton; structural differences between cartilage and compact bone |
+| `jamb-bio-b6-o7` | `bio-sup-010`, `bio-sup-021` | Axial versus appendicular skeleton; limb bones and girdles |
+| `jamb-bio-b6-o8` | `bio-sup-009`, `bio-sup-022` | Articular cartilage and synovial-joint function; atlas-axis pivot joint |
+| `jamb-bio-b6-o9` | `bio-sup-008`, `bio-sup-023` | Triceps action in elbow extension; rib-cage movement during inspiration |
 
-The bank now offers at least one mapped question for every B6 objective, but objective-level depth is uneven. In particular, joint classification, detailed skeleton functions and plant movement categories still rely heavily on the deeper lesson and concept checks. Do not describe the 15-item bank alone as a complete mastery assessment.
-
-The additional items `bio-sup-011` to `bio-sup-015` close the former direct-practice gaps for tissue distribution and the growth-region/auxin objective. The existing 10 questions were retained with stable IDs and mapped only to the objective their prompt and answer actually assess.
+The expanded bank now represents every B6 objective with two to four questions. The eight new items add distinct assessment of xylem-fibre support, thigmonasty, hydrotropism, root gravitropism, cartilage-versus-bone structure, the appendicular skeleton, pivot joints and rib-cage movement in inspiration. The earlier 15 question IDs and mappings were retained unchanged. This is broader objective representation, not proof of mastery or a complete examination paper.
 
 ## 4. Automated quality controls
 
 `BiologyQuestionBankTest` now checks:
 
-- 15 unique Support question IDs and the exact objective mapping.
+- 23 unique Support question IDs and the exact objective mapping.
+- Content-specific regression assertions for all eight newly added assessment concepts.
 - Presence of all nine stable B6 objective IDs.
 - Three distractor explanations for every question, attached only to incorrect option indices.
 - Minimum feedback length of 70 characters to reject empty or generic placeholders.
-- Global Biology question-bank total of 289.
-- Balanced correct-answer positions: 71, 71, 70 and 70 for indices 0–3.
+- Global Biology question-bank total of 297.
+- Balanced correct-answer positions: 75, 74, 74 and 74 for indices 0–3.
 
 The shared `AssessmentEngine` already preserves objective IDs and remaps distractor explanations when answer options are shuffled. The existing objective-practice route can therefore display only mapped questions without changing the full-topic quiz or the strict above-80% mastery/unlock gate.
 
@@ -70,10 +69,10 @@ The shared `AssessmentEngine` already preserves objective IDs and remaps distrac
 
 - Review the full B6 lesson against each exact current JAMB statement, not just the practice bank.
 - Ensure each of the nine objectives has adequate examples, context, virtual lab/visual activity, project or practical evidence, assessment and remediation.
-- Strengthen objective-level question depth where a single item is insufficient.
+- Review the full B6 bank for difficulty progression, item independence and syllabus-statement coverage; mapped questions remain formative practice, not an independently validated mastery assessment.
 - Verify any WAEC-only requirements against a current WAEC-issued primary syllabus before labelling them official.
 - Run exact-head CI and inspect the generated APK.
 - Complete physical-device acceptance, including readability, navigation, interaction and saved-progress checks.
 - Obtain independent Biology subject review before any MASTERY-READY or VERIFIED status.
 
-**Status decision:** The B6 question bank is mapped and automated regression coverage is added. The lesson remains IN DEVELOPMENT; no syllabus-completion or independent academic-certification claim is made.
+**Status decision:** The B6 practice bank is expanded to 23 mapped original questions with 69 option-specific distractor explanations and automated coverage assertions. The lesson remains IN DEVELOPMENT; syllabus completeness, independent academic review, WAEC primary-source verification and device acceptance are not established.
