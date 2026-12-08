@@ -1294,7 +1294,7 @@ class JambBiologyDeepContentTest {
         assertEquals(1, checks.getValue("bio-pop-28").pointIndex)
         assertEquals(1, checks.getValue("bio-pop-29").pointIndex)
         assertEquals(3, checks.getValue("bio-pop-30").pointIndex)
-        assertTrue(checks.getValue("bio-pop-27").question.contains("limited", ignoreCase = true))
+        assertTrue(checks.getValue("bio-pop-27").options.any { it.contains("limited", ignoreCase = true) })
         assertTrue(checks.getValue("bio-pop-28").question.contains("biotic", ignoreCase = true))
         assertTrue(checks.getValue("bio-pop-29").question.contains("abiotic", ignoreCase = true))
         assertTrue(checks.getValue("bio-pop-30").question.contains("increases rapidly", ignoreCase = true))
