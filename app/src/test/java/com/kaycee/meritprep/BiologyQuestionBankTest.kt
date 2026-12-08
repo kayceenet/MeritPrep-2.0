@@ -225,6 +225,7 @@ class BiologyQuestionBankTest {
         )
         val questions = BiologyQuestionBank.reproduction.associateBy { it.id }
         assertEquals(expectedObjectives.keys, questions.keys)
+        assertEquals((1..8).map { "jamb-bio-b7-o$it" }.toSet(), expectedObjectives.values.toSet())
         expectedObjectives.forEach { (id, objectiveId) ->
             val question = questions.getValue(id)
             assertEquals(listOf(objectiveId), question.syllabusObjectiveIds)
@@ -235,7 +236,6 @@ class BiologyQuestionBankTest {
             assertTrue(question.distractorExplanations.values.all { it.length >= 70 })
         }
     }
-
     @Test
     fun growthBankHasUniqueIdsAndValidKeys() {
         val questions = BiologyQuestionBank.growth
