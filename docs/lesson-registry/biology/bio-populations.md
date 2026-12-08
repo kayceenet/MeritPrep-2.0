@@ -53,7 +53,7 @@ The provisional Nigerian Section C ecology map includes population size, dominan
 - 30 concept checks.
 - 90 mapped incorrect-option explanations.
 - Every teaching point is mapped to at least one concept check.
-- Existing check IDs are retained; seven new checks are `bio-pop-20`–`bio-pop-26`.
+- Existing check IDs are retained; eleven new checks are `bio-pop-20`–`bio-pop-30`.
 
 The objectives cover:
 
