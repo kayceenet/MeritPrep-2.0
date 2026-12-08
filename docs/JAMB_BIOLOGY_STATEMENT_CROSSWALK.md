@@ -180,3 +180,20 @@ The JAMB heredity lesson's meiosis overview was revised so its summary agrees wi
 - The lesson's concept-coverage test now explicitly checks for the secondary oocyte, metaphase II arrest and second polar body terminology.
 
 This correction prevents a short summary from implying that the ovary releases a completed ovum at ovulation. It does not change the heredity unit's existing objective/teaching-point/check totals, and it is not a claim that the full heredity syllabus has been independently signed off.
+
+
+### D1 Variation in Population — practical statement-to-evidence update (8 December 2026)
+
+**Primary source:** JAMB IBASS Biology syllabus, Section D, Variation in Population: https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf
+
+| Official D1 practical/application statement | Lesson implementation and evidence | Status |
+|---|---|---|
+| Measure heights and weights of pupils in the same age group | Virtual Lab presets provide synthetic same-age pupil height (cm) and weight (kg) samples; learners can replace them with approved anonymised values. The frequency-distribution builder calculates grouped frequencies and summary statistics. | IMPLEMENTED; classroom practical validation pending |
+| Plot frequency-distribution graphs for heights and weights | The continuous-data histogram renders adjacent bars with labelled class intervals and frequency values for the selected measurement dataset. | IMPLEMENTED; device/layout review pending |
+| Observe and record colour patterns in plants and animals | Virtual Lab record captures specimen, body part, colour/pattern and habitat/context; teaching explains plant and animal examples. Check `bio-variation-21`. | IMPLEMENTED |
+| Apply fingerprint classification in identity detection | Schematic Loop/Whorl/Arch/Compound practice, ridge-flow descriptions and applied scenario check `bio-variation-24`; no real biometric prints are collected. | IMPLEMENTED; practical examiner review pending |
+| Identify/categorise physiological variation | Existing PTC and blood-group checks retained; check `bio-variation-22` adds tongue-rolling classification with a caution against the oversimplified single-gene account. | IMPLEMENTED |
+| Apply blood groups to transfusion and paternity | Existing ABO/Rh teaching and paternity limitation check retained; `bio-variation-23` assesses simplified red-cell compatibility while requiring cross-matching and clinical protocols. | IMPLEMENTED |
+| Use discontinuous variation in crime detection | Check `bio-variation-25` assesses the exclusionary/screening value and non-uniqueness of categorical evidence; fingerprint application is assessed separately in `-24`. | IMPLEMENTED |
+
+The lesson now contains six objective sections, twelve teaching points, twenty-five checks and seventy-five mapped distractor explanations. This is source-level implementation/assessment mapping, not independent academic approval, proof of practical competence or certification of complete JAMB/WAEC coverage. WAEC practical scope must still be verified against a current WAEC-issued primary source.
