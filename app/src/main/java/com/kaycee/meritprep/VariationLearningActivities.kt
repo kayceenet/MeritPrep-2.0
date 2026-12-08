@@ -160,6 +160,121 @@ internal fun VariationFrequencyVirtualLab() {
             Text("Limitations: this activity calculates summaries; it does not establish whether differences are genetic or environmental. Record sampling location, species, leaf maturity and measurement method.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
+    VariationD1PracticalExtension()
+}
+
+internal data class VariationMeasurementPreset(
+    val name: String,
+    val unit: String,
+    val values: List<Double>,
+    val context: String
+)
+
+internal val variationMeasurementPracticePresets = listOf(
+    VariationMeasurementPreset("Pupil height", "cm", listOf(148.0,151.0,153.0,154.0,156.0,158.0,159.0,160.0,162.0,164.0,166.0,169.0,171.0,174.0), "Synthetic practice measurements for a same-age group of 14-year-old pupils."),
+    VariationMeasurementPreset("Pupil weight", "kg", listOf(39.0,41.0,43.0,44.0,46.0,47.0,49.0,50.0,52.0,54.0,56.0,58.0,61.0,64.0), "Synthetic practice measurements for the same-age group; these values are not health targets.")
+)
+
+@Composable
+internal fun VariationD1PracticalExtension() {
+    var selected by remember { mutableStateOf(variationMeasurementPracticePresets.first()) }
+    var raw by remember { mutableStateOf(selected.values.joinToString(", ")) }
+    var widthText by remember { mutableStateOf("5") }
+    var summary by remember { mutableStateOf<VariationSummary?>(null) }
+    var bins by remember { mutableStateOf<List<VariationFrequencyClass>>(emptyList()) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var colourRecord by remember { mutableStateOf("Specimen: maize cob; part: kernels; colour/pattern: yellow and purple patches; habitat/context: cultivated field; observation: irregular mottling.") }
+    var fingerprintClass by remember { mutableStateOf("Loop") }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("D1 practical extension", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("1. Same-age pupil height and weight", fontWeight = FontWeight.SemiBold)
+            Text("Select a synthetic dataset or enter approved, anonymised classroom measurements from pupils in the same age group. Use a consistent instrument, method and unit.")
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                variationMeasurementPracticePresets.forEach { preset ->
+                    Button(onClick = {
+                        selected = preset
+                        raw = preset.values.joinToString(", ")
+                        summary = null
+                        bins = emptyList()
+                        error = null
+                    }) { Text(preset.name) }
+                }
+            }
+            Text(selected.context, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            OutlinedTextField(value = raw, onValueChange = { raw = it; summary = null; bins = emptyList(); error = null },
+                modifier = Modifier.fillMaxWidth(), label = { Text("Measurements in " + selected.unit + " (comma-separated)") }, minLines = 2)
+            OutlinedTextField(value = widthText, onValueChange = { widthText = it; summary = null; bins = emptyList(); error = null },
+                modifier = Modifier.fillMaxWidth(), label = { Text("Class width (" + selected.unit + ")") })
+            Button(onClick = {
+                val tokens = raw.split(",")
+                val values = tokens.mapNotNull { it.trim().toDoubleOrNull() }
+                val width = widthText.trim().toDoubleOrNull()
+                if (tokens.isEmpty() || values.size != tokens.size || values.isEmpty()) {
+                    summary = null; bins = emptyList(); error = "Enter valid non-negative measurements separated by commas."
+                } else if (width == null || !width.isFinite() || width <= 0.0) {
+                    summary = null; bins = emptyList(); error = "Enter a positive finite class width."
+                } else {
+                    summary = summariseVariationMeasurements(values)
+                    bins = buildVariationFrequencyDistribution(values, width).orEmpty()
+                    error = when {
+                        summary == null -> "Measurements must be finite and non-negative."
+                        bins.isEmpty() -> "Choose a class width that produces no more than 50 intervals."
+                        else -> null
+                    }
+                }
+            }, modifier = Modifier.fillMaxWidth()) { Text("Calculate and plot frequency distribution") }
+            error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            summary?.let { result ->
+                Text("n = " + result.count + " • Mean = " + "%.2f".format(result.mean) + " " + selected.unit)
+                Text("Median = " + "%.2f".format(result.median) + " " + selected.unit + " • Range = " + "%.2f".format(result.range) + " " + selected.unit)
+            }
+            if (bins.isNotEmpty()) {
+                val maxFrequency = bins.maxOf { it.frequency }.coerceAtLeast(1)
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).height(120.dp),
+                    horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.Bottom) {
+                    bins.forEach { bin ->
+                        Column(Modifier.width(64.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Bottom) {
+                            Text(bin.frequency.toString(), style = MaterialTheme.typography.labelSmall)
+                            Box(Modifier.fillMaxWidth().height((72.0 * bin.frequency / maxFrequency).dp).background(MaterialTheme.colorScheme.primaryContainer))
+                            Text(formatVariationBound(bin.lowerBound) + "–" + formatVariationBound(bin.upperBound), style = MaterialTheme.typography.labelSmall)
+                        }
+                    }
+                }
+                Text("Frequency is on the vertical axis; " + selected.unit + " class intervals are on the horizontal axis. Adjacent bars touch because these are continuous measurements.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Text("Ethics: obtain school approval and appropriate consent/assent; use coded values without names, photographs or identifiers; do not rank or shame pupils; never interpret height or weight as a medical diagnosis.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+            androidx.compose.material3.HorizontalDivider()
+            Text("2. Colour-pattern observation record", fontWeight = FontWeight.SemiBold)
+            Text("Observe plants or animals, including leaf/flower colours, maize kernels, skin, eyes, hair, animal coats, scales or feathers. Record the specimen, body part, observed colour/pattern and habitat/context. Describe observations without assuming their cause.")
+            OutlinedTextField(value = colourRecord, onValueChange = { colourRecord = it }, modifier = Modifier.fillMaxWidth(),
+                label = { Text("Specimen • part • colour/pattern • habitat/context") }, minLines = 3)
+            Button(onClick = {
+                colourRecord = "Specimen: goat; part: coat; colour/pattern: brown-and-white patches; habitat/context: farm; observation: irregular patches."
+            }, modifier = Modifier.fillMaxWidth()) { Text("Load example observation") }
+
+            androidx.compose.material3.HorizontalDivider()
+            Text("3. Fingerprint classification practice", fontWeight = FontWeight.SemiBold)
+            Text("Choose the broad ridge-flow pattern from these teaching symbols. They are schematic, not real fingerprints.")
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("Loop" to "↗ ∩ ↘", "Whorl" to "◎ ◉ ◎", "Arch" to "↗ ∧ ↘", "Compound" to "↗ ◎ ↘").forEach { pattern ->
+                    Button(onClick = { fingerprintClass = pattern.first }) { Text(pattern.first) }
+                }
+            }
+            Text("Selected: " + fingerprintClass, fontWeight = FontWeight.SemiBold)
+            Text(when (fingerprintClass) {
+                "Loop" -> "Ridges enter and leave on the same side after turning back."
+                "Whorl" -> "Ridges form a circular or spiral flow around a central area."
+                "Arch" -> "Ridges rise near the centre and pass from one side to the other."
+                else -> "A compound pattern combines features of more than one basic ridge-flow pattern."
+            })
+            Text("Fingerprint ridge detail can assist identity comparison when impressions are properly collected and examined by trained personnel. A broad pattern class alone does not identify a person or prove guilt. Do not collect or store classmates' real fingerprints or biometric identifiers in this activity.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
 }
 
 @Composable
