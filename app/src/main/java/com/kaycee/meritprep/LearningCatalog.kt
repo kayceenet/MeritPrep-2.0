@@ -1950,7 +1950,7 @@ private fun TopicVisualisationGallery(topicId: String) {
             "bio-transport" -> { OsmosisInvestigationLab(); PlantTransportCard(); DoubleCirculationCard() }
             "bio-respiration" -> { VentilationMechanicsLab(); RespirationComparisonCard() }
             "bio-excretion" -> { NephronOsmoregulationLab(); NephronFlowCard() }
-            "bio-support" -> { PlantSupportTropismInvestigation(); SkeletonJointMovementLab() }
+            "bio-support" -> SkeletonJointMovementLab()
             "bio-reproduction" -> { FlowerStructureAndPollinationLab(); FertilisationAndDevelopmentSequenceLab(); FlowerReproductionCard() }
             "bio-cell" -> CellDiagramCard()
             "bio-interactions" -> FoodChainDiagramCard()
