@@ -182,3 +182,18 @@ This is an append-only handover record. Do not delete prior entries or silently 
 - Documentation reconciliation: corrected the Heredity lesson registry's stale 24-check/72-feedback assertions to 25/75; aligned the live work state and master queue with the actual branch head and cancellation evidence.
 - Remaining gates: rerun Android CI; then continue the JAMB D2 statement-by-statement audit. WAEC primary-source verification, independent Biology review, practical/project review and physical-device acceptance remain open.
 - Next action: rerun the cancelled Android CI job and verify all unit tests, debug APK build and artifact upload before changing the lesson's technical status.
+
+
+## 2026-12-08 — D2 random fertilisation assessment and statement-level crosswalk
+
+- Repository / branch: `kayceenet/MeritPrep-2.0` / `content/jamb-syllabus-depth-phase-1`
+- Starting HEAD: `79a458e4a4d94124fb2f7e81992e064849bec3d1`
+- Task: `BIO-D2-STATEMENT-AUDIT-001`; lesson `bio-heredity`; JAMB D2.
+- Audit finding: teaching point “Fertilisation and inherited combinations” explained random union of gametes, but the existing check `bio-heredity-06` only assessed restoration of diploidy. JAMB D2 explicitly requires candidates to deduce that recombination at fertilisation is random.
+- Change: added `bio-heredity-26` to Objective 3, teaching point index 1. The four-option check distinguishes random union of genetically varied gametes at fertilisation from independent assortment, dominance and meiotic crossing over. Existing check IDs remain unchanged.
+- Regression updates: deep-content test inventory increased to 26 unique checks / 78 option-specific distractor explanations; the previously stale 24/72 assertions in the distractor-feedback test were corrected. Focused lesson test now expects 26 checks and continues to require assessment coverage of all 22 teaching points.
+- Documentation: lesson registry and JAMB D2 crosswalk updated to 26/78. Added a statement-level mapping for all eleven JAMB D2 objectives. The mapping identifies a remaining partial area: direct comparative assessment of advantages/disadvantages of inbreeding and outbreeding.
+- Evidence sources: official JAMB IBASS Biology D2 syllabus, https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf. WAEC official e-learning examination reports provide supplementary evidence of genetics expectations, including sex-linked inheritance (2022), Mendel's laws/inbreeding disadvantages (2018), and DNA replication/chromosome structure (2021); these reports are examination evidence, not a substitute for a current WAEC-issued syllabus.
+- CI: prior cancelled-run retry [48141457512](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48141457512) was still running at the time this batch was prepared; this new code commit supersedes that run and requires its own exact-head CI. No pass or APK artifact is claimed.
+- Remaining gates: exact-head CI; direct assessment for the inbreeding/outbreeding comparison; independent Biology review; WAEC syllabus primary-source verification; physical-device acceptance.
+- Next action: verify CI on this commit, then add the direct inbreeding/outbreeding comparison assessment without duplicating existing checks.

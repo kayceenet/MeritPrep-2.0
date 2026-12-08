@@ -4,7 +4,7 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest branch HEAD inspected:** `8be44992a672a677f757fd78e4ba399d36e1413a` (documentation reconciliation commit; code batch is `3cb6258c109ae6c4da2511a55c70c5959f8eddd1`).  
+**Latest branch HEAD before this batch:** `79a458e4a4d94124fb2f7e81992e064849bec3d1` (documentation reconciliation commit).  
 **Related PR:** [#6](https://github.com/kayceenet/MeritPrep-2.0/pull/6)
 
 ## Current work item
@@ -14,8 +14,8 @@
 - **Subject / lesson:** Biology / `bio-heredity` — Heredity and Genetics.
 - **Syllabus topic:** JAMB D2 — Heredity.
 - **Current subtask:** Directly assess standard X-linked recessive examples and distinguish them from sex-influenced common pattern baldness.
-- **Implemented content:** Stable check `bio-heredity-25` assesses haemophilia A and red-green colour-vision deficiency as standard X-linked recessive examples and common pattern baldness as usually sex-influenced and often polygenic. It is attached to Objective 5 teaching point index 1. Checks `bio-heredity-01` through `-24` are preserved.
-- **Lesson inventory:** 10 objective sections, 22 teaching points, 25 concept checks and 75 distractor explanations.
+- **Implemented content:** Stable check `bio-heredity-25` assesses haemophilia A and red-green colour-vision deficiency as standard X-linked recessive examples and common pattern baldness as usually sex-influenced and often polygenic. New check `bio-heredity-26` directly assesses the random union of genetically varied gametes at fertilisation; it is attached to Objective 3 teaching point index 1. Earlier check IDs are preserved.
+- **Lesson inventory:** 10 objective sections, 22 teaching points, 26 concept checks and 78 distractor explanations.
 - **CI failure diagnosis:** `JambBiologyDeepContentTest.heredityUnitCoversTenObjectivesAndEveryTeachingPointIsAssessed` incorrectly searched for “interferons” and “therapeutic enzymes” in the question stem, although those examples are in the correct answer option. `JambBiologyHeredityContentTest.heredityUnitCoversTenObjectivesAndEveryTeachingPointHasAnInlineCheck` still expected 23 checks. The correction asserts the three named examples in the correct answer option and updates the stale count to 24.
 - **Outstanding acceptance:** Exact-head CI after correction; statement-by-statement D2 review; WAEC primary-source confirmation; independent Biology review; project/practical-method review; external-resource rights validation; physical-device acceptance.
 - **Files in correction batch:** `app/src/test/java/com/kaycee/meritprep/JambBiologyDeepContentTest.kt`, `app/src/test/java/com/kaycee/meritprep/JambBiologyHeredityContentTest.kt`, `docs/lesson-registry/biology/bio-heredity.md`, `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`, `docs/AI_WORK_STATE.md`, `docs/DEVELOPMENT_SESSION_LOG.md`.
@@ -27,10 +27,10 @@
 |---|---|
 | Last verified lesson batch | D1 Variation: 6 objectives, 12 teaching points, 26 checks, 78 distractor explanations; exact-head CI [48132556436](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48132556436) passed on `cf2ca6002ae8436c69389e504f00fccfcbf7245a`. |
 | Current task | `BIO-D2-STATEMENT-AUDIT-001` — continue JAMB D2 statement-level teaching/assessment audit after CI rerun. |
-| Current totals | `bio-heredity`: 10 objectives, 22 teaching points, 25 checks, 75 distractor explanations. |
+| Current totals | `bio-heredity`: 10 objectives, 22 teaching points, 26 checks, 78 distractor explanations. |
 | Latest CI evidence | Run [48141457512](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48141457512), code SHA `3cb6258c109ae6c4da2511a55c70c5959f8eddd1`: cancelled during unit tests; no test result or APK artifact. Latest docs HEAD `8be44992a672a677f757fd78e4ba399d36e1413a`. |
 | Blockers | Corrected-head CI; WAEC primary source; independent academic review; project/practical review; device acceptance. |
-| Next action | Rerun Android CI for the cancelled code batch; verify unit tests, debug APK build and artifact upload, then continue D2 statement-level audit. |
+| Next action | Run exact-head Android CI for the new `bio-heredity-26` batch; verify unit tests, debug APK build and artifact upload. Then add a direct comparison check for inbreeding/outbreeding advantages and disadvantages. |
 
 ## Rules for keeping this state live
 

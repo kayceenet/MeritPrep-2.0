@@ -51,7 +51,7 @@ Current canonical content:
 
 - 10 objective-level sections.
 - 22 teaching points.
-- 25 concept checks.
+- 26 concept checks.
 - 72 mapped incorrect-option explanations.
 - Every teaching point has at least one associated concept check.
 - Each check has four distinct answer options, one correct answer and three mapped distractor explanations.
@@ -129,10 +129,10 @@ Three topic-specific project verification checks assess recessive-risk implicati
 
 Tests now verify:
 
-- Ten objective sections, 22 teaching points and 25 unique checks.
+- Ten objective sections, 22 teaching points and 26 unique checks.
 - Every teaching point has a linked check and every check maps to a valid point.
 - Four distinct options and complete distractor mappings for every check.
-- All 75 mapped distractor explanations are specific, distinct and at least 70 characters long.
+- All 78 mapped distractor explanations are specific, distinct and at least 70 characters long.
 - Monohybrid and dihybrid cross outcomes, expected ratios, sex-linked inheritance, ABO model behaviour and DNA complementary-strand validation.
 - Breeding sample percentage calculations, optional expected-versus-observed comparison and invalid expected-percentage rejection.
 - The 26-mark breeding-project rubric and all three topic-specific project verification questions.
@@ -178,3 +178,10 @@ Remaining gates:
 6. Complete responsive phone/tablet, offline and physical-device verification.
 
 Do not change this lesson to VERIFIED or MASTERY-READY until these gates have evidence.
+
+
+### JAMB D2 random fertilisation assessment update — 8 December 2026
+
+The teaching point “Fertilisation and inherited combinations” already explains that which viable sperm fertilises an ovum is effectively random. A statement-level audit found that the existing check `bio-heredity-06` assessed restoration of diploidy but did not directly assess this randomness. Added `bio-heredity-26` to the same teaching point (point index 1). The new check distinguishes random union at fertilisation from independent assortment and crossing over during meiosis. Existing IDs `bio-heredity-01` through `-25` remain unchanged.
+
+Updated inventory: 10 objectives, 22 teaching points, 26 checks and 78 distractor explanations. Automated verification must pass before this addition is technically certified.
