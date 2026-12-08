@@ -198,6 +198,33 @@ class BiologyQuestionBankTest {
         }
     }
     @Test
+    fun reproductionBankMapsItsTenExistingQuestionsToDirectB7Objectives() {
+        val expectedObjectives = mapOf(
+            "bio-rep-001" to "jamb-bio-b7-o1",
+            "bio-rep-002" to "jamb-bio-b7-o2",
+            "bio-rep-003" to "jamb-bio-b7-o1",
+            "bio-rep-004" to "jamb-bio-b7-o5",
+            "bio-rep-005" to "jamb-bio-b7-o5",
+            "bio-rep-006" to "jamb-bio-b7-o5",
+            "bio-rep-007" to "jamb-bio-b7-o5",
+            "bio-rep-008" to "jamb-bio-b7-o7",
+            "bio-rep-009" to "jamb-bio-b7-o8",
+            "bio-rep-010" to "jamb-bio-b7-o8"
+        )
+        val questions = BiologyQuestionBank.reproduction.associateBy { it.id }
+        assertEquals(expectedObjectives.keys, questions.keys)
+        expectedObjectives.forEach { (id, objectiveId) ->
+            val question = questions.getValue(id)
+            assertEquals(listOf(objectiveId), question.syllabusObjectiveIds)
+            assertEquals(
+                question.options.indices.filter { it != question.correctOptionIndex }.toSet(),
+                question.distractorExplanations.keys
+            )
+            assertTrue(question.distractorExplanations.values.all { it.length >= 70 })
+        }
+    }
+
+    @Test
     fun growthBankHasUniqueIdsAndValidKeys() {
         val questions = BiologyQuestionBank.growth
         assertEquals(24, questions.size)
