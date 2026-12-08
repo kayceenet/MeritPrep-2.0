@@ -34,40 +34,69 @@ private fun decodeBiologyTheoryProgress(raw: String?): Pair<String, Set<Int>> {
 
 @Composable
 fun BiologyTheoryScreen() {
+    BiologyTheoryPracticePanel(topicId = null, embedded = false)
+}
+
+@Composable
+internal fun BiologyTheoryTopicPractice(topicId: String) {
+    BiologyTheoryPracticePanel(topicId = topicId, embedded = true)
+}
+
+@Composable
+private fun BiologyTheoryPracticePanel(topicId: String?, embedded: Boolean) {
     val context = LocalContext.current
     val database = remember(context) { MeritDatabase(context) }
-    val tasks = remember { BiologyTheoryBank.all }
-    var selectedTaskId by remember { mutableStateOf(tasks.first().id) }
-    var menuExpanded by remember { mutableStateOf(false) }
-    val task = tasks.first { it.id == selectedTaskId }
+    val tasks = remember(topicId) {
+        if (topicId == null) BiologyTheoryBank.all else BiologyTheoryBank.forTopic(topicId)
+    }
+    if (tasks.isEmpty()) {
+        Text("No WAEC theory practice is mapped to this lesson yet.")
+        return
+    }
+    var selectedTaskId by remember(topicId) { mutableStateOf(tasks.first().id) }
+    var menuExpanded by remember(topicId) { mutableStateOf(false) }
+    val task = tasks.firstOrNull { it.id == selectedTaskId } ?: tasks.first()
     val noteId = "waec-theory-${task.id}"
     val restoredProgress = remember(task.id) { decodeBiologyTheoryProgress(database.getNoteBody(noteId)) }
     var response by remember(task.id) { mutableStateOf(restoredProgress.first) }
     var saved by remember(task.id) { mutableStateOf(false) }
     var rubricVisible by remember(task.id) { mutableStateOf(false) }
     var checkedPoints by remember(task.id) { mutableStateOf(restoredProgress.second) }
+    val modifier = if (embedded) {
+        Modifier.fillMaxWidth().padding(top = 12.dp)
+    } else {
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)
+    }
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp),
+        modifier,
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Text("WAEC Biology theory practice", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Text(
+            if (embedded) "WAEC structured theory practice" else "WAEC Biology theory practice",
+            style = if (embedded) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold
+        )
         Text("Write a structured response, save your work, then compare it with the marking points.")
-        Box {
-            OutlinedButton(onClick = { menuExpanded = true }, modifier = Modifier.fillMaxWidth()) {
-                Text(task.title)
-            }
-            DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
-                tasks.forEach { item ->
-                    DropdownMenuItem(
-                        text = { Text(item.title) },
-                        onClick = {
-                            selectedTaskId = item.id
-                            menuExpanded = false
-                        }
-                    )
+        if (tasks.size > 1) {
+            Box {
+                OutlinedButton(onClick = { menuExpanded = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text(task.title)
+                }
+                DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
+                    tasks.forEach { item ->
+                        DropdownMenuItem(
+                            text = { Text(item.title) },
+                            onClick = {
+                                selectedTaskId = item.id
+                                menuExpanded = false
+                            }
+                        )
+                    }
                 }
             }
+        } else {
+            Text(task.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         }
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
