@@ -50,8 +50,8 @@ The provisional Nigerian Section C ecology map includes population size, dominan
 
 - 6 objective-level lesson sections.
 - 15 teaching points.
-- 26 concept checks.
-- 78 mapped incorrect-option explanations.
+- 30 concept checks.
+- 90 mapped incorrect-option explanations.
 - Every teaching point is mapped to at least one concept check.
 - Existing check IDs are retained; seven new checks are `bio-pop-20`–`bio-pop-26`.
 
@@ -64,7 +64,7 @@ The objectives cover:
 5. Pioneer species, seral stages, primary/secondary succession and climax stability.
 6. Population/succession data interpretation, disturbance and management.
 
-The 7 new checks assess:
+The 11 added checks (`bio-pop-20`–`bio-pop-30`) assess:
 
 - `bio-pop-20`: human population growth and overcrowding.
 - `bio-pop-21`: niche differentiation and inter-specific competition.
@@ -73,6 +73,10 @@ The 7 new checks assess:
 - `bio-pop-24`: ecological dominance measured by percentage cover.
 - `bio-pop-25`: percentage-cover calculation from occupied grid cells.
 - `bio-pop-26`: repeatable grid-cell scoring for percentage-cover estimates.
+- `bio-pop-27`: limiting resources that intensify competition.
+- `bio-pop-28`: biotic factors affecting population size, including food, pests, disease, predation and reproductive ability.
+- `bio-pop-29`: abiotic factors affecting population size, including temperature, light, rainfall, topography, pressure and pH.
+- `bio-pop-30`: integrated population increase, food/space limitation, intraspecific competition and density-dependent disease.
 
 ## 4. Activities and practical evidence
 
@@ -136,8 +140,8 @@ Do not create another quadrat lab or succession activity until the current route
 
 Added/updated tests:
 
-- `populationEcologyCoversPopulationObjectivesAndAssessesEveryTeachingPoint` checks the 6 objectives, 15 teaching points, 26 checks, point-index mapping and new syllabus concepts.
-- `populationEcologyDistractorFeedbackExplainsEveryWrongOptionWithSpecificEcology` now expects 26 checks and 78 mapped distractor explanations.
+- `populationEcologyCoversPopulationObjectivesAndAssessesEveryTeachingPoint` checks the 6 objectives, 15 teaching points, 30 checks, point-index mapping and C5 syllabus concepts.
+- `populationEcologyDistractorFeedbackExplainsEveryWrongOptionWithSpecificEcology` now expects 30 checks and 90 mapped distractor explanations.
 - `populationEcologyDeepLessonCoversAllSixSyllabusObjectives` in `LearningCatalogTest.kt` now validates the expanded point count and each objective's own point-index range.
 - `QuadratSamplingAnalysisTest.kt` checks density/frequency arithmetic and invalid inputs.
 
@@ -308,7 +312,7 @@ Next actions:
 
 1. The exact latest branch head `a47c1304e9dcd11166cc369a639e856388b8c77a` passed Android CI run [47772071110](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47772071110): unit tests, debug APK build and artifact upload all succeeded. Artifact `MeritPrep-debug-apk` is available from that run. This is CI verification, not physical-device acceptance.
 2. Complete the remaining practical-method audit: verify field safety, repeats, species identification, sampling bias, graph construction/accessibility and evaluation against the official WAEC practical requirements. Question, apparatus, variable plan and actual per-quadrat cover records are now implemented but still need academic/device review.
-3. Map each JAMB C5 statement to exact teaching points, concept checks, activities and assessment evidence.
+3. C5 statement-level mapping is now recorded in `JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`; all ten requirements have direct concept-check evidence after adding `bio-pop-27`–`bio-pop-30`. Independent Biology review remains outstanding.
 4. Confirm the WAEC Nigeria source and complete the relevant Section C mapping; the current crosswalk is provisional.
 5. Obtain independent Biology review.
 6. Complete narrow-phone, large-font, tablet, offline and physical-device verification.
