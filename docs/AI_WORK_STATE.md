@@ -4,7 +4,7 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest code/content batch:** `c2f43ddced559b1b2ae82ae68784fc68aefd6f79` (random-fertilisation assessment and D2 crosswalk). A follow-up contents commit will trigger exact-head Android CI.  
+**Latest code/test batch:** `04fa327bc39eb71ce62f24e26b443bcf59616809` (random-fertilisation assessment plus topic-specific regression-count correction).  
 **Related PR:** [#6](https://github.com/kayceenet/MeritPrep-2.0/pull/6)
 
 ## Current work item
@@ -30,7 +30,7 @@
 | Current totals | `bio-heredity`: 10 objectives, 22 teaching points, 26 checks, 78 distractor explanations. |
 | Latest CI evidence | Run [48141457512](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48141457512), code SHA `3cb6258c109ae6c4da2511a55c70c5959f8eddd1`: cancelled during unit tests; no test result or APK artifact. Latest docs HEAD `8be44992a672a677f757fd78e4ba399d36e1413a`. |
 | Blockers | Corrected-head CI; WAEC primary source; independent academic review; project/practical review; device acceptance. |
-| Next action | Exact-head Android CI for `c2f43ddced559b1b2ae82ae68784fc68aefd6f79` is pending trigger/verification. Require unit tests, debug APK build and artifact upload. Then add a direct comparison check for inbreeding/outbreeding advantages and disadvantages. |
+| Next action | Exact-head Android CI for the current branch head is pending. Require unit tests, debug APK build and artifact upload. The prior retry [48141457512](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48141457512) failed during unit tests; the topic-specific 24/72 assertions for Evolution Theory and Biotechnology have been restored, while Heredity alone expects 26/78. Then add a direct comparison check for inbreeding/outbreeding advantages and disadvantages. |
 
 ## Rules for keeping this state live
 
