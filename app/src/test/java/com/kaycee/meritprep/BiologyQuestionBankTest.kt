@@ -9,9 +9,9 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(289, questions.size)
+        assertEquals(297, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 73, 1 to 72, 2 to 72, 3 to 72), distribution)
+        assertEquals(mapOf(0 to 75, 1 to 74, 2 to 74, 3 to 74), distribution)
     }
 
     @Test
@@ -166,16 +166,33 @@ class BiologyQuestionBankTest {
             "bio-sup-012" to "jamb-bio-b6-o3",
             "bio-sup-013" to "jamb-bio-b6-o3",
             "bio-sup-014" to "jamb-bio-b6-o5",
-            "bio-sup-015" to "jamb-bio-b6-o5"
+            "bio-sup-015" to "jamb-bio-b6-o5",
+            "bio-sup-016" to "jamb-bio-b6-o2",
+            "bio-sup-017" to "jamb-bio-b6-o4",
+            "bio-sup-018" to "jamb-bio-b6-o4",
+            "bio-sup-019" to "jamb-bio-b6-o5",
+            "bio-sup-020" to "jamb-bio-b6-o6",
+            "bio-sup-021" to "jamb-bio-b6-o7",
+            "bio-sup-022" to "jamb-bio-b6-o8",
+            "bio-sup-023" to "jamb-bio-b6-o9"
         )
         val questions = BiologyQuestionBank.support.associateBy { it.id }
         assertEquals(expectedObjectives.keys, questions.keys)
         assertEquals((1..9).map { "jamb-bio-b6-o$it" }.toSet(), expectedObjectives.values.toSet())
-        assertEquals((1..9).map { "jamb-bio-b6-o$it" }.toSet(), expectedObjectives.values.toSet())
-        assertEquals((1..9).map { "jamb-bio-b6-o$it" }.toSet(), expectedObjectives.values.toSet())
-        assertEquals((1..9).map { "jamb-bio-b6-o$it" }.toSet(), expectedObjectives.values.toSet())
-        assertEquals((1..9).map { "jamb-bio-b6-o$it" }.toSet(), expectedObjectives.values.toSet())
         assertEquals((1..9).map { "jamb-bio-b6-o$it" }.toSet(), questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
+        val addedItems = questions.values.filter { it.id in setOf(
+            "bio-sup-016", "bio-sup-017", "bio-sup-018", "bio-sup-019",
+            "bio-sup-020", "bio-sup-021", "bio-sup-022", "bio-sup-023"
+        ) }.associateBy { it.id }
+        assertEquals(8, addedItems.size)
+        assertTrue(addedItems.getValue("bio-sup-016").explanation.contains("lignified", ignoreCase = true))
+        assertTrue(addedItems.getValue("bio-sup-017").explanation.contains("thigmonastic", ignoreCase = true))
+        assertTrue(addedItems.getValue("bio-sup-018").explanation.contains("hydrotropism", ignoreCase = true))
+        assertTrue(addedItems.getValue("bio-sup-019").explanation.contains("auxin", ignoreCase = true))
+        assertTrue(addedItems.getValue("bio-sup-020").explanation.contains("chondrocytes", ignoreCase = true))
+        assertTrue(addedItems.getValue("bio-sup-021").explanation.contains("appendicular", ignoreCase = true))
+        assertTrue(addedItems.getValue("bio-sup-022").explanation.contains("pivot", ignoreCase = true))
+        assertTrue(addedItems.getValue("bio-sup-023").explanation.contains("thoracic volume", ignoreCase = true))
         expectedObjectives.forEach { (id, objectiveId) ->
             val question = questions.getValue(id)
             assertEquals(listOf(objectiveId), question.syllabusObjectiveIds)
