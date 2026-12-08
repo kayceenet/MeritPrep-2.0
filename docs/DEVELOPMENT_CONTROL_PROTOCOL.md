@@ -12,20 +12,22 @@ The repository is the shared source of truth. Chat history is not a task ledger.
 
 No lesson, feature, question set, activity, visual or documentation item may be recreated until the existing implementation and history have been searched.
 
-## 2. Required session-start audit
+## 2. Required session-start audit — staged, not repetitive
 
-Before changing any file, the contributor must:
+**For an existing project continuation, read `docs/AI_WORK_STATE.md` first.** Confirm the actual branch and HEAD, then inspect only the active task and its dependencies. Do not reread every subject crosswalk, every lesson file or the entire documentation pack on every run.
+
+Use the lightweight path when the state file, branch and task records agree:
 
 1. Confirm repository is `kayceenet/MeritPrep-2.0`; never write to `kayceenet/Merit`.
-2. Read `README.md`, `AGENTS.md`, this protocol and `AI_START_HERE.md`.
-3. Read the master completion register, lesson registry, academic mastery standard, release checklist, syllabus source register and product specification.
-4. Confirm active branch, exact HEAD SHA, working-tree state (if local), latest commits, open PRs and CI runs.
-5. Compare the actual HEAD with the register's recorded baseline. If they differ, inspect the intervening commits and update the state assessment before selecting work.
-6. Inspect the target lesson/feature's stable IDs, source files, crosswalk, tests, activity/question/media catalogues, dependencies and change history.
-7. Search for an equivalent implementation before creating anything new.
-8. Record the audit outcome and proposed task in the development session log before editing.
+2. Read `AGENTS.md`, `docs/AI_WORK_STATE.md` and the active task entry in the master register.
+3. Confirm branch, exact HEAD SHA, relevant recent commits/PRs and CI for the current or target commit.
+4. Read only the target lesson/feature's registry entry, relevant syllabus crosswalk statements, source files, tests and directly required standards.
+5. Search for equivalent implementation only within the relevant IDs/files/catalogues before creating anything new.
+6. If the task changes subject or lesson, load that subject's relevant records before editing; do not preload unrelated subjects.
 
-If a required source, tool or record is inaccessible, record that as a blocker. Do not guess, recreate from memory or silently treat missing evidence as proof that work does not exist.
+Use the full onboarding/audit path only for a genuinely new project takeover, major release/completion audit, missing or contradictory state, unexplained HEAD movement, suspected concurrent edits, or when the active task cannot be safely understood from the live state and targeted records. In those cases, read `README.md`, `AI_START_HERE.md`, the full master register, lesson registry, academic standard, release checklist, syllabus source register and applicable product specification, then reconcile the evidence.
+
+If the state file is stale or conflicts with Git history/source, stop relying on it, reconcile the discrepancy, and update it before implementation. If a required source, tool or record is inaccessible, record that as a blocker. Do not guess, recreate from memory or silently treat missing evidence as proof that work does not exist.
 
 ## 3. Task classification and permitted action
 
@@ -178,3 +180,19 @@ At the end of every session, leave the repository in a state where another assis
 The next assistant must independently verify the recorded HEAD and queue before continuing.
 
 **Enforcement principle:** If the contributor cannot show what is already present, what is missing and how the change will be verified, the contributor is not ready to edit.
+
+
+## 13. Live work-state update — mandatory for every task
+
+`docs/AI_WORK_STATE.md` is the first-read handover pointer for every continuation. It must be maintained throughout the work, not merely at the end of a long session.
+
+- At task start, set the task ID, subject/feature, stable lesson/topic/objective IDs, exact current subtopic, status and next action.
+- When moving to another lesson, topic, objective, stage or coherent implementation milestone, update the current-work fields and completed/in-progress checklist.
+- At each coherent batch end, record exact files changed, commit SHA, tests, CI state, blockers and the next item in sequence.
+- Before stopping, handing over or switching to another subject, update the live state so the next AI can continue at the precise unfinished point.
+- For lesson work, update the canonical lesson registry and relevant crosswalk as well; the live state is not a substitute for those records.
+- Never erase completed items to make a task appear new. Mark them completed/frozen and point to their evidence. Reopen only under the triggers in Section 10.
+- Keep exactly one active next action. If several independent tasks exist, leave them in the master register's prioritised queue and identify only the next one here.
+- A new assistant must not repeat completed/verified work. It verifies the recorded commit and opens only the source/tests necessary for the next action.
+
+A task is not handed over until the live state, master register, applicable lesson registry/crosswalk and append-only session log agree.
