@@ -4,14 +4,14 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Last confirmed repository HEAD before this state refresh:** `36e65f6fb4d7690b0471658e8f11948aa5860e00`  
+**Last confirmed repository HEAD before this state refresh:** `12f482e313b41889fa73256351fc3ffcb7aedb07`  
 **Related PR:** [#6](https://github.com/kayceenet/MeritPrep-2.0/pull/6)  
 **State record:** Current snapshot; confirm actual branch HEAD before relying on it.
 
 ## Current work item
 
 - **Task ID:** `BIO-C7-EXACT-HEAD-VERIFICATION-001`
-- **Status:** IMPLEMENTED — targeted C7 assessment extension and regression tests committed; exact-head CI is queued for verification.
+- **Status:** IMPLEMENTED — targeted C7 assessment extension and regression tests committed; first exact-head CI failed Kotlin compilation on a missing comma after `bio-environment-30`. Corrected in `12f482e313b41889fa73256351fc3ffcb7aedb07`; fresh exact-head CI pending.
 - **Area:** Biology academic assessment / JAMB C7 statement traceability.
 - **Current subject:** Biology.
 - **Current lesson:** `bio-environment` — Humans, Health and the Environment.
@@ -23,9 +23,9 @@
 - **Preserved:** Existing lesson ID, prior stable check IDs, transmission-chain virtual lab, Pollution Explorer, guided investigation, community environmental-health project and 26-mark rubric.
 - **Regression tests updated:** `JambBiologyDeepContentTest.environmentUnitMapsAllEightObjectivesAndFiftyOneChecksToTeachingPoints` expects 51/153 and validates the new stable ID range, unique IDs, four distinct options, valid answers, complete distractor mappings, minimum feedback length and teaching-point indices. `LearningCatalogTest.humansHealthEnvironmentDeepLessonCoversEightObjectivesAndAssessesEveryTeachingPoint` now expects 51 checks.
 - **C5 verification completed:** Android CI run [47989483535](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47989483535) passed unit tests, debug APK build and artifact upload on exact baseline `811194cfa437a654427d93e5508656abcf771bab`. This run predates the C7 extension.
-- **C7 CI status:** A run was queued for documentation/source head `36e65f6fb4d7690b0471658e8f11948aa5860e00` as run [47990184154](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47990184154). Confirm the final branch HEAD and exact-head run after this tracker update; earlier runs on intermediate commits were cancelled by subsequent pushes and are not verification.
+- **C7 CI status:** Run [47990258185](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47990258185) failed unit-test compilation on head `5de8615b03819bdeb0e244d17feaf05254283b11`; Kotlin reported `Expecting member declaration` at line 118 because the preceding `bio-environment-30` check lacked a trailing comma. Fixed the separator in `12f482e313b41889fa73256351fc3ffcb7aedb07`. Fresh CI for the correction commit is pending; do not advance to another lesson until unit tests, APK build and upload pass.
 - **Files changed in this batch:** `app/src/main/java/com/kaycee/meritprep/JambBiologyEnvironmentContent.kt`; `app/src/test/java/com/kaycee/meritprep/JambBiologyDeepContentTest.kt`; `app/src/test/java/com/kaycee/meritprep/LearningCatalogTest.kt`; `docs/lesson-registry/biology/bio-environment-c7-matrix.md`; `docs/lesson-registry/biology/bio-environment.md`; `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`; `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`; `docs/DEVELOPMENT_SESSION_LOG.md`; `docs/AI_WORK_STATE.md`.
-- **Outstanding:** Verify all 637+ unit tests, debug APK build and artifact upload on the exact final branch HEAD. Correct only reproducible failures.
+- **Outstanding:** Verify all 637+ unit tests, debug APK build and artifact upload on exact head `12f482e313b41889fa73256351fc3ffcb7aedb07`. The prior exact-head run failed at Kotlin compilation; the identified separator correction is now committed.
 - **External acceptance still open:** WAEC primary-source confirmation, independent Biology/public-health review, practical-method review, external-resource rights validation and physical-device acceptance.
 - **Next action:** Inspect Android CI for the exact current branch HEAD; once all stages pass, proceed to the next unfinished Biology syllabus requirement in the master register.
 
@@ -38,7 +38,7 @@
 | Subject / lesson | Biology / `bio-environment` |
 | Topic / objectives | JAMB C7 Humans and Environment; disease ecology, pollution control, conservation, agency roles |
 | Current totals | 8 objective blocks; 18 teaching points; 51 checks; 153 distractor explanations |
-| Verification | C5 CI run 47989483535 passed all stages on its exact SHA. C7 CI is queued/pending; no C7 test or APK claim yet. |
+| Verification | C5 CI run 47989483535 passed all stages on its exact SHA. C7 run 47990258185 failed Kotlin compilation on the earlier head; separator correction `12f482e313b41889fa73256351fc3ffcb7aedb07` committed; fresh CI pending. No C7 test or APK claim yet. |
 | Current blockers | C7 exact-head CI; WAEC primary-source confirmation, independent review, practical-method review, rights validation and device acceptance |
 | Next action | Verify latest exact-head Android CI; do not start another lesson until the C7 source/test batch passes |
 
