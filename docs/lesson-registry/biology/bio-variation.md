@@ -54,8 +54,8 @@ Current canonical content:
 
 - 6 objective-level sections.
 - 12 teaching points.
-- 20 concept checks.
-- 60 mapped incorrect-option explanations.
+- 25 concept checks.
+- 75 mapped incorrect-option explanations.
 - Every teaching point has at least one associated check.
 - Four distinct answer options, one correct answer and three mapped distractor explanations per check.
 
@@ -64,11 +64,11 @@ Objective/check map:
 | Objective | Teaching points | Check IDs |
 |---|---|---|
 | Explain variation and distinguish continuous/discontinuous variation | Meaning and biological importance; continuous and discontinuous variation | `bio-variation-01` to `-03` |
-| Distinguish morphological and physiological variation | Morphological form/structure; physiological function/internal processes | `bio-variation-04` to `-06` |
+| Distinguish morphological and physiological variation | Morphological form/structure; physiological function/internal processes | `bio-variation-04` to `-06`, `-21` and `-22` |
 | Explain genetic, environmental and interacting causes | Mutation, meiosis and fertilisation; environmental and gene–environment effects | `bio-variation-07` to `-09` |
 | Interpret frequency distributions and statistical summaries | Collecting/tabulating/summarising; frequency tables, histograms and distribution shape | `bio-variation-10` to `-12`, `-19`, `-20` |
-| Explain human blood-group variation and medical relevance | ABO antigens, antibodies and inheritance; Rh factor and transfusion compatibility | `bio-variation-13` to `-15` |
-| Relate variation to identification and applications | Fingerprints, PTC tasting and identification; blood groups, paternity and population inference | `bio-variation-16` to `-18`, `-22`, `-24` and `-25` |
+| Explain human blood-group variation and medical relevance | ABO antigens, antibodies and inheritance; Rh factor and transfusion compatibility | `bio-variation-13` to `-15`, `-23` |
+| Relate variation to identification and applications | Fingerprints, PTC tasting and identification; blood groups, paternity and population inference | `bio-variation-16` to `-18`, `-24` and `-25` |
 
 Important scientific distinctions include:
 
@@ -93,8 +93,8 @@ Important scientific distinctions include:
 | Genetic, environmental and interacting causes | Mutation/meiosis/fertilisation; environmental and gene–environment effects | `bio-variation-07`–`-09` |
 | Frequency distributions and graph selection | Collecting/tabulating; frequency tables, histograms and distribution shape | `bio-variation-03`, `-12` |
 | Mean, median, mode and range calculations | Collecting, tabulating and summarising measurements | `bio-variation-10`, `-11`, `-19`, `-20` |
-| ABO/Rh variation and medical relevance | ABO antigens/antibodies/inheritance; Rhesus factor and transfusion compatibility | `bio-variation-13`–`-15` |
-| Fingerprints, PTC, identification and paternity limitations | Fingerprints/PTC; blood groups, paternity and population inference | `bio-variation-16`–`-18` |
+| ABO/Rh variation and medical relevance | ABO antigens/antibodies/inheritance; Rhesus factor and transfusion compatibility | `bio-variation-13`–`-15`, `-23` |
+| Fingerprints, PTC, identification and paternity limitations | Fingerprints/PTC; blood groups, paternity and population inference | `bio-variation-16`–`-18`, `-24`, `-25` |
 
 The 20 existing check IDs remain unchanged. Checks `bio-variation-19` and `-20` directly assess mode and median. New checks `-21` to `-25` assess colour-pattern recording, tongue-rolling classification, transfusion compatibility, applied fingerprint classification and the limits of categorical evidence in crime detection. Each check has four options and three option-specific distractor explanations. This table records source-level traceability, not independent academic approval.
 
@@ -152,8 +152,8 @@ Existing teaching tests verify:
 
 - Six objectives, 12 teaching points and 18 unique checks.
 - Every teaching point has an associated concept check.
-- Required D1 concepts including continuous/discontinuous, morphological/physiological, mutation, crossing over, independent assortment, environmental variation, frequency distribution, histogram, mean, range, codominance, Rh, fingerprints, PTC, paternity and DNA.
-- All 54 mapped wrong-option explanations are distinct, specific and at least 70 characters long.
+- Required D1 concepts including continuous/discontinuous, morphological/physiological, same-age height/weight measurement, frequency-distribution graphs, plant/animal colour patterns, tongue-rolling, mutation, crossing over, independent assortment, environmental variation, mean/median/mode/range, codominance, Rh, transfusion, fingerprint classification, PTC, crime detection, paternity and DNA.
+- All 75 mapped wrong-option explanations are distinct, specific and at least 70 characters long.
 
 Activity tests now cover:
 
@@ -182,7 +182,7 @@ The earlier Variation implementation passed unit tests, debug APK build and arti
 
 - Retained the existing `bio-variation` lesson ID and all 18 concept-check IDs.
 - Reused the existing Virtual Lab and Project routes; extended the existing frequency-analysis activity rather than creating another variation lab.
-- Added frequency-distribution calculation and visual frequency bars; the current D1 audit extension adds mode/median assessment and a continuous-data histogram display. The lesson now has 20 concept checks.
+- Added frequency-distribution calculation and visual frequency bars; the current D1 audit extension adds mode/median assessment and a continuous-data histogram display. The lesson now has 25 concept checks.
 - Added a project rubric and three topic-specific project checks to the existing project route.
 - Kept human biological data out of the field investigation and preserved existing safety warnings.
 - No duplicate project verification helper or duplicate test remains.
