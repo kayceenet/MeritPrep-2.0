@@ -1,6 +1,10 @@
 package com.kaycee.meritprep
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.foundation.Canvas
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -277,37 +281,229 @@ internal object JambBiologySupportContent {
         if (topicId == "bio-support") objectives else emptyList()
 }
 
+internal data class PlantTropismDayReading(
+    val day: Int,
+    val replicateAnglesDegrees: List<Int>
+) {
+    init {
+        require(day >= 0)
+        require(replicateAnglesDegrees.isNotEmpty())
+        require(replicateAnglesDegrees.all { it in 0..90 })
+    }
+
+    val meanAngleDegrees: Double
+        get() = replicateAnglesDegrees.average()
+}
+
+internal data class PlantTropismTreatment(
+    val id: String,
+    val label: String,
+    val description: String,
+    val readings: List<PlantTropismDayReading>
+)
+
+internal object PlantTropismSimulation {
+    val treatments = listOf(
+        PlantTropismTreatment(
+            "one-sided", "Light from one side",
+            "A fixed light source illuminates each seedling from the same side.",
+            listOf(
+                PlantTropismDayReading(0, listOf(0, 0, 0)),
+                PlantTropismDayReading(2, listOf(10, 11, 12)),
+                PlantTropismDayReading(4, listOf(24, 25, 27)),
+                PlantTropismDayReading(6, listOf(39, 40, 42))
+            )
+        ),
+        PlantTropismTreatment(
+            "uniform", "Uniform light",
+            "Diffuse light reaches the seedlings from several directions, so there is no strong directional light source.",
+            listOf(
+                PlantTropismDayReading(0, listOf(0, 0, 0)),
+                PlantTropismDayReading(2, listOf(0, 1, 0)),
+                PlantTropismDayReading(4, listOf(1, 1, 2)),
+                PlantTropismDayReading(6, listOf(1, 2, 1))
+            )
+        ),
+        PlantTropismTreatment(
+            "dark", "Dark control",
+            "Seedlings are kept without directional light. They may elongate, but they have no light direction towards which to bend.",
+            listOf(
+                PlantTropismDayReading(0, listOf(0, 0, 0)),
+                PlantTropismDayReading(2, listOf(0, 0, 0)),
+                PlantTropismDayReading(4, listOf(0, 0, 1)),
+                PlantTropismDayReading(6, listOf(0, 0, 1))
+            )
+        )
+    )
+
+    fun meanAngleDegrees(replicateAngles: List<Int>): Double {
+        require(replicateAngles.isNotEmpty()) { "At least one replicate reading is required." }
+        require(replicateAngles.all { it in 0..90 }) { "Curvature angles must be between 0 and 90 degrees." }
+        return replicateAngles.average()
+    }
+}
+
 @Composable
 internal fun PlantSupportTropismInvestigation() {
-    var stimulus by remember { mutableStateOf("Light from one side") }
-    val result = when (stimulus) {
-        "Light from one side" -> "Shoot bends towards the light. Auxin accumulates on the shaded side of the shoot, where cells elongate more rapidly."
-        "Gravity" -> "A root placed horizontally curves downwards (positive gravitropism); a shoot curves upwards (negative gravitropism)."
-        "Moisture gradient" -> "A growing root tends towards the region with greater water availability: positive hydrotropism."
-        else -> "A tendril grows around a contacted support: thigmotropism. This is directional growth, unlike the rapid nastic folding of Mimosa."
-    }
+    val treatments = PlantTropismSimulation.treatments
+    var prediction by remember { mutableStateOf("one-sided") }
+    var predictionRecorded by remember { mutableStateOf(false) }
+    var resultsRevealed by remember { mutableStateOf(false) }
+    var selectedTreatmentId by remember { mutableStateOf("one-sided") }
+    val selectedTreatment = treatments.first { it.id == selectedTreatmentId }
+    val predictedTreatment = treatments.first { it.id == prediction }
+    val strongestTreatment = treatments.maxByOrNull { it.readings.last().meanAngleDegrees }!!
+
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("PLANT RESPONSE INVESTIGATION", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-            Text("Predict the growth response", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text("Choose the stimulus acting on a growing plant. Predict the direction and explain the mechanism.")
-            listOf("Light from one side", "Gravity", "Moisture gradient", "Touch from a support").forEach { option ->
-                FilterChip(selected = stimulus == option, onClick = { stimulus = option }, label = { Text(option) })
+            Text("PLANT RESPONSE VIRTUAL INVESTIGATION", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+            Text("Does the direction of light affect shoot curvature?", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Aim: compare shoot curvature in seedlings exposed to one-sided light, uniform light and darkness. The investigation uses three simulated replicates per treatment at four observation days.")
+            Text("Apparatus and materials", fontWeight = FontWeight.SemiBold)
+            Text("Comparable bean seedlings, identical pots, ruler, protractor, labels, water, a diffuse-light area, a dark ventilated enclosure and a cool fixed LED light source.")
+            Text("Safety and care", fontWeight = FontWeight.SemiBold)
+            Text("Keep water away from electrical connections. Use a cool lamp, provide ventilation and do not allow seedlings to dry out. Handle seedlings gently; do not expose them to excessive heat.")
+            Text("Variables", fontWeight = FontWeight.SemiBold)
+            Text("Independent variable: direction/distribution of light. Dependent variable: angle of shoot curvature from the original vertical position. Controls: plant species and age, starting height, pot size, water supply, temperature, observation time and measurement method.")
+            Text("Method", fontWeight = FontWeight.SemiBold)
+            Text("1. Select seedlings of the same species and similar age and height. 2. Place three seedlings in each treatment group. 3. Give one group light from a fixed side, one group diffuse light from several directions and one group darkness. 4. Keep water, temperature, pot size and duration as similar as possible. 5. Measure each shoot's angle from its starting vertical position on days 0, 2, 4 and 6. 6. Calculate the mean angle for each group and compare the trends.")
+            Text("Prediction", fontWeight = FontWeight.SemiBold)
+            Text("Which treatment do you predict will produce the greatest directional shoot curvature by day 6?")
+            treatments.forEach { treatment ->
+                FilterChip(
+                    selected = prediction == treatment.id,
+                    onClick = {
+                        prediction = treatment.id
+                        predictionRecorded = false
+                        resultsRevealed = false
+                    },
+                    label = { Text(treatment.label) }
+                )
             }
-            Text("Expected response", fontWeight = FontWeight.Bold)
-            Text(result)
-            Text("Investigation design", fontWeight = FontWeight.Bold)
-            Text("Use identical seedlings, change one stimulus at a time, keep water and temperature controlled, record the direction and angle of curvature at regular intervals, and include a control group. A result is an observation; the proposed hormone mechanism is an explanation.")
+            Button(
+                onClick = { predictionRecorded = true },
+                enabled = !predictionRecorded,
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Record prediction") }
+            if (predictionRecorded) {
+                Text("Prediction recorded: ${predictedTreatment.label}. Run the model to compare your prediction with the simulated observations.", style = MaterialTheme.typography.bodySmall)
+                Button(
+                    onClick = { resultsRevealed = true },
+                    enabled = !resultsRevealed,
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text("Run simulated investigation") }
+            }
+            if (resultsRevealed) {
+                HorizontalDivider()
+                Text("Simulated observations", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text("These values are generated teaching data, not measurements from real seedlings. Angles are measured from the original vertical direction.")
+                Text("Select a treatment to inspect its replicate readings.")
+                treatments.forEach { treatment ->
+                    FilterChip(
+                        selected = selectedTreatmentId == treatment.id,
+                        onClick = { selectedTreatmentId = treatment.id },
+                        label = { Text(treatment.label) }
+                    )
+                }
+                Text(selectedTreatment.description, style = MaterialTheme.typography.bodySmall)
+                Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text("Day", modifier = Modifier.weight(0.7f), fontWeight = FontWeight.Bold)
+                        Text("R1", modifier = Modifier.weight(0.55f), fontWeight = FontWeight.Bold)
+                        Text("R2", modifier = Modifier.weight(0.55f), fontWeight = FontWeight.Bold)
+                        Text("R3", modifier = Modifier.weight(0.55f), fontWeight = FontWeight.Bold)
+                        Text("Mean", modifier = Modifier.weight(0.8f), fontWeight = FontWeight.Bold)
+                    }
+                    HorizontalDivider()
+                    selectedTreatment.readings.forEach { reading ->
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text(reading.day.toString(), modifier = Modifier.weight(0.7f))
+                            Text(reading.replicateAnglesDegrees[0].toString(), modifier = Modifier.weight(0.55f))
+                            Text(reading.replicateAnglesDegrees[1].toString(), modifier = Modifier.weight(0.55f))
+                            Text(reading.replicateAnglesDegrees[2].toString(), modifier = Modifier.weight(0.55f))
+                            Text(String.format(java.util.Locale.US, "%.1f°", reading.meanAngleDegrees), modifier = Modifier.weight(0.8f))
+                        }
+                    }
+                }
+                PlantTropismComparisonGraph(treatments)
+                Text(
+                    if (prediction == strongestTreatment.id) {
+                        "Your prediction matches the simulated pattern. One-sided light produced the greatest mean directional curvature by day 6."
+                    } else {
+                        "The simulated pattern differs from your prediction. One-sided light produced the greatest mean directional curvature by day 6."
+                    },
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text("Interpretation: shoots exposed to one-sided light bend towards the source. In shoots, auxin redistribution promotes greater cell elongation on the shaded side, producing unequal growth. Uniform light provides no strong directional cue; darkness provides no light direction. The angle is observed in the model; auxin redistribution is the physiological explanation, not a quantity measured by this dataset.")
+                Text("Evaluation: real seedlings vary. Repeat the investigation with more plants, measure from the same reference line, use a protractor consistently, prevent the lamp from heating one group and record actual environmental conditions. A dark control can show growth without directional light, but it does not test every effect of light on growth.")
+                Text("Graph axes: observation day (0, 2, 4 and 6) against mean shoot-curvature angle (0–50°).", style = MaterialTheme.typography.bodySmall)
+                OutlinedButton(onClick = {
+                    predictionRecorded = false
+                    resultsRevealed = false
+                    selectedTreatmentId = "one-sided"
+                }, modifier = Modifier.fillMaxWidth()) { Text("Reset investigation") }
+            }
         }
     }
     BiologyExternalLabLinks(
-        heading = "FREE INTERACTIVE PLANT AND SKELETON RESOURCES",
+        heading = "OPTIONAL EXTERNAL PLANT AND SKELETON RESOURCES",
         resources = listOf(
             BiologyLabResource("Visualize Biology: Plant Tropisms", "Free browser simulation of phototropism, gravitropism and auxin distribution, with practical activities and quiz.", "https://visualizebiology.com/tools/plant-tropisms/"),
             BiologyLabResource("AZRS: Phototropism and Gravitropism Lab", "Move the light and rotate a seedling to predict shoot and root growth; free and designed for phones.", "https://tools.quickyla.com/quickfix/simulations/tropism-lab/"),
             BiologyLabResource("ScienceQuest: 3D Skeleton Explorer", "Explore and identify the 203 bones in an interactive browser-based model; no sign-in, about 8.1 MB on first load.", "https://sciencequest.in/tools/full-skeleton-explorer/")
         )
     )
+}
+
+@Composable
+private fun PlantTropismComparisonGraph(treatments: List<PlantTropismTreatment>) {
+    val colors = listOf(
+        MaterialTheme.colorScheme.primary,
+        MaterialTheme.colorScheme.tertiary,
+        MaterialTheme.colorScheme.secondary
+    )
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text("Mean curvature over time", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Canvas(Modifier.fillMaxWidth().height(180.dp)) {
+            val left = 14.dp.toPx()
+            val right = size.width - 8.dp.toPx()
+            val top = 8.dp.toPx()
+            val bottom = size.height - 10.dp.toPx()
+            val plotWidth = right - left
+            val plotHeight = bottom - top
+            val grid = MaterialTheme.colorScheme.outlineVariant
+            for (tick in 0..5) {
+                val y = bottom - (tick / 5f) * plotHeight
+                drawLine(grid, Offset(left, y), Offset(right, y), strokeWidth = 1.dp.toPx())
+            }
+            drawLine(MaterialTheme.colorScheme.onSurface, Offset(left, top), Offset(left, bottom), strokeWidth = 1.5.dp.toPx())
+            drawLine(MaterialTheme.colorScheme.onSurface, Offset(left, bottom), Offset(right, bottom), strokeWidth = 1.5.dp.toPx())
+            treatments.forEachIndexed { index, treatment ->
+                val path = Path()
+                treatment.readings.forEachIndexed { pointIndex, reading ->
+                    val x = left + (pointIndex.toFloat() / (treatment.readings.lastIndex.coerceAtLeast(1))) * plotWidth
+                    val y = bottom - (reading.meanAngleDegrees.toFloat() / 50f).coerceIn(0f, 1f) * plotHeight
+                    if (pointIndex == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                }
+                drawPath(path, colors[index % colors.size], style = Stroke(width = 3.dp.toPx()))
+                treatment.readings.forEachIndexed { pointIndex, reading ->
+                    val x = left + (pointIndex.toFloat() / (treatment.readings.lastIndex.coerceAtLeast(1))) * plotWidth
+                    val y = bottom - (reading.meanAngleDegrees.toFloat() / 50f).coerceIn(0f, 1f) * plotHeight
+                    drawCircle(colors[index % colors.size], radius = 4.dp.toPx(), center = Offset(x, y))
+                }
+            }
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("Day 0", style = MaterialTheme.typography.labelSmall)
+            Text("Day 2", style = MaterialTheme.typography.labelSmall)
+            Text("Day 4", style = MaterialTheme.typography.labelSmall)
+            Text("Day 6", style = MaterialTheme.typography.labelSmall)
+        }
+        treatments.forEachIndexed { index, treatment ->
+            Text("${index + 1}. ${treatment.label}", color = colors[index % colors.size], style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+        }
+    }
 }
 
 @Composable
