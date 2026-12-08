@@ -806,7 +806,7 @@ class JambBiologyDeepContentTest {
     fun ecologicalInteractionsUnitCoversFourObjectivesAndIndependentConceptChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-interactions")
         assertEquals(4, objectives.size)
-        assertEquals(25, objectives.sumOf { it.checks.size })
+        assertEquals(20, objectives.sumOf { it.checks.size })
         assertEquals(listOf(5, 6, 4, 5), objectives.map { it.checks.size })
         assertTrue(objectives.all { it.points.size >= 3 && it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
@@ -1159,7 +1159,7 @@ class JambBiologyDeepContentTest {
         val objectives = JambBiologyDeepContent.forTopic("bio-variation")
         assertEquals(6, objectives.size)
         assertEquals(12, objectives.sumOf { it.points.size })
-        assertEquals(25, objectives.sumOf { it.checks.size })
+        assertEquals(26, objectives.sumOf { it.checks.size })
         assertTrue(objectives.all { it.traps.isNotEmpty() && it.points.size == 2 })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 && it.example.isNotBlank() && it.examFocus.isNotBlank()
@@ -1175,7 +1175,7 @@ class JambBiologyDeepContentTest {
         listOf("continuous variation","discontinuous variation","morphological","physiological","mutation","crossing over",
             "independent assortment","environmental variation","frequency distribution","histogram","mean","median","mode","range",
             "codominant","rhesus","fingerprint","ptc","paternity","dna","tongue","coat patterns","same age group",
-            "frequency-distribution graphs","cross-matching","crime investigation","group a recipient","group b recipient","group ab recipient","group o recipient","rhd-negative recipients").forEach { term ->
+            "frequency-distribution graphs","cross-matching","crime investigation","habitat","genetic constitution","common-garden","group a recipient","group b recipient","group ab recipient","group o recipient","rhd-negative recipients").forEach { term ->
             assertTrue("Missing variation teaching concept: $term", teaching.contains(term))
         }
     }
@@ -1184,9 +1184,9 @@ class JambBiologyDeepContentTest {
     @Test
     fun variationDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
         val checks = JambBiologyDeepContent.forTopic("bio-variation").flatMap { it.checks }
-        assertEquals(25, checks.size)
-        assertEquals(75, checks.sumOf { it.distractorExplanations.size })
-        assertEquals((21..25).map { "bio-variation-" + it }.toSet(), checks.filter { it.id in (21..25).map { n -> "bio-variation-" + n } }.map { it.id }.toSet())
+        assertEquals(26, checks.size)
+        assertEquals(78, checks.sumOf { it.distractorExplanations.size })
+        assertEquals((21..26).map { "bio-variation-" + it }.toSet(), checks.filter { it.id in (21..26).map { n -> "bio-variation-" + n } }.map { it.id }.toSet())
         assertTrue(checks.filter { it.id in (21..25).map { n -> "bio-variation-" + n } }.all { it.pointIndex != null })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }

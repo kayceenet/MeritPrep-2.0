@@ -18,7 +18,7 @@
 - Teaching and check tests: `JambBiologyDeepContentTest.kt`.
 - Project verification tests: `LearningCatalogTest.kt`.
 
-The stable lesson ID and all 20 existing concept-check IDs are retained; five new checks extend the same six objective sections without changing the lesson route. The frequency-distribution activity and project assessment extend existing lesson routes; no second Variation lesson is created.
+The stable lesson ID and all 20 existing concept-check IDs are retained; six new checks extend the same six objective sections without changing the lesson route. The frequency-distribution activity and project assessment extend existing lesson routes; no second Variation lesson is created.
 
 ## 2. Syllabus mapping
 
@@ -54,8 +54,8 @@ Current canonical content:
 
 - 6 objective-level sections.
 - 12 teaching points.
-- 25 concept checks.
-- 75 mapped incorrect-option explanations.
+- 26 concept checks.
+- 78 mapped incorrect-option explanations.
 - Every teaching point has at least one associated check.
 - Four distinct answer options, one correct answer and three mapped distractor explanations per check.
 
@@ -65,7 +65,7 @@ Objective/check map:
 |---|---|---|
 | Explain variation and distinguish continuous/discontinuous variation | Meaning and biological importance; continuous and discontinuous variation | `bio-variation-01` to `-03` |
 | Distinguish morphological and physiological variation | Morphological form/structure; physiological function/internal processes | `bio-variation-04` to `-06`, `-21` and `-22` |
-| Explain genetic, environmental and interacting causes | Mutation, meiosis and fertilisation; environmental and gene–environment effects | `bio-variation-07` to `-09` |
+| Explain genetic, environmental and interacting causes | Mutation, meiosis and fertilisation; environmental and gene–environment effects | `bio-variation-07` to `-09`, `-26` |
 | Interpret frequency distributions and statistical summaries | Collecting/tabulating/summarising; frequency tables, histograms and distribution shape | `bio-variation-10` to `-12`, `-19`, `-20` |
 | Explain human blood-group variation and medical relevance | ABO antigens, antibodies and inheritance; Rh factor and transfusion compatibility | `bio-variation-13` to `-15`, `-23` |
 | Relate variation to identification and applications | Fingerprints, PTC tasting and identification; blood groups, paternity and population inference | `bio-variation-16` to `-18`, `-24` and `-25` |
@@ -101,7 +101,7 @@ Important scientific distinctions include:
 | ABO/Rh variation and medical relevance | ABO antigens/antibodies/inheritance; Rhesus factor and transfusion compatibility | `bio-variation-13`–`-15`, `-23` |
 | Fingerprints, PTC, identification and paternity limitations | Fingerprints/PTC; blood groups, paternity and population inference | `bio-variation-16`–`-18`, `-24`, `-25` |
 
-The 20 pre-existing check IDs remain unchanged. Checks `bio-variation-19` and `-20` directly assess mode and median. New checks `-21` to `-25` assess colour-pattern recording, tongue-rolling classification, transfusion compatibility, applied fingerprint classification and the limits of categorical evidence in crime detection. Each check has four options and three option-specific distractor explanations. This table records source-level traceability, not independent academic approval.
+The 20 pre-existing check IDs remain unchanged. Checks `bio-variation-19` and `-20` directly assess mode and median. Checks `-21` to `-25` assess colour-pattern recording, tongue-rolling classification, transfusion compatibility, applied fingerprint classification and the limits of categorical evidence in crime detection. Check `-26` assesses common-garden investigation of habitat and genetic-constitution effects. Each check has four options and three option-specific distractor explanations. This table records source-level traceability, not independent academic approval.
 
 ## 4. Learning activities and project assessment
 
@@ -159,10 +159,10 @@ Three topic-specific verification checks assess comparable sampling, histogram s
 
 Existing teaching tests verify:
 
-- Six objectives, 12 teaching points and 25 unique checks.
+- Six objectives, 12 teaching points and 26 unique checks.
 - Every teaching point has an associated concept check.
 - Required D1 concepts including continuous/discontinuous, morphological/physiological, same-age height/weight measurement, frequency-distribution graphs, plant/animal colour patterns, tongue-rolling, mutation, crossing over, independent assortment, environmental variation, mean/median/mode/range, codominance, Rh, transfusion, fingerprint classification, PTC, crime detection, paternity and DNA.
-- All 75 mapped wrong-option explanations are distinct, specific and at least 70 characters long.
+- All 78 mapped wrong-option explanations are distinct, specific and at least 70 characters long.
 
 Activity tests now cover:
 
@@ -191,7 +191,7 @@ The earlier Variation implementation passed unit tests, debug APK build and arti
 
 - Retained the existing `bio-variation` lesson ID and all 18 concept-check IDs.
 - Reused the existing Virtual Lab and Project routes; extended the existing frequency-analysis activity rather than creating another variation lab.
-- Added frequency-distribution calculation and visual frequency bars; the current D1 audit extension adds mode/median assessment and a continuous-data histogram display. The lesson now has 25 concept checks.
+- Added frequency-distribution calculation and visual frequency bars; the current D1 audit extension adds mode/median assessment and a continuous-data histogram display. The lesson now has 26 concept checks, including a direct habitat/genetic-constitution investigation check.
 - Added a project rubric and three topic-specific project checks to the existing project route.
 - Kept human biological data out of the field investigation and preserved existing safety warnings.
 - No duplicate project verification helper or duplicate test remains.

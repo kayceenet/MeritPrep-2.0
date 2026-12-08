@@ -106,3 +106,16 @@ This is an append-only handover record. Do not delete prior entries or silently 
 - Tests/CI: Pending exact-head CI. No build, APK, device or academic-review claim is made for this batch.
 - Remaining acceptance: verify WAEC requirements against a current WAEC-issued primary source; independent Biology review; practical-method/safety review; physical-device acceptance.
 - Next task: run exact-head Android CI for this complete batch, fix any reproducible failures, and record the exact final SHA and artifact evidence.
+
+
+## 2026-12-08 — Repair D1 CI regression and assess habitat/genetic effects
+
+- Repository / branch: `kayceenet/MeritPrep-2.0` / `content/jamb-syllabus-depth-phase-1`
+- Starting HEAD: `a39a81e02acf43baf03c28fa4a33cc74dd3cf956`
+- Active work item: `BIO-D1-PRACTICAL-COVERAGE-002`
+- CI diagnosis: Android CI run [48130739088](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48130739088) executed 639 unit tests. 638 passed; one failed in `JambBiologyDeepContentTest.ecologicalInteractionsUnitCoversFourObjectivesAndIndependentConceptChecks` because its total-check assertion expected 25 while the Ecology lesson contains 20. APK build and artifact upload were skipped.
+- Repair: correct the Ecology objective-total assertion to 20; retain the objective distribution `[5, 6, 4, 5]` and separate 20-check / 60-feedback assertion.
+- D1 academic addition: explicitly teach habitat, local environmental conditions and genetic constitution; explain genotype–environment effects using contrasting habitats and a replicated common-garden investigation; add direct check `bio-variation-26` to the environmental/gene–environment objective.
+- Planned D1 inventory: six objectives, twelve teaching points, twenty-six concept checks and seventy-eight mapped distractor explanations.
+- Tests/CI: corrected exact-head run pending. No build, APK, device, independent academic-review or WAEC acceptance claim is made for this batch.
+- Next action: run exact-head Android CI; resolve any further reproducible failure and record the final SHA and artifact evidence.
