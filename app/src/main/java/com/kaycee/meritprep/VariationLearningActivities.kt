@@ -247,7 +247,7 @@ internal fun VariationD1PracticalExtension() {
             Text("Ethics: obtain school approval and appropriate consent/assent; use coded values without names, photographs or identifiers; do not rank or shame pupils; never interpret height or weight as a medical diagnosis.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
-            androidx.compose.material3.HorizontalDivider()
+            Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
             Text("2. Colour-pattern observation record", fontWeight = FontWeight.SemiBold)
             Text("Observe plants or animals, including leaf/flower colours, maize kernels, skin, eyes, hair, animal coats, scales or feathers. Record the specimen, body part, observed colour/pattern and habitat/context. Describe observations without assuming their cause.")
             OutlinedTextField(value = colourRecord, onValueChange = { colourRecord = it }, modifier = Modifier.fillMaxWidth(),
@@ -256,7 +256,7 @@ internal fun VariationD1PracticalExtension() {
                 colourRecord = "Specimen: goat; part: coat; colour/pattern: brown-and-white patches; habitat/context: farm; observation: irregular patches."
             }, modifier = Modifier.fillMaxWidth()) { Text("Load example observation") }
 
-            androidx.compose.material3.HorizontalDivider()
+            Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
             Text("3. Fingerprint classification practice", fontWeight = FontWeight.SemiBold)
             Text("Choose the broad ridge-flow pattern from these teaching symbols. They are schematic, not real fingerprints.")
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {

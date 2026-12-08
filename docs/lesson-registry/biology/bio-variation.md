@@ -89,14 +89,14 @@ Important scientific distinctions include:
 | D1 requirement | Teaching points | Direct assessment |
 |---|---|---|
 | Meaning and importance; continuous/discontinuous variation | Meaning and biological importance; continuous and discontinuous variation | `bio-variation-01`–`-03` |
-| Morphological and physiological examples | Morphological form/structure; physiological function/internal processes | `bio-variation-04`–`-06` |
+| Morphological and physiological examples | Morphological form/structure; physiological function/internal processes | `bio-variation-04`–`-06`, `-21`, `-22` |
 | Genetic, environmental and interacting causes | Mutation/meiosis/fertilisation; environmental and gene–environment effects | `bio-variation-07`–`-09` |
-| Frequency distributions and graph selection | Collecting/tabulating; frequency tables, histograms and distribution shape | `bio-variation-03`, `-12` |
+| Frequency distributions and graph selection | Collecting/tabulating; frequency tables, histograms and distribution shape | `bio-variation-03`, `-12`; the virtual lab plots pupil height and weight samples |
 | Mean, median, mode and range calculations | Collecting, tabulating and summarising measurements | `bio-variation-10`, `-11`, `-19`, `-20` |
 | ABO/Rh variation and medical relevance | ABO antigens/antibodies/inheritance; Rhesus factor and transfusion compatibility | `bio-variation-13`–`-15`, `-23` |
 | Fingerprints, PTC, identification and paternity limitations | Fingerprints/PTC; blood groups, paternity and population inference | `bio-variation-16`–`-18`, `-24`, `-25` |
 
-The 20 existing check IDs remain unchanged. Checks `bio-variation-19` and `-20` directly assess mode and median. New checks `-21` to `-25` assess colour-pattern recording, tongue-rolling classification, transfusion compatibility, applied fingerprint classification and the limits of categorical evidence in crime detection. Each check has four options and three option-specific distractor explanations. This table records source-level traceability, not independent academic approval.
+The 20 pre-existing check IDs remain unchanged. Checks `bio-variation-19` and `-20` directly assess mode and median. New checks `-21` to `-25` assess colour-pattern recording, tongue-rolling classification, transfusion compatibility, applied fingerprint classification and the limits of categorical evidence in crime detection. Each check has four options and three option-specific distractor explanations. This table records source-level traceability, not independent academic approval.
 
 ## 4. Learning activities and project assessment
 
@@ -107,14 +107,18 @@ The 20 existing check IDs remain unchanged. Checks `bio-variation-19` and `-20` 
 The activity now supports:
 
 - Mean, median, mode (including tied modes and no repeated value), range, minimum and maximum.
-- A comma-separated sample of leaf lengths in millimetres.\n- Synthetic same-age pupil height (cm) and weight (kg) datasets, with support for approved anonymised classroom values.
+- A comma-separated sample of leaf lengths in millimetres.
+- Synthetic same-age pupil height (cm) and weight (kg) datasets, with support for approved anonymised classroom values.
+- Synthetic same-age pupil height (cm) and weight (kg) datasets, with support for approved anonymised classroom values.
 - User-selected positive finite class width.
 - Sample size, mean, median, minimum, maximum and range.
 - Frequency classes with lower-inclusive boundaries and a final upper-inclusive boundary.
 - A frequency table and a true histogram-style display with adjacent bars, labelled measurement intervals and frequency heights.
 - Validation of empty, negative, non-finite and excessively wide distributions; the activity limits the generated distribution to 50 classes.
 
-The default samples are illustrative synthetic datasets, not claims about a real population or health targets. Human measurement guidance requires school approval and appropriate consent/assent, coded records without identifiers, no public ranking or shaming, and no medical interpretation of height or weight.\n- A colour-observation record captures specimen, body part, colour/pattern and habitat/context for plants and animals.\n- A schematic fingerprint classification activity distinguishes loops, whorls, arches and the compound extension. It does not collect or store real biometric prints; broad classes alone do not establish identity or guilt.
+The default samples are illustrative synthetic datasets, not claims about a real population or health targets. Human measurement guidance requires school approval and appropriate consent/assent, coded records without identifiers, no public ranking or shaming, and no medical interpretation of height or weight.
+- A colour-observation record captures specimen, body part, colour/pattern and habitat/context for plants and animals.
+- A schematic fingerprint classification activity distinguishes loops, whorls, arches and the compound extension. It does not collect or store real biometric prints; broad classes alone do not establish identity or guilt.
 
 ### Applied project — population variation field investigation
 
@@ -150,7 +154,7 @@ Three topic-specific verification checks assess comparable sampling, histogram s
 
 Existing teaching tests verify:
 
-- Six objectives, 12 teaching points and 18 unique checks.
+- Six objectives, 12 teaching points and 25 unique checks.
 - Every teaching point has an associated concept check.
 - Required D1 concepts including continuous/discontinuous, morphological/physiological, same-age height/weight measurement, frequency-distribution graphs, plant/animal colour patterns, tongue-rolling, mutation, crossing over, independent assortment, environmental variation, mean/median/mode/range, codominance, Rh, transfusion, fingerprint classification, PTC, crime detection, paternity and DNA.
 - All 75 mapped wrong-option explanations are distinct, specific and at least 70 characters long.
