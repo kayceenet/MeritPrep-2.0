@@ -93,6 +93,11 @@ Important scientific distinctions include:
 | Genetic, environmental and interacting causes | Mutation/meiosis/fertilisation; environmental and gene–environment effects | `bio-variation-07`–`-09` |
 | Frequency distributions and graph selection | Collecting/tabulating; frequency tables, histograms and distribution shape | `bio-variation-03`, `-12`; the virtual lab plots pupil height and weight samples |
 | Mean, median, mode and range calculations | Collecting, tabulating and summarising measurements | `bio-variation-10`, `-11`, `-19`, `-20` |
+| Measure same-age pupil heights and weights; plot frequency distributions | Morphological measurement and statistical summary points; Virtual Lab synthetic height/weight datasets and editable anonymised values | `bio-variation-03` plus interactive lab task |
+| Observe and record plant/animal colour patterns | Morphological form/structure point; structured specimen/part/colour/context record | `bio-variation-21` |
+| Apply fingerprint classification to identity detection | Fingerprint ridge-flow explanation and schematic Loop/Whorl/Arch/Compound activity | `bio-variation-16`, `-24` |
+| Categorise physiological variation, including tongue rolling | Physiological variation point, PTC and ABO examples | `bio-variation-05`, `-18`, `-22` |
+| Apply discontinuous variation to transfusion, paternity and crime detection | ABO/Rh compatibility; limits of blood-group inference and categorical crime-scene evidence | `bio-variation-17`, `-23`, `-25` |
 | ABO/Rh variation and medical relevance | ABO antigens/antibodies/inheritance; Rhesus factor and transfusion compatibility | `bio-variation-13`–`-15`, `-23` |
 | Fingerprints, PTC, identification and paternity limitations | Fingerprints/PTC; blood groups, paternity and population inference | `bio-variation-16`–`-18`, `-24`, `-25` |
 

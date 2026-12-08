@@ -261,7 +261,10 @@ internal fun VariationD1PracticalExtension() {
             Text("Choose the broad ridge-flow pattern from these teaching symbols. They are schematic, not real fingerprints.")
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf("Loop" to "↗ ∩ ↘", "Whorl" to "◎ ◉ ◎", "Arch" to "↗ ∧ ↘", "Compound" to "↗ ◎ ↘").forEach { pattern ->
-                    Button(onClick = { fingerprintClass = pattern.first }) { Text(pattern.first) }
+                    Column(Modifier.width(92.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(pattern.second, style = MaterialTheme.typography.titleLarge)
+                        Button(onClick = { fingerprintClass = pattern.first }) { Text(pattern.first) }
+                    }
                 }
             }
             Text("Selected: " + fingerprintClass, fontWeight = FontWeight.SemiBold)
