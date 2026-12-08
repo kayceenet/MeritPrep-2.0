@@ -157,7 +157,7 @@ Growth-specific tests currently require:
 - Required concepts such as dry mass, seed germination, mitosis/meiosis, root/shoot growth regions, cambium, auxin and tropisms.
 - The 26-mark controlled germination project, reproducible method, raw-results table, graph, radicle-based germination criterion, safety and scientific limitations.
 - Project report save/restore and percentage-germination boundary validation.
-- 24 unique Growth topic-bank items, with a regression test for the five direct JAMB B8 question IDs and the global 282-item Biology bank total.
+- 24 unique Growth topic-bank items, with a regression test for the five direct JAMB B8 question IDs and the global 289-item Biology bank total.
 - Five direct B8 items carry their exact objective IDs and explanations for every incorrect option; the other 19 cross-topic/supporting/provisional items remain unmapped in the runtime. Regression test: `growthBankMapsOnlyDirectJambB8QuestionsAndExplainsEveryDistractor`.
 - 13 unique WAEC objective questions with complete feedback.
 - WAEC theory-task structure and marking-point totals.
