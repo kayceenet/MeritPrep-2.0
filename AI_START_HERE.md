@@ -135,3 +135,21 @@ If access, evidence, source authority or a required decision is missing, identif
 A task is complete only when its stated acceptance criteria are met and the evidence is recorded. A lesson is not complete merely because it appears in the app or has a draft. A subject is not complete merely because its topic list is present. The product is not release-ready while critical academic, technical, privacy, review or device gates remain unresolved.
 
 **When uncertain, inspect first, preserve existing work, make the smallest justified change, test it, and record the evidence.**
+
+
+## 11. Mandatory development control and anti-repetition system
+
+Before any implementation, read and follow `docs/DEVELOPMENT_CONTROL_PROTOCOL.md`. It is mandatory for every assistant and developer, including sessions that begin with only the word “Continue”. The protocol requires:
+
+- an audit of the actual repository, active branch, exact HEAD, commits, open PRs and CI;
+- inspection of the canonical lesson/feature IDs, source, crosswalk, tests, dependencies and history;
+- an explicit classification of the task as already implemented and verified, implemented but awaiting verification, partially implemented, defective, not implemented, blocked or retired;
+- a written acceptance contract that identifies existing work to preserve and the exact gap to address;
+- no duplicate creation or rewriting of a verified task without a documented trigger;
+- the smallest safe change, relevant regression tests and same-batch documentation updates;
+- verification against the exact resulting commit, never an earlier CI run;
+- a dated entry in `docs/DEVELOPMENT_SESSION_LOG.md` and an updated single next-task queue in the master register.
+
+The master completion register remains the only authoritative project-wide work queue. The lesson registry remains the canonical lesson identity and inventory. The development control protocol governs the workflow; it does not create a competing status system. If these records disagree, stop and reconcile them against source, Git history, tests and CI before proceeding.
+
+**No-go rule:** If the contributor cannot identify what is already implemented, what precise gap remains and how the proposed change will be verified, do not edit. Continue the audit until those facts are established.
