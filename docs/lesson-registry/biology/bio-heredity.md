@@ -52,7 +52,7 @@ Current canonical content:
 - 10 objective-level sections.
 - 22 teaching points.
 - 27 concept checks.
-- 72 mapped incorrect-option explanations.
+- 81 mapped incorrect-option explanations.
 - Every teaching point has at least one associated concept check.
 - Each check has four distinct answer options, one correct answer and three mapped distractor explanations.
 
@@ -62,10 +62,10 @@ Objective/check map:
 |---|---:|---|
 | Heritable/non-heritable characters and molecular basis | 2 | `bio-heredity-01`, `-02`, `-22` |
 | Chromosome transmission from parents to offspring | 2 | `bio-heredity-03`, `-04` |
-| Random fertilisation, recombination and inherited variation | 2 | `bio-heredity-05`, `-06` |
+| Random fertilisation, recombination and inherited variation | 2 | `bio-heredity-05`, `-06`, `-26` (`-26` assesses random union of genetically varied gametes at fertilisation) |
 | Genetic probability, monohybrid and dihybrid crosses | 2 | `bio-heredity-07`, `-08` |
 | Sex determination and sex-linked inheritance | 3 | `bio-heredity-09`, `-10`, `-25` (`-25` assesses X-linked examples and the sex-influenced baldness distinction) |
-| Agricultural inheritance and breeding strategies | 3 | `bio-heredity-11`, `-12`, `-23` |
+| Agricultural inheritance and breeding strategies | 3 | `bio-heredity-11`, `-12`, `-23`, `-27` (`-27` compares inbreeding/outbreeding effects and trade-offs) |
 | Sickle-cell inheritance and Rhesus incompatibility | 2 | `bio-heredity-13`, `-14` |
 | Genetic engineering, GMOs, gene therapy and biosafety | 2 | `bio-heredity-15`, `-16` |
 | Recombinant DNA and medical applications | 2 | `bio-heredity-17`, `-24` (named insulin/interferon/therapeutic-enzyme examples); `-18` assesses the separate blood-group parentage limitation |
@@ -145,7 +145,7 @@ Relevant test names:
 - `breedingSampleRejectsInvalidExpectedPercentages`
 - `heredityBreedingProjectHasAssessedRubricAndSpecificVerification`
 
-The heredity project and regression-test extension passed unit tests, debug APK build and artifact upload in [47731174890](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731174890). Later Biotechnology changes require their own current-head CI. No physical-device or independent academic-review result is claimed for this batch.
+The earlier heredity project and regression-test extension passed unit tests, debug APK build and artifact upload in [47731174890](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731174890). That historical run does not verify the current 27-check inventory; exact-head CI for the current branch is required. No physical-device or independent academic-review result is claimed.
 
 ## 6. Change-control and duplicate prevention
 
