@@ -202,3 +202,15 @@ This is an append-only handover record. Do not delete prior entries or silently 
 ### D2 assessment test-scope correction
 
 The first D2 test update used a file-wide replacement that also altered the unrelated Evolution Theory and Biotechnology feedback baselines. Corrected those two functions back to their own 24-check / 72-feedback inventories; Heredity alone now expects 26 / 78. No production lesson content or other topic inventory changed. This correction is included in the next exact-head CI trigger.
+
+
+### D2 inbreeding/outbreeding comparison assessment — 8 December 2026
+
+- Added stable check `bio-heredity-27` to the third teaching point (point index 2) of the agriculture/breeding objective.
+- The check directly compares inbreeding and outbreeding: increased homozygosity and exposure of existing harmful recessive alleles; increased heterozygosity and possible reduction in that risk; and the possibility that outbreeding disrupts locally useful gene combinations or introduces poorly adapted traits.
+- Added three distinct option-specific explanations and regression assertions for mapping and answer content. Existing check IDs remain unchanged.
+- Heredity inventory: 10 objectives, 22 teaching points, 27 checks and 81 mapped distractor explanations.
+- Code/test commits: `1df699824ee4c8151dc40637c24a0fc6c0b9de1f`, `25f0ac04788ffc4cd54b3824d23a04a15253f778`, `ba60bcd63996a69dd82f856c04ee693ae3ae6dc3`.
+- CI evidence: run [48142878130](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48142878130) is against preceding SHA `95051bd4bfdb72ed6807fe137dcc056d2b35de93), so it does not validate check 27. Exact-head CI for this batch remains required.
+- Remaining gates: full JAMB D2 statement audit, current WAEC primary syllabus verification, independent Biology review, practical/project review and physical-device acceptance.
+- Next action: trigger Android CI on the final documentation-updated branch head and inspect all test/build/artifact steps.
