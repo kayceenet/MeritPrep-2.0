@@ -51,8 +51,8 @@ Current canonical content:
 
 - 8 objective-level sections.
 - 18 teaching points.
-- 40 concept checks.
-- 120 mapped incorrect-option explanations.
+- 51 concept checks.
+- 153 mapped incorrect-option explanations.
 - Each teaching point has an associated check.
 
 Objective/check map:
@@ -63,11 +63,11 @@ Objective/check map:
 | Pathogens and transmission | Pathogen groups; transmission routes and chain of infection | `bio-environment-04` to `-06` |
 | Hosts, reservoirs, vectors and endemic diseases | Host/reservoir/vector roles; ecological conditions and other endemic diseases; malaria life cycle/vector control | `bio-environment-07`, `-08`, `-09`, `-19`, `-22` to `-25`, `-35`, `-36` |
 | Sanitation, hygiene, vaccination and responsible medicine use | Sanitation/safe water/sewage; immunisation/medicines/antimicrobial resistance | `bio-environment-10`, `-11`, `-12`, `-20` |
-| Pollution and effects/control | Air/water/land pollution; pollution control; noise/thermal/radioactive pollution and accumulation | `bio-environment-13`, `-14`, `-15`, `-34`, `-39`, `-39` |
-| Conservation and sustainable practices | Biodiversity and conservation; conservation agencies/desertification/protected areas; sustainable resource use | `bio-environment-16`, `-17`, `-18`, `-21`, `-31`, `-32`, `-33`, `-37`, `-38` |
+| Pollution and effects/control | Air/water/land pollution; pollution control; noise/thermal/radioactive pollution and accumulation | `bio-environment-13`, `-14`, `-15`, `-34`, `-39`, `-42` |
+| Conservation and sustainable practices | Biodiversity and conservation; conservation agencies/desertification/protected areas; sustainable resource use | `bio-environment-16`, `-17`, `-18`, `-21`, `-31`, `-32`, `-33`, `-37`, `-38`, `-43` to `-49` |
 | Drug abuse and addiction | Use/misuse/abuse/addiction; health effects and prevention | `bio-environment-26` to `-28` |
-| National/international health agencies | Public-health agency mandates and coordination | `bio-environment-29`, `-30`, `-40` |
-- The 22 pre-existing check IDs are preserved. Eighteen additional checks use IDs `bio-environment-23` through `bio-environment-40`; `bio-environment-22` remains the symptom-interpretation check.
+| National/international health agencies | Public-health agency mandates and coordination | `bio-environment-29`, `-30`, `-40`, `-41` |
+- The original check IDs are preserved. Twenty-nine additional checks use IDs `bio-environment-23` through `bio-environment-51`; `bio-environment-22` remains the symptom-interpretation check.
 
 Key distinctions include:
 
@@ -82,7 +82,7 @@ Key distinctions include:
 - Bioaccumulation versus biomagnification.
 - In-situ versus ex-situ conservation; national parks versus game reserves.
 
-The content also assesses HIV transmission (`bio-environment-35`), typhoid transmission (`-36`), industrial wastewater control (`-39`), IUCN's Red List role (`-37`), Kainji Lake National Park's location (`-38`) and the Red Cross humanitarian mandate (`-40`). The content now explicitly compares common malaria symptoms (fever, chills and headache), cholera symptoms (profuse watery diarrhoea and dehydration) and pulmonary tuberculosis symptoms (persistent cough, weight loss, fever and night sweats). It warns that these patterns are not diagnostic and require appropriate clinical assessment/testing. Environmental observations do not prove that a particular disease is present.
+The content also assesses HIV transmission (`bio-environment-35`), typhoid transmission (`-36`), industrial wastewater control (`-39`), IUCN's Red List role (`-37`), Kainji Lake National Park's location (`-38`), the Red Cross humanitarian mandate (`-40`), Nigerian ministry responsibilities (`-41`), soil-pollution control (`-42`), sustainable renewable/non-renewable resource decisions (`-43`), conservation agencies (`-44` to `-46`), additional protected-area locations and importance (`-47` to `-49`), schistosomiasis (`-50`) and meningococcal meningitis (`-51`). The content now explicitly compares common malaria symptoms (fever, chills and headache), cholera symptoms (profuse watery diarrhoea and dehydration) and pulmonary tuberculosis symptoms (persistent cough, weight loss, fever and night sweats). It warns that these patterns are not diagnostic and require appropriate clinical assessment/testing. Environmental observations do not prove that a particular disease is present.
 
 ## 4. Activities and assessment
 
@@ -142,7 +142,7 @@ The existing three project-specific verification questions assess vector-control
 
 Existing tests verify:
 
-- Eight lesson objective blocks (seven JAMB-mapped and one supplementary), 18 teaching points, 40 unique checks and 120 mapped distractor explanations.
+- Eight lesson objective blocks (seven JAMB-mapped and one supplementary), 18 teaching points, 51 unique checks and 153 mapped distractor explanations.
 - Every teaching point has mapped concept-check coverage.
 - Four distinct options, a valid answer and complete distractor mappings.
 - Required syllabus terms including endemic disease, malaria vectors, onchocerciasis, schistosomiasis, sewage treatment, pollution, national parks, Yankari, Okomu, in-situ/ex-situ conservation and sustainability.
@@ -152,7 +152,7 @@ New test:
 
 - `environmentalHealthProjectHasACompleteRubricAndSpecificVerification` verifies the displayed 26-mark rubric and all three project-specific questions.
 - `malariaSymptomsAreTaughtAsSuggestiveButNotDiagnostic` checks the disease-symptom teaching and `bio-environment-22`.
-- `environmentUnitMapsAllEightObjectivesAndFortyChecksToTeachingPoints` checks objective, point and concept-check totals; unique IDs; valid answer/options; complete distractor mappings; minimum feedback length; and point-to-check coverage.
+- `environmentUnitMapsAllEightObjectivesAndFiftyOneChecksToTeachingPoints` checks objective, point and concept-check totals; unique IDs; valid answer/options; complete distractor mappings; minimum feedback length; and point-to-check coverage.
 - `humansHealthEnvironmentDeepLessonCoversEightObjectivesAndAssessesEveryTeachingPoint` verifies the catalogue-level count, variable points per objective and point-to-check mapping.
 
 The prior cross-unit Biology feedback audit passed in [47726189647](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47726189647). The Soil Ecology code batch passed in [47728552100](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47728552100), including unit tests, debug APK build and artifact upload. The first environmental-health project run [47729142415](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729142415) failed Kotlin compilation because a composable annotation was attached to a non-composable helper after inserting the new verification function. The annotation placement was corrected in commit `8ca7056c24dc0601ca46a7c69f339707cfd0c7da`; rerun [47729313503](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47729313503) passed unit tests, debug APK build and artifact upload for the earlier 22-check version. The expanded C7 content and mappings are in `58ee81d631210453e29a079760779755eaafadfc`, `ee236e34289c349b1d578b0dd681594cb895bad0`, `f9ff240cf6f5c3cd8caf5d5ec857f8b7e4d423f1`, `3c53bda9ea373adbdb928be609357668a2c7fe6d` and syntax correction `bf86a8d8a3eed0e4c30216b8f0783a187a17afc`. The catalogue-level exact-count test was updated to 40 in `b4bbe3130ab079571cb0ea561421934a2fd92378`; the lesson-level count/mapping test is in `5f5da6b76e372b229e0133a5ac43cd5f9176b525`. CI [47730401701](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47730401701) failed during Kotlin compilation because the original symptom check lacked a trailing comma after two additional disease checks were inserted into the same list. Added the missing separator in `9a87130fddba3dfbdb9db5893e580606826f5277`; the complete 40-check/120-explanation version passed unit tests, debug APK build and artifact upload in [47731174890](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731174890). Subsequent Heredity and Biotechnology changes require their own current-head CI.
@@ -173,7 +173,7 @@ Relevant commits: symptom teaching/check `6459331739c2b4ab23021886d54e710923f27d
 
 Remaining gates:
 
-1. Complete a statement-by-statement C7 evidence matrix, including a separate assessment item for each named disease, pollution-control method, health agency and conservation body; confirm every statement is taught and assessed.
+1. The statement-level assessment gaps identified in the C7 matrix have targeted check coverage in source. Independent academic review must still confirm the accuracy and sufficiency of each mapping.
 2. Verify the current WAEC-issued Biology syllabus PDF and update the provisional crosswalk only from primary-source evidence.
 3. Review the new project method and 26-mark rubric with a Biology/public-health educator.
 4. Verify external resource availability and rights metadata before release.
