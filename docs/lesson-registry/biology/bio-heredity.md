@@ -129,10 +129,10 @@ Three topic-specific project verification checks assess recessive-risk implicati
 
 Tests now verify:
 
-- Ten objective sections, 22 teaching points and 24 unique checks.
+- Ten objective sections, 22 teaching points and 25 unique checks.
 - Every teaching point has a linked check and every check maps to a valid point.
 - Four distinct options and complete distractor mappings for every check.
-- All 72 mapped distractor explanations are specific, distinct and at least 70 characters long.
+- All 75 mapped distractor explanations are specific, distinct and at least 70 characters long.
 - Monohybrid and dihybrid cross outcomes, expected ratios, sex-linked inheritance, ABO model behaviour and DNA complementary-strand validation.
 - Breeding sample percentage calculations, optional expected-versus-observed comparison and invalid expected-percentage rejection.
 - The 26-mark breeding-project rubric and all three topic-specific project verification questions.
