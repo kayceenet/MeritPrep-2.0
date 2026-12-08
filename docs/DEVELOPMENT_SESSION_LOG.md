@@ -170,3 +170,15 @@ This is an append-only handover record. Do not delete prior entries or silently 
 - Regression tests updated for totals, terminology, unique IDs and exact teaching-point mapping. Lesson registry, JAMB crosswalk, master register and live work state updated.
 - This new batch is prepared but not yet committed or CI-verified. WAEC primary-source confirmation, independent Biology review, practical review and device acceptance remain open.
 - Next action: verify the diff, commit the batch, then run exact-head Android CI.
+
+
+## 2026-12-08 — D2 sex-linked assessment handover and CI cancellation
+
+- Repository / branch: `kayceenet/MeritPrep-2.0` / `content/jamb-syllabus-depth-phase-1`
+- Code/content/test commit: `3cb6258c109ae6c4da2511a55c70c5959f8eddd1`; follow-up documentation commit: `8be44992a672a677f757fd78e4ba399d36e1413a`.
+- Lesson: `bio-heredity`; task: `BIO-D2-STATEMENT-AUDIT-001`.
+- Inventory: 10 objectives, 22 teaching points, 25 concept checks and 75 mapped distractor explanations. Check `bio-heredity-25` is retained in the lesson registry and JAMB D2 crosswalk.
+- CI: Android CI [48141457512](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48141457512) ran against code commit `3cb6258c109ae6c4da2511a55c70c5959f8eddd1` and was cancelled during the unit-test step. The job reported `cancelled`, not a test assertion failure; debug APK build and artifact upload were skipped. No technical pass is claimed.
+- Documentation reconciliation: corrected the Heredity lesson registry's stale 24-check/72-feedback assertions to 25/75; aligned the live work state and master queue with the actual branch head and cancellation evidence.
+- Remaining gates: rerun Android CI; then continue the JAMB D2 statement-by-statement audit. WAEC primary-source verification, independent Biology review, practical/project review and physical-device acceptance remain open.
+- Next action: rerun the cancelled Android CI job and verify all unit tests, debug APK build and artifact upload before changing the lesson's technical status.
