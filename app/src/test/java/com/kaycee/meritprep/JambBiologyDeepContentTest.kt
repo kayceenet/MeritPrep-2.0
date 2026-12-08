@@ -1175,7 +1175,7 @@ class JambBiologyDeepContentTest {
         listOf("continuous variation","discontinuous variation","morphological","physiological","mutation","crossing over",
             "independent assortment","environmental variation","frequency distribution","histogram","mean","median","mode","range",
             "codominant","rhesus","fingerprint","ptc","paternity","dna","tongue","coat patterns","same age group",
-            "frequency-distribution graphs","cross-matching","crime investigation").forEach { term ->
+            "frequency-distribution graphs","cross-matching","crime investigation","group a recipient","group b recipient","group ab recipient","group o recipient","rhd-negative recipients").forEach { term ->
             assertTrue("Missing variation teaching concept: $term", teaching.contains(term))
         }
     }
