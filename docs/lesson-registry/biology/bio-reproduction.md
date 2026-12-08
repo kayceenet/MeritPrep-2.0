@@ -60,13 +60,27 @@ Each question includes a specific explanation for every incorrect option. Automa
 
 **Question-bank objective representation:** The 13 items now represent all eight B7 objectives. The three added questions address natural vegetative propagation by runners (o3), grafting and scion/rootstock roles (o4), and cross-pollination (o6). Objective representation is now complete at the ID level, but breadth and difficulty remain limited: the bank has only one item each for o3, o4 and o6, and the o6 item does not independently assess placentation or fruit classifications. Do not treat objective-ID representation as proof of full syllabus assessment coverage.
 
-## 4. Verification and release boundaries
+## 4. Lesson-stage and practical evidence
+
+The existing implementation already has distinct reproduction learning assets in the classroom flow:
+
+- **Examples / visual learning:** flower structure, pollination, pollen-tube growth and fertilisation/development sequence visuals are provided through the reproduction visualisation route.
+- **Virtual Lab:** the WAEC pollen-tube investigation separates pollen deposition, pollen germination, tube growth, ovule entry and double fertilisation. Its progression logic blocks later stages when prerequisite observations are absent. The flower-structure/pollination lab is a separate activity.
+- **Project:** `ReproductionProjectBrief` requires five evidence tasks: a labelled flower observation, a controlled cross-pollination plan, comparison of propagation methods, double-fertilisation sequence/ploidy and reproductive-health comparison. The project requires all five tasks and at least 180 characters of saved notes before its verification state can pass.
+- **Project reasoning checks:** four further checks assess controlled pollination, double-fertilisation products, vegetative planting materials and contraception/STI prevention.
+- **WAEC practical preparation:** the specimen practice includes catfish eggs, domestic fowl egg, uterus/foetus and flowering-plant ovary comparisons, plus specimen classification, egg structures and habitat interpretation. Other tested practical resources cover reproductive organs, bird-egg structures, placenta, flower pollination, pollen germination, embryo development, fruit structure and dispersal.
+
+Existing regression tests assert the 8-objective/28-point/29-check lesson inventory, immediate concept-check linkage for every teaching point, unique check IDs, valid answers and distractor feedback; project checklist and reasoning requirements; pollen-tube lab stage order and prerequisite gating; and WAEC reproductive specimen/practical data coverage.
+
+This confirms that substantial stage-specific assets exist in source and tests. It does not yet establish that every activity has been independently reviewed against the latest official WAEC practical syllabus, that all visuals are clear on target devices, or that students cannot encounter overlapping or incorrectly unlocked stages in every runtime path. Those require further route-level and device acceptance.
+
+## 5. Verification and release boundaries
 
 The source-level question mapping and regression test have been expanded to all eight objective IDs. Exact-head Android CI for the current branch must pass before this migration is considered technically verified. The full academic review, syllabus statement-by-statement review, WAEC primary-source verification and phone/tablet acceptance remain open.
 
 The ten questions are original MeritPrep practice items, not reproduced official JAMB past questions. Their mapping does not certify academic correctness or mastery.
 
-## 5. Next work
+## 6. Next work
 
 1. Expand assessment depth across all B7 objectives, including more demanding application and comparison questions on vegetative methods, pollination, placentation and fruit types.
 2. Review the existing ten questions for scientific precision and alignment with the exact official syllabus statements.
