@@ -627,6 +627,9 @@ class JambBiologyDeepContentTest {
         assertEquals(39, checks.size)
         assertEquals(117, checks.sumOf { it.distractorExplanations.size })
         assertTrue(checks.flatMap { it.distractorExplanations.values }.all { it.length >= 70 })
+        assertTrue(checks.map { it.id }.toSet().containsAll(
+            (41..51).map { "bio-environment-$it" }
+        ))
         assertEquals(checks.size, checks.map { it.id }.toSet().size)
         assertTrue(objectives.all { objective ->
             objective.checks.all { check ->
@@ -1550,15 +1553,15 @@ class JambBiologyDeepContentTest {
 
 
     @Test
-    fun environmentUnitMapsAllEightObjectivesAndFortyChecksToTeachingPoints() {
+    fun environmentUnitMapsAllEightObjectivesAndFiftyOneChecksToTeachingPoints() {
         val objectives = JambBiologyDeepContent.forTopic("bio-environment")
         val checks = objectives.flatMap { it.checks }
         val points = objectives.flatMap { it.points }
 
         assertEquals(8, objectives.size)
         assertEquals(18, points.size)
-        assertEquals(40, checks.size)
-        assertEquals(120, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(51, checks.size)
+        assertEquals(153, checks.sumOf { it.distractorExplanations.size })
         assertEquals(checks.size, checks.map { it.id }.toSet().size)
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.all { objective ->
