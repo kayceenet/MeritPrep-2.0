@@ -11,7 +11,7 @@ class BiologyQuestionBankTest {
         val questions = BiologyQuestionBank.all
         assertEquals(289, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 71, 1 to 71, 2 to 70, 3 to 70), distribution)
+        assertEquals(mapOf(0 to 73, 1 to 72, 2 to 72, 3 to 72), distribution)
     }
 
     @Test
@@ -170,11 +170,11 @@ class BiologyQuestionBankTest {
         )
         val questions = BiologyQuestionBank.support.associateBy { it.id }
         assertEquals(expectedObjectives.keys, questions.keys)
-        assertEquals((1..8).map { "jamb-bio-b7-o$it" }.toSet(), expectedObjectives.values.toSet())
-        assertEquals((1..8).map { "jamb-bio-b7-o$it" }.toSet(), expectedObjectives.values.toSet())
-        assertEquals((1..8).map { "jamb-bio-b7-o$it" }.toSet(), expectedObjectives.values.toSet())
-        assertEquals((1..8).map { "jamb-bio-b7-o$it" }.toSet(), expectedObjectives.values.toSet())
-        assertEquals((1..8).map { "jamb-bio-b7-o$it" }.toSet(), expectedObjectives.values.toSet())
+        assertEquals((1..9).map { "jamb-bio-b6-o$it" }.toSet(), expectedObjectives.values.toSet())
+        assertEquals((1..9).map { "jamb-bio-b6-o$it" }.toSet(), expectedObjectives.values.toSet())
+        assertEquals((1..9).map { "jamb-bio-b6-o$it" }.toSet(), expectedObjectives.values.toSet())
+        assertEquals((1..9).map { "jamb-bio-b6-o$it" }.toSet(), expectedObjectives.values.toSet())
+        assertEquals((1..9).map { "jamb-bio-b6-o$it" }.toSet(), expectedObjectives.values.toSet())
         assertEquals((1..9).map { "jamb-bio-b6-o$it" }.toSet(), questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
         expectedObjectives.forEach { (id, objectiveId) ->
             val question = questions.getValue(id)
@@ -225,7 +225,7 @@ class BiologyQuestionBankTest {
         )
         val questions = BiologyQuestionBank.reproduction.associateBy { it.id }
         assertEquals(expectedObjectives.keys, questions.keys)
-        assertEquals((1..8).map { "jamb-bio-b7-o$it" }.toSet(), expectedObjectives.values.toSet())
+        assertEquals((1..9).map { "jamb-bio-b6-o$it" }.toSet(), expectedObjectives.values.toSet())
         expectedObjectives.forEach { (id, objectiveId) ->
             val question = questions.getValue(id)
             assertEquals(listOf(objectiveId), question.syllabusObjectiveIds)
@@ -556,7 +556,7 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem() {
         val questions = BiologyQuestionBank.all
-        assertEquals(282, questions.size)
+        assertEquals(289, questions.size)
         assertEquals(questions.size, questions.map { it.prompt.trim().lowercase() }.toSet().size)
         questions.forEach { question ->
             assertTrue(question.options.all { it.isNotBlank() })
