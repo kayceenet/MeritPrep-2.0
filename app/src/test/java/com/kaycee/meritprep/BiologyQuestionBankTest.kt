@@ -9,9 +9,9 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(324, questions.size)
+        assertEquals(328, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 81, 1 to 81, 2 to 81, 3 to 81), distribution)
+        assertEquals(mapOf(0 to 82, 1 to 82, 2 to 82, 3 to 82), distribution)
     }
 
     @Test
@@ -549,9 +549,9 @@ class BiologyQuestionBankTest {
         val questions = BiologyQuestionBank.heredity.associateBy { it.id }
         val expectedObjectives = (1..11).map { "jamb-bio-d2-o$it" }.toSet()
         val legacyIds = (1..18).map { "bio-her-%03d".format(it) }.toSet()
-        val addedIds = (19..41).map { "bio-her-%03d".format(it) }.toSet()
+        val addedIds = (19..45).map { "bio-her-%03d".format(it) }.toSet()
 
-        assertEquals(41, questions.size)
+        assertEquals(45, questions.size)
         assertEquals(legacyIds + addedIds, questions.keys)
         assertEquals(expectedObjectives, questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
 
@@ -578,7 +578,11 @@ class BiologyQuestionBankTest {
             "bio-her-038" to "jamb-bio-d2-o5",
             "bio-her-039" to "jamb-bio-d2-o5",
             "bio-her-040" to "jamb-bio-d2-o5",
-            "bio-her-041" to "jamb-bio-d2-o5"
+            "bio-her-041" to "jamb-bio-d2-o5",
+            "bio-her-042" to "jamb-bio-d2-o3",
+            "bio-her-043" to "jamb-bio-d2-o3",
+            "bio-her-044" to "jamb-bio-d2-o4",
+            "bio-her-045" to "jamb-bio-d2-o4"
         )
         expectedAddedMappings.forEach { (id, objective) ->
             assertEquals("Incorrect direct D2 mapping: $id", listOf(objective), questions.getValue(id).syllabusObjectiveIds)
@@ -616,6 +620,29 @@ class BiologyQuestionBankTest {
         assertTrue(controls.options[controls.correctOptionIndex].contains("same controlled conditions"))
         listOf(observed, expected, replicate, controls).forEach { question ->
             assertEquals(listOf("jamb-bio-d2-o5"), question.syllabusObjectiveIds)
+            assertEquals(question.options.indices.filter { it != question.correctOptionIndex }.toSet(), question.distractorExplanations.keys)
+        }
+    }
+
+    @Test
+    fun heredityOutcomesThreeAndFourAssessMeioticSegregationAndRandomGameteUnion() {
+        val questions = BiologyQuestionBank.heredity.associateBy { it.id }
+        val segregation = questions.getValue("bio-her-042")
+        val crossingOver = questions.getValue("bio-her-043")
+        val gametes = questions.getValue("bio-her-044")
+        val zygote = questions.getValue("bio-her-045")
+        assertTrue(segregation.explanation.contains("one allele, A or a"))
+        assertTrue(crossingOver.explanation.contains("prophase I"))
+        assertTrue(crossingOver.explanation.contains("distinct from random fertilisation"))
+        assertTrue(gametes.options[gametes.correctOptionIndex].contains("AB, Ab, aB and ab"))
+        assertTrue(zygote.explanation.contains("AaBb"))
+        listOf(segregation, crossingOver).forEach {
+            assertEquals(listOf("jamb-bio-d2-o3"), it.syllabusObjectiveIds)
+        }
+        listOf(gametes, zygote).forEach {
+            assertEquals(listOf("jamb-bio-d2-o4"), it.syllabusObjectiveIds)
+        }
+        listOf(segregation, crossingOver, gametes, zygote).forEach { question ->
             assertEquals(question.options.indices.filter { it != question.correctOptionIndex }.toSet(), question.distractorExplanations.keys)
         }
     }
