@@ -841,3 +841,16 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Technical limitation retained: panel 13 illustrates independent assortment and random gamete union but does not simulate chromosome movement, crossing-over positions or linked-gene recombination frequencies. The new quiz question assesses the definition/location of crossing over; it does not claim that the virtual lab models recombination.
 - The preceding 41-item/324-item bank batch is CI verified as above. The new outcomes-3/4 batch and documentation commits have not yet passed exact-head CI; no APK artifact is claimed for this latest batch.
 - Next: run exact-head CI on the latest documentation head; then audit outcome 6 (application of heredity to crop/livestock improvement through cross-breeding) and outcome 7 (advantages/disadvantages of outbreeding and inbreeding), examining assessment depth and Project evidence rather than mapping counts alone.
+
+
+## 2026-12-09 — D2 outcomes 6 and 7 assessment extension and CI repair
+
+- Exact-head CI run 48350889685 on `5f1cc096e9de4cd4eabe7451643e19beef40028d` ran 691 tests; 690 passed and one failed because `BiologyQuestionBankTest.completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem` expected 324 questions while the actual bank contained 328. Kotlin production/test compilation succeeded; APK build and upload were skipped.
+- Corrected the stale test expectation to 328 in `fcd7b4e79da37b4f8df1b2a2067c07d6b7d1bc34`.
+- Outcome 6 audit added `bio-her-046` (livestock cross-breeding for heat tolerance and milk yield) and `bio-her-047` (replicated offspring performance evidence for selecting breeding stock).
+- Outcome 7 audit added `bio-her-048` (managing inbreeding depression in a closed herd) and `bio-her-049` (benefits/risks of repeated self-pollination for uniform plant lines).
+- Added direct mapping and distractor-feedback regression assertions. Updated Biology aggregate count tests from 328 to 332 and balanced answer-position expectations from 82 to 83 each.
+- Source commit: `dec1bf36410ba527ee497f86a3eadee073d1e05a`; assessment test commit: `8ffabe1fce1e2f422d3ebaa2a83da831242fe97b`; catalog aggregate correction: `5106d61c9adf329ca150ff331e248bc1fd42ae74`.
+- Current Heredity bank: 49 questions; D2 distribution o1=3, o2=5, o3=4, o4=4, o5=9, o6=4, o7=4, o8=2, o9=4, o10=4, o11=6. Whole Biology bank: 332 questions, A/B/C/D=83 each.
+- Exact-head CI for the current documentation head is pending; no APK artifact or physical-device verification is claimed. D2 remains IN DEVELOPMENT.
+- Next: verify current exact-head CI, then audit outcome 8 stage-level evidence and assessment depth.
