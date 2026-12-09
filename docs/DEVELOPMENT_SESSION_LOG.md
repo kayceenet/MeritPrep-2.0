@@ -225,3 +225,23 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - Latest code/test commit: 1525be5c6fe9a1c721c92ab65de28622dd9e6025. The currently running CI [48143504760](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48143504760) targets the preceding 27-check SHA fd3e8b7b35306d4cbcb6313d9114b72a265cb72a and does not validate checks 28–29. A new exact-head CI run is required.
 - Remaining gates: exact-head CI; full D2 source-to-teaching-to-assessment review; WAEC primary-syllabus verification; independent Biology review; project/practical review; physical-device acceptance.
 - Next action: trigger and inspect Android CI for the final documentation-updated 29-check branch head.
+
+
+## 2026-12-09 — D2 GMO wording correction and cross-breeding data interpretation
+
+- Agent/contributor: ChatGPT development session
+- Repository / branch: `kayceenet/MeritPrep-2.0` / `content/jamb-syllabus-depth-phase-1`
+- Starting exact head: `146fa3dcd88969f563265451eab064908e1f3a5c`
+- Task ID: `BIO-D2-STATEMENT-AUDIT-001`
+- Classification: Targeted correction of a reproducible CI failure plus a demonstrated assessment gap; existing lesson and stable IDs retained.
+- CI diagnosis: Exact-head Android CI [48144017474](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48144017474) completed with failure. Kotlin compilation succeeded; 639 unit tests ran and one failed in `JambBiologyHeredityContentTest.heredityTeachingCoversJambSyllabusStatements` because the teaching text described effects on non-target organisms but did not contain the exact phrase `non-target effects`. Debug APK build and artifact upload were skipped. This was a content/traceability wording defect, not a Kotlin compilation failure.
+- Syllabus basis: Official JAMB IBASS Biology D2 requires analysis of elementary contentious issues involving GMOs, gene therapy and biosafety; it separately requires analysis of cross-breeding experiment data. Source: https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf (D2; printed page 37).
+- Files changed:
+  - `JambBiologyHeredityContent.kt`: GMO biosafety teaching now explicitly names non-target effects and clarifies that these include effects on non-target organisms. Added stable check `bio-heredity-30` under Objective 4, point index 1. It presents a Tt × tt cross with 48 tall and 52 short offspring among 100, and assesses the correct inference: the observation is consistent with an expected 1:1 ratio but does not prove the model. Distractor feedback addresses finite-sample variation, the incorrect TT inference and unsupported polygenic interpretation.
+  - `JambBiologyHeredityContentTest.kt`: inventory raised to 30 checks; teaching assertion explicitly requires the phrase `non-target effects`.
+  - `JambBiologyDeepContentTest.kt`: Heredity inventory and distractor feedback updated to 30 unique checks / 90 explanations; added direct mapping and scientific-interpretation assertions for `bio-heredity-30`.
+  - Updated Heredity registry, JAMB Biology crosswalk, master register and live work-state.
+- Source/test commits: `2424cfbdf1f6f73ecafc1920e21b77f0e00faaa3` (content), `0bd7dbad363745942dd3d8d0cab3c2c6fc189e84` (focused inventory), `092520e2cb4ea82192933d074bdac2d40c3f94ce` (deep regression tests), `b74f0d75e08ec55a5085b3d351526fbd2f498198` (explicit GMO phrase test). Documentation commits: `c406595a88928cc92fab0e2c0c9d61db13dc873c`, `f52c7f8180d99b6801fb8858442f2267d03e39de`, `2bb261983ab7f556bb4f45b98e812923c9fe1ffe`, `bbe3eeea7c34ad369462b5572cf24ab9efe1fad1`, `0f74fb2f5c06559bb3d25528671639de1338a9c0`, `56df00d432eced843fe591232f6f58fbb472b93c`.
+- Verification status: Corrected source and tests are committed. Exact-head Android CI for the corrected 30-check state is pending; no passing test/build or APK artifact is claimed.
+- Lesson status: IN DEVELOPMENT. D2 outcome coverage is strengthened but still needs complete statement-by-statement review, WAEC primary-syllabus verification, independent Biology review, project/practical review, rights validation and physical-device acceptance.
+- Next task: Trigger and inspect exact-head CI for the corrected branch; if green, continue the D2 audit with the next evidence-backed gap. Do not mark Heredity complete.
