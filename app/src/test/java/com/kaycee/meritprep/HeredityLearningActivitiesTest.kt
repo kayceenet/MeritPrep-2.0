@@ -75,6 +75,17 @@ class HeredityLearningActivitiesTest {
     }
 
     @Test
+    fun recombinantMedicalProductCaseStudyHasCompleteTwentyMarkRubric() {
+        assertEquals(20, recombinantMedicalProductProjectRubric.sumOf { it.second })
+        assertTrue(recombinantMedicalProductProjectRubric.all { it.first.isNotBlank() && it.second > 0 })
+        assertTrue(recombinantMedicalProductProjectRubric.any { it.first.contains("host-selection") })
+        assertTrue(recombinantMedicalProductProjectRubric.any { it.first.contains("quality") })
+        RecombinantMedicalProduct.entries.forEach { product ->
+            assertEquals(5, recombinantProductionStages(product).size)
+        }
+    }
+
+    @Test
     fun recombinantMedicalProductLabDistinguishesThreeProductClassesAndTheirQualityNeeds() {
         val insulin = recombinantProductLearningProfile(RecombinantMedicalProduct.INSULIN)
         val interferon = recombinantProductLearningProfile(RecombinantMedicalProduct.INTERFERON)
