@@ -490,3 +490,16 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - Test commits: `6d59ea4d47428b38cf9ceed4a14b6f0c25f34411` (rubric assertion) and `206e49397d064d404c96f2653f4480a79e6c6ce6` (301 bank total).
 - Exact-head CI after these corrections is pending; no APK/device acceptance claim.
 - Next action: verify exact-head CI, then continue the D2 statement audit.
+
+
+## 2026-12-09 — X-linked inheritance pedigree and conditional-probability teaching
+
+- Task: `BIO-D2-STATEMENT-AUDIT-001`; lesson `bio-heredity`; branch `content/jamb-syllabus-depth-phase-1`.
+- Baseline verification: exact-head run [48236310547](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48236310547) passed all unit tests, debug APK build and upload on `65b010b2402848dbb2028c6f26337167025af771`. Job `148072221831` completed all steps successfully. Artifact `MeritPrep-debug-apk`, ID `16251973462`, size 20,758,099 bytes. This verifies the prior recombinant-products batch, not the new X-linked edits.
+- Audit finding: Objective 5, point 1 gave a brief carrier-mother cross result but did not teach all four outcomes, conditional risk when a child's sex is known, or pedigree clues.
+- Source change: expanded X-linked recessive teaching to include hemizygosity, X transmission from father to daughters, Y transmission from father to sons, no father-to-son transmission of an X-linked allele, and cautious pedigree interpretation. Distinguished X-linked inheritance from sex-influenced expression.
+- Worked example: carrier mother `XᴴXʰ` × unaffected father `XᴴY`; four equally likely outcomes; 25% affected-child probability overall; 50% affected probability among sons. Explicitly says each pregnancy has the same model probabilities.
+- Regression test: `xLinkedWorkedExampleDistinguishesOverallAndConditionalRiskAndPedigreeClues`. No concept-check ID or inventory increase.
+- Source commit: `44336b0b923fbb32e6790bcf4fba95c51e39c59d`; test commit: `0998d40ffdc064469edbbf7aae73a99f8c3a49e7`.
+- Exact-head CI for these two commits and the following documentation commit is pending; no APK/device test claim is made for the new X-linked batch.
+- Next action: inspect exact-head CI, then continue the D2 academic audit without adding redundant checks.

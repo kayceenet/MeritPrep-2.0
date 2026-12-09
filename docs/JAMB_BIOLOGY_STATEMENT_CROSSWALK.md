@@ -233,3 +233,10 @@ Quiz-stage evidence for the D2 recombinant-products outcome is now strengthened 
 
 
 Project-stage evidence for D2 Objective 9 now includes a 20-mark recombinant medical-product case study in addition to the separate conventional breeding project. Learners research one selected product (insulin, interferon or therapeutic enzyme), explain gene/vector/host selection, production and recovery, purification, product-specific quality checks, and biosafety/ethical/regulatory limitations. Three additional project-verification questions assess host suitability, quality controls and the identity of the final therapeutic product. This supports application of the recombinant-products syllabus statement; independent academic review remains pending.
+
+
+### D2 sex-linked inheritance — deeper pedigree and probability evidence (9 December 2026)
+
+Objective 5, point 1 now includes a complete worked X-linked recessive cross for carrier mother `XᴴXʰ` and unaffected father `XᴴY`. The example enumerates all four expected genotypes/phenotypes, calculates the 25% affected-child probability and distinguishes it from the 50% conditional probability among sons. Teaching explains hemizygosity, father-to-daughter X transmission, father-to-son Y transmission and pedigree clues associated with carrier mothers. It explicitly cautions that pedigree clues are not proof in isolation. The existing check `bio-heredity-25` continues to guard the distinction between standard X-linked recessive conditions and common pattern baldness as a sex-influenced, often polygenic trait.
+
+Regression: `xLinkedWorkedExampleDistinguishesOverallAndConditionalRiskAndPedigreeClues`. No additional D2 outcome, teaching point or concept-check ID was created. Independent academic review remains pending.

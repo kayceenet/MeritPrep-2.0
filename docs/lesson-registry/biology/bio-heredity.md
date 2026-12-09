@@ -234,3 +234,12 @@ The existing breeding project and rubric remain unchanged. No additional lesson 
 ### Project/Quiz regression repair note — 9 December 2026
 
 Exact-head CI [48235874769](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48235874769) compiled the Kotlin source and tests, then ran 649 unit tests. Two assertions failed: the new 20-mark project test looked for “quality” in a rubric criterion that explicitly says “purity”, and `LearningCatalogTest.originalBiologyQuestionsCoverEverySyllabusUnit` retained the old 297-item bank total. The rubric test now checks “purity”, and the global topic-bank test now expects 301. No production source defect was indicated by these two failures. The workflow skipped debug APK build and upload; the corrected test expectations require exact-head CI.
+
+
+### X-linked inheritance — pedigree interpretation and conditional probability (9 December 2026)
+
+Objective 5, teaching point 1 has been expanded beyond a single cross outcome. The teaching now explains hemizygosity in the introductory X-linked recessive model, transmission of a father's X chromosome to daughters and Y chromosome to sons, and the absence of direct father-to-son transmission of an X-linked allele. It describes pedigree clues (affected males connected through carrier mothers and affected fathers passing the allele to daughters) while cautioning that clues alone do not prove a pattern.
+
+The worked example uses a carrier mother (`XᴴXʰ`) and unaffected father (`XᴴY`). It lists the four equally likely outcomes, calculates the 25% probability of an affected child overall, and distinguishes this from the 50% probability among sons when the child's sex is already specified. It states that each pregnancy has the same model probabilities and avoids treating a small family pedigree as deterministic evidence.
+
+Regression test: `xLinkedWorkedExampleDistinguishesOverallAndConditionalRiskAndPedigreeClues`. No new objective, teaching point or concept-check ID was added. Existing check `bio-heredity-25` continues to distinguish standard X-linked recessive examples from common pattern baldness as a sex-influenced, often polygenic trait. Independent academic review remains outstanding.

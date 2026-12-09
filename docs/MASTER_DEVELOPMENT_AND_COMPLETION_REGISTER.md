@@ -462,3 +462,15 @@ Append a new entry after each coherent implementation or audit batch. Do not ove
 ### Verification correction — recombinant products Project/Quiz batch (9 December 2026)
 
 Exact-head CI [48235874769](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48235874769) on `bb7ff4d0a2220bb05ace42139f681c8d9e49c167` compiled source/tests and ran 649 unit tests; two assertions failed. `HeredityLearningActivitiesTest.recombinantMedicalProductCaseStudyHasCompleteTwentyMarkRubric` expected a “quality” rubric label although the rubric criterion uses “purity”; corrected to assert “purity”. `LearningCatalogTest.originalBiologyQuestionsCoverEverySyllabusUnit` expected 297 after the bank had grown to 301; corrected to 301. APK build/upload were skipped. No passing verification claim until exact-head rerun.
+
+
+## 2026-12-09 — D2 sex-linked inheritance worked-example depth
+
+- **Task:** `BIO-D2-STATEMENT-AUDIT-001`; lesson `bio-heredity`; JAMB D2 Objective 5, point 1.
+- **Gap identified:** The existing X-linked recessive example only stated that half of sons would be affected and half of daughters would be carriers. It did not enumerate all four offspring outcomes, distinguish unconditional from conditional risk, or teach how to interpret pedigree transmission.
+- **Teaching change:** Expanded the point to explain hemizygosity, father-to-daughter X transmission, father-to-son Y transmission, no direct father-to-son transmission of an X-linked allele, and pedigree clues involving carrier mothers. The text cautions that pedigree clues alone do not establish a mode of inheritance.
+- **Worked example:** For carrier mother `XᴴXʰ` × unaffected father `XᴴY`, enumerates four equally likely outcomes: unaffected non-carrier daughter, carrier daughter, unaffected son and affected son. It calculates 25% affected-child risk overall and 50% affected risk conditional on the child being a son, clarifying that each pregnancy retains the same model probabilities.
+- **Regression:** Added `xLinkedWorkedExampleDistinguishesOverallAndConditionalRiskAndPedigreeClues`. Existing stable checks and syllabus inventory are unchanged: 10 objectives, 22 teaching points, 36 concept checks, 108 mapped distractor explanations. Biology question bank remains 301 (A/B/C/D correct-option counts 76/75/75/75).
+- **Source commit:** `44336b0b923fbb32e6790bcf4fba95c51e39c59d`; **test commit:** `0998d40ffdc064469edbbf7aae73a99f8c3a49e7`.
+- **Latest prior CI:** [48236310547](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48236310547) passed all tests, debug APK build and artifact upload for head `65b010b2402848dbb2028c6f26337167025af771`. It predates the X-linked commits; exact-head CI for this new batch is pending.
+- **Next action:** Verify exact-head CI, then continue the remaining D2 statement-level academic review and WAEC syllabus confirmation. Do not inflate check counts or treat source-level mapping as independent academic approval.
