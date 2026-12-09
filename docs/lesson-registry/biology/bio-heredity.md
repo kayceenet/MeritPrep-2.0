@@ -284,3 +284,8 @@ Objective 4, point 1 no longer states that WAEC does not require formal genetic-
 ### Breeding investigation — environment-group analysis (9 December 2026)
 
 The breeding project captures one row per offspring with a replicate label, target-trait presence/absence and environmental-condition label. Its analysis now reports combined sample totals, replicate-level counts/percentages and environment-level counts/percentages. Students must interpret differences cautiously: the grouped observations show association only and do not establish causation. Parent genotype, sample size, controls, repeatability and other variables belong in the evaluation. Regression assertions cover the environment summaries. No objective, stable check, question or rubric mark allocation changed.
+
+
+### DNA replication Virtual Lab refinement (9 December 2026)
+
+The DNA panel retains interactive complementary-strand entry and the two semi-conservative daughter-molecule display. A guided five-stage selector now explains: (1) helicase-mediated strand separation, (2) RNA primer formation by primase, (3) DNA polymerase extension in the 5′→3′ direction while reading the template 3′→5′, (4) continuous leading-strand synthesis and discontinuous lagging-strand synthesis through Okazaki fragments joined by DNA ligase, and (5) semi-conservative daughter molecules plus proofreading/repair. Regression test: `dnaReplicationLabExplainsTheFiveCoreStagesAndStrandDirection`. The panel is a teaching model; it is not a wet-lab experiment or a full molecular animation. Exact-head CI for the new stage selector is pending.
