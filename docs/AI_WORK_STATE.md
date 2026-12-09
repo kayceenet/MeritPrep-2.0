@@ -177,3 +177,12 @@
 - Production source compiled. Corrected the test only by assigning the checked value with an explicit non-null assertion before checking its fields; no production logic or activity content changed.
 - Repair commit: `2fb22b8373718d27e7d0583c4dfe589ff686530a`.
 - New exact-head CI is required; no APK or technical acceptance is claimed for the root-tip activity yet.
+
+
+## 2026-12-09 — ABO phenotype/genotype distinction
+
+- Audited the ABO inheritance Virtual Lab and found that the cross simulator correctly used six parental genotypes, but the learner panel did not explicitly explain that phenotype A can arise from IᴬIᴬ or Iᴬi and phenotype B from IᴮIᴮ or Iᴮi. This distinction matters because a blood-group label alone may not establish the parental genotype needed for a cross calculation.
+- Added a phenotype-to-compatible-genotype mapping for A, B, AB and O, displayed the distinction in the existing ABO panel, and added a regression test including unsupported phenotype input.
+- Source commits: c258a3384282f0496778c208c757ef8451d0b263 (mapping), cf08241487c63f399f7321d8618b2255fc1d4df1 (learner panel); test commit: c01cd3042707904b54a36dca53b082c510eea0ce.
+- ABO remains a simplified inheritance model, separate from Rh(D), transfusion compatibility and clinical decisions. Exact-head CI is required; this addition is not yet verified by CI or device testing.
+- X-linked panel audit: current simulation and tests already distinguish maternal X transmission, paternal X-to-daughter/Y-to-son transmission, carrier females and affected males/females under the stated recessive model. No duplicate content was added. Next: exact-head CI, then review the remaining D2 lesson and practical evidence against the official syllabus crosswalk.
