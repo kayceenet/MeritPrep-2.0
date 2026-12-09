@@ -894,6 +894,23 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun ecologyFactorsChecksRemainGroupedByTheFourTeachingObjectives() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-ecology-factors")
+        val expectedGroups = listOf(
+            listOf("bio-eco-fac-01", "bio-eco-fac-02", "bio-eco-fac-03"),
+            listOf("bio-eco-fac-04", "bio-eco-fac-05", "bio-eco-fac-06"),
+            listOf("bio-eco-fac-07", "bio-eco-fac-08", "bio-eco-fac-09"),
+            listOf("bio-eco-fac-10", "bio-eco-fac-11", "bio-eco-fac-12")
+        )
+
+        assertEquals(expectedGroups, objectives.map { objective -> objective.checks.map { it.id } })
+        assertTrue(objectives.all { it.points.size == 3 && it.checks.size == 3 })
+        assertTrue(objectives.all { objective ->
+            objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
+        })
+    }
+
+    @Test
     fun ecologicalInteractionsUnitCoversFourObjectivesAndIndependentConceptChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-interactions")
         assertEquals(4, objectives.size)
