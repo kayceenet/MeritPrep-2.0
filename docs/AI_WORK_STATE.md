@@ -4,7 +4,7 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest implementation/test commits:** root-tip practical source `8c2a983f9a514f179f175063d5e8a6d287d41219`; tests `bb8da4525988981c639e6969bd41db31f309e1b3`. Exact-head CI for the maize practical passed on `2a6a5ad1e09a62c1e9a46bfa1b282d18449daef7`; the new root-tip batch requires its own exact-head CI.
+**Latest implementation/test commits:** root-tip practical source `8c2a983f9a514f179f175063d5e8a6d287d41219`; tests `bb8da4525988981c639e6969bd41db31f309e1b3`; nullable-assertion CI repair `2fb22b8373718d27e7d0583c4dfe589ff686530a`. Exact-head CI is pending after the test repair.
 
 ## Current work item
 
@@ -17,9 +17,9 @@
 - **Practical/project evidence:** Breeding project captures one row per offspring with replicate and environment labels, plus target-trait presence/absence. It reports combined, replicate and environmental-group counts/percentages. The 26-mark rubric requires research question/hypothesis, parent rationale, inheritance model, expected probabilities, sampling/raw data, observed-versus-expected calculations, breeding/diversity evaluation and environmental/ethical limitations. The written report remains necessary; the data-entry UI alone is not a complete investigation.
 - **Assessment inventory:** 10 objectives, 22 teaching points, 36 concept checks, 108 mapped concept-check distractor explanations; 30 Heredity quiz questions. The complete Heredity bank has direct mappings across all eleven local D2 objective IDs and answer-specific distractor explanations. Biology question bank: 313 items; correct-option distribution A/B/C/D = 79/78/78/78.
 - **New regressions:** `maizeCobInvestigationRetainsReplicatesAndDistinguishesPooledFromMeanPercentages`, `maizeCobInvestigationRejectsMissingLabelsAndInvalidOrEmptyCounts`, and `heredityBreedingProjectRubricTotalsTwentySixMarks`; DNA regression remains `dnaReplicationLabExplainsTheFiveCoreStagesAndStrandDirection`.
-- **Verification:** Exact-head CI [48277578019](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48277578019) passed on `c1ac67b595f10838b26bc72578adc2f12e1c86ce`, including unit tests, debug APK build and upload. Artifact `MeritPrep-debug-apk`, ID `16270612993`, SHA-256 `ed4af0567430f718b4d94215b456dbb8cc4764aea822a51c9c35d7976d23c0ae`. This verifies the DNA replication implementation, not the newer maize replicated-data implementation. A fresh exact-head CI is required.
+- **Verification:** Maize practical exact-head CI [48279616005](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48279616005) passed on `2a6a5ad1e09a62c1e9a46bfa1b282d18449daef7`, including unit tests, debug APK build and upload. Root-tip CI [48284124285](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48284124285) failed at test compilation because the test accessed a nullable result after a non-smart-casting assertion; fixed in `2fb22b8373718d27e7d0583c4dfe589ff686530a`. New exact-head CI required. Earlier DNA replication CI remains passed on `c1ac67b595f10838b26bc72578adc2f12e1c86ce`.
 - **Outstanding:** current exact-head CI and artifact check; independent Biology review; statement-by-statement D2 academic sign-off; current WAEC-issued syllabus verification; external-resource rights validation; physical-device acceptance.
-- **Next action:** Verify exact-head CI for root-tip mitotic-index capture; then continue the remaining D2 panel audit. Keep WAEC claims provisional until a current WAEC primary syllabus is directly verified.
+- **Next action:** Verify exact-head CI after nullable test fix; then audit the ABO and X-linked panels for family-risk interpretation boundaries and assessment traceability. Keep WAEC claims provisional until a current WAEC primary syllabus is directly verified.
 
 ## Rules for keeping this state live
 
@@ -169,3 +169,11 @@
 - Added tests: `rootTipMitoticIndexUsesDividingCellsOverAllCells` and `rootTipMitoticIndexRejectsInvalidOrZeroTotalCounts`.
 - Source commit: `8c2a983f9a514f179f175063d5e8a6d287d41219`; test commit: `bb8da4525988981c639e6969bd41db31f309e1b3`.
 - Status: implemented; exact-head CI pending. This is a WAEC-style practical extension and not a newly claimed JAMB D2 outcome. Current WAEC syllabus confirmation, independent Biology review and physical-device acceptance remain open.
+
+
+## 2026-12-09 — Root-tip CI compile repair
+
+- Exact-head run `48284124285` on `7099ce6b835d641e41efab7db95756d06d15cf61` reached Kotlin unit-test compilation and failed because the test accessed a nullable `RootTipMitoticIndex?` after `assertNotNull`, which did not smart-cast that local variable.
+- Production source compiled. Corrected the test only by assigning the checked value with an explicit non-null assertion before checking its fields; no production logic or activity content changed.
+- Repair commit: `2fb22b8373718d27e7d0583c4dfe589ff686530a`.
+- New exact-head CI is required; no APK or technical acceptance is claimed for the root-tip activity yet.
