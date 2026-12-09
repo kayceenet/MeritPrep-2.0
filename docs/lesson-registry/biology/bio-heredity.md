@@ -90,7 +90,7 @@ Important distinctions include:
 
 ### Virtual Lab — inheritance models
 
-`HeredityInheritanceLab()` is routed from the Virtual Lab stage and now contains twelve panels:
+`HeredityInheritanceLab()` is routed from the Virtual Lab stage and now contains fourteen panels:
 
 1. Monohybrid inheritance with selectable parental genotypes and offspring probabilities.
 2. Dihybrid inheritance with a 4×4 gamete grid and the assumptions behind the 9:3:3:1 ratio.
@@ -102,6 +102,8 @@ Important distinctions include:
 8. Breeding-risk investigation comparing specified parental genotypes and explaining inbreeding/outbreeding limits.
 9. HbA/HbS inheritance with selectable HbAA, HbAS and HbSS parental genotypes.\n10. Rh(D) inheritance with selectable DD, Dd and dd parental genotypes; the panel separates antigen inheritance from maternal anti-D sensitisation.\n11. GMO biosafety evidence review with selectable trait and gene-flow pathway plus receiving-environment, gene-flow, non-target, food/feed, resistance-management and monitoring evidence checks.
 12. Gene-therapy evidence review with somatic/germline target selection, broad intervention approaches and seven evidence domains; it reports recorded evidence and open questions without clinical scoring or treatment advice.
+13. Meiosis and fertilisation model for unlinked AaBb, independent assortment, selectable gametes and zygote formation; crossing-over positions and linked-gene recombination frequencies are not simulated.
+14. Trait classification exercise for inherited, acquired and multifactorial characteristics, with six explained cases and scored feedback.
 
 The models state their assumptions and limits. Expected ratios are probabilities, not guaranteed counts for a small family or offspring sample. The ABO panel is an educational inheritance model, not a clinical transfusion compatibility tool.
 
@@ -322,7 +324,7 @@ A distribution audit of the 30-item mapped Heredity bank found that outcomes o1,
 - `bio-her-032` (o6): selection after crop cross-breeding, segregation in later generations and replicated trials for stability across environments.
 - `bio-her-033` (o7): balanced inbreeding/outbreeding trade-offs, including homozygosity, recessive-allele exposure, heterozygosity and possible disruption of local adaptation.
 
-The mapped D2 practice bank now contains 45 items. Direct item counts by outcome are o1=3, o2=5, o3=4, o4=4, o5=9, o6=2, o7=2, o8=2, o9=4, o10=4 and o11=6. Every item retains a single explicit D2 mapping, a correct-answer explanation and three option-specific distractor rationales. The complete Biology bank contains 328 items with an exactly balanced key distribution of A=82, B=82, C=82 and D=82. Exact-head CI [48305974574](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48305974574) passed on `c291ce697f0a4f77d179206177a8878358af7218`: 673 tests, debug APK build and artifact upload succeeded; artifact ID `16286036093`, SHA-256 `59de9742eb770d9dc4c2166e7526bae9c1cd61233a69edeab118cdc03b42d7c6`.
+The mapped D2 practice bank now contains 49 items. Direct item counts by outcome are o1=3, o2=5, o3=4, o4=4, o5=9, o6=4, o7=4, o8=2, o9=4, o10=4 and o11=6. Every item retains a single explicit D2 mapping, a correct-answer explanation and three option-specific distractor rationales. The complete Biology bank contains 332 items with an exactly balanced key distribution of A=83, B=83, C=83 and D=83. Exact-head CI [48305974574](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48305974574) passed on `c291ce697f0a4f77d179206177a8878358af7218`: 673 tests, debug APK build and artifact upload succeeded; artifact ID `16286036093`, SHA-256 `59de9742eb770d9dc4c2166e7526bae9c1cd61233a69edeab118cdc03b42d7c6`.
 
 Tests now assert 33 Heredity items, all eleven D2 objective mappings, exact mappings for the three new items, complete distractor coverage and the 316-item whole-bank total. These are implementation and automated traceability checks, not independent academic approval. Exact-head CI is required.
 
@@ -451,3 +453,17 @@ The statement-level audit found that the previous outcome 3/4 assessment contain
 The panel 13 simulation remains a simplified independent-assortment/random-union model; it does not simulate chromosome movement or linked-gene recombination frequencies. The new questions extend assessment without claiming those limits have been modelled.
 
 Question-bank totals are now 45 Heredity items and 328 Biology items. Outcome counts: o1=3, o2=5, o3=4, o4=4, o5=9, o6=2, o7=2, o8=2, o9=4, o10=4, o11=6. The complete Biology bank's correct-answer positions remain balanced at A=82, B=82, C=82 and D=82. Exact-head CI is pending.
+
+
+## D2 outcomes 6–7 — crop/livestock improvement and inbreeding/outbreeding assessment extension
+
+The outcome-by-outcome quiz audit found that outcomes 6 and 7 each had only two directly mapped practice items, with the o6 questions both centred on multi-generation selection and the o7 questions both providing broad comparison statements. Four original questions extend the distinct application contexts:
+
+- `bio-her-046` (o6): combines heat tolerance and milk yield through documented livestock cross-breeding, offspring records and comparable local trials.
+- `bio-her-047` (o6): evaluates parent animals using replicated offspring growth/health evidence, parentage and environmental records rather than appearance alone.
+- `bio-her-048` (o7): responds to increased recessive disorders and reduced fertility in a closed herd through carefully planned, evaluated outcrossing rather than assuming unrelatedness guarantees health.
+- `bio-her-049` (o7): explains how repeated self-pollination can increase homozygosity and help establish uniform plant lines while exposing harmful recessive alleles.
+
+The existing breeding Project remains the extended independent application: it captures individual offspring observations, replicate labels and environmental conditions, calculates pooled/replicate/environment summaries, compares observed and expected proportions, and uses the 26-mark rubric. The existing Breeding risk Virtual Lab remains a specified-genotype model and explicitly avoids treating unrelatedness as proof of an AA genotype. No duplicate Project or Lab was created.
+
+The Heredity bank now contains 49 mapped items; o6 and o7 each have four direct questions. The whole Biology bank contains 332 questions, balanced at A=83, B=83, C=83 and D=83. Exact-head CI for the current source/test/documentation head is pending; no new APK or device acceptance is claimed. Status remains IN DEVELOPMENT.
