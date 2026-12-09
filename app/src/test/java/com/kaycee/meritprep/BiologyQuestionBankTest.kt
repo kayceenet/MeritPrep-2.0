@@ -579,6 +579,7 @@ class BiologyQuestionBankTest {
         expectedAddedMappings.forEach { (id, objective) ->
             assertEquals("Incorrect direct D2 mapping: $id", listOf(objective), questions.getValue(id).syllabusObjectiveIds)
         }
+        assertEquals(listOf("jamb-bio-d2-o1"), questions.getValue("bio-her-010").syllabusObjectiveIds)
 
         questions.values.forEach { question ->
             assertTrue("Missing objective mapping: ${question.id}", question.syllabusObjectiveIds.isNotEmpty())
