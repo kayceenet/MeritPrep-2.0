@@ -406,3 +406,8 @@ The Examples stage now displays all 22 existing worked applications from the ten
 | o11 | X-linked recessive inheritance and maternal X transmission in the common XX/XY model |
 
 Implementation: JambBiologyHeredityExamplesStage() and HeredityContextCaseStage() in HeredityStageActivities.kt. The previous single generic Tt × Tt Heredity Context scenario is not rendered alongside the new case library. The existing 36 concept checks, 37 mapped quiz items, twelve Virtual Lab panels and Project-stage case studies are retained. New-stage regression tests passed in exact-head CI [48329984368](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48329984368) on `013e13e1dac0da872cf117ad2ad469426ccb77cf`, including unit tests, debug APK build and artifact upload (artifact ID `16299320745`). The verification-record documentation update requires a new exact-head CI run; academic completeness remains IN DEVELOPMENT.
+
+
+### D2 stage progression and assessment gate verification — 9 December 2026
+
+The Heredity route uses the existing six-stage order: Concepts, Examples, Context/Applications, Virtual Lab, Project and Quiz. The concept stage remains incomplete until all 36 mapped concept checks across the ten lesson objectives have been completed. Each subsequent stage requires completion of all preceding stages. The quiz mastery helper is a strict `scorePercent > 80` test, so 80% does not unlock the next lesson and 81% does. Three regression tests were added in `HeredityStageActivitiesTest.kt` (commit `eb93a8ff7424ba282a2d1e29a64591b2441959df`). Exact-head CI is pending. These are software progression checks; they do not certify that the question bank is academically sufficient for each syllabus outcome.
