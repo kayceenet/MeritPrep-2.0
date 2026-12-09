@@ -99,7 +99,7 @@ class JambBiologyHeredityContentTest {
             "hemizygous",
             "every daughter",
             "every son",
-            "no father-to-son transmission",
+            "absence of father-to-son transmission",
             "pedigree"
         ).forEach { term ->
             assertTrue("Missing pedigree interpretation principle: $term", teaching.contains(term))
