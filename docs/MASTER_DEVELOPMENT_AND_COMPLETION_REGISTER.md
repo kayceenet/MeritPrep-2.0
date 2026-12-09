@@ -549,3 +549,8 @@ A test-data arithmetic review caught and corrected the expected pooled totals in
 ### 9 December 2026 — Root-tip practical data capture and mitotic-index calculation
 
 Academic review of the Heredity DNA/chromosome lab found that the prepared-slide instructions described observation and drawing but did not let learners record cell-stage observations or calculate a result. Added a count worksheet for interphase, prophase, metaphase, anaphase and telophase, with a validated mitotic-index calculation. The calculation uses dividing cells (prophase through telophase) over all cells counted, including interphase. Simulated starting data are labelled; interpretation warns against treating mitotic index alone as proof of growth rate. Added regression tests for the calculation and invalid/zero-total input. This is a WAEC-style practical extension, not a new JAMB D2 outcome. Source `8c2a983f9a514f179f175063d5e8a6d287d41219`; tests `bb8da4525988981c639e6969bd41db31f309e1b3`. Exact-head CI pending.
+
+
+### 9 December 2026 — ABO genotype inference clarification
+
+The existing ABO cross simulator already models all six parental genotypes and calculates phenotype outcomes. The learner panel now explicitly distinguishes phenotype from genotype: A may be IᴬIᴬ or Iᴬi; B may be IᴮIᴮ or Iᴮi; AB is IᴬIᴮ; O is ii. Added a small tested mapping helper and explanatory panel text. This prevents learners from assuming that an A or B blood-group label uniquely identifies the genotype needed for a cross. Commits: c258a3384282f0496778c208c757ef8451d0b263, cf08241487c63f399f7321d8618b2255fc1d4df1, c01cd3042707904b54a36dca53b082c510eea0ce. Exact-head CI pending; no device or academic certification claimed.
