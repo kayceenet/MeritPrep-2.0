@@ -928,3 +928,13 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - The WAEC theory tasks do not present formal genetic-probability calculations as required. The optional linkage-frequency calculator remains enrichment because the accessible older harmonised WAEC syllabus mirror does not specify that calculation. The existing onion/lily root-tip practical is reused rather than duplicated.
 - Commits: task bank `d7547a103c70b6b1bb8dc69775d6a96d7f662627`; Quiz-stage route `e3148dcc31413e1ec049202e1bf317fe9b2f75b8`; task-bank tests `d04d0af0e375c46eb46725fc63daf4f9cea448a5`.
 - Updated the WAEC provisional crosswalk, per-lesson registry, master register, live handover and lesson development index. The WAEC primary-source limitation remains open. Exact-head CI must be checked after these documentation commits.
+
+
+## 2026-12-09 — Evolution Context and JAMB objective mapping
+
+- E1 Context now uses an antibiotic-resistance population case. The correct explanation requires inherited variation, selection pressure and differential survival/reproduction across generations; the feedback rejects mutation directed by need. Test: `evolutionTheoryContextExplainsAntibioticResistanceThroughNaturalSelection`.
+- E2 Context now uses an island/mainland lizard comparison combining homologous forelimb anatomy and DNA sequence similarity. Feedback supports common ancestry while avoiding a direct-ancestor claim. Test: `evolutionEvidenceContextCombinesHomologyAndMolecularEvidenceWithoutClaimingDirectAncestry`.
+- Added direct JAMB objective IDs to existing Evolution practice items. E1 has two internal IDs for its two official objective statements; four questions map directly and six supporting modern-mechanism items remain unmapped. E2 has three internal IDs for its three official objective statements; nine questions map directly and the biogeography item remains supporting enrichment.
+- Added regression tests for exact mappings and boundaries. No question count, answer distribution or stable question ID changed. The E1/E2 crosswalk and lesson registries now record the Context cases and objective mappings.
+- The existing E1 natural-selection inquiry lab, E1 26-mark project, E2 stratigraphy lab, E2 26-mark evidence matrix and four WAEC theory tasks / 27 marks are retained. This batch adds missing Context and mapping traceability rather than duplicating existing lab or project work.
+- Source/test commits: `50edae5450cd7c7e49c6b0ada3fe75b8ea3d6b19`, `7e7d8d87511623748ee1d0153a18c1824d2331e3`, `2d367ec12260a2e2c36090850d6b5394e107881b`, `e65c0ca9286e4ab20ab118d72d6fe7c41572ff3d`, `87d0efedbd4dc0e8426ed9f93486840d159cf5ee`. Exact-head CI pending; no APK/device acceptance claim.
