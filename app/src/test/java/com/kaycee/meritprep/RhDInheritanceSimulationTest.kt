@@ -8,7 +8,7 @@ class RhDInheritanceSimulationTest {
     @Test
     fun heterozygousPositiveByNegativeCrossGivesHalfPositiveAndHalfNegative() {
         val result = RhDInheritanceSimulation.evaluate(RhDGenotype.HETEROZYGOUS, RhDGenotype.NEGATIVE)
-        assertEquals(listOf("Dd", "dd", "Dd", "dd"), result.combinations)
+        assertEquals(listOf("Dd", "Dd", "dd", "dd"), result.combinations)
         assertEquals(50.0, result.outcomes.single { it.genotype == "Dd" }.percentage, 0.000001)
         assertEquals(50.0, result.outcomes.single { it.genotype == "dd" }.percentage, 0.000001)
     }
