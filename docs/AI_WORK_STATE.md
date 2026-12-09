@@ -5,12 +5,12 @@
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
 **Latest verified baseline:** `6afc6fbcf255c676c60e93f8f113b5868995cb5e`. Exact-head Android CI [48222415164](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48222415164) passed unit tests, debug APK build and upload. Artifact `MeritPrep-debug-apk`, ID `16245827618`, SHA-256 `41d7d725bd96502a7ad67809c265369f28f10f25955365f448c26b76d459797b`, expires 23 Dec 2026.  
-**Current unverified batch:** Source commit `7655b1adaeb1a428f7d468555b08513b28e704ae`; regression test `e5f417a0fdc58f562aaaff7fcffde8a3851d0ad3`; lesson-audit mapping `8d16d91ca340a8b44e9fb14f32ab5a10a151f952`; session-log reconciliation `0e336d547bf713b6116b400571a47b0d22f4b980`. Exact-head Android CI for the final combined head must pass before this batch is marked technically verified.
+**Current unverified batch:** Source commit `7655b1adaeb1a428f7d468555b08513b28e704ae`; focused regression test `e5f417a0fdc58f562aaaff7fcffde8a3851d0ad3`; lesson-audit mapping `8d16d91ca340a8b44e9fb14f32ab5a10a151f952`; session-log reconciliation `0e336d547bf713b6116b400571a47b0d22f4b980`. CI [48224607572](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48224607572) failed on a stale assertion in `JambBiologyDeepContentTest.kt:446` that still expected `bio-heredity-36` to assess random fertilisation. Corrected that assertion to test the new linkage question and Objective 3 point 0 in commit `1120189b2bc89002e09dd57ff94d0e2babc8e4e4`. The corrected head still requires exact-head CI.
 
 ## Current work item
 
 - **Task ID:** `BIO-D2-STATEMENT-AUDIT-001`
-- **Status:** IN DEVELOPMENT; a targeted assessment de-duplication correction is implemented and awaiting exact-head verification.
+- **Status:** IN DEVELOPMENT; assessment de-duplication is implemented. A stale regression assertion was found in CI and corrected; exact-head CI for the repair is pending.
 - **Subject / lesson:** Biology / `bio-heredity` — Heredity and Genetics.
 - **Syllabus topic:** JAMB D2 — Heredity, with separately labelled WAEC extensions.
 - **Current subtopic:** Linkage and its effect on independent assortment (Objective 3, teaching point index 0).
@@ -19,7 +19,7 @@
 - **Verified baseline:** Exact-head CI [48222415164](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48222415164) passed unit tests, debug APK build and artifact upload for `6afc6fbcf255c676c60e93f8f113b5868995cb5e`; this predates the linkage change.
 - **Files changed:** `app/src/main/java/com/kaycee/meritprep/JambBiologyHeredityContent.kt`; `app/src/test/java/com/kaycee/meritprep/JambBiologyHeredityContentTest.kt`; `docs/AI_WORK_STATE.md`; `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`; `docs/LESSON_DEVELOPMENT_REGISTRY.md`; `docs/lesson-registry/biology/bio-heredity.md`; `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`; `docs/DEVELOPMENT_SESSION_LOG.md`.
 - **Outstanding acceptance:** Exact-head CI for the combined batch; detailed review of all 11 D2 outcomes; authoritative WAEC syllabus verification; independent Biology review; practical-method review; external-resource rights validation; physical-device acceptance.
-- **Next action:** Verify exact-head CI for the final branch head. If green, continue the next unresolved D2 assessment-quality gap without creating duplicate checks.
+- **Next action:** Verify exact-head CI for `1120189b2bc89002e09dd57ff94d0e2babc8e4e4`. If green, continue the next unresolved D2 statement/assessment gap without creating duplicate checks.
 
 ## Rules for keeping this state live
 
