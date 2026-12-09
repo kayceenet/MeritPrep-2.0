@@ -506,8 +506,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun heredityDistractorFeedbackExplainsEveryWrongOptionWithSpecificGenetics() {
         val checks = JambBiologyDeepContent.forTopic("bio-heredity").flatMap { it.checks }
-        assertEquals(30, checks.size)
-        assertEquals(90, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(32, checks.size)
+        assertEquals(96, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
             assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
