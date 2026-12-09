@@ -470,3 +470,14 @@ Current D2 bank: 51 items, distributed o1=3, o2=5, o3=4, o4=4, o5=9, o6=4, o7=4,
 **Outcome 10 — recombinant medical products:** Four mapped quiz items assess recombinant insulin production sequence, purification and batch quality, interferon function and therapeutic-enzyme applications. Teaching traces host/vector expression through product recovery, processing, purification and quality testing. The interactive product lab distinguishes insulin, interferon and enzyme profiles and checks five product-specific production stages. A separate 20-mark case-study Project assesses biological role, gene/vector/host rationale, expression, recovery, purification, quality checks, biosafety, ethics and evidence quality. Existing regression tests cover the three product profiles, host considerations, quality attributes, five production stages and the 20-mark rubric. No duplicate activity was needed.
 
 These audits document current repository evidence; they do not substitute for independent Biology review or official syllabus confirmation. Outcome 11 is the next audit target.
+
+
+## WAEC-only Heredity extension — provisional implementation record (9 December 2026)
+
+The Biology Virtual Lab dispatcher now exposes an additional `bio-heredity` WAEC extension. It is intentionally kept separate from the JAMB D2 statement mapping and contains three original exercises:
+
+1. **Mendelian crosses:** monohybrid F2 (1:2:1 genotype and 3:1 phenotype under complete dominance), dihybrid F2 (9:3:3:1 only under independent assortment and complete dominance), test cross and back cross. Students state parental genotypes, derive gametes, complete crosses and distinguish genotype from phenotype ratios.
+2. **Linkage:** calculate `(recombinant offspring / total offspring) × 100`; explain that linked loci may still be separated by crossing over, and that a result near 50% behaves like independent assortment. Values above 50% trigger a data-classification review rather than an unsupported biological interpretation.
+3. **Chromosome practical:** onion root apical meristem observation using a prepared stained slide or explicitly labelled simulated counts; identify mitotic stages from visible chromosome arrangement, record a fixed sample, draw a representative cell and calculate mitotic index from cells in mitosis divided by all cells observed. Safety, observation limits and a six-mark practical rubric are included.
+
+This extension is implementation evidence only. It does not assert that each item is a verbatim WAEC syllabus statement or that the full practical syllabus has been covered. The WAEC mapping remains PROVISIONAL until checked against a current WAEC-issued primary syllabus and independently reviewed. The JAMB D2 inventory remains 51 Heredity items / 334 Biology items; this WAEC extension does not change those counts.
