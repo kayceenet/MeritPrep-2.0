@@ -610,3 +610,8 @@ CI `48252909722` on `2bcf9cb645dc0f8ed58ce439ef1224318ddad961` failed during Kot
 
 
 | 2026-12-09 | BIO-D2-LAB-ABO-GENOTYPE-001 / exact-head verification | Exact-head Android CI run 48286200707 passed on commit `0906e8e61ad5c44478c5438d0eae3bd61f1ae9de`: unit tests, debug APK build and artifact upload succeeded. Artifact `MeritPrep-debug-apk`, ID `16275145498`, SHA-256 `860ec51d8112dcc6acc4bdbaf2107e15dfa825ac67855fa7c797ac6d2cc3be48`. X-linked audit found existing content sufficient for the simplified recessive model; no duplicate material added. |
+
+
+## 9 December 2026 — Heredity D2 mapped assessment depth
+
+Audited the objective distribution of the 30-item Heredity D2 bank. Outcomes o1, o6 and o7 each had only one direct bank item, although their teaching and deep checks were already present. Added three original items: `bio-her-031` on genotype–environment interaction, `bio-her-032` on crop cross-breeding and selection across generations, and `bio-her-033` on inbreeding/outbreeding trade-offs. Updated the mapping regression and complete-bank size assertion. The Heredity bank is now 33 items; all eleven outcomes have at least two direct items. Whole Biology bank is 316 with exactly balanced answer positions (79 each). Source commit `2dbe305f62b35ef634ebc00437b9e64e7e1b0722`; test commit `58a17dea7620d167b0cd075d5a3a24585e1017b4`. Exact-head CI pending. WAEC primary-source verification, independent review and device acceptance remain open.
