@@ -513,3 +513,12 @@ Reviewed the D2 teaching and 30-item bank against the official JAMB D2 outcomes.
 ### 9 December 2026 — Biology bank aggregate test correction
 
 CI run 48265849442 compiled production and test Kotlin and ran 652 unit tests; 651 passed. The only failure was LearningCatalogTest.originalBiologyQuestionsCoverEverySyllabusUnit, whose expected count was 301. The Heredity expansion increased the actual aggregate to 313. Updated the assertion to 313; this changes no production content or question inventory. Exact-head CI for the correction is pending.
+
+
+### 9 December 2026 — D2 practical/project audit checkpoint
+
+- Exact-head CI [48266422228](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48266422228) on `3bb479693272a909b58618fefea90dc520798d66` ran 652 unit tests: 651 passed, one failed. The failure was an unrelated Heredity wording assertion embedded in the Cell Biology test; removed from the wrong test. No production content changed.
+- The Heredity breeding project UI captures aggregate offspring counts, not a row-level raw dataset, explicit replicate records or environmental trial data. Its report instructions and rubric request raw data and sample size, so the interactive capture does not fully implement every requested evidence field. The maize kernel panel is a separate count/ratio activity and must not be represented as raw breeding-offspring evidence.
+- WAEC official past practicals support training in direct specimen observation, tabulated comparisons, experimental observations/results and labelled drawings (2022 and 2023 Paper 3 examples). These are exam-format references only; current WAEC syllabus scope remains unverified.
+- Exact-head CI for the test correction is pending. No APK artifact or device acceptance is claimed.
+- **Next:** run exact-head CI; then make a deliberate design decision on row-level raw-data/replication capture versus a clearly labelled report-only task with an attached dataset. Preserve all existing IDs and completed lab panels.

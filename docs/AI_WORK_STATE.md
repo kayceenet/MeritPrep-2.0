@@ -4,7 +4,7 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Current branch head at this handover:** `77ec051d3e88ff5d8b5e2c20955e317673039eae` before the aggregate-count test correction.
+**Current branch head at this handover:** `3bb479693272a909b58618fefea90dc520798d66` (aggregate Biology question-count test correction).
 
 ## Current work item
 
@@ -12,7 +12,7 @@
 - **Status:** IN DEVELOPMENT. The Objective 6 breeding-risk Virtual Lab and focused regression test are implemented. Exact-head CI 48241646771 passed tests, debug APK build and artifact upload on documentation head dad050aa3699b640b9d2225a5f03b8d1ef6660db. A D2 quiz-bank expansion is now implemented: 12 new questions (bio-her-019–bio-her-030) map to ten D2 outcomes; existing recombinant-product questions bio-her-015–bio-her-018 are now explicitly mapped to outcome o10. The complete 30-item Heredity bank therefore has direct mappings across all eleven D2 outcomes. Exact-head CI for `2bcf9cb645dc0f8ed58ce439ef1224318ddad961` failed at Kotlin compilation due to a missing closing parenthesis in `bio-her-030`; fixed in `92c1599897b4a36d0382a7b412f5a2f579ae00b2`. The cross-data distractor in `bio-her-023` was also corrected. The latest source/test/docs head `9fd0a007d93e478f4435bd2a37aa9ecb287af316` is awaiting exact-head CI.
 - **Subject / lesson:** Biology / `bio-heredity` — Heredity and Genetics.
 - **Syllabus topic:** JAMB D2 — Heredity, with separately labelled WAEC extensions.
-- **Current subtopic:** Objective 6 — apply heredity to agricultural breeding and compare inbreeding with outbreeding.
+- **Current subtopic:** Practical/project assessment audit — confirm the evidence captured by the breeding investigation, maize data activity and recombinant-product case study.
 - **Completed in this slice:** Added an eighth Virtual Lab tab, “Breeding risk”, with selectable parent genotypes and live expected offspring genotype proportions. It contrasts a known carrier × carrier cross (Aa × Aa: 25% AA, 50% Aa, 25% aa) with a known carrier × homozygous-dominant cross (Aa × AA: 50% AA, 50% Aa, 0% aa). The panel explicitly explains that these outcomes follow from the specified parental genotypes, not from kinship labels alone; an unrelated partner is not automatically AA. It explains increased homozygosity and possible expression of existing recessive alleles under inbreeding, the potential heterozygosity benefit and trade-offs of outbreeding, and the single-locus model's limits.
 - **Existing resources preserved:** Objective 6 teaching points 0–2, checks `bio-heredity-11`, `-12`, `-23`, `-27`, maize-kernel data practical and 26-mark breeding project remain in place. The new lab does not replace or duplicate the data-counting activity or project.
 - **Assessment inventory:** 10 objectives, 22 teaching points, 36 concept checks, 108 mapped concept-check distractor explanations. Biology question bank: 313 items; correct-option positions A/B/C/D = 79/78/78/78. Heredity bank: 30 items. Twelve new questions map to ten D2 outcomes; legacy recombinant-product items `bio-her-015`–`bio-her-018` map to o10. Complete bank coverage spans all eleven D2 outcomes. No deep concept-check ID was added.
@@ -123,3 +123,14 @@
 - The sole failure was LearningCatalogTest.originalBiologyQuestionsCoverEverySyllabusUnit, whose expected aggregate Biology question count remained 301 after the Heredity bank expansion increased the total to 313.
 - Corrected the stale expected count to 313. No production source, question content, IDs, objective mappings or answer positions changed.
 - The subsequent academic-audit batch is commit 77ec051d3e88ff5d8b5e2c20955e317673039eae; its exact-head CI was superseded by this test correction. Verify the latest commit's full unit-test, APK-build and artifact-upload run before technical acceptance.
+
+
+## 2026-12-09 — Exact-head CI regression triage and repair
+
+- Exact-head Android CI run [48266422228](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48266422228) on `3bb479693272a909b58618fefea90dc520798d66` compiled production and test Kotlin and executed 652 unit tests; 651 passed and one failed.
+- The failure was in `JambBiologyDeepContentTest.cellLessonCoversFiveObjectivesAndEveryTeachingPointIsAssessed`: a Heredity Objective 4 breeding-data wording assertion had been placed inside a Cell Biology test and was reading an unrelated Cell Biology teaching point. The assertion was not valid evidence for either lesson and was removed from this test. The Heredity-specific wording regression remains owned by the Heredity test suite.
+- No production lesson, stable ID, activity, assessment item or syllabus mapping was changed. This is a test-isolation correction only.
+- The CI run stopped before debug APK build and artifact upload; no APK is claimed for this head. A fresh exact-head CI run is required after this repair.
+- Practical/project audit findings: the Heredity breeding workspace asks for a research question, hypothesis, parent rationale, expected cross, sample size, observed-versus-expected comparison, environmental influences and limitations, but the interactive inputs capture aggregate target-trait and total-offspring counts rather than a row-level raw dataset or explicit replicate/environment records. The maize-kernel panel supplies a separate count-and-ratio investigation. This distinction must be reflected in assessment instructions; do not claim the interactive project itself captures raw offspring records.
+- WAEC official e-learning evidence includes practical tasks requiring specimen observation, tabulated observable differences, experimental observation/result reporting and labelled biological drawings. This is useful assessment-style evidence, not a substitute for a current WAEC-issued syllabus. Sources checked: [WAEC Biology archive](https://www.waeconline.org.ng/e-learning/Biology/Biomain.html), [2022 Paper 3](https://www.waeconline.org.ng/e-learning/Biology/Bio355mq1.html), [2022 practical weaknesses/remedies](https://www.waeconline.org.ng/e-learning/Biology/Bio355mw.html), and [2023 Paper 3](https://waeconline.org.ng/e-Learning/Biology/Bio340mq1.html).
+- Next action: verify the repair with exact-head CI, then decide whether the Heredity project should gain a structured raw-data/replication record or retain a clearly labelled research-report requirement with an attached dataset. Keep WAEC scope provisional pending a current official syllabus.
