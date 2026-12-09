@@ -337,3 +337,15 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - Remaining acceptance: exact-head CI; continue statement-by-statement D2 audit; WAEC primary syllabus verification; independent Biology and practical review; external-resource rights validation; physical-device acceptance.
 - Next action: verify exact-head CI for `89c8b3fff01ffbce27459a60f3141269a77f117a`; if green, continue with the next unresolved D2 statement without adding redundant checks.
 
+
+## 2026-12-09 — Remove duplicated random-fertilisation check; assess linkage
+
+- Task: `BIO-D2-STATEMENT-AUDIT-001`; repository: `kayceenet/MeritPrep-2.0`; branch: `content/jamb-syllabus-depth-phase-1`.
+- Verified previous exact head `6afc6fbcf255c676c60e93f8f113b5868995cb5e`: Android CI [48222415164](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48222415164) passed unit tests, debug APK build and artifact upload. Artifact ID `16245827618`, SHA-256 `41d7d725bd96502a7ad67809c265369f28f10f25955365f448c26b76d459797b`.
+- Review found `bio-heredity-36` duplicated `bio-heredity-26`: both assessed separate random unions of genetically varied gametes and sibling differences. No new check was needed.
+- Targeted correction: retained stable ID `bio-heredity-36` but replaced its question with a linked-gene scenario. Correct response: closely linked loci on the same chromosome tend to be inherited together; crossing over between loci can generate recombinants, and closer loci generally have lower recombination frequency. Distractor feedback distinguishes linkage from independent assortment, mutation and fertilisation.
+- Updated `bio-heredity-36` mapping from Objective 3 point 1 (fertilisation) to Objective 3 point 0 (independent assortment/recombination and linkage). Existing `bio-heredity-26` continues to assess random fertilisation.
+- Source commit: `7655b1adaeb1a428f7d468555b08513b28e704ae`; regression test commit: `e5f417a0fdc58f562aaaff7fcffde8a3851d0ad3`. Regression test checks the linked-gene question and point mapping. Documentation updates reconcile the lesson audit, registry, crosswalk and master queue. Exact-head CI for this batch is pending.
+- Lesson inventory remains 10 objectives, 22 teaching points, 36 checks and 108 distractor explanations. No IDs were renumbered and no teaching point was added.
+- Next action: verify exact-head CI for the linkage correction; then continue the next D2 statement-level assessment review.
+
