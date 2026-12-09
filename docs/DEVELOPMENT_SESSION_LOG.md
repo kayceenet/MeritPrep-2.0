@@ -273,3 +273,15 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - Verification: the preceding 30-check exact-head run passed unit tests, but its APK build was cancelled. The 31-check run was superseded before completion. Exact-head CI for the current 32-check batch remains required; no build or artifact pass is claimed.
 - Status: Heredity remains IN DEVELOPMENT. WAEC primary syllabus verification, complete D2 review, independent Biology review, practical-performance validation and physical-device acceptance remain open.
 - Next action: inspect exact-head CI for the 32-check source/test batch; require unit tests, debug APK build and artifact upload before starting another content batch.
+
+
+## 2026-12-09 — Exact-head CI failure and regression-count correction
+
+- Task: `BIO-D2-STATEMENT-AUDIT-001`; branch: `content/jamb-syllabus-depth-phase-1`.
+- Exact-head run [48216649740](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48216649740), head `03fa2558847522b61a88fa0a6f80810de73b6a71`, completed with failure. Kotlin compilation succeeded and 639 unit tests ran; one failed in `heredityDistractorFeedbackExplainsEveryWrongOptionWithSpecificGenetics` because the assertion expected 30 checks / 90 distractor explanations while the canonical lesson contained 32 / 96. The failure was a stale regression expectation; debug APK build and artifact upload were skipped.
+- Corrected the deep-content test to assert 32 checks / 96 explanations. Commit: `8135a22ad31c3c74b5c966daa0ef9e235df5d18a`.
+- Reconciled the Heredity lesson registry to 32 checks / 96 distractor explanations and recorded the failed run accurately. Commit: `463d0e7e5a85a4a16b252a22c2ef07bee9af14de`.
+- Updated the live AI work state and master development register to identify the failed run, exact head, failure reason, skipped build/artifact steps and correction commits.
+- Current lesson inventory: 10 objectives, 22 teaching points, 32 concept checks, 96 mapped distractor explanations. WAEC-only checks `bio-heredity-31` and `-32` remain separately classified and are not counted as additional JAMB D2 outcomes.
+- Status remains IN DEVELOPMENT. No successful current-head unit-test, APK-build, artifact, physical-device or independent academic-review result is claimed.
+- Next action: run and inspect exact-head Android CI after the assertion correction. Require all unit tests, debug APK build and artifact upload before claiming technical verification; then continue the D2 statement-by-statement audit.
