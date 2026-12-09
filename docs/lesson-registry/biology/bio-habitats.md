@@ -47,3 +47,6 @@ The new Context, Virtual Lab, Project and verification questions are implemented
 - Added Quiz item `bio-hab-015`, mapped to `jamb-bio-c3-o2`, with three option-specific distractor explanations. It tests salt excretion through gill ion-transport cells using a separate scenario from the concept check.
 - Current C3 inventory: 3 local objectives, 9 teaching points, 14 concept checks, 42 check distractor explanations, Context, quadrat Virtual Lab, assessed field Project, and 15 Quiz items (5 direct mapped; 10 supporting/unmapped).
 - Technical CI for this batch is not yet complete. C3 remains **IN DEVELOPMENT** pending exact-head CI/APK, independent academic review, current WAEC primary-source verification and device acceptance.
+
+
+**CI regression correction — 9 December 2026:** The first exact-head run after the physiological-adaptation extension (48405257448) compiled production and tests, then failed four stale count assertions expecting 13 checks / 39 explanations. Updated the regression suite to expect 14 checks / 42 explanations and objective distribution [4, 4, 6]. This is a test-maintenance correction for the intentionally added fourteenth check; it does not reduce or remove lesson content. Fresh exact-head CI/APK verification is pending.
