@@ -16,7 +16,7 @@
 - Project reasoning checks: `heredityBreedingProjectVerificationQuestions()` in `LearningCatalog.kt`, dispatched by `TopicMasteryProjectVerification`.
 - Tests: `JambBiologyDeepContentTest.kt`, `HeredityLearningActivitiesTest.kt` and `LearningCatalogTest.kt`.
 
-The stable lesson ID and all existing concept-check IDs are preserved; `bio-heredity-31` and `bio-heredity-32` extend the separately labelled WAEC strand without renumbering earlier checks. The project workspace is extended in place; no duplicate heredity lesson or second project route is created.
+The stable lesson ID and all existing concept-check IDs are preserved. Checks `bio-heredity-31` and `-32` remain separately labelled WAEC extensions; `bio-heredity-33` to `-36` deepen JAMB D2 meiosis, segregation, independent assortment and random fertilisation assessment. The project workspace is extended in place; no duplicate heredity lesson or second project route is created.
 
 ## 2. Syllabus mapping
 
@@ -51,8 +51,8 @@ Current canonical content:
 
 - 10 objective-level sections.
 - 22 teaching points.
-- 32 concept checks.
-- 96 mapped incorrect-option explanations.
+- 36 concept checks.
+- 108 mapped incorrect-option explanations.
 - Every teaching point has at least one associated concept check.
 - Each check has four distinct answer options, one correct answer and three mapped distractor explanations.
 
@@ -61,8 +61,8 @@ Objective/check map:
 | Objective | Teaching points | Check IDs |
 |---|---:|---|
 | Heritable/non-heritable characters and molecular basis | 2 | `bio-heredity-01`, `-02`, `-22` |
-| Chromosome transmission from parents to offspring | 2 | `bio-heredity-03`, `-04` |
-| Random fertilisation, recombination and inherited variation | 2 | `bio-heredity-05`, `-06`, `-26` (`-26` assesses random union of genetically varied gametes at fertilisation) |
+| Chromosome transmission from parents to offspring | 2 | `bio-heredity-33`, `-03`, `-34`, `-04` (homologues versus sister chromatids; reduction division in meiosis I) |
+| Random fertilisation, recombination and inherited variation | 2 | `bio-heredity-35`, `-05`, `-06`, `-36`, `-26` (`-35` calculates independent-assortment combinations; `-36` assesses separate random gamete unions and sibling variation; `-26` assesses random union of genetically varied gametes at fertilisation) |
 | Genetic probability, monohybrid and dihybrid crosses | 2 | `bio-heredity-07`, `-08` |
 | Sex determination and sex-linked inheritance | 3 | `bio-heredity-09`, `-10`, `-25` (`-25` assesses X-linked examples and the sex-influenced baldness distinction) |
 | Agricultural inheritance and breeding strategies | 3 | `bio-heredity-11`, `-12`, `-23`, `-27` (`-27` compares inbreeding/outbreeding effects and trade-offs) |
@@ -129,7 +129,7 @@ Three topic-specific project verification checks assess recessive-risk implicati
 
 Tests now verify:
 
-- Ten objective sections, 22 teaching points and 32 unique checks.
+- Ten objective sections, 22 teaching points and 36 unique checks.
 - Every teaching point has a linked check and every check maps to a valid point.
 - Four distinct options and complete distractor mappings for every check.
 - All 96 mapped distractor explanations are specific, distinct and at least 70 characters long.
@@ -146,11 +146,11 @@ Relevant test names:
 - `breedingSampleRejectsInvalidExpectedPercentages`
 - `heredityBreedingProjectHasAssessedRubricAndSpecificVerification`
 
-Exact-head Android CI [48217086386](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48217086386) passed on commit `c9a3d80ed27db703644cf601359bda941d6927f3`: unit tests, debug APK build and artifact upload all succeeded. The uploaded `MeritPrep-debug-apk` artifact is ID `16243324547`, 20,738,706 bytes, SHA-256 `acc54daaf4b6254dc6b7d4b02c2a529de7ebba59b0c25b1efa2f7b687ecc1c89`; it expires 23 December 2026. This verifies the exact 32-check source/test batch and documentation correction through that commit, but does not establish physical-device acceptance or independent academic review.
+Exact-head Android CI [48217086386](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48217086386) passed on commit `c9a3d80ed27db703644cf601359bda941d6927f3`: unit tests, debug APK build and artifact upload all succeeded. The uploaded `MeritPrep-debug-apk` artifact is ID `16243324547`, 20,738,706 bytes, SHA-256 `acc54daaf4b6254dc6b7d4b02c2a529de7ebba59b0c25b1efa2f7b687ecc1c89`; it expires 23 December 2026. This verifies the exact 36-check source/test batch and documentation correction through that commit, but does not establish physical-device acceptance or independent academic review.
 
 ## 6. Change-control and duplicate prevention
 
-- Retained `bio-heredity` and all 29 pre-existing concept-check IDs; added `bio-heredity-30` without renumbering earlier checks.
+- Retained `bio-heredity` and all earlier concept-check IDs; added `bio-heredity-33` to `-36` without renumbering earlier checks.
 - Extended the existing `HeredityBreedingProject()` route; no second breeding project was created.
 - Added an optional expected-percentage comparison without changing existing two-argument calls to `summariseBreedingSample`.
 - Added one 26-mark rubric and one topic-specific verification function.
@@ -185,4 +185,4 @@ Do not change this lesson to VERIFIED or MASTERY-READY until these gates have ev
 
 The teaching point “Fertilisation and inherited combinations” already explains that which viable sperm fertilises an ovum is effectively random. A statement-level audit found that the existing check `bio-heredity-06` assessed restoration of diploidy but did not directly assess this randomness. Added `bio-heredity-26` to the same teaching point (point index 1). The new check distinguishes random union at fertilisation from independent assortment and crossing over during meiosis. Existing IDs `bio-heredity-01` through `-25` remain unchanged.
 
-Updated inventory: 10 objectives, 22 teaching points, 32 checks and 96 distractor explanations. Check `bio-heredity-30` maps to Objective 4, teaching point index 1 (probability rules and interpreting breeding data). `bio-heredity-31` maps to Objective 10, teaching point index 2 (linkage, chromosome observation and DNA replication). `bio-heredity-32` maps to Objective 10, teaching point index 1 (dihybrid crosses, test crosses and back crosses). The GMO biosafety teaching now explicitly uses the term `non-target effects`, matching the syllabus traceability assertion. Exact-head CI must pass before this addition is technically certified.
+Updated inventory: 10 objectives, 22 teaching points, 36 checks and 96 distractor explanations. Check `bio-heredity-30` maps to Objective 4, teaching point index 1 (probability rules and interpreting breeding data). `bio-heredity-31` maps to Objective 10, teaching point index 2 (linkage, chromosome observation and DNA replication). `bio-heredity-32` maps to Objective 10, teaching point index 1 (dihybrid crosses, test crosses and back crosses). The GMO biosafety teaching now explicitly uses the term `non-target effects`, matching the syllabus traceability assertion. Exact-head CI must pass before this addition is technically certified.
