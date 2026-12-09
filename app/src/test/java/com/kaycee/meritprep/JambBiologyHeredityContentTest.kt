@@ -38,12 +38,24 @@ class JambBiologyHeredityContentTest {
             objective.objective + " " + objective.points.joinToString(" ") { it.heading + " " + it.teaching }
         }.lowercase()
         listOf(
-            "heritable", "non-heritable", "dna", "double helix", "chromosome", "secondary oocyte", "metaphase ii", "second polar body",
+            "heritable", "non-heritable", "dna", "double helix", "chromosome", "secondary oocyte", "metaphase ii", "second polar body", "hbsc", "hbss", "β-thalassaemia",
             "meiosis", "segregation", "fertilisation", "probability", "cross-breeding",
             "inbreeding", "outbreeding", "sickle-cell", "rhesus", "haemophilia",
             "colour-vision", "baldness", "sex-influenced", "red-green", "genetically modified", "gene therapy", "biosafety",
             "recombinant dna", "insulin", "interferons", "enzymes", "gene flow", "non-target effects", "monitoring", "pre-marital", "haemoglobin-genotype testing", "mendel", "dihybrid", "linkage", "back cross", "gene replication", "root tips", "meristematic", "mitosis", "semi-conservative", "9:3:3:1", "waec", "homozygous", "heterozygous", "genotype", "phenotype", "cross-fertilisation"
         ).forEach { term -> assertTrue("Missing syllabus concept: $term", text.contains(term)) }
+    }
+
+    @Test
+    fun sickleCellTeachingDistinguishesTheSimplePunnettModelFromClinicalDiseaseGenotypes() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
+        val teaching = objectives.flatMap { it.points }.joinToString(" ") { it.teaching }.lowercase()
+        val example = objectives.flatMap { it.points }.joinToString(" ") { it.example }.lowercase()
+        assertTrue(teaching.contains("hbss"))
+        assertTrue(teaching.contains("hbsc"))
+        assertTrue(teaching.contains("hbS/β-thalassaemia".lowercase()))
+        assertTrue(teaching.contains("introductory hba/hbs model"))
+        assertTrue(example.contains("25% probability"))
     }
 
     @Test
