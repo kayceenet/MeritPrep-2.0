@@ -9,9 +9,9 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(342, questions.size)
+        assertEquals(343, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 85, 1 to 86, 2 to 85, 3 to 86), distribution)
+        assertEquals(mapOf(0 to 86, 1 to 86, 2 to 85, 3 to 86), distribution)
     }
 
     @Test
@@ -441,8 +441,8 @@ class BiologyQuestionBankTest {
             assertFalse(question.isVerified)
             assertTrue(question.source.startsWith("MeritPrep original practice item"))
         }
-        val mapped = questions.filter { it.id in setOf("bio-hab-011", "bio-hab-012", "bio-hab-013", "bio-hab-014") }
-        assertEquals(4, mapped.size)
+        val mapped = questions.filter { it.id in setOf("bio-hab-011", "bio-hab-012", "bio-hab-013", "bio-hab-014", "bio-hab-015") }
+        assertEquals(5, mapped.size)
         assertEquals(setOf("jamb-bio-c3-o1", "jamb-bio-c3-o2"), mapped.flatMap { it.syllabusObjectiveIds }.toSet())
         mapped.forEach { question ->
             assertTrue(question.syllabusObjectiveIds.isNotEmpty())
@@ -469,6 +469,26 @@ class BiologyQuestionBankTest {
         }
         assertEquals(setOf("jamb-bio-c3-o1", "jamb-bio-c3-o2"),
             questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
+    }
+
+    @Test
+    fun habitatsLessonTeachesAndAssessesPhysiologicalOsmoregulation() {
+        val objectives = JambBiologyHabitatsContent.forTopic("bio-habitats")
+        val checks = objectives.flatMap { it.checks }
+        val check = checks.single { it.id == "bio-habitats-14" }
+        val question = BiologyQuestionBank.habitats.single { it.id == "bio-hab-015" }
+        val teaching = objectives.flatMap { it.points }.joinToString(" ") { it.teaching }.lowercase()
+
+        assertTrue(teaching.contains("marine bony fish"))
+        assertTrue(teaching.contains("ion-transport cells"))
+        assertTrue(teaching.contains("gills"))
+        assertTrue(teaching.contains("relatively small volume of urine"))
+        assertTrue(check.question.contains("marine bony fish"))
+        assertEquals(setOf(1, 2, 3), check.distractorExplanations.keys)
+        assertEquals(listOf("jamb-bio-c3-o2"), question.syllabusObjectiveIds)
+        assertEquals(0, question.correctOptionIndex)
+        assertEquals(setOf(1, 2, 3), question.distractorExplanations.keys)
+        assertTrue(question.explanation.contains("gills"))
     }
 
     @Test
