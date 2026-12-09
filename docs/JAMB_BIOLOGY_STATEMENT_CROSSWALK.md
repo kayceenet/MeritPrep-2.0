@@ -340,3 +340,8 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 ### D2 audit correction — genetic probability wording (9 December 2026)
 
 The WAEC-strand dihybrid teaching point contained one remaining sentence claiming that formal probability computation is not required by the WAEC syllabus. This was unsupported because the current WAEC-issued syllabus PDF has not been directly verified. The sentence has been replaced with question-led instruction: calculate expected ratios or probabilities when requested, compare expected and observed results, and explain sampling variation. This correction removes a syllabus-scope claim; it does not assert that a particular calculation is required by every WAEC question. A regression assertion rejects the old wording. WAEC coverage remains PROVISIONAL pending direct primary-source verification.
+
+
+### D2 medical-genetics teaching enhancement — 9 December 2026
+
+For the D2 outcome applying heredity to marriage counselling (including sickle-cell anaemia, blood groups and Rhesus factors), a dedicated HbA/HbS inheritance Virtual Lab has been added as a learning aid. The model covers HbAA, HbAS and HbSS crosses, including the HbAS × HbAS expected 25% HbAA, 50% HbAS and 25% HbSS per conception. It explicitly distinguishes HbAS trait from HbSS disease and is limited to the simplified HbA/HbS allele model. It is not a clinical calculator and does not replace haemoglobin testing, ABO/Rh(D) typing or qualified counselling. This supplements, rather than replaces, the existing integrated lesson and ABO model. Exact-head CI pending; this does not change D2 completion status.
