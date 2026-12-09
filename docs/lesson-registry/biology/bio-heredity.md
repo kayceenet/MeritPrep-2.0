@@ -90,7 +90,7 @@ Important distinctions include:
 
 ### Virtual Lab — inheritance models
 
-`HeredityInheritanceLab()` is routed from the Virtual Lab stage and now contains nine panels:
+`HeredityInheritanceLab()` is routed from the Virtual Lab stage and now contains ten panels:
 
 1. Monohybrid inheritance with selectable parental genotypes and offspring probabilities.
 2. Dihybrid inheritance with a 4×4 gamete grid and the assumptions behind the 9:3:3:1 ratio.
@@ -100,7 +100,7 @@ Important distinctions include:
 6. Maize kernel data analysis.
 7. Recombinant medical-product process model for insulin, interferon and therapeutic enzymes.
 8. Breeding-risk investigation comparing specified parental genotypes and explaining inbreeding/outbreeding limits.
-9. HbA/HbS inheritance with selectable HbAA, HbAS and HbSS parental genotypes.
+9. HbA/HbS inheritance with selectable HbAA, HbAS and HbSS parental genotypes.\n10. Rh(D) inheritance with selectable DD, Dd and dd parental genotypes; the panel separates antigen inheritance from maternal anti-D sensitisation.
 
 The models state their assumptions and limits. Expected ratios are probabilities, not guaranteed counts for a small family or offspring sample. The ABO panel is an educational inheritance model, not a clinical transfusion compatibility tool.
 
@@ -339,3 +339,10 @@ A final text audit found that the dihybrid-cross teaching point still contained 
 ### Dedicated HbA/HbS inheritance Virtual Lab — 9 December 2026
 
 The Heredity and Inheritance Laboratory now includes a ninth panel, `Hb genotypes`. Students can choose HbAA, HbAS or HbSS for each parent and inspect the four equally likely allele combinations, offspring genotype counts and expected percentages. The default HbAS × HbAS cross produces HbAA 25%, HbAS 50% and HbSS 25% per conception. The panel distinguishes HbAS trait from HbSS disease and explicitly limits the model to HbA/HbS; it does not model HbC, beta-thalassaemia or other variants. It is an educational probability model, not a diagnostic or clinical risk tool. It keeps ABO and Rh(D) blood grouping separate and refers real decisions to reliable laboratory results and qualified, non-directive counselling. Model tests cover all parent-genotype combinations and probability totals. Commits: `b34de4b`, `1e1c534`, `32a0db3`; exact-head CI pending.
+
+
+### Rh(D) inheritance panel — CI verified 9 December 2026
+
+The tenth Virtual Lab panel uses a simplified single-locus D-antigen model. It enumerates DD, Dd and dd parental crosses, displays four gamete combinations and expected offspring genotype/phenotype proportions, and explains that an Rh(D)-positive phenotype may be DD or Dd. It explicitly distinguishes inheritance from maternal anti-D sensitisation and excludes clinical pregnancy-risk calculation, transfusion compatibility and the full Rh system. Tests cover Dd × dd, dd × dd and all parental genotype combinations. The initial CI run exposed a test-only ordering expectation error; the model's Dd, Dd, dd, dd enumeration was correct. The test was corrected. Exact-head CI [48300244840](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48300244840) **PASSED** on `c8b3debfc2c270c3151384960d3f7bab3c0a363c`: 667 unit tests passed, debug APK build succeeded, and artifact upload succeeded. Artifact ID `16283515896`, size 20,816,477 bytes, SHA-256 `481631c7700341583aaa6525ae5b558fef6058a68ee4eec920314841f6d7a2bc`. This is CI/build evidence, not physical-device acceptance or academic sign-off.
+
+**Remaining D2 audit gap:** the GMO/gene-therapy/biosafety outcome has lesson and quiz evidence, but there is no dedicated interactive biosafety risk-assessment panel yet. This is the next targeted content-development task; do not call D2 complete until its evidence matrix and all learning stages have been reviewed.
