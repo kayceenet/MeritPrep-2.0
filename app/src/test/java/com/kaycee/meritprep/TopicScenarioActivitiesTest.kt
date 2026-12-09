@@ -67,6 +67,19 @@ class TopicScenarioActivitiesTest {
     }
 
     @Test
+    fun ecologyInteractionsContextLinksRunoffAndNitrateToLegumeNitrogenFixation() {
+        val scenario = TopicScenarioLibrary.find("bio-interactions")
+        requireNotNull(scenario)
+        assertEquals(3, scenario.options.size)
+        assertEquals(0, scenario.answer)
+        listOf("runoff", "nitrate", "Rhizobium", "root nodules", "nitrogen").forEach { term ->
+            assertTrue(scenario.explanation.contains(term, ignoreCase = true))
+        }
+        assertTrue(scenario.setting.contains("heavy rain", ignoreCase = true))
+        assertTrue(scenario.setting.contains("leguminous", ignoreCase = true))
+    }
+
+    @Test
     fun evolutionTheoryContextExplainsAntibioticResistanceThroughNaturalSelection() {
         val scenario = TopicScenarioLibrary.find("bio-evolution-theory")
         requireNotNull(scenario)

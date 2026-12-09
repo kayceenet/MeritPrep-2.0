@@ -109,6 +109,17 @@ internal object TopicScenarioLibrary {
             2,
             "The observations show an association: stations with higher measured salinity had lower seedling density in this small survey. They do not prove that salinity alone caused the pattern because substrate and tidal exposure also differed and each station was sampled only once. A stronger investigation would use replicated quadrats and transects, record salinity at a consistent tidal stage, measure substrate and light, and compare several locations or dates. Salinity can affect water potential and ion balance, but the tolerance of the particular mangrove species and other interacting factors must be considered."
         )
+        "bio-interactions" -> TopicScenario(
+            "After heavy rain, a farm beside a stream has recently lost much of its vegetation cover. The stream's nitrate concentration rises, and a nearby field contains leguminous crops with root nodules.",
+            "Which explanation best connects the observations to ecosystem processes?",
+            listOf(
+                "Runoff can carry soil nutrients into the stream; Rhizobium in legume root nodules can fix atmospheric nitrogen into biologically available compounds.",
+                "Condensation converts soil nitrate into oxygen, while legumes absorb nitrogen gas directly through their leaves.",
+                "Rainfall stops nitrogen cycling, and root nodules prevent bacteria from interacting with plants."
+            ),
+            0,
+            "Heavy rainfall can increase surface runoff from exposed soil and transport dissolved nitrate into nearby water. Symbiotic Rhizobium bacteria in legume root nodules fix atmospheric nitrogen into ammonia or related compounds. The plant supplies carbohydrates and a protected environment. This observation does not prove the legumes caused the stream's nitrate rise; runoff, fertiliser use, soil condition and sampling time require investigation."
+        )
         "bio-evolution-theory" -> TopicScenario(
             "A bacterial population contains inherited variation. Before treatment, a small proportion of cells carry a heritable variant that makes them less susceptible to an antibiotic. The antibiotic is then used against the population.",
             "Which explanation best describes why the resistant variant becomes more common over successive generations?",

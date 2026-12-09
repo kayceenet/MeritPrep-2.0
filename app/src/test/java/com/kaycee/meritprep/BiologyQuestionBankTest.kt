@@ -9,9 +9,9 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(337, questions.size)
+        assertEquals(338, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 84, 1 to 85, 2 to 84, 3 to 84), distribution)
+        assertEquals(mapOf(0 to 84, 1 to 85, 2 to 84, 3 to 85), distribution)
     }
 
     @Test
@@ -407,7 +407,7 @@ class BiologyQuestionBankTest {
     @Test
     fun ecologyInteractionsBankHasUniqueIdsAndValidKeys() {
         val questions = BiologyQuestionBank.ecologyInteractions
-        assertTrue(questions.size >= 10)
+        assertEquals(11, questions.size)
         assertEquals(questions.size, questions.map { it.id }.toSet().size)
         questions.forEach { question ->
             assertEquals("bio-interactions", question.topicId)
@@ -419,6 +419,14 @@ class BiologyQuestionBankTest {
             assertTrue(question.source.startsWith("MeritPrep original practice item"))
         }
     }
+    @Test
+    fun ecologyInteractionsBankMapsAllSixOfficialJambObjectives() {
+        val questions = BiologyQuestionBank.ecologyInteractions
+        val expected = setOf("jamb-bio-c2-o1", "jamb-bio-c2-o2", "jamb-bio-c2-o3", "jamb-bio-c2-o4", "jamb-bio-c2-o5", "jamb-bio-c2-o6")
+        assertEquals(expected, questions.flatMap { it.syllabusObjectiveIds }.toSet())
+        assertTrue(questions.all { it.syllabusObjectiveIds.isNotEmpty() })
+    }
+
     @Test
     fun habitatsBankHasUniqueIdsAndValidKeys() {
         val questions = BiologyQuestionBank.habitats
@@ -758,7 +766,7 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem() {
         val questions = BiologyQuestionBank.all
-        assertEquals(337, questions.size)
+        assertEquals(338, questions.size)
         assertEquals(questions.size, questions.map { it.prompt.trim().lowercase() }.toSet().size)
         questions.forEach { question ->
             assertTrue(question.options.all { it.isNotBlank() })

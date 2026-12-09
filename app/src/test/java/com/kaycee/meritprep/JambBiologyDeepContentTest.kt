@@ -914,8 +914,8 @@ class JambBiologyDeepContentTest {
     fun ecologicalInteractionsUnitCoversFourObjectivesAndIndependentConceptChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-interactions")
         assertEquals(4, objectives.size)
-        assertEquals(20, objectives.sumOf { it.checks.size })
-        assertEquals(listOf(5, 6, 4, 5), objectives.map { it.checks.size })
+        assertEquals(24, objectives.sumOf { it.checks.size })
+        assertEquals(listOf(5, 8, 4, 7), objectives.map { it.checks.size })
         assertTrue(objectives.all { it.points.size >= 3 && it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
@@ -934,8 +934,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun ecologicalInteractionsDistractorFeedbackExplainsEveryWrongOptionSpecifically() {
         val checks = JambBiologyDeepContent.forTopic("bio-interactions").flatMap { it.checks }
-        assertEquals(20, checks.size)
-        assertEquals(60, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(24, checks.size)
+        assertEquals(72, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
             assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
@@ -944,6 +944,20 @@ class JambBiologyDeepContentTest {
                 assertFalse("Feedback repeats the correct-answer explanation for ${check.id}", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
             }
         }
+    }
+
+    @Test
+    fun c2NewChecksAndCycleModelCoverMissingJambRequirements() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-interactions")
+        val checks = objectives.flatMap { it.checks }.associateBy { it.id }
+        assertTrue(checks.getValue("bio-interactions-21").question.contains("Penicillium", true))
+        assertTrue(checks.getValue("bio-interactions-22").question.contains("ants", true))
+        assertTrue(checks.getValue("bio-interactions-23").explanation.contains("atmospheric", true))
+        assertTrue(checks.getValue("bio-interactions-24").explanation.contains("runoff", true))
+        assertTrue(objectives.flatMap { it.points }.any { it.teaching.contains("leaching", true) })
+        assertTrue(nutrientCyclePathways.any { it.name == "Carbon and oxygen" && it.significance.contains("global warming", true) })
+        assertTrue(nutrientCyclePathways.any { it.name == "Water" && it.significance.contains("leach", true) })
+        assertTrue(nutrientCyclePathways.any { it.name == "Nitrogen" && it.steps.first().description.contains("Rhizobium", true) })
     }
 
     @Test

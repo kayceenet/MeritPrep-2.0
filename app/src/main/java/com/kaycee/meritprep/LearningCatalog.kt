@@ -1121,7 +1121,10 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     if (topicId == "bio-evolution-evidence") EvolutionEvidenceVirtualLab()
                     if (topicId == "bio-cell") CellMicroscopyVirtualLab()
                     if (topicId == "bio-biomes") NigerianBiomeInvestigationLab()
-                    if (topicId == "bio-interactions") EnergyTransferInvestigationLab()
+                    if (topicId == "bio-interactions") {
+                        EnergyTransferInvestigationLab()
+                        NutrientCyclePathwayLab()
+                    }
                     if (topicId == "bio-environment") HumanHealthTransmissionVirtualLab()
                      if (topicId == "bio-variation") VariationFrequencyVirtualLab()
                     if (topicId in populationSamplingVirtualLabTopicIds) {
