@@ -1045,3 +1045,12 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Source commit `d641e9f1f4d41f09ee39594d49aa0824c4da6fa3`; test commit `9574548afe61a40837e8b7e415d95cb1480c8334`. Registry/crosswalk/master/live-state documentation updates follow in commits `60872ae3e4807aba598740de36266311f6a1c64d`, `2200a7a4b3ab53283612f6058bf6cbfcb1037f7a`, `3fac91866d555f17fde3cc091a73045012c73c45`, `aa9594ab35cc4b4b8d7ff6b109eac86be3415484` and `a7285377d38e2e7f4d35fc7125917ba053463e6e`.
 - C3 remains IN DEVELOPMENT. A fresh exact-head Android CI run is required after the latest source/test/documentation commits; no APK artifact, academic sign-off or physical-device acceptance is claimed.
 - Next: decide whether the two official C3 statements require a dedicated physiological-adaptation Quiz item; then verify exact-head CI and APK upload.
+
+
+## 2026-12-09 — C3 physiological adaptation and answer-balance repair
+- Reconciled exact-head CI run `48404116059` on `afef2456953cbc201cb7c64414a56cc8d8814fd7`: 718 tests completed; two failed bank-wide correct-answer distribution assertions (observed A=85, B=87, C=84, D=86 versus the test's expected A=85, B=86, C=85, D=86). Production and test Kotlin compiled; APK build and upload were skipped.
+- Reordered the options in `bio-hab-008` to move its correct transect answer from B to C while retaining the same assessed knowledge and specific feedback.
+- Expanded the C3 adaptation teaching with a scoped marine bony fish osmoregulation example. Added `bio-habitats-14` and Quiz item `bio-hab-015`, mapped to `jamb-bio-c3-o2`, with distinct distractor feedback. Added regression coverage and updated the bank count to 343.
+- Expected whole-bank answer positions after the repair/addition: A=86, B=86, C=85, D=86. This remains an expectation until exact-head CI confirms it.
+- Updated the C3 lesson registry, JAMB statement crosswalk, master register and live work state. C3 still has three local objectives, nine teaching points, 14 checks, 42 check distractor explanations, Context, quadrat Virtual Lab, field Project and 15 Quiz items (five directly mapped; ten supporting/unmapped).
+- Source/test commits: `165bf0cec15c92727c005c0afec58a49096789ba`, `16352caf7a1d110d8d8a452727c009b067f44317`, `faf069c1b4fb556310e3ce30b0fcf925d8fb8b92`, `72a40e18cee8a10a484555e67c6f6ecd0820ba8a`, `dece9c3dc7c983d99cbd239e5b034af7dbcc417d`. Documentation commits follow. Exact-head CI/APK, academic review and device acceptance remain pending.
