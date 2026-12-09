@@ -302,7 +302,7 @@ private fun RecombinantMedicalProductsLabPanel() {
 @Composable
 internal fun HeredityInheritanceLab() {
     var tab by remember { mutableIntStateOf(0) }
-    val labels=listOf("One gene","Two genes","Sex-linked","ABO groups","DNA model","Maize data","Breeding risk","Recombinant products","Hb genotypes","Rh(D) model")
+    val labels=listOf("One gene","Two genes","Sex-linked","ABO groups","DNA model","Maize data","Breeding risk","Recombinant products","Hb genotypes","Rh(D) model","GMO biosafety")
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
             Text("Heredity and inheritance laboratory",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -320,7 +320,8 @@ internal fun HeredityInheritanceLab() {
                 6 -> InbreedingOutbreedingLabPanel()
                 7 -> RecombinantMedicalProductsLabPanel()
                 8 -> HaemoglobinInheritanceLabPanel()
-                else -> RhDInheritanceLabPanel()
+                9 -> RhDInheritanceLabPanel()
+                else -> GmoBiosafetyLabPanel()
             }
         }
     }
@@ -411,6 +412,72 @@ private fun ABOCrossLabPanel() {
 }
 
 @Composable
+private fun GmoBiosafetyLabPanel() {
+    var trait by remember { mutableStateOf(GmoTrait.INSECT_RESISTANCE) }
+    var route by remember { mutableStateOf(GmoGeneFlowRoute.NOT_ASSESSED) }
+    var environment by remember { mutableStateOf(false) }
+    var geneFlowEvidence by remember { mutableStateOf(false) }
+    var nonTarget by remember { mutableStateOf(false) }
+    var foodFeed by remember { mutableStateOf(false) }
+    var resistance by remember { mutableStateOf(false) }
+    var monitoring by remember { mutableStateOf(false) }
+    val review = remember(trait,route,environment,geneFlowEvidence,nonTarget,foodFeed,resistance,monitoring) {
+        GmoBiosafetyAssessment.evaluate(GmoBiosafetyReviewInput(
+            trait=trait,geneFlowRoute=route,
+            receivingEnvironmentCharacterised=environment,
+            geneFlowEvidenceDocumented=geneFlowEvidence,
+            nonTargetEffectsAssessed=nonTarget,
+            foodFeedSafetyAssessed=foodFeed,
+            resistanceManagementPlan=resistance,
+            postReleaseMonitoringPlan=monitoring
+        ))
+    }
+    Text("Case-based GMO biosafety evidence review",fontWeight=FontWeight.Bold)
+    Text("Scenario: a proposed genetically modified crop is being considered for cultivation. Select the trait and record what evidence has been reviewed. This checklist identifies questions requiring evidence; it does not calculate a numerical risk score or decide whether a crop is safe.")
+    Text("Proposed trait")
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+        GmoTrait.values().forEach { option ->
+            FilterChip(selected=trait==option,onClick={trait=option},label={Text(option.label)})
+        }
+    }
+    Text("Potential gene-flow route in the receiving environment")
+    Column(verticalArrangement=Arrangement.spacedBy(4.dp)) {
+        GmoGeneFlowRoute.values().forEach { option ->
+            FilterChip(selected=route==option,onClick={route=option},label={Text(option.label)})
+        }
+    }
+    Text("Evidence checklist",fontWeight=FontWeight.SemiBold)
+    listOf(
+        "Receiving environment characterised" to environment,
+        "Gene-flow pathway evidence documented" to geneFlowEvidence,
+        "Non-target effects assessed" to nonTarget,
+        "Food/feed safety evidence assessed where relevant" to foodFeed,
+        "Trait-specific resistance-management plan assessed" to resistance,
+        "Post-release monitoring and response plan assessed" to monitoring
+    ).forEachIndexed { index,item ->
+        val selected=item.second
+        FilterChip(selected=selected,onClick={
+            when(index) {
+                0 -> environment=!environment
+                1 -> geneFlowEvidence=!geneFlowEvidence
+                2 -> nonTarget=!nonTarget
+                3 -> foodFeed=!foodFeed
+                4 -> resistance=!resistance
+                5 -> monitoring=!monitoring
+            }
+        },label={Text((if(selected) "Recorded: " else "Not yet recorded: ")+item.first)})
+    }
+    Text("Evidence still required",fontWeight=FontWeight.SemiBold)
+    if(review.openQuestions.isEmpty()) {
+        Text("All checklist fields have been recorded. This does not establish safety or replace independent scientific and regulatory assessment.")
+    } else review.openQuestions.forEach { Text("• $it") }
+    Text("Evidence recorded",fontWeight=FontWeight.SemiBold)
+    if(review.recordedEvidence.isEmpty()) Text("No checklist evidence has been recorded yet.")
+    else review.recordedEvidence.forEach { Text("• $it") }
+    Text("Interpretation: assess the specific crop, inserted trait, exposure route and receiving environment. Consider potential effects on non-target organisms, food/feed safety where relevant, selection for resistant pests or weeds, and monitoring. An unresolved issue does not prove harm; a completed checklist does not prove safety.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
 private fun RhDInheritanceLabPanel() {
     val genotypes = RhDGenotype.values()
     var first by remember { mutableIntStateOf(RhDGenotype.HETEROZYGOUS.ordinal) }
@@ -469,6 +536,46 @@ private fun HaemoglobinInheritanceLabPanel() {
     }
     Text("For HbAS × HbAS, the expected outcomes per conception are 25% HbAA, 50% HbAS and 25% HbSS. The same probabilities apply to each conception; they do not guarantee the exact composition of a small family.")
     Text("Scope and safety: this is a simplified HbA/HbS teaching model. It does not represent HbC, beta-thalassaemia or other haemoglobin variants, and it cannot assess an individual's clinical risk. Real results require reliable laboratory testing and qualified, non-directive genetic counselling. ABO and Rh(D) blood groups are separate systems.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+internal val gmoBiosafetyCaseStudyRubric = listOf(
+    "Define the crop, introduced trait and intended use" to 2,
+    "Characterise the receiving environment and exposure pathways" to 3,
+    "Assess pollen/seed gene flow and document evidence" to 3,
+    "Evaluate relevant non-target and food/feed questions" to 3,
+    "Explain trait-specific resistance-management measures" to 3,
+    "Propose monitoring, mitigation and response actions" to 3,
+    "Discuss uncertainty, ethics, limitations and source quality" to 3
+)
+
+@Composable
+internal fun GmoBiosafetyCaseStudyProject() {
+    var crop by remember { mutableStateOf("Insect-resistant maize") }
+    var trait by remember { mutableStateOf("Insect resistance") }
+    var environment by remember { mutableStateOf("") }
+    var geneFlow by remember { mutableStateOf("") }
+    var nonTarget by remember { mutableStateOf("") }
+    var resistance by remember { mutableStateOf("") }
+    var monitoring by remember { mutableStateOf("") }
+    var ethics by remember { mutableStateOf("") }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            Text("GMO biosafety case study",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+            Text("Scenario: prepare an evidence-based review of a proposed genetically modified crop for a defined receiving environment. Use a hypothetical case or approved public evidence; do not propose an actual release or treat this worksheet as regulatory approval.")
+            OutlinedTextField(value=crop,onValueChange={crop=it},modifier=Modifier.fillMaxWidth(),label={Text("Crop and proposed use")})
+            OutlinedTextField(value=trait,onValueChange={trait=it},modifier=Modifier.fillMaxWidth(),label={Text("Introduced trait and intended benefit")})
+            OutlinedTextField(value=environment,onValueChange={environment=it},modifier=Modifier.fillMaxWidth(),label={Text("Receiving environment, compatible relatives and exposure")},minLines=3)
+            OutlinedTextField(value=geneFlow,onValueChange={geneFlow=it},modifier=Modifier.fillMaxWidth(),label={Text("Pollen/seed gene-flow pathways and supporting evidence")},minLines=3)
+            OutlinedTextField(value=nonTarget,onValueChange={nonTarget=it},modifier=Modifier.fillMaxWidth(),label={Text("Non-target organisms and food/feed safety questions")},minLines=3)
+            OutlinedTextField(value=resistance,onValueChange={resistance=it},modifier=Modifier.fillMaxWidth(),label={Text("Resistance selection and management measures")},minLines=3)
+            OutlinedTextField(value=monitoring,onValueChange={monitoring=it},modifier=Modifier.fillMaxWidth(),label={Text("Monitoring indicators, duration and response plan")},minLines=3)
+            OutlinedTextField(value=ethics,onValueChange={ethics=it},modifier=Modifier.fillMaxWidth(),label={Text("Ethical, social, economic and evidence limitations")},minLines=3)
+            Text("Assessment rubric — 20 marks",fontWeight=FontWeight.SemiBold)
+            gmoBiosafetyCaseStudyRubric.forEach { (criterion,marks) -> Text("$criterion — $marks marks") }
+            Text("Total: ${gmoBiosafetyCaseStudyRubric.sumOf { it.second }} marks",fontWeight=FontWeight.Bold)
+            Text("Submission standard: state the evidence source for each major claim, separate evidence from assumptions, identify uncertainty and avoid blanket claims that all GMOs are safe or unsafe. This classroom exercise is not a substitute for a formal biosafety assessment.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
 }
 
 @Composable
