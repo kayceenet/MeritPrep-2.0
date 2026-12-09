@@ -355,3 +355,10 @@ The eleventh Virtual Lab panel is a qualitative, case-based evidence review. Lea
 The Project stage now includes `GmoBiosafetyCaseStudyProject()`, a separate 20-mark evidence-based case study, routed alongside the breeding programme and recombinant medical-product case study. The rubric assesses crop/trait/use, receiving environment/exposure, gene flow, non-target and food/feed questions, resistance management, monitoring/mitigation and uncertainty/ethics/source quality. It is a classroom review, not a release proposal or regulatory assessment.
 
 Model regression tests cover unassessed evidence, the requirement to document a claimed absence of gene flow, trait-specific resistance-management questions and the distinction between checklist completion and proof of safety. A project rubric test checks the 20-mark total and required evidence domains. Exact-head CI for this new batch is pending; do not claim technical verification until the workflow passes.
+
+
+### D2 quiz semantic audit — 9 December 2026
+
+The statement-level audit found that the earlier outcome mapping for `bio-her-010` (a general mutation-definition question) was too broad for the random-fertilisation outcome. The item has been rewritten to ask which DNA change could produce a heritable variation when it occurs in a cell lineage contributing to gametes, and is now mapped to outcome o1 (heritable/non-heritable characters). Outcome o4 is now supported by direct independent-assortment and random-fertilisation items `bio-her-008` and `bio-her-022`.
+
+Added four original questions: `bio-her-034` and `-035` directly assess DNA nucleotide and double-helix structure (o2); `bio-her-036` assesses ABO genotype/phenotype (o9); `bio-her-037` assesses Rh(D) sensitisation and antenatal-care context (o9). The bank now contains 37 Heredity questions; the complete Biology bank contains 320 questions, with correct-answer positions balanced at 80 per option. Tests assert the new D2 mappings and total/balance. Exact-head CI is pending.
