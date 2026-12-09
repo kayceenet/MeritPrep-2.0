@@ -691,7 +691,7 @@ class BiologyQuestionBankTest {
         val evidence = questions.getValue("bio-her-050")
         val germline = questions.getValue("bio-her-051")
 
-        assertTrue(gmo.prompt.contains("gene-flow routes"))
+        assertTrue(gmo.explanation.contains("gene flow"))
         assertTrue(somatic.prompt.contains("somatic gene therapy"))
         assertTrue(evidence.prompt.contains("target protein increased"))
         assertTrue(evidence.explanation.contains("off-target effects"))
@@ -758,7 +758,7 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem() {
         val questions = BiologyQuestionBank.all
-        assertEquals(332, questions.size)
+        assertEquals(334, questions.size)
         assertEquals(questions.size, questions.map { it.prompt.trim().lowercase() }.toSet().size)
         questions.forEach { question ->
             assertTrue(question.options.all { it.isNotBlank() })
