@@ -74,6 +74,32 @@ class HeredityLearningActivitiesTest {
     }
 
     @Test
+    fun recombinantMedicalProductLabDistinguishesThreeProductClassesAndTheirQualityNeeds() {
+        val insulin = recombinantProductLearningProfile(RecombinantMedicalProduct.INSULIN)
+        val interferon = recombinantProductLearningProfile(RecombinantMedicalProduct.INTERFERON)
+        val enzyme = recombinantProductLearningProfile(RecombinantMedicalProduct.ENZYME)
+
+        assertTrue(insulin.productRole.contains("protein hormone"))
+        assertTrue(insulin.hostConsideration.contains("bacterial or yeast"))
+        assertTrue(insulin.qualityChecks.contains("potency"))
+        assertTrue(interferon.productRole.contains("immune responses"))
+        assertTrue(interferon.hostConsideration.contains("specific interferon"))
+        assertTrue(interferon.qualityChecks.contains("biological activity"))
+        assertTrue(enzyme.productRole.contains("protein catalyst"))
+        assertTrue(enzyme.application.contains("deficient enzyme activity"))
+        assertTrue(enzyme.application.contains("diagnostic reagents"))
+        assertTrue(enzyme.qualityChecks.contains("enzyme activity"))
+
+        RecombinantMedicalProduct.entries.forEach { product ->
+            val stages = recombinantProductionStages(product)
+            assertEquals(5, stages.size)
+            assertTrue(stages.first().first.contains("gene"))
+            assertTrue(stages.last().first.contains("purify"))
+            assertTrue(stages.last().second.contains("Confirm identity"))
+        }
+    }
+
+    @Test
     fun dnaModelBuildsComplementaryStrandInTemplateOrder() {
         assertEquals("TACG", complementaryDnaStrand("ATGC"))
         assertEquals("TACG", complementaryDnaStrand("at gc"))
