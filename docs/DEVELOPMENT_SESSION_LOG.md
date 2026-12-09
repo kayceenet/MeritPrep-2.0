@@ -681,3 +681,12 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Commits: panel/project UI `db9ab97e1eb00f97260bb6d67838d3b9d32fc28b`; model `5a3f1772e75f8fd1fd2513a96f4c2eeb693a22d6`; model tests `fa424d547a25308ade8817e484aa7bd910170b62`; Project-stage route `d7e71a784fb0d938138f19e65428d287eea49d47`; rubric test `aa0d82b33de9300d810f8f5524d276cfb0233af1`.
 - Exact-head CI for this batch is pending; no pass or APK artifact is claimed yet.
 - Remaining gates: exact-head CI, D2 statement-level academic review, WAEC primary syllabus verification, independent Biology review and physical-device acceptance.
+
+
+## 2026-12-09 — GMO CI pass and D2 quiz precision additions
+
+- GMO/biosafety exact-head CI [48303131431](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48303131431) passed on `889afb986e1eee9e92d45e7127242f1da79c5958`: 672 tests, debug APK build and artifact upload succeeded. Artifact ID `16283688050`, 20,835,315 bytes, SHA-256 `2744529f66a6f0b88379d571aea521be0b1ce81dee7c28ae55a9349a29a0595e`. The first GMO run failed one case-sensitive test assertion; it was corrected to ignore case and the exact-head run passed.
+- Semantic mapping audit found `bio-her-010` was too broadly mapped to o4. Rewrote it to assess a heritable mutation in a cell lineage contributing to gametes and remapped it to o1. o4 now has two direct items: `bio-her-008` (independent assortment) and `bio-her-022` (random fertilisation).
+- Added `bio-her-034` and `-035` for direct DNA nucleotide/double-helix structure assessment (o2), `bio-her-036` for ABO genotype/phenotype (o9) and `bio-her-037` for Rh(D) sensitisation/antenatal context (o9).
+- Heredity bank is now 37 questions; full Biology bank is 320, balanced at A/B/C/D=80 each. Test expectations and D2 mapping assertions were updated. Latest code/test commit before documentation is `62461421466eb35ea79c3ce3a070365264620469`. Exact-head CI pending.
+- Next: verify exact-head CI, then continue checking the D2 evidence matrix and WAEC primary-syllabus limitation.
