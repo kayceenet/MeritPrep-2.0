@@ -302,7 +302,7 @@ private fun RecombinantMedicalProductsLabPanel() {
 @Composable
 internal fun HeredityInheritanceLab() {
     var tab by remember { mutableIntStateOf(0) }
-    val labels=listOf("One gene","Two genes","Sex-linked","ABO groups","DNA model","Maize data","Breeding risk","Recombinant products","Hb genotypes")
+    val labels=listOf("One gene","Two genes","Sex-linked","ABO groups","DNA model","Maize data","Breeding risk","Recombinant products","Hb genotypes","Rh(D) model")
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
             Text("Heredity and inheritance laboratory",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -319,7 +319,8 @@ internal fun HeredityInheritanceLab() {
                 5 -> MaizeCobDataPanel()
                 6 -> InbreedingOutbreedingLabPanel()
                 7 -> RecombinantMedicalProductsLabPanel()
-                else -> HaemoglobinInheritanceLabPanel()
+                8 -> HaemoglobinInheritanceLabPanel()
+                else -> RhDInheritanceLabPanel()
             }
         }
     }
@@ -407,6 +408,37 @@ private fun ABOCrossLabPanel() {
     Text(result.explanation)
     Text("Phenotype does not always reveal the exact genotype: group A may be IᴬIᴬ or Iᴬi; group B may be IᴮIᴮ or Iᴮi. Group AB is IᴬIᴮ, while group O is ii. This is why a parent’s blood-group label alone may not be enough to calculate offspring probabilities; the genotype must be known or the possible genotypes considered.")
     Text("ABO is separate from Rh(D). This model teaches inheritance only; it is not a transfusion-compatibility or clinical decision tool.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun RhDInheritanceLabPanel() {
+    val genotypes = RhDGenotype.values()
+    var first by remember { mutableIntStateOf(RhDGenotype.HETEROZYGOUS.ordinal) }
+    var second by remember { mutableIntStateOf(RhDGenotype.NEGATIVE.ordinal) }
+    val result = remember(first, second) {
+        RhDInheritanceSimulation.evaluate(genotypes[first], genotypes[second])
+    }
+    Text("Rh(D) antigen inheritance model",fontWeight=FontWeight.Bold)
+    Text("For this introductory model, D is treated as dominant: DD and Dd are Rh(D)-positive; dd is Rh(D)-negative. Choose the assumed genotype of each parent.")
+    Text("Parent 1 genotype")
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+        genotypes.forEachIndexed { index, genotype ->
+            FilterChip(selected=first==index,onClick={first=index},label={Text(genotype.notation)})
+        }
+    }
+    Text("Parent 2 genotype")
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+        genotypes.forEachIndexed { index, genotype ->
+            FilterChip(selected=second==index,onClick={second=index},label={Text(genotype.notation)})
+        }
+    }
+    Text("Possible offspring combinations: "+result.combinations.joinToString("  |  "),fontWeight=FontWeight.SemiBold)
+    result.outcomes.forEach { outcome ->
+        Text("${outcome.genotype}: ${outcome.countOutOfFour}/4 (${outcome.percentage}%) — ${outcome.phenotype}")
+    }
+    Text("The Rh(D) phenotype does not reveal the complete genotype: a positive person may be DD or Dd. A negative phenotype is dd in this simplified model.")
+    Text("Keep inheritance separate from sensitisation: an Rh(D)-negative pregnant person may become sensitised if exposed to Rh(D)-positive fetal red cells. Anti-D antibodies can then affect a later Rh(D)-positive pregnancy. This immune process is not calculated by this Punnett-square model; real pregnancy assessment and prevention require qualified antenatal care.")
+    Text("Scope: this is a single-locus teaching approximation of the D antigen, not a complete model of the Rh blood-group system, transfusion compatibility or an individual pregnancy. ABO and haemoglobin genotypes are separate systems.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable
