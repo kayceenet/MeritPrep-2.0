@@ -1025,3 +1025,12 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Source commits: `79eaacc520aa349ef9511eed321d45e55dc1de1c`, `6aca4ae406458bde294f3232bf88c14ed028cc08`, `473a3c8a3319b29b01e3102113418d3df22a7472`; test commits: `f8b2188a7bedc1aee6ef32dc6052dbd4bc6ee3ef`, `64879368bcf09899c66a944d4b87ac1d6d8f53d9`.
 - Exact-head CI run `48402947673` is in progress on `64879368bcf09899c66a944d4b87ac1d6d8f53d9`. Do not claim APK artifact or device verification yet.
 - Next: audit/map the ten legacy C3 Quiz items to the two official objective keys, then verify CI/APK and update this record with the exact result.
+
+
+## 2026-12-09 — C3 objective-mapped Quiz expansion
+
+- Added `bio-hab-011`–`-014` as original JAMB practice items. Directly assess stream organism association, mangrove pneumatophores, epiphyte nutrient acquisition and burrowing/nocturnal behaviour.
+- Mappings: `bio-hab-011` → `jamb-bio-c3-o1`; `-012`–`-014` → relevant C3 association/adaptation keys `o1` and `o2`. All four include three distinct option-specific distractor explanations.
+- Biology bank total: 342; answer positions A=85, B=86, C=85, D=86. Existing IDs retained.
+- Added bank regression assertions and updated aggregate bank tests. Source commit `ede198bb863f9d7599ee38f61a0fe712354f957c`; test commits `e7e930d406d416319e800a65f93d9597afe8b77e`, `4a50d06e645527c677c51f1754eee5ec8cb84e05`.
+- Previous CI runs were cancelled when follow-up commits arrived. A fresh exact-head run is required. Next: audit the ten legacy C3 items, then verify CI/APK.
