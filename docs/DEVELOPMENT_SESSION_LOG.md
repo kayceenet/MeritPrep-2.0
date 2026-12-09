@@ -669,3 +669,15 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Added an eleven-row statement-to-lesson/check/question/lab/project matrix to `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`. The audit identified a real learning-stage gap: the GMO/gene-therapy/biosafety statement has lesson and quiz evidence but no dedicated interactive Virtual Lab or assessed GMO project. It is now the next targeted development item.
 - Updated the Heredity lesson registry to ten Virtual Lab panels, including Rh(D). The WAEC syllabus remains provisional.
 - Next: build a case-based GMO/biosafety interactive assessment and project, then review the complete D2 matrix and question semantic mapping before considering certification.
+
+
+## 2026-12-09 — GMO/biosafety Virtual Lab and Project extension
+
+- Task: close the D2 statement-8 learning-stage gap identified in the statement-level evidence audit.
+- Added `GmoBiosafetyAssessment`: selectable insect-resistance/herbicide-tolerance traits, selectable pollen/seed gene-flow routes, evidence recording for the receiving environment, gene-flow pathways, non-target effects, food/feed safety where relevant, trait-specific resistance management and post-release monitoring. The result is a list of recorded evidence and open questions, not a numerical risk score or safety verdict.
+- Added the eleventh panel to `HeredityInheritanceLab()` and routed `GmoBiosafetyCaseStudyProject()` into the existing Heredity Project stage alongside breeding and recombinant medical-product projects.
+- Added a 20-mark case-study rubric covering crop/trait/use, receiving environment/exposure, gene flow, non-target/food-feed questions, resistance management, monitoring/mitigation and uncertainty/ethics/source quality.
+- Regression tests: `unassessedScenarioListsEvidenceQuestionsWithoutDeclaringCropSafeOrUnsafe`; `noPlausibleGeneFlowRouteStillRequiresSiteSpecificEvidence`; `resistanceManagementQuestionDependsOnTheIntroducedTrait`; `completeChecklistMeansEvidenceFieldsAreRecordedNotThatSafetyIsProven`; `gmoBiosafetyCaseStudyHasTwentyMarkEvidenceBasedRubric`.
+- Commits: panel/project UI `db9ab97e1eb00f97260bb6d67838d3b9d32fc28b`; model `5a3f1772e75f8fd1fd2513a96f4c2eeb693a22d6`; model tests `fa424d547a25308ade8817e484aa7bd910170b62`; Project-stage route `d7e71a784fb0d938138f19e65428d287eea49d47`; rubric test `aa0d82b33de9300d810f8f5524d276cfb0233af1`.
+- Exact-head CI for this batch is pending; no pass or APK artifact is claimed yet.
+- Remaining gates: exact-head CI, D2 statement-level academic review, WAEC primary syllabus verification, independent Biology review and physical-device acceptance.
