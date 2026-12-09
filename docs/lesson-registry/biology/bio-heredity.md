@@ -3,7 +3,7 @@
 **Lesson ID:** `bio-heredity`  
 **Subject:** Biology  
 **Status:** IN DEVELOPMENT  
-**Audit date:** 7 December 2026  
+**Audit date:** 9 December 2026  
 **Canonical teaching source:** `app/src/main/java/com/kaycee/meritprep/JambBiologyHeredityContent.kt`
 
 ## 1. Identity and source ownership
@@ -16,7 +16,7 @@
 - Project reasoning checks: `heredityBreedingProjectVerificationQuestions()` in `LearningCatalog.kt`, dispatched by `TopicMasteryProjectVerification`.
 - Tests: `JambBiologyDeepContentTest.kt`, `HeredityLearningActivitiesTest.kt` and `LearningCatalogTest.kt`.
 
-The stable lesson ID and all 29 pre-existing concept-check IDs are preserved; `bio-heredity-30` is added without renumbering earlier checks. The project workspace is extended in place; no duplicate heredity lesson or second project route is created.
+The stable lesson ID and all existing concept-check IDs are preserved; `bio-heredity-31` and `bio-heredity-32` extend the separately labelled WAEC strand without renumbering earlier checks. The project workspace is extended in place; no duplicate heredity lesson or second project route is created.
 
 ## 2. Syllabus mapping
 
@@ -51,8 +51,8 @@ Current canonical content:
 
 - 10 objective-level sections.
 - 22 teaching points.
-- 30 concept checks.
-- 87 mapped incorrect-option explanations.
+- 32 concept checks.
+- 96 mapped incorrect-option explanations.
 - Every teaching point has at least one associated concept check.
 - Each check has four distinct answer options, one correct answer and three mapped distractor explanations.
 
@@ -69,7 +69,7 @@ Objective/check map:
 | Sickle-cell inheritance and Rhesus incompatibility | 2 | `bio-heredity-13`, `-14`, `-29` (`-29` distinguishes ABO/Rh typing from haemoglobin-genotype testing in counselling) |
 | Genetic engineering, GMOs, gene therapy and biosafety | 2 | `bio-heredity-15`, `-16`, `-28` (`-28` assesses case-specific GMO biosafety) |
 | Recombinant DNA and medical applications | 2 | `bio-heredity-17`, `-24` (named insulin/interferon/therapeutic-enzyme examples); `-18` assesses the separate blood-group parentage limitation |
-| Mendel, dihybrid inheritance, linkage and chromosome evidence (WAEC strand) | 3 | `bio-heredity-19`, `-20`, `-21` |
+| Mendel, dihybrid inheritance, linkage and chromosome evidence (WAEC strand) | 3 | `bio-heredity-19`, `-20`, `-21`, `-31` (root-tip meristem practical), `-32` (dihybrid F2 ratio) |
 
 Important distinctions include:
 
@@ -129,10 +129,10 @@ Three topic-specific project verification checks assess recessive-risk implicati
 
 Tests now verify:
 
-- Ten objective sections, 22 teaching points and 29 unique checks.
+- Ten objective sections, 22 teaching points and 32 unique checks.
 - Every teaching point has a linked check and every check maps to a valid point.
 - Four distinct options and complete distractor mappings for every check.
-- All 87 mapped distractor explanations are specific, distinct and at least 70 characters long.
+- All 96 mapped distractor explanations are specific, distinct and at least 70 characters long.
 - Monohybrid and dihybrid cross outcomes, expected ratios, sex-linked inheritance, ABO model behaviour and DNA complementary-strand validation.
 - Breeding sample percentage calculations, optional expected-versus-observed comparison and invalid expected-percentage rejection.
 - The 26-mark breeding-project rubric and all three topic-specific project verification questions.
@@ -145,7 +145,7 @@ Relevant test names:
 - `breedingSampleRejectsInvalidExpectedPercentages`
 - `heredityBreedingProjectHasAssessedRubricAndSpecificVerification`
 
-The earlier heredity project and regression-test extension passed unit tests, debug APK build and artifact upload in [47731174890](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731174890). That historical run does not verify the current 27-check inventory; exact-head CI for the current branch is required. No physical-device or independent academic-review result is claimed.
+The earlier heredity project and regression-test extension passed unit tests, debug APK build and artifact upload in [47731174890](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731174890). That historical run does not verify the current 32-check inventory. Exact-head CI run [48216649740](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48216649740) failed one regression assertion because the deep-content test still expected 30 checks / 90 explanations; Kotlin compilation succeeded, but APK build and upload were skipped. The assertion has been corrected to 32 / 96 and a new exact-head run is required. No physical-device or independent academic-review result is claimed.
 
 ## 6. Change-control and duplicate prevention
 
