@@ -544,3 +544,8 @@ Added regression tests for pooled-versus-mean arithmetic, per-cob result retenti
 
 
 A test-data arithmetic review caught and corrected the expected pooled totals in `maizeCobInvestigationRetainsReplicatesAndDistinguishesPooledFromMeanPercentages`: the two entered cobs total 30 dominant and 20 recessive kernels (50 overall; 60% pooled dominant), while the unweighted cob mean remains 37.5%. Test-only correction commit `9804587efbaf5bd1fb04f45be25a0312d62b762e`; rerun exact-head CI on the final documentation head.
+
+
+### 9 December 2026 — Root-tip practical data capture and mitotic-index calculation
+
+Academic review of the Heredity DNA/chromosome lab found that the prepared-slide instructions described observation and drawing but did not let learners record cell-stage observations or calculate a result. Added a count worksheet for interphase, prophase, metaphase, anaphase and telophase, with a validated mitotic-index calculation. The calculation uses dividing cells (prophase through telophase) over all cells counted, including interphase. Simulated starting data are labelled; interpretation warns against treating mitotic index alone as proof of growth rate. Added regression tests for the calculation and invalid/zero-total input. This is a WAEC-style practical extension, not a new JAMB D2 outcome. Source `8c2a983f9a514f179f175063d5e8a6d287d41219`; tests `bb8da4525988981c639e6969bd41db31f309e1b3`. Exact-head CI pending.
