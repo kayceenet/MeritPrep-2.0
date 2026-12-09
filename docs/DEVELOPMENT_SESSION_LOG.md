@@ -773,3 +773,15 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Added regression tests for missing final concept checks, sequential stage unlocking and the 80%/81% mastery boundary.
 - Test commit: `eb93a8ff7424ba282a2d1e29a64591b2441959df`.
 - Exact-head CI pending. D2 remains IN DEVELOPMENT; academic audit, independent Biology review, current WAEC primary-syllabus verification, external-resource rights validation and physical-device acceptance remain open.
+
+
+## 2026-12-09 — D2 o9 genetic-counselling Project-stage gap closure
+
+- Repository / branch: `kayceenet/MeritPrep-2.0` / `content/jamb-syllabus-depth-phase-1`.
+- Task: `BIO-D2-O9-PROJECT-001`.
+- Audit finding: D2 outcome o9 already had concept teaching/checks, worked examples, a Context case and separate HbA/HbS, ABO and Rh(D) Virtual Lab models, but no assessed Project-stage case study integrating these inheritance systems.
+- Implementation: Added `GeneticCounsellingCaseStudyProject()` to the existing Heredity Project stage. Its 20-mark rubric covers HbA/HbS cross/probability, ABO genotype interpretation, Rh(D) inheritance versus sensitisation, non-directive communication, consent/privacy, evidence limitations and qualified referral boundaries. Added a ninth Project verification question distinguishing ABO blood-group typing from haemoglobin-genotype testing.
+- Safety boundary: fictional educational case only; no relationship recommendation, partner judgement, clinical calculator or replacement for laboratory testing and qualified counselling.
+- Tests added/updated: rubric completeness and 20-mark total; Project verification inventory now has nine four-option items and a direct o9 blood-group/haemoglobin distinction check; route registration assertion.
+- CI: pending exact-head run after this batch.
+- Remaining D2 work: complete the outcome-by-outcome six-stage evidence matrix, inspect direct mappings and assessment depth, and implement only evidenced gaps. WAEC primary syllabus confirmation, independent Biology review, rights validation and physical Android device acceptance remain outstanding.
