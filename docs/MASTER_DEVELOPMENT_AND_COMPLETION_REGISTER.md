@@ -474,3 +474,8 @@ Exact-head CI [48235874769](https://github.com/kayceenet/MeritPrep-2.0/actions/r
 - **Source commit:** `44336b0b923fbb32e6790bcf4fba95c51e39c59d`; **test commit:** `0998d40ffdc064469edbbf7aae73a99f8c3a49e7`.
 - **Latest prior CI:** [48236310547](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48236310547) passed all tests, debug APK build and artifact upload for head `65b010b2402848dbb2028c6f26337167025af771`. It predates the X-linked commits; exact-head CI for this new batch is pending.
 - **Next action:** Verify exact-head CI, then continue the remaining D2 statement-level academic review and WAEC syllabus confirmation. Do not inflate check counts or treat source-level mapping as independent academic approval.
+
+
+### Verification correction — X-linked inheritance regression wording (9 December 2026)
+
+Exact-head run 48238193502 on 05cc9e7a710ea839334356a23775ce42cda94943 compiled production and test Kotlin and ran 650 tests; 649 passed and one failed because the regression expected the exact phrase “no father-to-son transmission” in the teaching text. The teaching correctly expresses the principle as “absence of father-to-son transmission”. Corrected the test assertion only to match the source wording. Test-only commit: c1af5eaa4a2b2d7f965dd21e92c90024200dd16e. Exact-head rerun is pending; APK build/upload were skipped on the failed run. No production source change, concept-check ID or question-bank inventory change was made.

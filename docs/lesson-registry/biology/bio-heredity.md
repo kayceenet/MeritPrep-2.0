@@ -243,3 +243,8 @@ Objective 5, teaching point 1 has been expanded beyond a single cross outcome. T
 The worked example uses a carrier mother (`XᴴXʰ`) and unaffected father (`XᴴY`). It lists the four equally likely outcomes, calculates the 25% probability of an affected child overall, and distinguishes this from the 50% probability among sons when the child's sex is already specified. It states that each pregnancy has the same model probabilities and avoids treating a small family pedigree as deterministic evidence.
 
 Regression test: `xLinkedWorkedExampleDistinguishesOverallAndConditionalRiskAndPedigreeClues`. No new objective, teaching point or concept-check ID was added. Existing check `bio-heredity-25` continues to distinguish standard X-linked recessive examples from common pattern baldness as a sex-influenced, often polygenic trait. Independent academic review remains outstanding.
+
+
+### Verification correction — X-linked inheritance regression (9 December 2026)
+
+The first exact-head CI run 48238193502 ran 650 tests, with 649 passing and the new X-linked test failing only because it searched for “no father-to-son transmission” while the lesson states “absence of father-to-son transmission”. Corrected the assertion to match the existing accurate wording. No lesson content or stable IDs changed. Test correction commit: c1af5eaa4a2b2d7f965dd21e92c90024200dd16e. Await exact-head CI; the failed run skipped APK build/upload.

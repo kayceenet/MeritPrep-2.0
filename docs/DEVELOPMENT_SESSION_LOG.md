@@ -503,3 +503,13 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - Source commit: `44336b0b923fbb32e6790bcf4fba95c51e39c59d`; test commit: `0998d40ffdc064469edbbf7aae73a99f8c3a49e7`.
 - Exact-head CI for these two commits and the following documentation commit is pending; no APK/device test claim is made for the new X-linked batch.
 - Next action: inspect exact-head CI, then continue the D2 academic audit without adding redundant checks.
+
+
+## 2026-12-09 — Correct X-linked inheritance regression wording
+
+- **Task:** BIO-D2-STATEMENT-AUDIT-001; lesson bio-heredity; Objective 5, point 1.
+- **Failure evidence:** Exact-head CI 48238193502 ran 650 unit tests; 649 passed and xLinkedWorkedExampleDistinguishesOverallAndConditionalRiskAndPedigreeClues failed because it searched for “no father-to-son transmission” in the teaching text. The source correctly said “absence of father-to-son transmission”. Production and test Kotlin compilation passed; APK build/upload were skipped.
+- **Correction:** Changed only the regression expectation to the source's existing wording. No production code, lesson content, stable ID or question-bank count changed.
+- **Commit:** c1af5eaa4a2b2d7f965dd21e92c90024200dd16e.
+- **Verification:** Exact-head CI rerun pending. No APK artifact or device test is claimed.
+- **Next action:** Verify Android CI for this exact commit; if green, continue the D2 statement-level audit and official-syllabus reconciliation.
