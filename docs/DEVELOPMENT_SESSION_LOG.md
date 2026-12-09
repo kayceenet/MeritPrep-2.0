@@ -952,3 +952,10 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Mapping commit `0cb5d1b7d91b12ff8af9380c3d54c851c4729c74`; trend item commit `9aeacde1470371a1d10ad3d2a345cf96d3dd7a64`; objective-mapping test `a2969e71caedd0fa5cfd053168353e393dc6836b`; trend-question test `41e9d1bda8bb9f713683053fb3d8889ced429fc0`.
 - The earlier exact-head CI run 48363650638 failed at Kotlin compilation in the Heredity question bank. A number of question entries had malformed parentheses around `syllabusObjectiveIds` and `distractorExplanations`, placing named arguments outside the constructor. The delimiter repair commit `d6b5f427f1c6b3011890291e4c96c98cf9774fb8` restores the option-list/constructor boundaries across the affected Heredity entries. This is a compile repair; question wording, stable IDs and mapped content are preserved.
 - The current branch head has a fresh exact-head CI run pending. Do not claim APK build or artifact upload until that run completes successfully.
+
+
+## 2026-12-09 — Local Evolution objective-to-syllabus traceability
+
+- Added explicit mappings from each of the six local E1 lesson objectives to the two official JAMB E1 objectives. The modern-mechanisms objective remains supporting depth; only the mutation/genetic-evidence portion is cross-referenced to E2-o4.
+- Added explicit mappings from each of the six local E2 lesson objectives to the four official JAMB E2 objectives. Fossil records, comparative anatomy, physiology and embryology map to the general evidence objective plus the specific fossil/comparative-evidence objective; evolutionary trends map to the general evidence plus trends objective; genetic/molecular evidence and mutation map to the general evidence plus genetic/mutation objective.
+- Concept checks remain attached to local objective and teaching-point IDs in source. The registry and crosswalk now expose how those local objectives align with the official syllabus, while the practice bank exposes directly mapped question IDs in the Quiz stage.
