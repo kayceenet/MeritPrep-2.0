@@ -815,7 +815,7 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem() {
         val questions = BiologyQuestionBank.all
-        assertEquals(342, questions.size)
+        assertEquals(343, questions.size)
         assertEquals(questions.size, questions.map { it.prompt.trim().lowercase() }.toSet().size)
         questions.forEach { question ->
             assertTrue(question.options.all { it.isNotBlank() })
