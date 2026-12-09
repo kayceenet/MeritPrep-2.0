@@ -1009,3 +1009,6 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Counts: 4 instructional objectives, 12 teaching points, 24 checks, 72 distractor explanations, 11 mapped Quiz items; Biology bank 338 items; answer positions A=84, B=85, C=84, D=85.
 - Code/test commit `4be13fc20c095eb72311870c0ae0f9c3767acb92`; exact-head CI pending; no new APK or device verification claimed. Independent Biology review, current WAEC-issued syllabus, rights review and physical-device acceptance remain open.
 - Next: verify exact-head CI, then audit C3 Natural Habitats.
+
+
+- Follow-up review strengthened the new amensalism distractor feedback to meet the existing 70-character minimum. No stable IDs or question counts changed. Documentation handover commit: `9d38a39522db00f9746500dce8976a1bd56b1657`; current correction commit pending exact-head CI.
