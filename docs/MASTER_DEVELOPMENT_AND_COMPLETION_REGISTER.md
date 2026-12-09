@@ -598,3 +598,10 @@ The GMO/gene-therapy/biosafety outcome now has a dedicated eleventh Virtual Lab 
 ## 2026-12-09 — D2 question bank precision and inventory
 
 The GMO Virtual Lab/project batch passed exact-head CI [48303131431](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48303131431) on `889afb986e1eee9e92d45e7127242f1da79c5958`: 672 unit tests, debug APK build and upload succeeded; artifact ID `16283688050`, SHA-256 `2744529f66a6f0b88379d571aea521be0b1ce81dee7c28ae55a9349a29a0595e`. A subsequent D2 quiz semantic audit rewrote `bio-her-010` to map a heritable germ-line mutation to o1, added two direct DNA-structure items (`bio-her-034`, `-035`), one ABO genotype item (`-036`) and one Rh(D) sensitisation item (`-037`). D2 o4 now has two direct items on independent assortment and random fertilisation. Heredity bank: 37 items. Full Biology bank: 320 items, balanced A/B/C/D=80 each. New exact-head CI is required. D2 remains IN DEVELOPMENT; WAEC primary syllabus, independent academic review and device acceptance remain open.
+
+
+## 2026-12-09 — D2 gene-therapy Project-stage extension
+
+The D2 GMO/gene-therapy/biosafety outcome already had lesson explanations, concept checks, a GMO evidence-review Virtual Lab and a 20-mark GMO case study. A focused stage audit identified that gene therapy itself had no separate Project-stage application. Added `GeneTherapyCaseStudyProject()` to the existing Heredity Project stage with a 20-mark evidence-and-ethics rubric. The case study covers the genetic condition/target, somatic versus germline cells, delivery/editing approach, evidence and limits, immune/unintended effects, consent, privacy, access, equity and source quality. It is educational analysis, not clinical guidance.
+
+Implementation: `b0c79f6c841a40cbba6b2ce5dd131445e1341d7c`; Project route: `e85ca18315159470921d97127cc1f6784381db57`; rubric regression: `ea0c93c46980cd1e1c2c735136508f897bfbaebe`. Exact-head CI is required. D2 remains IN DEVELOPMENT pending complete statement audit, independent academic review and WAEC source verification.
