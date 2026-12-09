@@ -4,23 +4,22 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest code/test batch:** Heredity meiosis assessment source commit `295dd923343defcf15cb669fd9fd0f7335c1b750`; test commit `cda6bca4de8ebb1d8b8fb299abdd7aa3bc16453b`; latest branch commit before this repair `e12f112e6ce3d2090b7e7e3d1cd2b6a7f29b8c6b`. Exact-head CI [48220772700](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48220772700) failed one focused assertion after 641 tests completed: the test expected uppercase “Homologous chromosomes” while the correctly sentence-cased question begins “What is the key difference between homologous chromosomes…”. Production source compiled; APK build/upload were skipped. Test-only correction commit: `89c8b3fff01ffbce27459a60f3141269a77f117a`; exact-head CI for this repair is pending.  
-**Related PR:** [#6](https://github.com/kayceenet/MeritPrep-2.0/pull/6)
+**Latest verified head:** `6afc6fbcf255c676c60e93f8f113b5868995cb5e`. Exact-head Android CI [48222415164](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48222415164) passed unit tests, debug APK build and upload. Artifact: `MeritPrep-debug-apk`, ID `16245827618`, SHA-256 `41d7d725bd96502a7ad67809c265369f28f10f25955365f448c26b76d459797b`, expires 23 Dec 2026.  
+**Latest unverified batch:** Linkage assessment correction source commit `7655b1adaeb1a428f7d468555b08513b28e704ae`; regression-test commit `e5f417a0fdc58f562aaaff7fcffde8a3851d0ad3`. Exact-head CI for these changes is pending.
 
 ## Current work item
 
 - **Task ID:** `BIO-D2-STATEMENT-AUDIT-001`
-- **Status:** IN DEVELOPMENT; latest issue is a test-only case-sensitivity defect in the regression assertion, not a teaching-content or Kotlin production-compilation defect. Fix committed as `89c8b3fff01ffbce27459a60f3141269a77f117a`; exact-head CI pending.
+- **Status:** IN DEVELOPMENT; 36-check lesson now has a targeted correction to remove a near-duplicate random-fertilisation question.
 - **Subject / lesson:** Biology / `bio-heredity` — Heredity and Genetics.
-- **Syllabus topic:** JAMB D2 — Heredity, with separately labelled WAEC extensions.
-- **Current subtask:** Assessment-depth review of chromosome structure, meiosis, allele segregation, independent assortment and random fertilisation. Four checks `bio-heredity-33`–`-36` were added without renumbering earlier IDs. The failing assertion now compares the lowercase scientific phrase without case sensitivity.
-- **Implemented content:** Checks `-33`–`-36` respectively assess homologous chromosomes versus sister chromatids, reduction division in meiosis I, the `2^n` independent-assortment calculation for three chromosome pairs, and separate random unions of genetically varied gametes. Check `-03` is mapped to Objective 2, point 1 (meiosis/segregation); `-33` is Objective 2, point 0 (chromosome structure); `-34` Objective 2, point 1; `-35` Objective 3, point 0; `-36` Objective 3, point 1.
-- **Lesson inventory:** 10 objectives, 22 teaching points, 36 concept checks and 108 distractor explanations. WAEC extensions `-31` and `-32` remain separately identified and are not counted as additional JAMB D2 outcomes.
-- **Completed verification:** Earlier exact-head CI [48219744175](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48219744175) passed unit tests, debug APK build and upload for commit `9fc7d270b6e5b42bd586e292256dd1dca8f4db74`; it predates the 36-check assessment batch.
-- **Latest failure and repair:** Run [48220772700](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48220772700) executed 641 tests and failed only `meiosisAndIndependentAssortmentChecksAssessTheCorrectTeachingPoints` at line 61 because a correctly lowercase question stem was compared with an uppercase literal. Changed the test to use `ignoreCase = true`; no production content changed. Repair commit `89c8b3fff01ffbce27459a60f3141269a77f117a` awaits exact-head CI.
-- **Outstanding acceptance:** Exact-head CI for repair; continue statement-by-statement audit of all 11 JAMB D2 outcomes; verify WAEC primary syllabus; independent Biology review; practical/project-method review; external-resource rights review; physical-device acceptance.
-- **Files in repair batch:** `app/src/test/java/com/kaycee/meritprep/JambBiologyHeredityContentTest.kt`; this work-state record; master register; lesson registry; Heredity lesson audit; JAMB Biology crosswalk; session log.
-- **Next action:** Verify exact-head Android CI for `89c8b3fff01ffbce27459a60f3141269a77f117a`. If green, resume the next unverified JAMB D2 statement rather than adding checks without an evidenced gap.
+- **Syllabus topic:** JAMB D2 — Heredity; separately labelled WAEC extensions.
+- **Current subtopic:** Linkage and its effect on independent assortment (Objective 3, teaching point index 0).
+- **Reason for correction:** Previous `bio-heredity-36` repeated the same learning outcome as existing `bio-heredity-26` (separate random unions of genetically varied gametes). Stable ID `-36` has been retained and its question now tests linked genes tending to be inherited together, with crossing over able to separate them. The teaching point already explains linkage, so no extra objective or teaching point is added.
+- **Current assessment inventory:** 10 objectives, 22 teaching points, 36 checks and 108 distractor explanations. Checks `-31` and `-32` remain WAEC extensions. Check `-36` now maps to Objective 3, point 0; `-35` remains Objective 3, point 0 as an independent-assortment calculation; `-26` retains random fertilisation.
+- **Verified baseline:** Exact-head CI [48222415164](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48222415164) passed unit tests, debug APK build and artifact upload for `6afc6fbcf255c676c60e93f8f113b5868995cb5e`. It predates the linkage correction.
+- **Files in current batch:** `JambBiologyHeredityContent.kt`; `JambBiologyHeredityContentTest.kt`; Heredity lesson audit; lesson registry; JAMB D2 crosswalk; master register; this state record; session log.
+- **Outstanding acceptance:** Exact-head CI for linkage correction; continue detailed review of all 11 D2 outcomes; authoritative WAEC syllabus verification; independent Biology review; practical-method review; rights validation for external learning resources; physical-device acceptance.
+- **Next action:** Verify exact-head CI for the linkage correction. If green, continue the next unresolved D2 assessment-quality gap without creating duplicate checks.
 
 ## Rules for keeping this state live
 
