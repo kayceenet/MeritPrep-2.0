@@ -551,3 +551,8 @@ The 12 new Heredity questions were checked for correct answer ordering and balan
 The exact-head workflow on 2bcf9cb645dc0f8ed58ce439ef1224318ddad961 failed at Kotlin compilation: the final `bio-her-030` AssessmentQuestion call was missing its closing parenthesis. Corrected in source commit 92c1599897b4a36d0382a7b412f5a2f579ae00b2. The cross-data distractor in `bio-her-023` was also rewritten so it no longer asserts an impossible TT parent within the stated Tt × tt cross.
 
 A mapping audit then showed that the 12 new questions map to ten D2 outcomes, while the existing recombinant-product questions `bio-her-015`–`bio-her-018` supply outcome o10. Those four legacy items now have explicit o10 mappings; the regression checks all eleven D2 IDs across the complete 30-item Heredity bank. The crosswalk defines the repository IDs as local traceability keys, not official JAMB numbering. The new source/test/docs commit requires exact-head CI.
+
+
+### D2 exact-head compile repair and objective mapping — 9 December 2026
+
+CI `48252909722` on `2bcf9cb645dc0f8ed58ce439ef1224318ddad961` failed during Kotlin compilation because the final `bio-her-030` constructor call lacked a closing parenthesis. Fixed in `92c1599897b4a36d0382a7b412f5a2f579ae00b2`. The cross-data distractor in `bio-her-023` was also revised to avoid contradiction with the stated Tt × tt cross. A mapping audit then assigned the existing recombinant-product items `bio-her-015`–`bio-her-018` to D2 outcome o10; the 12 new items cover the other ten outcomes. The test now checks all eleven local D2 objective IDs across the full 30-item Heredity bank. Current source/test head `9fd0a007d93e478f4435bd2a37aa9ecb287af316` plus this documentation update requires exact-head CI.

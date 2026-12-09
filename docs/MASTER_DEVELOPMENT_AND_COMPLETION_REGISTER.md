@@ -491,3 +491,10 @@ Regression test: `breedingRiskInvestigationDistinguishesSpecifiedCarrierCrossFro
 ### 9 December 2026 — D2 Heredity quiz-bank coverage expansion
 
 The D2 assessment review identified a quiz-stage coverage gap: the existing Heredity bank had 18 items and did not directly assess all eleven JAMB D2 outcomes. Added twelve original, stable-ID items bio-her-019–bio-her-030, with explicit mappings to jamb-bio-d2-o1–o11 and individual rationales for every incorrect option. The original 18 questions were preserved. Biology bank total is now 313, with correct-option positions A/B/C/D = 79/78/78/78. Regression coverage checks all eleven mappings and the complete 12-item distractor map. Status: IMPLEMENTED pending exact-head CI, independent Biology review and primary-source confirmation. This is not a declaration that the complete D2 lesson is verified or mastery-ready.
+
+
+### D2 question-bank mapping and compile repair — 9 December 2026
+
+The 12 new Heredity items map to ten direct JAMB D2 outcomes. The existing recombinant-product items `bio-her-015`–`bio-her-018` now map explicitly to outcome o10, so the complete 30-item Heredity bank covers all eleven repository D2 outcome IDs. The crosswalk defines these IDs as local traceability keys, not JAMB-published numbering.
+
+The first exact-head CI on `2bcf9cb645dc0f8ed58ce439ef1224318ddad961` failed at Kotlin compilation because `bio-her-030` lacked one closing parenthesis; it did not reach unit tests, APK build or artifact upload. Fixed in `92c1599897b4a36d0382a7b412f5a2f579ae00b2`. A separate `bio-her-023` distractor was corrected to avoid contradicting the stated Tt × tt cross. Current source/test head `9fd0a007d93e478f4435bd2a37aa9ecb287af316` plus this handover update awaits exact-head CI.

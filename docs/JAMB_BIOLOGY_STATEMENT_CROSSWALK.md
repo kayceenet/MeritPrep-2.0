@@ -290,3 +290,8 @@ Coverage added:
 - Paternal X-linked inheritance in the common XX/XY model.
 
 The 12 added items use three correct answers at each option position A–D. The complete Biology bank therefore increases from 301 to 313 items, retaining a balanced aggregate key distribution of A=79, B=78, C=78, D=78. Automated tests assert all eleven D2 outcome mappings across the complete Heredity bank, the legacy o10 mappings, stable IDs, option-specific distractor explanations and revised bank totals. This is implementation and automated traceability evidence; it is not independent academic approval or a claim that all legacy bank items have been fully audited.
+
+
+### D2 quiz-bank mapping reconciliation — 9 December 2026
+
+The new twelve-item set covers ten of the eleven candidate outcomes. Existing recombinant-product items `bio-her-015`–`bio-her-018` now carry explicit o10 mappings. The complete Heredity bank's direct objective mapping therefore spans all eleven local D2 traceability IDs. The new-item test checks individual distractor explanations; the complete-bank mapping assertion checks all eleven outcomes. This is not an academic sign-off.

@@ -264,3 +264,8 @@ Regression test: `breedingRiskInvestigationDistinguishesSpecifiedCarrierCrossFro
 ### D2 objective-ID reconciliation — 9 December 2026
 
 The eleven `jamb-bio-d2-o1`–`o11` identifiers are repository traceability keys for the eleven candidate outcomes printed under the official JAMB D2 section; they are not JAMB-published numbering. The crosswalk now defines each key against a faithful summary of its corresponding outcome. The 12 new quiz items directly map to ten outcomes; the existing recombinant medical-product items `bio-her-015`–`bio-her-018` now map to o10. The complete 30-item Heredity bank is regression-tested for coverage of all eleven outcomes.
+
+
+### D2 quiz-bank mapping reconciliation — 9 December 2026
+
+The twelve newly added quiz items `bio-her-019`–`bio-her-030` map to ten D2 outcomes. The recombinant medical-product outcome (o10) is assessed by existing items `bio-her-015`–`bio-her-018`, now explicitly mapped to o10. Regression coverage checks all eleven objective IDs across the complete 30-item Heredity bank. The crosswalk records the local objective-ID convention and the official syllabus outcome summaries. This is mapping/implementation evidence, not independent academic approval.
