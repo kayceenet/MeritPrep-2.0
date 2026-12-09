@@ -9,9 +9,9 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(334, questions.size)
+        assertEquals(337, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 84, 1 to 84, 2 to 83, 3 to 83), distribution)
+        assertEquals(mapOf(0 to 84, 1 to 85, 2 to 84, 3 to 84), distribution)
     }
 
     @Test
@@ -758,7 +758,7 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem() {
         val questions = BiologyQuestionBank.all
-        assertEquals(334, questions.size)
+        assertEquals(337, questions.size)
         assertEquals(questions.size, questions.map { it.prompt.trim().lowercase() }.toSet().size)
         questions.forEach { question ->
             assertTrue(question.options.all { it.isNotBlank() })
@@ -816,6 +816,31 @@ class BiologyQuestionBankTest {
             setOf("jamb-bio-e2-o1", "jamb-bio-e2-o2", "jamb-bio-e2-o3", "jamb-bio-e2-o4"),
             questions.values.flatMap { it.syllabusObjectiveIds }.toSet()
         )
+    }
+
+    @Test
+    fun ecologyFactorsPracticeMapsAllThreeJambC1Objectives() {
+        val questions = BiologyQuestionBank.ecologyFactors.associateBy { it.id }
+        val expected = mapOf(
+            "bio-eco-f-003" to "jamb-bio-c1-o1",
+            "bio-eco-f-004" to "jamb-bio-c1-o2",
+            "bio-eco-f-005" to "jamb-bio-c1-o2",
+            "bio-eco-f-006" to "jamb-bio-c1-o1",
+            "bio-eco-f-007" to "jamb-bio-c1-o3",
+            "bio-eco-f-008" to "jamb-bio-c1-o1",
+            "bio-eco-f-009" to "jamb-bio-c1-o2",
+            "bio-eco-f-010" to "jamb-bio-c1-o2",
+            "bio-eco-f-011" to "jamb-bio-c1-o1",
+            "bio-eco-f-012" to "jamb-bio-c1-o2",
+            "bio-eco-f-013" to "jamb-bio-c1-o3"
+        )
+        assertEquals(expected.keys, questions.filterValues { it.syllabusObjectiveIds.isNotEmpty() }.keys)
+        expected.forEach { (id, objective) ->
+            assertEquals(listOf(objective), questions.getValue(id).syllabusObjectiveIds)
+        }
+        assertEquals(setOf("jamb-bio-c1-o1", "jamb-bio-c1-o2", "jamb-bio-c1-o3"), questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
+        assertTrue(questions.getValue("bio-eco-f-001").syllabusObjectiveIds.isEmpty())
+        assertTrue(questions.getValue("bio-eco-f-002").syllabusObjectiveIds.isEmpty())
     }
 
     @Test
