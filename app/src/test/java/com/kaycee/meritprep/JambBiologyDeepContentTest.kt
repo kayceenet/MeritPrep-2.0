@@ -442,9 +442,10 @@ class JambBiologyDeepContentTest {
         val independentAssortmentCheck = checks.single { it.id == "bio-heredity-35" }
         assertEquals(0, independentAssortmentCheck.pointIndex)
         assertTrue(independentAssortmentCheck.explanation.contains("2³ = 8"))
-        val siblingVariationCheck = checks.single { it.id == "bio-heredity-36" }
-        assertEquals(1, siblingVariationCheck.pointIndex)
-        assertTrue(siblingVariationCheck.explanation.contains("separate event"))
+        val linkageCheck = checks.single { it.id == "bio-heredity-36" }
+        assertEquals(0, linkageCheck.pointIndex)
+        assertTrue(linkageCheck.question.contains("genes are close together", ignoreCase = true))
+        assertTrue(linkageCheck.explanation.contains("crossing over", ignoreCase = true))
         
         val randomFertilisationCheck = checks.single { it.id == "bio-heredity-26" }
         assertEquals(1, randomFertilisationCheck.pointIndex)
