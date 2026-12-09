@@ -302,7 +302,7 @@ private fun RecombinantMedicalProductsLabPanel() {
 @Composable
 internal fun HeredityInheritanceLab() {
     var tab by remember { mutableIntStateOf(0) }
-    val labels=listOf("One gene","Two genes","Sex-linked","ABO groups","DNA model","Maize data","Breeding risk","Recombinant products","Hb genotypes","Rh(D) model","GMO biosafety","Gene therapy")
+    val labels=listOf("One gene","Two genes","Sex-linked","ABO groups","DNA model","Maize data","Breeding risk","Recombinant products","Hb genotypes","Rh(D) model","GMO biosafety","Gene therapy","Meiosis & fertilisation")
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
             Text("Heredity and inheritance laboratory",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -322,10 +322,56 @@ internal fun HeredityInheritanceLab() {
                 8 -> HaemoglobinInheritanceLabPanel()
                 9 -> RhDInheritanceLabPanel()
                 10 -> GmoBiosafetyLabPanel()
-                else -> GeneTherapyEvidenceLabPanel()
+                11 -> GeneTherapyEvidenceLabPanel()
+                else -> MeiosisFertilisationLabPanel()
             }
         }
     }
+}
+
+internal fun combineDihybridGametes(firstGamete: String, secondGamete: String): String? {
+    val validGametes = setOf("AB", "Ab", "aB", "ab")
+    if (firstGamete !in validGametes || secondGamete !in validGametes) return null
+    fun pair(first: Char, second: Char): String = when {
+        first.isUpperCase() -> "$first$second"
+        second.isUpperCase() -> "$second$first"
+        else -> "$first$second"
+    }
+    return pair(firstGamete[0], secondGamete[0]) + pair(firstGamete[1], secondGamete[1])
+}
+
+@Composable
+private fun MeiosisFertilisationLabPanel() {
+    val gametes = listOf("AB", "Ab", "aB", "ab")
+    var ovum by remember { mutableStateOf("AB") }
+    var sperm by remember { mutableStateOf("ab") }
+    val zygote = remember(ovum, sperm) { combineDihybridGametes(ovum, sperm) }
+    Text("From meiosis to fertilisation", fontWeight = FontWeight.Bold)
+    Text("Starting model: AaBb × AaBb, with the two genes on different chromosome pairs (unlinked).")
+    Text("1. Before meiosis, DNA replicates. Homologous chromosomes pair during prophase I.")
+    Text("2. At metaphase I, each homologous pair can orient in either direction independently of the other pair.")
+    Text("3. Homologues separate in meiosis I; sister chromatids separate in meiosis II. Each gamete receives one allele for each gene.")
+    Text("Possible gametes from each AaBb parent under independent assortment:")
+    Text(gametes.joinToString("     "), fontWeight = FontWeight.SemiBold)
+    Text("Select one ovum and one sperm to model random fertilisation.")
+    Text("Ovum")
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+        gametes.forEach { value ->
+            FilterChip(selected = ovum == value, onClick = { ovum = value }, label = { Text(value) })
+        }
+    }
+    Text("Sperm")
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+        gametes.forEach { value ->
+            FilterChip(selected = sperm == value, onClick = { sperm = value }, label = { Text(value) })
+        }
+    }
+    if (zygote != null) {
+        Text("Fertilisation: $ovum + $sperm → $zygote", fontWeight = FontWeight.Bold)
+        Text("The zygote receives one allele for each gene from each gamete. The selected pairing is one possible outcome, not a prediction of a particular conception.")
+    }
+    Text("Why the result varies: a different viable sperm may fertilise the ovum, so random union combines different gamete allele sets. For this unlinked two-gene model, four gamete types per parent give 16 equally likely combinations if gametes are equally likely.")
+    Text("Model limits: this panel illustrates independent assortment and random fertilisation. It does not simulate chromosome movement, crossing-over positions or linked-gene recombination. Linked genes can be inherited together more often; crossing over may separate them.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable
