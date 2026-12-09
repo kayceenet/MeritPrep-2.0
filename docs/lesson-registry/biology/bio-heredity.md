@@ -90,7 +90,7 @@ Important distinctions include:
 
 ### Virtual Lab — inheritance models
 
-`HeredityInheritanceLab()` is routed from the Virtual Lab stage and now contains ten panels:
+`HeredityInheritanceLab()` is routed from the Virtual Lab stage and now contains eleven panels:
 
 1. Monohybrid inheritance with selectable parental genotypes and offspring probabilities.
 2. Dihybrid inheritance with a 4×4 gamete grid and the assumptions behind the 9:3:3:1 ratio.
@@ -100,7 +100,7 @@ Important distinctions include:
 6. Maize kernel data analysis.
 7. Recombinant medical-product process model for insulin, interferon and therapeutic enzymes.
 8. Breeding-risk investigation comparing specified parental genotypes and explaining inbreeding/outbreeding limits.
-9. HbA/HbS inheritance with selectable HbAA, HbAS and HbSS parental genotypes.\n10. Rh(D) inheritance with selectable DD, Dd and dd parental genotypes; the panel separates antigen inheritance from maternal anti-D sensitisation.
+9. HbA/HbS inheritance with selectable HbAA, HbAS and HbSS parental genotypes.\n10. Rh(D) inheritance with selectable DD, Dd and dd parental genotypes; the panel separates antigen inheritance from maternal anti-D sensitisation.\n11. GMO biosafety evidence review with selectable trait and gene-flow pathway plus receiving-environment, gene-flow, non-target, food/feed, resistance-management and monitoring evidence checks.
 
 The models state their assumptions and limits. Expected ratios are probabilities, not guaranteed counts for a small family or offspring sample. The ABO panel is an educational inheritance model, not a clinical transfusion compatibility tool.
 
@@ -346,3 +346,12 @@ The Heredity and Inheritance Laboratory now includes a ninth panel, `Hb genotype
 The tenth Virtual Lab panel uses a simplified single-locus D-antigen model. It enumerates DD, Dd and dd parental crosses, displays four gamete combinations and expected offspring genotype/phenotype proportions, and explains that an Rh(D)-positive phenotype may be DD or Dd. It explicitly distinguishes inheritance from maternal anti-D sensitisation and excludes clinical pregnancy-risk calculation, transfusion compatibility and the full Rh system. Tests cover Dd × dd, dd × dd and all parental genotype combinations. The initial CI run exposed a test-only ordering expectation error; the model's Dd, Dd, dd, dd enumeration was correct. The test was corrected. Exact-head CI [48300244840](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48300244840) **PASSED** on `c8b3debfc2c270c3151384960d3f7bab3c0a363c`: 667 unit tests passed, debug APK build succeeded, and artifact upload succeeded. Artifact ID `16283515896`, size 20,816,477 bytes, SHA-256 `481631c7700341583aaa6525ae5b558fef6058a68ee4eec920314841f6d7a2bc`. This is CI/build evidence, not physical-device acceptance or academic sign-off.
 
 **Remaining D2 audit gap:** the GMO/gene-therapy/biosafety outcome has lesson and quiz evidence, but there is no dedicated interactive biosafety risk-assessment panel yet. This is the next targeted content-development task; do not call D2 complete until its evidence matrix and all learning stages have been reviewed.
+
+
+### GMO/biosafety Virtual Lab and assessed case study — implementation added 9 December 2026
+
+The eleventh Virtual Lab panel is a qualitative, case-based evidence review. Learners select insect resistance or herbicide tolerance, identify a potential pollen/seed gene-flow route, and record whether evidence exists for the receiving environment, gene flow, non-target effects, food/feed safety where relevant, trait-specific resistance management and post-release monitoring. The model returns recorded evidence and unresolved questions; it deliberately does not calculate a numerical risk score or declare a crop safe/unsafe. It distinguishes a lack of identified pathway from an evidence-backed conclusion that no plausible route exists.
+
+The Project stage now includes `GmoBiosafetyCaseStudyProject()`, a separate 20-mark evidence-based case study, routed alongside the breeding programme and recombinant medical-product case study. The rubric assesses crop/trait/use, receiving environment/exposure, gene flow, non-target and food/feed questions, resistance management, monitoring/mitigation and uncertainty/ethics/source quality. It is a classroom review, not a release proposal or regulatory assessment.
+
+Model regression tests cover unassessed evidence, the requirement to document a claimed absence of gene flow, trait-specific resistance-management questions and the distinction between checklist completion and proof of safety. A project rubric test checks the 20-mark total and required evidence domains. Exact-head CI for this new batch is pending; do not claim technical verification until the workflow passes.
