@@ -95,3 +95,13 @@
 - The 12 new questions cover ten direct D2 outcomes. The existing recombinant medical-product questions `bio-her-015`–`bio-her-018` were explicitly mapped to outcome o10. The complete Heredity bank now has direct mappings across all eleven repository D2 outcome IDs.
 - The crosswalk defines those IDs as local traceability keys corresponding to the eleven official candidate outcomes; they are not official JAMB numbering.
 - Latest exact-head CI is pending. Do not claim technical verification or APK output until run completion on the exact current head.
+
+
+## 2026-12-09 — Legacy Heredity question feedback and mapping audit
+
+- Completed the feedback/mapping pass on legacy questions bio-her-001–bio-her-018.
+- All 18 now have explicit D2 objective traceability and three separate explanations for incorrect options.
+- All 30 Heredity questions now have a non-empty objective mapping, a substantive correct-answer explanation and a distinct rationale for every incorrect option.
+- Extended heredityJambD2QuestionSetMapsAllElevenOutcomesAndExplainsEveryDistractor to validate the entire 30-item bank.
+- Stable IDs and totals unchanged: 30 Heredity items, 313 Biology items; answer-key distribution remains A=79, B=78, C=78, D=78.
+- Status: implementation committed; exact-head CI pending. Academic review and WAEC primary-source verification remain outstanding.

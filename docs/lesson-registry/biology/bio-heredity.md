@@ -269,3 +269,8 @@ The eleven `jamb-bio-d2-o1`–`o11` identifiers are repository traceability keys
 ### D2 quiz-bank mapping reconciliation — 9 December 2026
 
 The twelve newly added quiz items `bio-her-019`–`bio-her-030` map to ten D2 outcomes. The recombinant medical-product outcome (o10) is assessed by existing items `bio-her-015`–`bio-her-018`, now explicitly mapped to o10. Regression coverage checks all eleven objective IDs across the complete 30-item Heredity bank. The crosswalk records the local objective-ID convention and the official syllabus outcome summaries. This is mapping/implementation evidence, not independent academic approval.
+
+
+## 7. JAMB D2 quiz-bank traceability and feedback audit
+
+The 30-item Heredity practice bank (bio-her-001–bio-her-030) now has explicit mapping to all eleven repository traceability keys jamb-bio-d2-o1–jamb-bio-d2-o11. The keys are internal audit identifiers, not JAMB-published objective numbering. The four recombinant-product items bio-her-015–bio-her-018 map to o10. All 30 items include a correct-answer explanation and three separate distractor rationales; the automated bank test enforces mapping presence and exact incorrect-option coverage. This demonstrates bank-level traceability, not proof that every syllabus statement is taught and mastered or that the questions have received independent academic approval.

@@ -498,3 +498,8 @@ The D2 assessment review identified a quiz-stage coverage gap: the existing Here
 The 12 new Heredity items map to ten direct JAMB D2 outcomes. The existing recombinant-product items `bio-her-015`–`bio-her-018` now map explicitly to outcome o10, so the complete 30-item Heredity bank covers all eleven repository D2 outcome IDs. The crosswalk defines these IDs as local traceability keys, not JAMB-published numbering.
 
 The first exact-head CI on `2bcf9cb645dc0f8ed58ce439ef1224318ddad961` failed at Kotlin compilation because `bio-her-030` lacked one closing parenthesis; it did not reach unit tests, APK build or artifact upload. Fixed in `92c1599897b4a36d0382a7b412f5a2f579ae00b2`. A separate `bio-her-023` distractor was corrected to avoid contradicting the stated Tt × tt cross. Current source/test head `9fd0a007d93e478f4435bd2a37aa9ecb287af316` plus this handover update awaits exact-head CI.
+
+
+### 9 December 2026 — D2 Heredity legacy assessment feedback audit
+
+Completed the legacy feedback/mapping pass for bio-her-001–bio-her-018. All 18 existing questions now carry explicit D2 traceability and three separate distractor explanations, matching the standard applied to the twelve new questions. The 30-item Heredity bank now has direct mapping across all eleven repository D2 objective IDs and answer-specific feedback for every option. Total Biology bank remains 313; no IDs or correct-answer positions changed. Regression test now validates the entire 30-item bank. Status remains IN DEVELOPMENT pending exact-head CI, independent Biology review and official WAEC source verification.

@@ -545,7 +545,6 @@ class BiologyQuestionBankTest {
     }
 
     @Test
-    @Test
     fun heredityJambD2QuestionSetMapsAllElevenOutcomesAndExplainsEveryDistractor() {
         val questions = BiologyQuestionBank.heredity.associateBy { it.id }
         val expectedObjectives = (1..11).map { "jamb-bio-d2-o$it" }.toSet()

@@ -556,3 +556,13 @@ A mapping audit then showed that the 12 new questions map to ten D2 outcomes, wh
 ### D2 exact-head compile repair and objective mapping — 9 December 2026
 
 CI `48252909722` on `2bcf9cb645dc0f8ed58ce439ef1224318ddad961` failed during Kotlin compilation because the final `bio-her-030` constructor call lacked a closing parenthesis. Fixed in `92c1599897b4a36d0382a7b412f5a2f579ae00b2`. The cross-data distractor in `bio-her-023` was also revised to avoid contradiction with the stated Tt × tt cross. A mapping audit then assigned the existing recombinant-product items `bio-her-015`–`bio-her-018` to D2 outcome o10; the 12 new items cover the other ten outcomes. The test now checks all eleven local D2 objective IDs across the full 30-item Heredity bank. Current source/test head `9fd0a007d93e478f4435bd2a37aa9ecb287af316` plus this documentation update requires exact-head CI.
+
+
+### D2 legacy question-bank feedback and mapping audit — 9 December 2026
+
+- Audited the 18 legacy Heredity practice questions bio-her-001–bio-her-018.
+- Added objective mappings and distinct explanations for each incorrect option. The four recombinant medical-product items remain explicitly mapped to internal key jamb-bio-d2-o10.
+- The full 30-item bank now maps across all eleven internal D2 traceability keys and supplies a correct-answer explanation plus three distractor rationales per question.
+- Regression test now checks the full bank, not just the twelve new questions. No question IDs, item counts or answer positions changed.
+- Biology bank remains 313 questions with key distribution A=79, B=78, C=78, D=78.
+- Status: implementation pending exact-head CI and independent academic review; WAEC primary-source verification remains open.
