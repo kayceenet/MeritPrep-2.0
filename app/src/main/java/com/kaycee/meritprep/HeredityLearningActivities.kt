@@ -712,6 +712,45 @@ internal fun GeneTherapyCaseStudyProject() {
     }
 }
 
+internal val geneticCounsellingCaseStudyRubric = listOf(
+    "State the inheritance question and distinguish haemoglobin genotype from ABO/Rh(D) blood-group typing" to 3,
+    "Show a correctly labelled HbA/HbS cross and calculate expected genotype probabilities" to 4,
+    "Interpret ABO alleles, codominance and possible genotypes without overclaiming" to 3,
+    "Explain Rh(D) inheritance separately from maternal sensitisation and antenatal care" to 3,
+    "Communicate findings in non-directive, respectful language with consent and privacy safeguards" to 3,
+    "Use reliable evidence, state model limitations and identify when qualified testing/counselling is needed" to 4
+)
+
+@Composable
+internal fun GeneticCounsellingCaseStudyProject() {
+    var caseQuestion by remember { mutableStateOf("Explain what can and cannot be inferred from the stated family results.") }
+    var parentalHb by remember { mutableStateOf("Parent 1: HbAS; Parent 2: HbAS") }
+    var cross by remember { mutableStateOf("") }
+    var probability by remember { mutableStateOf("") }
+    var abo by remember { mutableStateOf("") }
+    var rhesus by remember { mutableStateOf("") }
+    var communication by remember { mutableStateOf("") }
+    var sources by remember { mutableStateOf("") }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            Text("Genetic counselling: inheritance and evidence case study",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+            Text("Scenario: prepare an educational case review for a fictional couple who have requested an explanation of inherited blood characteristics. Use only the supplied hypothetical results or clearly cited public evidence. The task is to explain inheritance and evidence limits, not to make a personal reproductive decision.")
+            OutlinedTextField(value=caseQuestion,onValueChange={caseQuestion=it},modifier=Modifier.fillMaxWidth(),label={Text("Case question and information provided")},minLines=2)
+            OutlinedTextField(value=parentalHb,onValueChange={parentalHb=it},modifier=Modifier.fillMaxWidth(),label={Text("Stated parental haemoglobin genotypes (if known)")},minLines=2)
+            OutlinedTextField(value=cross,onValueChange={cross=it},modifier=Modifier.fillMaxWidth(),label={Text("Show and label the HbA/HbS gametes and genetic cross")},minLines=3)
+            OutlinedTextField(value=probability,onValueChange={probability=it},modifier=Modifier.fillMaxWidth(),label={Text("Calculate and explain expected genotype probabilities per conception")},minLines=3)
+            OutlinedTextField(value=abo,onValueChange={abo=it},modifier=Modifier.fillMaxWidth(),label={Text("Explain what ABO blood-group phenotypes can and cannot establish")},minLines=3)
+            OutlinedTextField(value=rhesus,onValueChange={rhesus=it},modifier=Modifier.fillMaxWidth(),label={Text("Explain Rh(D) inheritance versus maternal anti-D sensitisation")},minLines=3)
+            OutlinedTextField(value=communication,onValueChange={communication=it},modifier=Modifier.fillMaxWidth(),label={Text("Write a respectful, non-directive explanation that protects consent and privacy")},minLines=3)
+            OutlinedTextField(value=sources,onValueChange={sources=it},modifier=Modifier.fillMaxWidth(),label={Text("Reliable sources, model limitations and referral boundaries")},minLines=3)
+            Text("Assessment rubric — 20 marks",fontWeight=FontWeight.SemiBold)
+            geneticCounsellingCaseStudyRubric.forEach { (criterion,marks) -> Text("$criterion — $marks marks") }
+            Text("Total: ${geneticCounsellingCaseStudyRubric.sumOf { it.second }} marks",fontWeight=FontWeight.Bold)
+            Text("Scope and safety: HbAA/HbAS/HbSS is a simplified HbA/HbS teaching model; it does not cover every haemoglobin variant or predict an individual's clinical outcome. ABO typing does not determine haemoglobin genotype. Rh(D) inheritance is distinct from sensitisation and pregnancy management. Do not recommend or judge a relationship, infer a person's status from appearance, or replace laboratory testing and qualified, non-directive counselling.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
 @Composable
 internal fun HeredityBreedingProject() {
     var organism by remember { mutableStateOf("Maize") }
