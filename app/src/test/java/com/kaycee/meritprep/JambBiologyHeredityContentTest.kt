@@ -58,6 +58,24 @@ class JambBiologyHeredityContentTest {
     }
 
     @Test
+    fun selectiveBreedingExampleTeachesGenerationalSelectionAndEnvironmentalEvaluation() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
+        val example = objectives[5].points[0].example.lowercase()
+
+        listOf(
+            "drought tolerance",
+            "high yield",
+            "controlled conditions",
+            "f1",
+            "f2 generation",
+            "repeats selection",
+            "replicated trials",
+            "more than one location or season",
+            "alleles segregate"
+        ).forEach { term -> assertTrue("Missing applied breeding step: $term", example.contains(term)) }
+    }
+
+    @Test
     fun meiosisAndIndependentAssortmentChecksAssessTheCorrectTeachingPoints() {
         val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
         val chromosomeTransmission = objectives[1]
