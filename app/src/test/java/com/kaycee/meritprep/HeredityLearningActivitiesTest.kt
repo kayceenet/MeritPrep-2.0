@@ -16,6 +16,41 @@ class HeredityLearningActivitiesTest {
         assertTrue(gmoBiosafetyCaseStudyRubric.any { it.first.contains("monitoring") })
     }
 
+
+    @Test
+    fun geneTherapyEvidenceReviewDistinguishesSomaticAndGermlineInheritance() {
+        val somatic=evaluateGeneTherapyEvidenceReview(
+            GeneTherapyTarget.SOMATIC,
+            GeneTherapyApproach.GENE_ADDITION,
+            emptySet()
+        )
+        val germline=evaluateGeneTherapyEvidenceReview(
+            GeneTherapyTarget.GERMLINE,
+            GeneTherapyApproach.GENE_EDITING,
+            emptySet()
+        )
+        assertTrue(somatic.inheritanceImplication.contains("not intended to be passed"))
+        assertTrue(germline.inheritanceImplication.contains("inherited by descendants"))
+        assertTrue(germline.inheritanceImplication.contains("unintended edits"))
+        assertEquals(geneTherapyEvidenceDomains.size,somatic.openQuestions.size)
+        assertEquals(geneTherapyEvidenceDomains.size,germline.openQuestions.size)
+    }
+
+    @Test
+    fun geneTherapyEvidenceReviewTracksMissingAndRecordedEvidenceWithoutSafetyScoring() {
+        val first=geneTherapyEvidenceDomains.first()
+        val last=geneTherapyEvidenceDomains.last()
+        val review=evaluateGeneTherapyEvidenceReview(
+            GeneTherapyTarget.GERMLINE,
+            GeneTherapyApproach.GENE_SILENCING,
+            setOf(first,last)
+        )
+        assertEquals(listOf(first,last),review.recordedEvidence)
+        assertEquals(geneTherapyEvidenceDomains.size-2,review.openQuestions.size)
+        assertTrue(review.inheritanceImplication.contains("reduces gene expression"))
+        assertEquals(geneTherapyEvidenceDomains.toSet(),review.recordedEvidence.toSet()+review.openQuestions.toSet())
+    }
+
     @Test
     fun breedingSampleCalculatesObservedPercentage() {
         val result = summariseBreedingSample(observed = 18, total = 40)
