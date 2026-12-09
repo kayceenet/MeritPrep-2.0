@@ -186,3 +186,11 @@
 - Source commits: c258a3384282f0496778c208c757ef8451d0b263 (mapping), cf08241487c63f399f7321d8618b2255fc1d4df1 (learner panel); test commit: c01cd3042707904b54a36dca53b082c510eea0ce.
 - ABO remains a simplified inheritance model, separate from Rh(D), transfusion compatibility and clinical decisions. Exact-head CI is required; this addition is not yet verified by CI or device testing.
 - X-linked panel audit: current simulation and tests already distinguish maternal X transmission, paternal X-to-daughter/Y-to-son transmission, carrier females and affected males/females under the stated recessive model. No duplicate content was added. Next: exact-head CI, then review the remaining D2 lesson and practical evidence against the official syllabus crosswalk.
+
+
+## 2026-12-09 — ABO exact-head CI verification
+
+- Exact-head Android CI run 48286200707 passed on branch head 0906e8e61ad5c44478c5438d0eae3bd61f1ae9de. All unit tests, debug APK build and APK artifact upload succeeded.
+- Artifact: MeritPrep-debug-apk, ID 16275145498, 20,800,035 bytes; SHA-256 860ec51d8112dcc6acc4bdbaf2107e15dfa825ac67855fa7c797ac6d2cc3be48.
+- This verifies the ABO phenotype/genotype clarification and regression test on that exact head. It does not certify the whole Heredity lesson, independent academic review or physical-device acceptance.
+- Next: continue the D2 statement-level audit and close the stale lesson/crosswalk records for the eight-panel lab and root-tip activity; then verify the exact documentation head.
