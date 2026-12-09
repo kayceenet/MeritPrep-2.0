@@ -85,6 +85,42 @@ class HeredityLearningActivitiesTest {
     }
 
     @Test
+    fun maizeCobInvestigationRetainsReplicatesAndDistinguishesPooledFromMeanPercentages() {
+        val result=summariseMaizeCobRecords(listOf(
+            MaizeCobCountRecord("Cob 1","30","10"),
+            MaizeCobCountRecord("Cob 2","0","10")
+        ))
+        assertNotNull(result)
+        assertEquals(50,result!!.pooled.dominantCount)
+        assertEquals(20,result.pooled.recessiveCount)
+        assertEquals(70,result.pooled.total)
+        assertEquals(71.428571,result.pooled.dominantPercentage,0.000001)
+        assertEquals(37.5,result.meanReplicateDominantPercentage,0.000001)
+        assertEquals(2,result.replicates.size)
+        assertEquals("Cob 1",result.replicates[0].cobLabel)
+        assertEquals("3:1",result.replicates[0].observedRatio)
+        assertEquals("0:1",result.replicates[1].observedRatio)
+    }
+
+    @Test
+    fun maizeCobInvestigationRejectsMissingLabelsAndInvalidOrEmptyCounts() {
+        assertNull(summariseMaizeCobRecords(emptyList()))
+        assertNull(summariseMaizeCobRecords(listOf(MaizeCobCountRecord(" ","3","1"))))
+        assertNull(summariseMaizeCobRecords(listOf(MaizeCobCountRecord("Cob 1","","1"))))
+        assertNull(summariseMaizeCobRecords(listOf(MaizeCobCountRecord("Cob 1","-1","2"))))
+        assertNull(summariseMaizeCobRecords(listOf(MaizeCobCountRecord("Cob 1","1.5","2"))))
+        assertNull(summariseMaizeCobRecords(listOf(MaizeCobCountRecord("Cob 1","0","0"))))
+    }
+
+    @Test
+    fun heredityBreedingProjectRubricTotalsTwentySixMarks() {
+        assertEquals(26,heredityBreedingProjectRubric.sumOf { it.second })
+        assertTrue(heredityBreedingProjectRubric.all { it.first.isNotBlank() && it.second>0 })
+        assertTrue(heredityBreedingProjectRubric.any { it.first.contains("raw offspring data") })
+        assertTrue(heredityBreedingProjectRubric.any { it.first.contains("observed and expected") })
+    }
+
+    @Test
     fun maizeKernelCountsReduceRatioAndCompareExpectedThreeToOneCounts() {
         val result = summariseMendelianPhenotypeSample(30, 10)
         assertNotNull(result)
