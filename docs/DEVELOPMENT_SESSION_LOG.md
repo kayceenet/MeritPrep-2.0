@@ -466,3 +466,16 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - Total Biology question bank: 301 items; correct-option counts A/B/C/D = 76/75/75/75. Heredity deep lesson inventory unchanged at 10 objectives, 22 teaching points, 36 checks and 108 mapped distractor explanations.
 - Exact-head CI has not yet passed. Previous workflow [48234964963](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48234964963) targeted the test commit but was superseded by further Quiz edits; do not count it as a final pass.
 - Next action: inspect the project stage for D2 Objective 9 application, then run exact-head Android CI on the consolidated batch.
+
+
+## 2026-12-09 — Add recombinant medical-products Project-stage case study
+
+- Task: `BIO-D2-STATEMENT-AUDIT-001`; lesson `bio-heredity`; D2 Objective 9.
+- Project-stage audit found that the existing Heredity project only assessed conventional crop/livestock breeding. It did not offer a specific applied case study for recombinant medical products.
+- Added `RecombinantMedicalProductCaseStudyProject()` to the existing Project stage alongside the original breeding project. Learners choose insulin, interferon or therapeutic enzyme and prepare a referenced case study on biological role/use, gene and vector, host choice, expression and recovery, processing/purification, product-specific quality checks and biosafety/ethical/regulatory limitations. Added a distinct 20-mark rubric.
+- Extended `heredityBreedingProjectVerificationQuestions()` from three to six questions. The additional questions test why host choice is protein-specific, what product quality tests are needed, and why the therapeutic product is purified protein rather than the production organism. The verification instruction now interpolates the actual question count.
+- Added `recombinantMedicalProductCaseStudyHasCompleteTwentyMarkRubric`; extended `LearningCatalogTest.heredityBreedingProjectHasAssessedRubricAndSpecificVerification` to verify all six items.
+- Project UI commit `30fffc871234831e5a2903f81478ff099d4781cb`; stage route `b0461b8ceda46e0eba3332ed54b9d023d89d7c1a`; verification logic `b7e534ac3a48b00ac2d65414fc1ad874f52f6b7a`; rubric test `0b0134ba04cddc5380e40499196db7149d560042`; verification test `946102cf69209b496b24c4b9a99995159af4c924`.
+- Inventory remains 10 objectives, 22 teaching points, 36 checks and 108 mapped distractor explanations. Biology question bank remains 301, with balanced answer positions A/B/C/D = 76/75/75/75.
+- Exact-head CI pending; no APK/device acceptance claim.
+- Next action: finish documentation, trigger exact-head Android CI, then continue the D2 outcome audit.

@@ -220,3 +220,12 @@ Added four original objective-practice items to the existing `BiologyQuestionBan
 - `bio-her-018`: therapeutic enzyme replacement/supplementation and the separate use of recombinant enzymes as diagnostic reagents.
 
 The existing Quiz-stage route automatically includes these topic-matched bank questions through the standard objective-practice panel. Regression `heredityQuizAssessesRecombinantInsulinInterferonAndEnzymeApplications` checks the four item IDs, answer keys, explanations and source labels. Global Biology bank count is now 301 (previously 297); answer positions remain balanced at A/B/C/D = 76/75/75/75. No deep lesson concept-check ID was added; the 36-check inventory is unchanged.
+
+
+### Recombinant medical-products Project-stage case study (9 December 2026)
+
+The Project stage now contains a second assessed task alongside the existing 26-mark conventional breeding programme: `RecombinantMedicalProductCaseStudyProject()`. The learner chooses insulin, interferon or therapeutic enzyme and prepares a referenced case study covering biological role/intended use, gene and expression construct, host-selection rationale, culture and protein recovery, product-specific processing/purification, identity/activity or potency/purity/safety checks, and biosafety/ethical/regulatory limitations. The task has a separate 20-mark rubric. It is explicitly a research/process-design exercise, not a proposal to manufacture or administer a medicine.
+
+The shared `heredityBreedingProjectVerificationQuestions()` now contains six checks: the original three breeding checks plus three recombinant-product checks on host suitability, product quality checks and the purified insulin product. The verification UI now reports the actual number of checks instead of hard-coding “three”. `LearningCatalogTest.heredityBreedingProjectHasAssessedRubricAndSpecificVerification` verifies all six.
+
+The existing breeding project and rubric remain unchanged. No additional lesson objective, teaching point or deep concept-check ID was created.

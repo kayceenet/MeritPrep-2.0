@@ -230,3 +230,6 @@ The recombinant medical-products Virtual Lab now adds a product-selectable conce
 
 
 Quiz-stage evidence for the D2 recombinant-products outcome is now strengthened by four original topic-matched items in the Heredity question bank: `bio-her-015` (insulin production sequence), `-016` (purification and product-quality controls), `-017` (interferon function) and `-018` (therapeutic enzyme/diagnostic reagent applications). These supplement the deep lesson checks `bio-heredity-17` and `-24`; they are bank questions, not additional deep concept-check IDs. The Biology bank now contains 301 items.
+
+
+Project-stage evidence for D2 Objective 9 now includes a 20-mark recombinant medical-product case study in addition to the separate conventional breeding project. Learners research one selected product (insulin, interferon or therapeutic enzyme), explain gene/vector/host selection, production and recovery, purification, product-specific quality checks, and biosafety/ethical/regulatory limitations. Three additional project-verification questions assess host suitability, quality controls and the identity of the final therapeutic product. This supports application of the recombinant-products syllabus statement; independent academic review remains pending.

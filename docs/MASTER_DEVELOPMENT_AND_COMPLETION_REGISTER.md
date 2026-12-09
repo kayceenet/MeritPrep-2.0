@@ -444,3 +444,16 @@ Append a new entry after each coherent implementation or audit batch. Do not ove
 - **Tests:** `recombinantMedicalProductLabDistinguishesThreeProductClassesAndTheirQualityNeeds`; `heredityQuizAssessesRecombinantInsulinInterferonAndEnzymeApplications`; existing global uniqueness and answer-position balance checks updated to 301 and 76/75/75/75.
 - **Verification:** final-head Android CI pending. Previous workflows [48232349652](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48232349652) and [48234495151](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48234495151) did not pass on the final head (one failed, one cancelled); no APK artifact is claimed for this new work.
 - **Next action:** verify final-head CI, then assess whether the Project stage needs a separate recombinant-products case study; continue the remaining D2 syllabus audit after that decision.
+
+
+## 2026-12-09 — Add recombinant medical-products Project-stage case study
+
+- **Task:** `BIO-D2-STATEMENT-AUDIT-001`; lesson `bio-heredity`; D2 Objective 9.
+- **Gap:** the Heredity Project stage previously assessed conventional crop/livestock breeding only. That project did not provide a practical application task for the separate recombinant medical-products objective.
+- **Implementation:** added `RecombinantMedicalProductCaseStudyProject()` to the existing Heredity Project stage alongside (not instead of) the 26-mark breeding programme. Students select insulin, interferon or therapeutic enzyme and prepare a referenced case study on biological role/use, gene/vector/host selection, expression and recovery, purification, product-specific quality checks, biosafety and ethical/regulatory limitations. Added a separate 20-mark rubric.
+- **Verification:** extended `heredityBreedingProjectVerificationQuestions()` from three to six items; the new three assess protein-specific host requirements, product quality checks and the purified therapeutic product. Updated the UI instruction to display the actual number of questions. Added a rubric regression in `HeredityLearningActivitiesTest` and extended `LearningCatalogTest.heredityBreedingProjectHasAssessedRubricAndSpecificVerification`.
+- **Files:** `HeredityLearningActivities.kt`, `LearningCatalog.kt`, `HeredityLearningActivitiesTest.kt`, `LearningCatalogTest.kt`, and the Heredity registry/crosswalk/work-state/session records.
+- **Commits:** project UI `30fffc871234831e5a2903f81478ff099d4781cb`; stage route `b0461b8ceda46e0eba3332ed54b9d023d89d7c1a`; verification logic `b7e534ac3a48b00ac2d65414fc1ad874f52f6b7a`; project test `0b0134ba04cddc5380e40499196db7149d560042); verification test `946102cf69209b496b24c4b9a99995159af4c924`.
+- **Inventory:** Biology question bank 301 (A/B/C/D correct-option counts 76/75/75/75); Heredity deep lesson remains 10 objectives, 22 teaching points, 36 concept checks and 108 mapped distractor explanations.
+- **Verification:** final-head Android CI pending; no APK artifact or physical-device test claimed.
+- **Next action:** consolidate final source/tests/docs and verify exact-head CI, then continue the D2 statement audit.
