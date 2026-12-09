@@ -966,6 +966,7 @@ class JambBiologyDeepContentTest {
         assertEquals(3, objectives.size)
         assertEquals(14, objectives.sumOf { it.checks.size })
         assertEquals(listOf(4, 4, 6), objectives.map { it.checks.size })
+        assertEquals("bio-habitats-14", objectives.last().checks.last().id)
         assertTrue(objectives.all { it.points.size >= 3 && it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
