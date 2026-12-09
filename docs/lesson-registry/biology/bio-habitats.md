@@ -10,8 +10,8 @@ Source: [JAMB IBASS Biology syllabus, printed page 34](https://ibass.jamb.gov.ng
 
 | Key | Official requirement | Evidence in current lesson |
 |---|---|---|
-| `jamb-bio-c3-o1` | Associate plants and animals with aquatic, terrestrial and arboreal habitats. | Local Objective 2; checks `bio-habitats-05`–`-08` assess stream, mangrove, epiphyte and burrow associations. The introductory habitat-classification checks `-01`–`-04` are supporting knowledge. |
-| `jamb-bio-c3-o2` | Relate adaptive features to the habitats in which organisms live. | Local Objective 2 includes pneumatophores and epiphyte adaptations (`-06`, `-07`); Objective 3 includes burrowing/nocturnal behaviour (`-08`, `-10`). More direct adaptation coverage and runtime Quiz mapping remain to be audited. |
+| `jamb-bio-c3-o1` | Associate plants and animals with aquatic, terrestrial and arboreal habitats. | Local Objective 2; checks `bio-habitats-05`–`-08` assess stream, mangrove, epiphyte and burrow associations. Quiz item `bio-hab-011` directly assesses mayfly/stream association. The introductory habitat-classification checks `-01`–`-04` are supporting knowledge. |
+| `jamb-bio-c3-o2` | Relate adaptive features to the habitats in which organisms live. | Local Objective 2 includes pneumatophores and epiphyte adaptations (`-06`, `-07`); Objective 3 includes burrowing/nocturnal behaviour (`-08`, `-10`). Quiz items `bio-hab-012`–`-014` assess mangrove pneumatophores, epiphytic resource acquisition and burrowing/nocturnal behaviour; they map to the relevant `o1`/`o2` keys. |
 
 ## Existing lesson inventory
 
@@ -28,12 +28,12 @@ The existing lesson is retained, not recreated: **3 instructional objectives, 9 
 - **Context:** Added a school-field quadrat comparison. Five random 0.25 m² quadrats contain 12, 9, 15, 8 and 11 target plants; the worked mean is 11 plants per quadrat and estimated density is 44 plants m⁻². Feedback explains random placement, equal area, replication and placement bias.
 - **Virtual Lab:** Added an interactive quadrat-sampling model with simulated grassland, forest-floor and pond-margin datasets. Learners collect five replicates, inspect the raw counts and calculate mean density using the quadrat area. These are explicitly simulated data and a supplementary ecology-practical skill, not a claim that quadrat sampling is a separate official C3 objective.
 - **Project:** Added a 20-mark field investigation: compare plant distribution across habitat zones, use random/systematic quadrats or a transect, record raw replicates, calculate density or percentage cover, graph results, interpret cautiously and evaluate limitations. Four project-verification questions assess sampling design, calculation, raw-data retention and cautious inference.
-- **Quiz:** The lesson now has four new objective-mapped bank items: `bio-hab-011` maps to `jamb-bio-c3-o1`; `bio-hab-012`–`-014` map to the relevant `o1`/`o2` association and adaptation outcomes. Each new item has three option-specific distractor explanations. The ten legacy items `bio-hab-001`–`-010` remain unmapped and require feedback review; do not count them as mapped objective coverage.
+- **Quiz:** The lesson has 14 original bank items. Four items (`bio-hab-011`–`-014`) map to the two official C3 objectives and each has three option-specific distractor explanations. The ten legacy items (`bio-hab-001`–`-010`) remain intentionally unmapped because they assess prerequisite vocabulary, supporting concepts or field methods rather than either official C3 objective. They now also have three specific distractor explanations each. All 14 items therefore provide option-specific feedback, while only the four directly relevant items count as mapped C3 objective evidence.
 
 ## Outstanding work and verification boundary
 
 1. Audit every official C3 statement against teaching points and checks, distinguishing direct evidence from prerequisite and cross-topic enrichment.
-2. Audit the ten legacy Quiz items `bio-hab-001`–`-010` for objective mapping and distractor feedback; add new checks only for demonstrated gaps.
+2. Legacy Quiz feedback audit completed: all ten supporting items remain unmapped to avoid overstating syllabus coverage, and each now has three distinct, option-specific explanations. Reopen only if a later syllabus review demonstrates a direct C3 mapping.
 3. Review biological accuracy and Nigerian habitat examples independently.
 4. Verify any WAEC extension against a current WAEC-issued syllabus; review external-resource rights and test on a physical device.
 5. Run Android CI against the exact current branch head and confirm the debug APK artifact.
