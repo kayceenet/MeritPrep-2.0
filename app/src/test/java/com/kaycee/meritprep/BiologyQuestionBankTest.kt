@@ -11,7 +11,7 @@ class BiologyQuestionBankTest {
         val questions = BiologyQuestionBank.all
         assertEquals(301, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 75, 1 to 74, 2 to 74, 3 to 74), distribution)
+        assertEquals(mapOf(0 to 76, 1 to 75, 2 to 75, 3 to 75), distribution)
     }
 
     @Test
@@ -593,7 +593,7 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem() {
         val questions = BiologyQuestionBank.all
-        assertEquals(297, questions.size)
+        assertEquals(301, questions.size)
         assertEquals(questions.size, questions.map { it.prompt.trim().lowercase() }.toSet().size)
         questions.forEach { question ->
             assertTrue(question.options.all { it.isNotBlank() })
