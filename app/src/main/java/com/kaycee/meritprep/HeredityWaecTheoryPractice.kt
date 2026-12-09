@@ -67,7 +67,7 @@ internal object HeredityWaecTheoryBank {
         ),
         HeredityWaecTheoryTask(
             id = "heredity-waec-03",
-            prompt = "A tall pea plant of unknown genotype is crossed with a dwarf plant (tt). The offspring include 48 tall and 52 dwarf plants. Name the type of cross, infer the likely genotype of the tall parent and explain why the observed numbers need not be exactly equal. (6 marks)",
+            prompt = "In a test cross, a tall pea plant of unknown genotype is crossed with a dwarf plant (tt). The offspring include 48 tall and 52 dwarf plants. Infer the likely genotype of the tall parent and explain why the observed numbers need not be exactly equal. (6 marks)",
             marks = 6,
             markingPoints = listOf(
                 "[1 mark] This is a test cross because the dominant-phenotype plant is crossed with a homozygous recessive tester.",
