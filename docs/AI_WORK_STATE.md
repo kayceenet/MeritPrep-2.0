@@ -18,7 +18,7 @@
 - **Assessment inventory:** 10 objectives, 22 teaching points, 36 concept checks, 108 mapped concept-check distractor explanations. Biology question bank: 313 items; correct-option positions A/B/C/D = 79/78/78/78. Heredity bank: 30 items, including 12 newly mapped D2 questions covering all eleven outcomes. No deep concept-check ID was added.
 - **Regression test:** `breedingRiskInvestigationDistinguishesSpecifiedCarrierCrossFromAaByAaCross` checks the 25% recessive-homozygote outcome for Aa × Aa and the 0% outcome for Aa × AA under the stated model.
 - **Verification:** Previous exact-head CI [48240302015](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48240302015) passed on `29a1a857ea9e7d3ffd490788ad6a9c92f5c9190f`; it verifies the preceding X-linked assertion correction, not this lab. CI [48241231801](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48241231801) targets implementation head `2e47b0fd71c35d2793187e0777a159f9265c7aaa`; check final status and test/build/artifact steps. The exact documentation-head CI will supersede it if the implementation-head run is cancelled by this documentation commit.
-- **Files changed in implementation:** `app/src/main/java/com/kaycee/meritprep/HeredityLearningActivities.kt`; `app/src/test/java/com/kaycee/meritprep/HeredityLearningActivitiesTest.kt`. Documentation in this batch: this file, master register, Heredity lesson registry, JAMB Biology crosswalk and session log.
+- **Files changed in implementation:** `app/src/main/java/com/kaycee/meritprep/HeredityLearningActivities.kt`; `app/src/test/java/com/kaycee/meritprep/HeredityLearningActivitiesTest.kt`; `app/src/main/java/com/kaycee/meritprep/BiologyQuestionBank.kt`; `app/src/test/java/com/kaycee/meritprep/BiologyQuestionBankTest.kt`. Documentation in this batch: this file, master register, Heredity lesson registry, JAMB Biology crosswalk and session log.
 - **Outstanding:** exact-head CI and APK artifact verification; independent Biology review; full review of all 11 D2 outcomes; WAEC primary-source verification; external-resource rights validation; practical-method review; physical-device acceptance.
 - **Next action:** Verify exact-head CI for the D2 question-bank expansion. If green, continue the statement-by-statement academic quality review of D2 items and legacy question mappings; retain the 36-check inventory unless a documented coverage gap requires a targeted new check.
 
@@ -57,7 +57,7 @@
 - Preserved existing Objective 6 teaching, checks, maize data investigation and 26-mark breeding project. No new stable check or question-bank item.
 - Added regression test `breedingRiskInvestigationDistinguishesSpecifiedCarrierCrossFromAaByAaCross`.
 - Implementation commits: source `b78bed6a7dc841b39426af23c9ed4999be1cf7fe`; test `2e47b0fd71c35d2793187e0777a159f9265c7aaa`.
-- Exact-head CI for the implementation head is pending final inspection. Documentation commit is the current handover update; verify its exact-head CI before continuing.
+- Exact-head CI for the question-bank expansion is pending final inspection. Documentation commit is the current handover update; verify its exact-head CI before continuing.
 
 
 ## 2026-12-09 — D2 quiz-stage question-bank expansion (implementation pending CI)
@@ -69,3 +69,11 @@
 - Regression tests update aggregate counts and verify all eleven outcome mappings, stable IDs and distractor coverage.
 - Files: BiologyQuestionBank.kt; BiologyQuestionBankTest.kt; Heredity registry; JAMB Biology crosswalk; master register; this state file; session log.
 - Implementation status: source and tests edited; commit and exact-head CI pending. Academic review, current WAEC source confirmation and device acceptance remain open.
+
+
+## 2026-12-09 — D2 question-bank final source corrections
+
+- Correct-answer ordering was reviewed for the new cross-data and HbAS × HbAS questions; answer positions remain balanced at three new answers per option A–D.
+- Refined the Tt × tt observed-data distractor explanation so it directly addresses why observed counts do not prove a parental genotype.
+- Final source/test head before this handover-document commit: a351832bb7d189f4f82103a243173ec35f6fa483.
+- Earlier push CI run 48252460615 was cancelled when the next source correction arrived; it is not accepted as verification. Verify a fresh run against the exact documentation head after this commit.

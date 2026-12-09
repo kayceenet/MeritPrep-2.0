@@ -539,3 +539,8 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - Biology bank inventory increases from 301 to 313. The twelve new keys are evenly distributed (three each at A, B, C and D); aggregate distribution is A=79, B=78, C=78, D=78.
 - Regression added to BiologyQuestionBankTest.kt for all eleven outcome mappings, twelve new stable IDs and complete distractor coverage; aggregate bank count/key-distribution assertions updated.
 - Status: implementation prepared; commit and exact-head CI evidence pending. No independent academic approval, WAEC primary-source confirmation or device verification is claimed.
+
+
+### D2 assessment implementation correction and exact-head verification queue — 9 December 2026
+
+The 12 new Heredity questions were checked for correct answer ordering and balanced option positions. The test-cross data item now has a distractor rationale that directly explains why observed counts cannot prove a parental genotype. Final source/test commit: a351832bb7d189f4f82103a243173ec35f6fa483. The earlier workflow run 48252460615 was cancelled before completion and is not counted as verification. A fresh Android CI run must be checked against the exact handover-document commit before this batch can be called technically verified.
