@@ -601,3 +601,6 @@ CI `48252909722` on `2bcf9cb645dc0f8ed58ce439ef1224318ddad961` failed during Kot
 
 
 | 2026-12-09 | `BIO-D2-LAB-MAIZE-REPLICATES-001` / test arithmetic correction | Recalculated the regression fixture before CI reached unit tests. The cobs (30:10 and 0:10) pool to 30 dominant and 20 recessive kernels, 50 total and 60% dominant; the unweighted replicate mean remains 37.5%. Corrected only expected test values. Commit `9804587efbaf5bd1fb04f45be25a0312d62b762e`; fresh exact-head CI required. |
+
+
+| 2026-12-09 | `BIO-D2-LAB-ROOT-TIP-INDEX-001` / chromosome-observation data capture | Audited the prepared root-tip chromosome observation in the existing DNA/chromosome panel. It described the slide method but lacked a learner data-capture and calculation step. Added five stage-count inputs, validation, total/dividing-cell counts and mitotic-index calculation. Clarified denominator (all cells, including interphase), numerator (prophase through telophase), simulated starter values and interpretation limits. Added tests for 40% example calculation and invalid/zero totals. Source `8c2a983f9a514f179f175063d5e8a6d287d41219`; test `bb8da4525988981c639e6969bd41db31f309e1b3`. Exact-head CI pending; WAEC syllabus scope remains provisional. |
