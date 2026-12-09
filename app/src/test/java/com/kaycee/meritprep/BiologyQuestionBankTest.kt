@@ -609,7 +609,7 @@ class BiologyQuestionBankTest {
         val replicate = questions.getValue("bio-her-040")
         val controls = questions.getValue("bio-her-041")
         assertTrue(observed.prompt.contains("76 purple-flowered"))
-        assertTrue(observed.explanation.contains("sampling variation"))
+        assertTrue(observed.explanation.contains("finite sample") && observed.explanation.contains("differ by chance"))
         assertTrue(expected.explanation.contains("160 ÷ 4 = 40"))
         assertTrue(replicate.prompt.contains("cob A") && replicate.prompt.contains("cob B"))
         assertTrue(replicate.explanation.contains("81:27"))
