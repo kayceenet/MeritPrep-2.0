@@ -785,3 +785,17 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Tests added/updated: rubric completeness and 20-mark total; Project verification inventory now has nine four-option items and a direct o9 blood-group/haemoglobin distinction check; route registration assertion.
 - CI: pending exact-head run after this batch.
 - Remaining D2 work: complete the outcome-by-outcome six-stage evidence matrix, inspect direct mappings and assessment depth, and implement only evidenced gaps. WAEC primary syllabus confirmation, independent Biology review, rights validation and physical Android device acceptance remain outstanding.
+
+
+## 2026-12-09 — D2 meiosis and trait-classification Virtual Lab extension
+
+- Repository / branch: kayceenet/MeritPrep-2.0 / content/jamb-syllabus-depth-phase-1.
+- Task: BIO-D2-VLAB-EXTENSION-001; Biology / bio-heredity.
+- Audit finding: the Virtual Lab had monohybrid/dihybrid cross panels but no dedicated activity tracing meiosis through gamete formation to random fertilisation. Outcome o1 also lacked a targeted interactive distinction between inherited, acquired and multifactorial characteristics.
+- Implementation: added panel 13, Meiosis & fertilisation, using an unlinked AaBb model. It teaches DNA replication, homologous pairing, independent orientation at metaphase I, separation of homologues in meiosis I, separation of sister chromatids in meiosis II, and random union of gametes. Learners select an ovum and sperm and inspect the resulting zygote genotype.
+- Implementation: added panel 14, Trait classification, with six examples (ABO blood group, scar, adult height, learned language, pea seed shape and training-related muscle change). Learners classify each as inherited, acquired or multifactorial and receive answer-specific explanations.
+- Model limits: the meiosis panel does not animate chromosome movement or simulate linked-gene crossing-over positions/recombination frequencies. It states its unlinked-gene assumptions. Trait explanations distinguish genetic influence from environmental contribution and acquired somatic changes.
+- Regression tests: correct gamete-to-zygote combinations; invalid gamete rejection; complete/incomplete trait response handling; correct/incorrect score calculation; panel registration.
+- Source commits: 89d629f02d82f5e32a5e5af94796a4efc0d54d6f and 0b79345c893b3dc150b59eb731e77dffc82578a1. Test commits: 4dc2682216f8442ad7b879f4353857e0c273113e and 151ffc3857e9dbc840ffd09dd22d9ebd0b2609e4.
+- Exact-head CI [48343191262](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48343191262) for the latest code/test commit is pending. The subsequent documentation commits require a new exact-head CI run as well.
+- D2 remains IN DEVELOPMENT. The next task is to verify CI and reconcile the six-stage outcome matrix. Independent Biology review, current WAEC-issued syllabus verification, external-resource rights validation and physical-device acceptance remain outstanding.
