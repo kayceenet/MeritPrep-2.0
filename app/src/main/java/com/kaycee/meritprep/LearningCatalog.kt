@@ -1121,6 +1121,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     if (topicId == "bio-evolution-evidence") EvolutionEvidenceVirtualLab()
                     if (topicId == "bio-cell") CellMicroscopyVirtualLab()
                     if (topicId == "bio-biomes") NigerianBiomeInvestigationLab()
+                    if (topicId == "bio-habitats") NaturalHabitatQuadratLab()
                     if (topicId == "bio-interactions") {
                         EnergyTransferInvestigationLab()
                         NutrientCyclePathwayLab()
@@ -1182,6 +1183,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     if (topicId == "bio-cell" || topicId == "bio-growth") BiologyTopicProjectBrief(topicId)
                     if (topicId == "bio-biomes") NigerianBiomesProjectBrief()
                     if (topicId == "bio-ecology-factors") EcologyFactorsFieldStudyProject()
+                    if (topicId == "bio-habitats") NaturalHabitatFieldStudyProject()
                     if (topicId == "bio-interactions") EcologicalInteractionsProjectBrief()
                     if (topicId == "bio-support") {
                         SupportMovementProjectBrief(noteText, noteSaved) { topicSpecificProjectPassed = it }
@@ -1431,6 +1433,13 @@ private fun TopicConceptQuickCheck(topic: LearningTopic, alreadyCompleted: Boole
         }
     }
 }
+
+internal fun naturalHabitatProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple("Why should quadrats be placed randomly within the defined sampling area?", listOf("To reduce deliberate placement bias", "To guarantee identical plant counts", "To avoid recording the habitat boundary", "To remove the need for replication"), 0),
+    Triple("Five quadrats of 0.25 m² contain a mean of 11 target plants each. What is the estimated density?", listOf("2.75 plants m⁻²", "11 plants m⁻²", "44 plants m⁻²", "55 plants m⁻²"), 2),
+    Triple("Which result should be retained in a sound field report?", listOf("Only the mean, with raw observations discarded", "Each replicate count, sampling area, date and habitat conditions", "Only the highest quadrat count", "A graph without units or labels"), 1),
+    Triple("A survey finds more plants in moist plots than dry plots, but soil type and shade also differ. What is the best conclusion?", listOf("Moisture alone caused the difference", "The observation proves plants create moisture", "The pattern is an association; other variables may contribute", "The two habitats are identical"), 2)
+)
 
 internal fun soilConservationProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
     Triple(
@@ -1822,6 +1831,7 @@ fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Un
             "bio-environment" -> environmentHealthProjectVerificationQuestions()
             "bio-variation" -> variationPopulationProjectVerificationQuestions()
             "bio-populations" -> populationEcologyProjectVerificationQuestions()
+            "bio-habitats" -> naturalHabitatProjectVerificationQuestions()
             else ->
             listOf(
                 Triple("A scientific claim is strongest when it is:", listOf("Supported by a relevant principle and evidence", "Repeated several times", "Based only on personal opinion", "Presented without qualification"), 0),
