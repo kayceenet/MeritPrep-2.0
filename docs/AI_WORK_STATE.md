@@ -4,7 +4,7 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest source/test head:** `eeab96a3f7fdbf43cc225d326eaa554df1c98990` (guided DNA replication stages and regression test). Subsequent commits in this handover update documentation only.
+**Latest implementation/test commits:** source `ed6791c164a102f86188e6e8817dbfdf5bc3cecf`; tests `025a62f7ea6d474353b5ae52c7ebc76b78f78192`. Documentation commits follow; verify the final branch head below against exact-head CI.
 
 ## Current work item
 
@@ -12,14 +12,14 @@
 - **Status:** IN DEVELOPMENT. The Heredity lesson has 10 objectives, 22 teaching points, 36 concept checks and a 30-item JAMB D2 question bank mapped across all eleven local D2 outcome keys. The eight-panel Virtual Lab includes monohybrid, dihybrid, X-linked, ABO, DNA, maize-data, breeding-risk and recombinant-product investigations. The breeding project now captures individual offspring records and summarises combined, replicate and environmental-group results.
 - **Subject / lesson:** Biology / `bio-heredity` — Heredity and Genetics.
 - **Syllabus topic:** JAMB D2 — Heredity, with separately labelled WAEC extensions.
-- **Current subtopic:** D2 Virtual Lab academic audit — DNA replication process and practical/project evidence.
-- **Latest implementation:** The DNA panel accepts a strand, generates its antiparallel complement and displays semi-conservative daughter molecules. Added a five-stage guide for helicase unwinding, primase/RNA primers, DNA polymerase 5′→3′ synthesis, leading/lagging strands with Okazaki fragments and ligase, and semi-conservative replication with proofreading/repair.
+- **Current subtopic:** D2 cross-breeding practical — replicated maize-kernel data, with follow-on audit of remaining lab panels.
+- **Latest implementation:** DNA replication panel has a five-stage guide for helicase, primase/RNA primers, polymerase 5′→3′ synthesis, leading/lagging strands and Okazaki fragments/ligase, semi-conservative outcome and proofreading. The maize-kernel panel now accepts separately labelled cob records and compares replicate ratios/percentages with pooled counts and the expected 3:1 model; it explains pooled versus unweighted replicate means and includes method, variables, repeats, safety, simulated-data and report guidance.
 - **Practical/project evidence:** Breeding project captures one row per offspring with replicate and environment labels, plus target-trait presence/absence. It reports combined, replicate and environmental-group counts/percentages. The 26-mark rubric requires research question/hypothesis, parent rationale, inheritance model, expected probabilities, sampling/raw data, observed-versus-expected calculations, breeding/diversity evaluation and environmental/ethical limitations. The written report remains necessary; the data-entry UI alone is not a complete investigation.
 - **Assessment inventory:** 10 objectives, 22 teaching points, 36 concept checks, 108 mapped concept-check distractor explanations; 30 Heredity quiz questions. The complete Heredity bank has direct mappings across all eleven local D2 objective IDs and answer-specific distractor explanations. Biology question bank: 313 items; correct-option distribution A/B/C/D = 79/78/78/78.
-- **New regression:** `dnaReplicationLabExplainsTheFiveCoreStagesAndStrandDirection` validates the five guided stages, strand synthesis direction, Okazaki fragments, ligase and semi-conservative outcome.
-- **Verification:** Exact-head CI [48271237433](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48271237433) passed all unit tests, debug APK build and artifact upload on `0dbd32763d58d7b263654b27448dd32a9fbbed1c`. Artifact `MeritPrep-debug-apk`, SHA-256 `878cb6a14eeae4714ca8a9ad27bdf684e237061c291246016843b094295dc235`. That run predates the guided DNA replication change. The current exact-head run for the DNA change and docs is pending; do not reuse the prior pass as verification.
+- **New regressions:** `maizeCobInvestigationRetainsReplicatesAndDistinguishesPooledFromMeanPercentages`, `maizeCobInvestigationRejectsMissingLabelsAndInvalidOrEmptyCounts`, and `heredityBreedingProjectRubricTotalsTwentySixMarks`; DNA regression remains `dnaReplicationLabExplainsTheFiveCoreStagesAndStrandDirection`.
+- **Verification:** Exact-head CI [48277578019](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48277578019) passed on `c1ac67b595f10838b26bc72578adc2f12e1c86ce`, including unit tests, debug APK build and upload. Artifact `MeritPrep-debug-apk`, ID `16270612993`, SHA-256 `ed4af0567430f718b4d94215b456dbb8cc4764aea822a51c9c35d7976d23c0ae`. This verifies the DNA replication implementation, not the newer maize replicated-data implementation. A fresh exact-head CI is required.
 - **Outstanding:** current exact-head CI and artifact check; independent Biology review; statement-by-statement D2 academic sign-off; current WAEC-issued syllabus verification; external-resource rights validation; physical-device acceptance.
-- **Next action:** Verify exact-head CI for the guided DNA lab, then continue D2 outcome-by-outcome review of teaching, Virtual Lab and assessment evidence. Keep WAEC claims provisional until a current WAEC primary syllabus is directly verified.
+- **Next action:** Verify exact-head CI for the replicated maize practical, then audit the remaining D2 Virtual Lab panels for briefing, method, data, limitations and outcome alignment. Keep WAEC claims provisional until a current WAEC primary syllabus is directly verified.
 
 ## Rules for keeping this state live
 
