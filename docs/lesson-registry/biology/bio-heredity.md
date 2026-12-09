@@ -323,3 +323,6 @@ A distribution audit of the 30-item mapped Heredity bank found that outcomes o1,
 The mapped D2 practice bank now contains 33 items. Direct item counts by outcome are o1=2, o2=3, o3=2, o4=3, o5=5, o6=2, o7=2, o8=2, o9=2, o10=4 and o11=6. Every item retains a single explicit D2 mapping, a correct-answer explanation and three option-specific distractor rationales. New correct-answer positions are B, C and D respectively; the complete Biology bank rises from 313 to 316 while retaining an exactly balanced key distribution of A=79, B=79, C=79 and D=79.
 
 Tests now assert 33 Heredity items, all eleven D2 objective mappings, exact mappings for the three new items, complete distractor coverage and the 316-item whole-bank total. These are implementation and automated traceability checks, not independent academic approval. Exact-head CI is required.
+
+
+CI correction: run 48290320762 exposed stale whole-bank test expectations (313 instead of 316; answer-key distribution 79/78/78/78 instead of 79 each). Updated the assertions in BiologyQuestionBankTest and LearningCatalogTest. New exact-head CI pending.
