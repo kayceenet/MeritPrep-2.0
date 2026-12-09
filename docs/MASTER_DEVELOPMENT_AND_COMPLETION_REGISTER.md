@@ -626,3 +626,8 @@ A Project-stage audit found that the GMO biosafety and gene-therapy case studies
 ## 2026-12-09 — D2 outcome 8 gene-therapy Virtual Lab extension
 
 A targeted audit found a stage imbalance: GMO biosafety had a dedicated Virtual Lab, while gene therapy was addressed only through lesson teaching, a concept check and Project case study. Added a twelfth Heredity Virtual Lab panel for gene-therapy evidence review. It distinguishes somatic and germline targets, compares broad gene-addition/editing/silencing approaches, and tracks seven evidence domains without calculating a pseudo-clinical risk score or recommending treatment. Added regression tests for inheritance implications and evidence-domain accounting. Source `bd2a4756dd6ca9dd8bf2708b3daaa4036d706a6b`; tests `829cfbe3797f08d7e7b76d8dc6f5dc3af20c5eae`; interpolation correction `60a293ac6dcb439e4f8d1ed1d0bd7d2054f9a734`. Exact-head CI pending; D2 remains IN DEVELOPMENT.
+
+
+## 2026-12-09 — Heredity Examples and Context exact-head CI
+
+The Examples/Context stage batch passed exact-head GitHub Actions run [48329984368](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48329984368) on `013e13e1dac0da872cf117ad2ad469426ccb77cf`. Unit tests, debug APK build and artifact upload all succeeded. Artifact ID `16299320745`, size 20,867,319 bytes, SHA-256 `85730493051865d1aab202b881a4c5cdff8bd7901bcf96fadbaec876076d667d`. This verifies the twelve Context cases and Examples-stage routing on that head; D2 academic completeness remains IN DEVELOPMENT. The verification-record refresh requires exact-head CI on its resulting documentation head.
