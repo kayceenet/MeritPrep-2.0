@@ -854,3 +854,13 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Current Heredity bank: 49 questions; D2 distribution o1=3, o2=5, o3=4, o4=4, o5=9, o6=4, o7=4, o8=2, o9=4, o10=4, o11=6. Whole Biology bank: 332 questions, A/B/C/D=83 each.
 - Exact-head CI for the current documentation head is pending; no APK artifact or physical-device verification is claimed. D2 remains IN DEVELOPMENT.
 - Next: verify current exact-head CI, then audit outcome 8 stage-level evidence and assessment depth.
+
+
+## 2026-12-09 — D2 outcome 8 quiz assessment-depth extension and stale count assertion repair
+
+- Exact-head run 48354885936 on `89daaff9dc0767349617df9b79da412c3c3e32e4` compiled production and test Kotlin but failed one stale duplicate-prompt assertion: expected 328, actual 332. The assertion was corrected to 332 in `41e6355c17e2f0e6ee562813d0a2b347afe76b3e`; run 48356389135 was cancelled after subsequent content commits superseded its head.
+- Outcome 8 review found the existing GMO and gene-therapy teaching, concept checks, dedicated Virtual Lab panels, two 20-mark Projects and separate Context cases were already present. The Quiz had only two direct items, so two original items were added: `bio-her-050` (gene-therapy evidence quality, target-cell delivery, adverse/off-target effects, durability and follow-up) and `bio-her-051` (germline heritability, intergenerational safety and consent).
+- Source commit `e276b52b4b0a32c233323c040f064a5654649516`; test/mapping commit `bb88f8a8d47b197a05b191bb63bf0c45e489763c`; catalog count commit `f9e36cdab53c591df48d00012e2fe4139134ee3a`.
+- Heredity bank: 51 items. Outcome counts: o1=3, o2=5, o3=4, o4=4, o5=9, o6=4, o7=4, o8=4, o9=4, o10=4, o11=6. Biology bank: 334 items; correct-answer distribution A=84, B=84, C=83, D=83. Existing 36 concept checks, 14 Virtual Lab panels, 22 Examples, 12 Context cases and five Project tracks remain unchanged.
+- The first code/test CI attempts were cancelled when later commits arrived. Run 48356905429 was queued on `f9e36cdab53c591df48d00012e2fe4139134ee3a`; documentation commits will supersede it, so verify the final documentation-head run. No current-head CI pass, APK artifact or device acceptance is claimed.
+- Next action: verify exact-head Android CI on the final documentation head; if it passes, continue the D2 audit at outcome 9 (marriage counselling, sickle-cell anaemia, blood groups and Rhesus factors), examining stage coverage and assessment depth. Keep D2 IN DEVELOPMENT.
