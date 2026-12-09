@@ -302,7 +302,7 @@ private fun RecombinantMedicalProductsLabPanel() {
 @Composable
 internal fun HeredityInheritanceLab() {
     var tab by remember { mutableIntStateOf(0) }
-    val labels=listOf("One gene","Two genes","Sex-linked","ABO groups","DNA model","Maize data","Breeding risk","Recombinant products","Hb genotypes","Rh(D) model","GMO biosafety")
+    val labels=listOf("One gene","Two genes","Sex-linked","ABO groups","DNA model","Maize data","Breeding risk","Recombinant products","Hb genotypes","Rh(D) model","GMO biosafety","Gene therapy")
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
             Text("Heredity and inheritance laboratory",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -321,7 +321,8 @@ internal fun HeredityInheritanceLab() {
                 7 -> RecombinantMedicalProductsLabPanel()
                 8 -> HaemoglobinInheritanceLabPanel()
                 9 -> RhDInheritanceLabPanel()
-                else -> GmoBiosafetyLabPanel()
+                10 -> GmoBiosafetyLabPanel()
+                else -> GeneTherapyEvidenceLabPanel()
             }
         }
     }
@@ -409,6 +410,98 @@ private fun ABOCrossLabPanel() {
     Text(result.explanation)
     Text("Phenotype does not always reveal the exact genotype: group A may be IᴬIᴬ or Iᴬi; group B may be IᴮIᴮ or Iᴮi. Group AB is IᴬIᴮ, while group O is ii. This is why a parent’s blood-group label alone may not be enough to calculate offspring probabilities; the genotype must be known or the possible genotypes considered.")
     Text("ABO is separate from Rh(D). This model teaches inheritance only; it is not a transfusion-compatibility or clinical decision tool.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+
+internal enum class GeneTherapyTarget(val label:String) {
+    SOMATIC("Somatic body cells"),
+    GERMLINE("Germline / reproductive lineage")
+}
+
+internal enum class GeneTherapyApproach(val label:String) {
+    GENE_ADDITION("Add or replace gene function"),
+    GENE_EDITING("Edit a DNA sequence"),
+    GENE_SILENCING("Reduce or switch off gene expression")
+}
+
+internal val geneTherapyEvidenceDomains = listOf(
+    "Target-cell identity and specificity",
+    "Delivery to the intended cells",
+    "Evidence of the intended gene effect",
+    "Immune response and other adverse effects",
+    "Unintended or off-target changes",
+    "Durability and long-term follow-up",
+    "Consent, oversight and ethical governance"
+)
+
+internal data class GeneTherapyEvidenceSummary(
+    val inheritanceImplication:String,
+    val recordedEvidence:List<String>,
+    val openQuestions:List<String>
+)
+
+internal fun evaluateGeneTherapyEvidenceReview(
+    target:GeneTherapyTarget,
+    approach:GeneTherapyApproach,
+    recordedEvidence:Set<String>
+):GeneTherapyEvidenceSummary {
+    val inheritance = when(target) {
+        GeneTherapyTarget.SOMATIC ->
+            "Somatic intervention is intended to affect the treated person's non-reproductive cells; the change is not intended to be passed to descendants."
+        GeneTherapyTarget.GERMLINE ->
+            "Germline intervention may affect reproductive cells or an early embryo and could be inherited by descendants. Intergenerational safety, consent and governance concerns therefore require particular scrutiny."
+    }
+    val recorded = geneTherapyEvidenceDomains.filter { it in recordedEvidence }
+    val missing = geneTherapyEvidenceDomains.filterNot { it in recordedEvidence }
+    val approachNote = when(approach) {
+        GeneTherapyApproach.GENE_ADDITION -> "The proposed approach adds a functional gene copy or gene product; delivery, expression and duration still require evidence."
+        GeneTherapyApproach.GENE_EDITING -> "The proposed approach changes a DNA sequence; target specificity and unintended edits require evidence."
+        GeneTherapyApproach.GENE_SILENCING -> "The proposed approach reduces gene expression; degree, tissue specificity and duration require evidence."
+    }
+    return GeneTherapyEvidenceSummary(
+        inheritanceImplication = "$" + "{inheritance} $" + "{approachNote}",
+        recordedEvidence = recorded,
+        openQuestions = missing
+    )
+}
+
+@Composable
+internal fun GeneTherapyEvidenceLabPanel() {
+    var target by remember { mutableStateOf(GeneTherapyTarget.SOMATIC) }
+    var approach by remember { mutableStateOf(GeneTherapyApproach.GENE_ADDITION) }
+    val recorded = remember { mutableStateListOf<String>() }
+    val review = remember(target,approach,recorded.toList()) {
+        evaluateGeneTherapyEvidenceReview(target,approach,recorded.toSet())
+    }
+    Text("Gene-therapy evidence review simulation",fontWeight=FontWeight.Bold)
+    Text("Scenario: review a hypothetical gene-therapy proposal. Select the intended cell target and broad approach, then record which evidence domains have actually been assessed. This is an evidence-literacy exercise, not a treatment design or clinical recommendation.")
+    Text("Intended target",fontWeight=FontWeight.SemiBold)
+    GeneTherapyTarget.values().forEach { option ->
+        FilterChip(selected=target==option,onClick={target=option},label={Text(option.label)})
+    }
+    Text("Broad approach",fontWeight=FontWeight.SemiBold)
+    GeneTherapyApproach.values().forEach { option ->
+        FilterChip(selected=approach==option,onClick={approach=option},label={Text(option.label)})
+    }
+    Text("Evidence checklist",fontWeight=FontWeight.SemiBold)
+    geneTherapyEvidenceDomains.forEach { domain ->
+        val selected=domain in recorded
+        FilterChip(
+            selected=selected,
+            onClick={if(selected) recorded.remove(domain) else recorded.add(domain)},
+            label={Text((if(selected) "Recorded: " else "Not yet recorded: ")+domain)}
+        )
+    }
+    Text("Interpretation",fontWeight=FontWeight.SemiBold)
+    Text(review.inheritanceImplication)
+    Text("Evidence still required",fontWeight=FontWeight.SemiBold)
+    if(review.openQuestions.isEmpty()) {
+        Text("Every checklist domain has been marked as reviewed. A completed checklist does not prove that an intervention is safe, effective or appropriate; the quality of the underlying evidence still matters.")
+    } else {
+        review.openQuestions.forEach { Text("• $it") }
+    }
+    Text("Evidence recorded: " + review.recordedEvidence.size.toString() + " of " + geneTherapyEvidenceDomains.size)
+    Text("Scope: the simulation does not rank treatments, calculate clinical risk, or provide instructions for gene editing. Somatic and germline interventions have different inheritance implications; real clinical and ethical decisions require qualified scientific, medical and regulatory review.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable
