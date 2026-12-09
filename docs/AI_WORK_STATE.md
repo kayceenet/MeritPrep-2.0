@@ -218,3 +218,12 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Source commit: `0fa4500f40550ba0dcc5e007244aa67b88081833`; test commit: `1925b6ca97fbc9f9f8df9a5dc4aabdac28082af0`.
 - Run `48294672078` on prior head `e5dbdf943deff4088b4c57bd8f930fa877afacab` initially failed before test execution because Maven Central returned HTTP 429 while resolving `org.json:json:20240303`; it is an external dependency-rate-limit failure, not a Kotlin/test assertion. The failed job was rerun, but that rerun does not verify the new source/test commits. Exact-head CI is required.
 - Heredity remains IN DEVELOPMENT. WAEC primary-syllabus verification, independent academic review and physical-device acceptance remain open.
+
+
+## 2026-12-09 — dedicated HbA/HbS inheritance laboratory
+
+- Added a ninth interactive panel, `Hb genotypes`, to the Heredity and Inheritance Laboratory. Learners select HbAA, HbAS or HbSS for each parent and inspect all four equally likely allele combinations, genotype counts and percentages.
+- Added `HaemoglobinInheritanceSimulation` and unit tests for HbAS × HbAS (25% HbAA, 50% HbAS, 25% HbSS), probability totals across all parental combinations, and HbSS × HbSS.
+- The panel explicitly limits itself to the simplified HbA/HbS model; it excludes HbC, beta-thalassaemia and other variants and is not a clinical risk calculator. It separates haemoglobin inheritance from ABO and Rh(D) typing and directs real decisions to verified testing and qualified non-directive counselling.
+- Source commits: `b34de4b` (model), `1e1c534` (tests), `32a0db3` (Compose panel).
+- Exact-head CI pending. No physical-device verification. Heredity remains IN DEVELOPMENT.
