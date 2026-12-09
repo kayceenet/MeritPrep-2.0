@@ -559,3 +559,8 @@ The existing ABO cross simulator already models all six parental genotypes and c
 ### 9 December 2026 — ABO inheritance panel exact-head verification
 
 The ABO panel now states the genotype ambiguity for phenotype A and B, and the phenotype mapping helper is regression-tested for A, B, AB, O and unsupported input. The X-linked panel audit found the existing model already covers paternal X-to-daughter/Y-to-son transmission, carrier status, affected offspring and conditional versus overall risk; no duplicate content was added. Exact-head Android CI [48286200707](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48286200707) passed on `0906e8e61ad5c44478c5438d0eae3bd61f1ae9de`: unit tests, debug APK build and upload succeeded. Artifact `MeritPrep-debug-apk`, ID `16275145498`, SHA-256 `860ec51d8112dcc6acc4bdbaf2107e15dfa825ac67855fa7c797ac6d2cc3be48`. The Heredity lesson remains IN DEVELOPMENT pending remaining statement-level review, current WAEC primary syllabus confirmation, independent Biology review and device acceptance.
+
+
+### 9 December 2026 — Heredity D2 assessment depth
+
+The Heredity bank has been expanded from 30 to 33 objective-mapped questions after an audit found outcomes o1, o6 and o7 each had only one direct practice item. New items cover genotype–environment interaction, crop selection through segregating generations/replicated trials, and balanced inbreeding/outbreeding trade-offs. All eleven D2 outcome IDs now have at least two direct mapped bank questions. Global Biology bank count is 316 with balanced correct-answer positions A=79, B=79, C=79, D=79. Automated tests updated; exact-head CI pending. This is not independent academic sign-off or lesson completion.
