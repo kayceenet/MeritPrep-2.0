@@ -53,4 +53,28 @@ class TopicScenarioActivitiesTest {
         assertTrue(scenario.setting.contains("hibiscus", ignoreCase = true))
     }
 
+    @Test
+    fun evolutionTheoryContextExplainsAntibioticResistanceThroughNaturalSelection() {
+        val scenario = TopicScenarioLibrary.find("bio-evolution-theory")
+        requireNotNull(scenario)
+        assertEquals(3, scenario.options.size)
+        assertEquals(1, scenario.answer)
+        listOf("heritable variation", "selection pressure", "survive and reproduce", "over generations").forEach { term ->
+            assertTrue("Evolution theory context is missing: $term", scenario.explanation.contains(term, ignoreCase = true))
+        }
+        assertTrue(scenario.setting.contains("antibiotic", ignoreCase = true))
+    }
+
+    @Test
+    fun evolutionEvidenceContextCombinesHomologyAndMolecularEvidenceWithoutClaimingDirectAncestry() {
+        val scenario = TopicScenarioLibrary.find("bio-evolution-evidence")
+        requireNotNull(scenario)
+        assertEquals(3, scenario.options.size)
+        assertEquals(2, scenario.answer)
+        listOf("homology", "DNA sequences", "common ancestry", "direct ancestor").forEach { term ->
+            assertTrue("Evolution evidence context is missing: $term", scenario.explanation.contains(term, ignoreCase = true))
+        }
+        assertTrue(scenario.setting.contains("island", ignoreCase = true))
+    }
+
 }
