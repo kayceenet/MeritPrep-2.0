@@ -691,7 +691,7 @@ class BiologyQuestionBankTest {
         val evidence = questions.getValue("bio-her-050")
         val germline = questions.getValue("bio-her-051")
 
-        assertTrue(gmo.explanation.contains("gene flow"))
+        assertTrue(gmo.explanation.contains("Biosafety assessment is case-specific"))
         assertTrue(somatic.prompt.contains("somatic gene therapy"))
         assertTrue(evidence.prompt.contains("target protein increased"))
         assertTrue(evidence.explanation.contains("off-target effects"))
