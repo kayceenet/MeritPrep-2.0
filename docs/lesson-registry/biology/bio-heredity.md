@@ -33,7 +33,7 @@ Primary source: [JAMB IBASS Biology syllabus PDF](https://ibass.jamb.gov.ng/asse
 | Genetic probability and crosses | Monohybrid and dihybrid crosses, test crosses, back crosses, genotype/phenotype ratios and probability assumptions |
 | Sex determination and sex linkage | Human XX/XY model, inheritance of X-linked traits and sex-linked cross interpretation |
 | Breeding practice | Inbreeding, outbreeding, cross-breeding, selection, genetic diversity and evaluation of offspring data |
-| Sickle-cell and Rhesus context | HbA/HbS inheritance probability; Rh sensitisation and pregnancy context |
+| Sickle-cell and Rhesus context | HbA/HbS inheritance probability; Rh sensitisation and pregnancy context. Teaching distinguishes the simplified HbA/HbS AS × AS model from the wider clinical disease-genotype spectrum, including HbSS, HbSC and HbS/β-thalassaemia. |
 
 The lesson also includes carefully separated advanced/WAEC teaching on linkage, Mendel's experiments, DNA replication, genetic engineering, recombinant DNA, gene therapy, GMOs and selected medical products. Check `bio-heredity-24` directly assesses the three named recombinant-DNA medical-product examples: insulin, interferons and therapeutic enzymes. Check `bio-heredity-25` directly distinguishes standard X-linked recessive examples (haemophilia A and red-green colour-vision deficiency) from common pattern baldness as a sex-influenced, often polygenic trait. Check `bio-heredity-26` assesses random union of genetically varied gametes at fertilisation. Check `bio-heredity-27` compares the genetic effects, benefits and risks of inbreeding and outbreeding. Check `bio-heredity-28` assesses case-specific GMO biosafety, including gene flow, non-target effects, resistance development and monitoring. Check `bio-heredity-29` distinguishes ABO/Rh blood-group typing from haemoglobin-genotype testing in pre-marital genetic counselling. Check `bio-heredity-30` directly interprets observed cross-breeding data from a Tt × tt cross, distinguishing a result consistent with an expected 1:1 model from proof of that model. Check `bio-heredity-31` assesses why onion root-tip meristem is selected for prepared chromosome-observation slides: frequent mitosis makes condensed chromosomes visible in dividing cells. Check `bio-heredity-32` directly assesses the expected 9:3:3:1 F2 phenotype ratio from an AaBb × AaBb cross under independent assortment and complete dominance, distinguishing it from monohybrid and test-cross ratios. These topics must remain mapped to the correct JAMB/WAEC statements in the crosswalk and must not be used to claim that D2 or D3 is complete without statement-level evidence.
 
@@ -136,6 +136,7 @@ Tests now verify:
 - Monohybrid and dihybrid cross outcomes, expected ratios, sex-linked inheritance, ABO model behaviour and DNA complementary-strand validation.
 - Breeding sample percentage calculations, optional expected-versus-observed comparison and invalid expected-percentage rejection.
 - The 26-mark breeding-project rubric and all three topic-specific project verification questions.
+- Sickle-cell teaching distinguishes the simplified HbA/HbS AS × AS probability model from the broader clinical disease-genotype spectrum, including HbSS, HbSC and HbS/β-thalassaemia; the focused regression test guards this distinction.
 
 Relevant test names:
 
