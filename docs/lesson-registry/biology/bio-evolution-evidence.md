@@ -177,3 +177,16 @@ The biogeography question `bio-evo-e-006` remains available as supporting evolut
 - **Quiz:** ten original items, nine directly mapped to E2 objectives, plus 28 concept checks. Four WAEC-style structured theory tasks remain separately labelled, with a 27-mark marking guide.
 
 The lesson remains IN DEVELOPMENT pending current-head CI, independent Biology review, WAEC primary-source verification for separately labelled extensions, and physical-device acceptance.
+
+### Local lesson objectives mapped to official JAMB E2 statements
+
+| Local objective | Official mapping | Treatment |
+|---|---|---|
+| 1. Fossil records and geological sequence | `jamb-bio-e2-o1`, `jamb-bio-e2-o2` | General evidence objective plus the specific fossil-record requirement. |
+| 2. Homologous, analogous and vestigial structures | `jamb-bio-e2-o1`, `jamb-bio-e2-o2` | General evidence objective plus comparative anatomy. |
+| 3. Comparative physiology and functional similarities | `jamb-bio-e2-o1`, `jamb-bio-e2-o2` | Covered by teaching points and mapped concept checks; no unsupported claim that the current practice bank has a dedicated physiology item. |
+| 4. Comparative embryology | `jamb-bio-e2-o1`, `jamb-bio-e2-o2` | Covered by teaching points and mapped concept checks; examples avoid the false claim that embryos are identical or repeat adult ancestral forms. |
+| 5. Genetic/molecular evidence and mutation | `jamb-bio-e2-o1`, `jamb-bio-e2-o4` | Direct DNA-sequence practice item plus mutation/genetic-study concept checks. |
+| 6. Evolutionary trends in plants and animals | `jamb-bio-e2-o1`, `jamb-bio-e2-o3` | Direct plant/animal trend item and the broader evidence synthesis. |
+
+The four official E2 statements are therefore represented in the local teaching/check structure. The nine mapped practice items carry the general evidence ID plus the relevant specific ID; the biogeography item remains supporting enrichment.
