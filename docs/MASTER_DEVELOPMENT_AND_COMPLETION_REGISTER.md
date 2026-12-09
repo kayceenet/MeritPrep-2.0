@@ -433,3 +433,14 @@ Append a new entry after each coherent implementation or audit batch. Do not ove
 - **Inventory:** unchanged at 10 objectives, 22 teaching points, 36 checks and 108 mapped distractor explanations.
 - **Verification:** final exact-head Android CI pending; no APK artifact or physical-device test claimed.
 - **Next action:** verify the final-head tests/build/artifact, then inspect the Objective 9 Quiz/Project alignment and continue the D2 syllabus audit.
+
+
+## 2026-12-09 — Complete recombinant-products Virtual Lab and Quiz coverage
+
+- **Task:** `BIO-D2-STATEMENT-AUDIT-001`; lesson `bio-heredity`; D2 Objective 9.
+- **Virtual Lab:** added a seventh “Recombinant products” panel to the existing Heredity laboratory. Learners select insulin, interferon or therapeutic enzyme and navigate five production stages. Product profiles explain function, application, host-system considerations and product-specific quality checks. Source commit `83a1ae11fb60ef5ff6a6daa1d59c40a792d50dac`; model/test commit `a35ccd92327dd4d9847f3709c37c349e68b0b39e`.
+- **Quiz:** audited `BiologyQuestionBank.heredity` and found no direct questions on recombinant insulin, interferons or therapeutic enzymes. Added four original items `bio-her-015`–`bio-her-018) to cover insulin production, purification/quality control, interferon function and therapeutic enzyme/diagnostic reagent applications. The standard topic-matched Quiz route automatically presents these questions. Question source commit `3684ef183b3de10939139f6d3e8e4d97ac4299f9`; answer-position balancing correction `de8e6004fc414a2a793fc2138a11e20b132224b6`; regression/count tests `a73d07db01d7485adadede40d89e1e56097ec09e` and `d8c5f78c362622052f1d79b8e8535591f2beb903`.
+- **Question-bank accounting:** global Biology question count rises from 297 to 301. Four additions have correct answer indices 0, 1, 2 and 3, preserving balanced totals A/B/C/D = 76/75/75/75. The Heredity deep lesson remains at 10 objectives, 22 teaching points, 36 checks and 108 distractor explanations.
+- **Tests:** `recombinantMedicalProductLabDistinguishesThreeProductClassesAndTheirQualityNeeds`; `heredityQuizAssessesRecombinantInsulinInterferonAndEnzymeApplications`; existing global uniqueness and answer-position balance checks updated to 301 and 76/75/75/75.
+- **Verification:** final-head Android CI pending. Previous workflows [48232349652](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48232349652) and [48234495151](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48234495151) did not pass on the final head (one failed, one cancelled); no APK artifact is claimed for this new work.
+- **Next action:** verify final-head CI, then assess whether the Project stage needs a separate recombinant-products case study; continue the remaining D2 syllabus audit after that decision.

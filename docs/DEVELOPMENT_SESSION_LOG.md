@@ -454,3 +454,15 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - CI: the previous run [48234495151](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48234495151) was cancelled by a newer documentation commit; it is not a pass. Exact-head CI for the combined final source/test/docs batch is pending.
 - Remaining acceptance: exact-head Android CI; audit Objective 9 Quiz/Project alignment; full D2 statement-by-statement review; authoritative WAEC syllabus confirmation; independent academic and practical-method review; external-resource rights validation; physical-device acceptance.
 - Next action: verify final-head CI, then continue the D2 outcome audit.
+
+
+## 2026-12-09 — Extend D2 recombinant-products Virtual Lab and Quiz
+
+- Task: `BIO-D2-STATEMENT-AUDIT-001`; lesson `bio-heredity`; Objective 9, point 0.
+- Virtual Lab work: added the seventh selectable “Recombinant products” panel to `HeredityInheritanceLab()`. The learner selects insulin, interferon or therapeutic enzyme and works through five stages: gene identification, expression-construct design, host introduction/selection, culture/recovery, and processing/purification/testing. Product-specific profiles distinguish roles, uses, host considerations and quality checks.
+- Lab model tests: `recombinantMedicalProductLabDistinguishesThreeProductClassesAndTheirQualityNeeds`. Source `83a1ae11fb60ef5ff6a6daa1d59c40a792d50dac`; test `a35ccd92327dd4d9847f3709c37c349e68b0b39e`.
+- Quiz audit: the existing Heredity question bank had no direct recombinant-product questions. Added `bio-her-015`–`bio-her-018` to cover the recombinant insulin process, product purification and quality controls, interferon function and therapeutic-enzyme/diagnostic applications. These are ordinary topic-question-bank items and are not counted as deep concept-check IDs.
+- Quiz tests: `heredityQuizAssessesRecombinantInsulinInterferonAndEnzymeApplications`; global count and balanced-answer test updated. Bank source commit `3684ef183b3de10939139f6d3e8e4d97ac4299f9`; answer-position correction `de8e6004fc414a2a793fc2138a11e20b132224b6`; test commits `a73d07db01d7485adadede40d89e1e56097ec09e` and `d8c5f78c362622052f1d79b8e8535591f2beb903`.
+- Total Biology question bank: 301 items; correct-option counts A/B/C/D = 76/75/75/75. Heredity deep lesson inventory unchanged at 10 objectives, 22 teaching points, 36 checks and 108 mapped distractor explanations.
+- Exact-head CI has not yet passed. Previous workflow [48234964963](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48234964963) targeted the test commit but was superseded by further Quiz edits; do not count it as a final pass.
+- Next action: inspect the project stage for D2 Objective 9 application, then run exact-head Android CI on the consolidated batch.

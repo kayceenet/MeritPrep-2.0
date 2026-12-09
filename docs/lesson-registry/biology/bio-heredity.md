@@ -209,3 +209,14 @@ The existing Heredity Virtual Lab has a seventh selectable panel, “Recombinant
 The pure model helpers `recombinantProductLearningProfile` and `recombinantProductionStages` are tested by `recombinantMedicalProductLabDistinguishesThreeProductClassesAndTheirQualityNeeds`. The test checks the different product roles and applications, protein-specific host considerations, five ordered process stages and product-specific quality testing.
 
 The Virtual Lab complements rather than duplicates the 26-mark applied breeding Project: the lab focuses on recombinant medical-product manufacture, while the project plans and evaluates conventional crop/livestock breeding. The Quiz stage still draws on the lesson's mapped question bank; a separate topic-specific WAEC theory/practical assessment for recombinant production has not been added. Do not imply that this model is a physical wet lab or that all recombinant proteins use the same host or production process.
+
+
+### Recombinant medical-products Quiz coverage (9 December 2026)
+
+Added four original objective-practice items to the existing `BiologyQuestionBank.heredity` for D2 Objective 9:
+- `bio-her-015`: sequence of recombinant insulin production, from expression construct through host culture and protein recovery/purification.
+- `bio-her-016`: why purified insulin requires product identity, potency, purity and safety checks before release.
+- `bio-her-017`: interferons as immune-signalling proteins with selected medical uses.
+- `bio-her-018`: therapeutic enzyme replacement/supplementation and the separate use of recombinant enzymes as diagnostic reagents.
+
+The existing Quiz-stage route automatically includes these topic-matched bank questions through the standard objective-practice panel. Regression `heredityQuizAssessesRecombinantInsulinInterferonAndEnzymeApplications` checks the four item IDs, answer keys, explanations and source labels. Global Biology bank count is now 301 (previously 297); answer positions remain balanced at A/B/C/D = 76/75/75/75. No deep lesson concept-check ID was added; the 36-check inventory is unchanged.
