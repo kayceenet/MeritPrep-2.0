@@ -755,3 +755,12 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Prior verification: gene-therapy Virtual Lab exact-head CI [48327376443](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48327376443) passed on 4fbc77ed58851cce457d57be4c2457a3f2ef1aef with unit tests, debug APK build and artifact upload; artifact ID 16295128794, 20,852,417 bytes. This predates the new Examples/Context source and does not verify it.
 - New batch status: IMPLEMENTED; exact-head CI pending. D2 remains IN DEVELOPMENT. WAEC primary-syllabus verification, independent Biology review, external-resource rights validation and physical-device acceptance remain outstanding.
 - Next action: run and inspect exact-head CI for the completed documentation head; if it passes, continue the D2 audit by checking stage completion gates and objective-level concept-check mapping.
+
+
+## 2026-12-09 — Heredity Examples/Context exact-head CI result
+
+- Exact-head GitHub Actions run [48329984368](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48329984368) passed on `013e13e1dac0da872cf117ad2ad469426ccb77cf`.
+- Unit tests, debug APK build and APK artifact upload all succeeded.
+- Artifact: `MeritPrep-debug-apk`, ID `16299320745`, size 20,867,319 bytes, SHA-256 `85730493051865d1aab202b881a4c5cdff8bd7901bcf96fadbaec876076d667d`.
+- This verifies the Heredity Examples/Context implementation and its documentation head. The current update records that result and therefore requires a fresh exact-head CI run.
+- D2 remains IN DEVELOPMENT; independent academic review, current WAEC primary-syllabus verification, external-resource rights validation and physical-device acceptance remain outstanding.
