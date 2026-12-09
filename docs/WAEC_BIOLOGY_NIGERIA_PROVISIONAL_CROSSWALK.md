@@ -213,9 +213,10 @@ The Heredity lesson's existing DNA/chromosome Virtual Lab includes a prepared ro
 
 ### Heredity WAEC supplement — 9 December 2026
 
-The existing `bio-heredity` lesson now routes through `WaecBiologyActivityRoutes` to a separate WAEC-oriented Virtual Lab supplement. It contains:
-- Mendelian cross interpretation (monohybrid F2, dihybrid F2, test cross and back cross) with stated assumptions and an 8-mark response guide.
-- Linkage data analysis using parental/recombinant counts and the formula `recombination frequency = recombinant offspring ÷ total offspring × 100`; the learner receives an interpretation of values below, near or above 50%.
-- Onion root-tip chromosome practical preparation, stage-count entry, mitotic-index calculation, drawing/observation guidance, safety notes and a 6-mark guide.
+The existing `bio-heredity` lesson now routes to an original WAEC-oriented supplemental activity and a separate structured-theory practice set.
 
-The activity is an original learning resource, not a reproduction of a past WAEC paper. It complements the existing JAMB D2 lesson and its chromosome/DNA model; it does not change the JAMB D2 objective mappings. The WAEC crosswalk remains **PROVISIONAL** because the current WAEC-issued primary Biology syllabus has not been directly verified. Exact-head Android CI for the new route and calculation tests is pending.
+- **Virtual Lab supplement:** monohybrid F2, dihybrid F2, test-cross and back-cross interpretation, with stated assumptions and an 8-mark response guide. An optional linkage-data calculator lets learners explore recombinant versus parental offspring counts. The older harmonised syllabus copy available for this audit does not specify recombination-frequency calculations, so this calculator is labelled enrichment, not a confirmed WAEC requirement.
+- **Shared chromosome practical:** the existing Heredity Virtual Lab already contains prepared onion/lily root-tip observation, chromosome-stage recording, biological drawing and mitotic-index data analysis. The WAEC supplement points learners to this existing activity; it does not create a duplicate practical or calculator.
+- **WAEC theory practice:** six original structured-response tasks cover Mendel's monohybrid experiment, dihybrid crosses, test crosses, linkage/crossing over, X-linked characters and prepared root-tip chromosome observation. Each task has a mark allocation and a model marking guide; responses can be saved locally before the guide is revealed. These are not reproduced past-paper questions.
+
+The accessible older harmonised syllabus copy is a third-party mirror, not a current WAEC-issued primary document. It indicates that genetic-probability computation is not required and lists prepared chromosome-slide observation, Mendelian crosses, linkage and sex-linked characters. Accordingly, the recombination-frequency calculator is optional enrichment and no unsupported WAEC calculation requirement is claimed. The current WAEC Biology syllabus and practical requirements still require direct primary-source verification. This crosswalk remains **PROVISIONAL**.
