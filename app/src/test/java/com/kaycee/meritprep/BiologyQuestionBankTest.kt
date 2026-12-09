@@ -807,6 +807,11 @@ class BiologyQuestionBankTest {
             assertEquals(listOf(objective), questions.getValue(id).syllabusObjectiveIds)
         }
         assertTrue(questions.getValue("bio-evo-e-006").syllabusObjectiveIds.isEmpty())
+        val trendsItem = questions.getValue("bio-evo-e-010")
+        assertTrue(trendsItem.prompt.contains("plants and animals", ignoreCase = true))
+        listOf("vascular tissues", "seeds", "flowers", "branching histories").forEach { term ->
+            assertTrue("Evolutionary-trends item is missing: $term", trendsItem.explanation.contains(term, ignoreCase = true))
+        }
         assertEquals(
             setOf("jamb-bio-e2-o1", "jamb-bio-e2-o2", "jamb-bio-e2-o3"),
             questions.values.flatMap { it.syllabusObjectiveIds }.toSet()
