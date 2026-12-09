@@ -1076,6 +1076,19 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun evolutionTheoryObjectivesRetainExplicitStatementToCheckTraceability() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-evolution-theory")
+        val expectedIds = (1..24).map { "bio-evolution-theory-" + it.toString().padStart(2, '0') }
+
+        assertEquals(6, objectives.size)
+        assertTrue(objectives.all { it.checks.size == 4 && it.points.size == 2 })
+        assertEquals(expectedIds, objectives.flatMap { it.checks }.map { it.id })
+        objectives.forEach { objective ->
+            assertEquals(setOf(0, 1), objective.checks.mapNotNull { it.pointIndex }.toSet())
+        }
+    }
+
+    @Test
     fun biotechnologyUnitCoversJambDefinitionAndAllFourApplicationSectors() {
         val objectives = JambBiologyDeepContent.forTopic("bio-biotechnology")
         assertEquals(6, objectives.size)
