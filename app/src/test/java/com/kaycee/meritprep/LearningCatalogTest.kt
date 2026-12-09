@@ -53,7 +53,7 @@ class LearningCatalogTest {
     @Test
     fun originalBiologyQuestionsCoverEverySyllabusUnit() {
         val questions = BiologyQuestionBank.all
-        assertEquals(342, questions.size)
+        assertEquals(343, questions.size)
         assertEquals(questions.size, questions.map { it.id }.toSet().size)
         val syllabusIds = BiologyCurriculum.units.mapNotNull { it.lessonId }.toSet()
         assertEquals(syllabusIds, questions.map { it.topicId }.toSet())
