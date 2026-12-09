@@ -578,6 +578,47 @@ internal fun GmoBiosafetyCaseStudyProject() {
     }
 }
 
+
+internal val geneTherapyCaseStudyRubric = listOf(
+    "Describe the condition and the genetic target" to 2,
+    "Explain the target cells and distinguish somatic from germline intervention" to 3,
+    "Describe the delivery or editing approach at an introductory level" to 3,
+    "Evaluate expected benefit, evidence and treatment limitations" to 3,
+    "Analyse safety questions including immune response and unintended effects" to 3,
+    "Discuss consent, privacy, access, equity and ethical/regulatory concerns" to 3,
+    "Use reliable sources and distinguish established evidence from uncertainty" to 3
+)
+
+@Composable
+internal fun GeneTherapyCaseStudyProject() {
+    var condition by remember { mutableStateOf("") }
+    var target by remember { mutableStateOf("") }
+    var approach by remember { mutableStateOf("") }
+    var benefit by remember { mutableStateOf("") }
+    var limitations by remember { mutableStateOf("") }
+    var safety by remember { mutableStateOf("") }
+    var ethics by remember { mutableStateOf("") }
+    var evidence by remember { mutableStateOf("") }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            Text("Gene therapy: evidence and ethics case study",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+            Text("Choose a documented or clearly hypothetical genetic condition and prepare an introductory evidence review. Do not recommend a treatment for a real person or present this worksheet as medical advice.")
+            OutlinedTextField(value=condition,onValueChange={condition=it},modifier=Modifier.fillMaxWidth(),label={Text("Condition and genetic basis")},minLines=2)
+            OutlinedTextField(value=target,onValueChange={target=it},modifier=Modifier.fillMaxWidth(),label={Text("Target tissue/cells: somatic or germline? Explain.")},minLines=2)
+            OutlinedTextField(value=approach,onValueChange={approach=it},modifier=Modifier.fillMaxWidth(),label={Text("Introductory delivery or editing approach (e.g. vector)")},minLines=2)
+            OutlinedTextField(value=benefit,onValueChange={benefit=it},modifier=Modifier.fillMaxWidth(),label={Text("Intended benefit and evidence of effectiveness")},minLines=2)
+            OutlinedTextField(value=limitations,onValueChange={limitations=it},modifier=Modifier.fillMaxWidth(),label={Text("Limitations: target-cell access, durability and eligibility")},minLines=2)
+            OutlinedTextField(value=safety,onValueChange={safety=it},modifier=Modifier.fillMaxWidth(),label={Text("Safety: immune response, off-target or unintended effects")},minLines=2)
+            OutlinedTextField(value=ethics,onValueChange={ethics=it},modifier=Modifier.fillMaxWidth(),label={Text("Consent, privacy, equity, access and ethical/regulatory issues")},minLines=2)
+            OutlinedTextField(value=evidence,onValueChange={evidence=it},modifier=Modifier.fillMaxWidth(),label={Text("Reliable sources and remaining uncertainties")},minLines=2)
+            Text("Assessment rubric — 20 marks",fontWeight=FontWeight.SemiBold)
+            geneTherapyCaseStudyRubric.forEach { (criterion,marks) -> Text("$criterion — $marks marks") }
+            Text("Total: " + geneTherapyCaseStudyRubric.sumOf { it.second } + " marks",fontWeight=FontWeight.Bold)
+            Text("Scope: distinguish somatic therapy, which is not intended to be inherited, from germline modification, which may affect descendants and raises additional ethical and regulatory concerns. Explain benefits and uncertainties without assuming every gene therapy is effective, safe or appropriate.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
 @Composable
 internal fun HeredityBreedingProject() {
     var organism by remember { mutableStateOf("Maize") }
