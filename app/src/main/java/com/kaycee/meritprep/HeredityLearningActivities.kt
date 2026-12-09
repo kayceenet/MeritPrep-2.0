@@ -18,11 +18,42 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+
+internal enum class HeredityTraitCategory(val label: String) {
+    INHERITED("Mainly inherited"),
+    ACQUIRED("Acquired during life"),
+    MULTIFACTORIAL("Inherited and environmental")
+}
+
+internal data class HeredityTraitCase(
+    val id: String,
+    val title: String,
+    val description: String,
+    val correctCategory: HeredityTraitCategory,
+    val explanation: String
+)
+
+internal val heredityTraitCases = listOf(
+    HeredityTraitCase("trait-abo", "ABO blood group", "A person's ABO phenotype is determined by inherited alleles at the ABO gene locus.", HeredityTraitCategory.INHERITED, "ABO blood group is inherited through alleles passed in the gametes; ordinary experience does not change the inherited ABO genotype."),
+    HeredityTraitCase("trait-scar", "Scar after an injury", "A person develops a scar after cutting their skin.", HeredityTraitCategory.ACQUIRED, "The scar forms after tissue injury. It is not ordinarily encoded in the DNA of reproductive cells and is not passed to offspring."),
+    HeredityTraitCase("trait-height", "Adult height", "Two siblings have different adult heights after growing up with different nutrition and health conditions.", HeredityTraitCategory.MULTIFACTORIAL, "Height is influenced by many inherited genetic variants and environmental conditions such as nutrition, health and living conditions."),
+    HeredityTraitCase("trait-language", "Learned language", "A child learns to speak a language used by family and community.", HeredityTraitCategory.ACQUIRED, "Language is learned through experience and social interaction; the specific language spoken is not transmitted as a gene."),
+    HeredityTraitCase("trait-pea", "Pea seed shape", "In a simplified Mendelian pea cross, offspring inherit alleles that influence round or wrinkled seed shape.", HeredityTraitCategory.INHERITED, "In this classic teaching example, seed shape is determined by inherited alleles at a gene locus."),
+    HeredityTraitCase("trait-muscle", "Muscle size after training", "A person increases muscle size through repeated resistance training.", HeredityTraitCategory.ACQUIRED, "Training changes muscle tissue through use and adaptation; the acquired increase is not itself passed to offspring through gametes.")
+)
+
+internal fun evaluateHeredityTraitClassification(
+    answers: Map<String, HeredityTraitCategory>
+): Int? {
+    if (heredityTraitCases.any { it.id !in answers }) return null
+    return heredityTraitCases.count { answers[it.id] == it.correctCategory }
+}
 
 internal data class BreedingSampleSummary(
     val observed:Int,
@@ -302,7 +333,7 @@ private fun RecombinantMedicalProductsLabPanel() {
 @Composable
 internal fun HeredityInheritanceLab() {
     var tab by remember { mutableIntStateOf(0) }
-    val labels=listOf("One gene","Two genes","Sex-linked","ABO groups","DNA model","Maize data","Breeding risk","Recombinant products","Hb genotypes","Rh(D) model","GMO biosafety","Gene therapy","Meiosis & fertilisation")
+    val labels=listOf("One gene","Two genes","Sex-linked","ABO groups","DNA model","Maize data","Breeding risk","Recombinant products","Hb genotypes","Rh(D) model","GMO biosafety","Gene therapy","Meiosis & fertilisation","Trait classification")
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
             Text("Heredity and inheritance laboratory",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -323,10 +354,51 @@ internal fun HeredityInheritanceLab() {
                 9 -> RhDInheritanceLabPanel()
                 10 -> GmoBiosafetyLabPanel()
                 11 -> GeneTherapyEvidenceLabPanel()
-                else -> MeiosisFertilisationLabPanel()
+                12 -> MeiosisFertilisationLabPanel()
+                else -> HeredityTraitClassificationLabPanel()
             }
         }
     }
+}
+
+@Composable
+private fun HeredityTraitClassificationLabPanel() {
+    val answers = remember { mutableStateMapOf<String, HeredityTraitCategory>() }
+    var submitted by remember { mutableStateOf(false) }
+    Text("Inherited, acquired or influenced by both?", fontWeight = FontWeight.Bold)
+    Text("Classify each example. Some characteristics are strongly inherited, some are acquired through experience, and some reflect an interaction between genes and environment.")
+    heredityTraitCases.forEach { traitCase ->
+        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Text(traitCase.title, fontWeight = FontWeight.SemiBold)
+            Text(traitCase.description)
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                HeredityTraitCategory.values().forEach { category ->
+                    FilterChip(
+                        selected = answers[traitCase.id] == category,
+                        onClick = { answers[traitCase.id] = category; submitted = false },
+                        label = { Text(category.label) }
+                    )
+                }
+            }
+            if (submitted) {
+                val correct = answers[traitCase.id] == traitCase.correctCategory
+                Text(
+                    (if (correct) "Correct. " else "Review: ${traitCase.correctCategory.label}. ") + traitCase.explanation,
+                    color = if (correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+    Button(onClick = { submitted = true }, enabled = answers.size == heredityTraitCases.size) {
+        Text("Check classifications")
+    }
+    if (submitted) {
+        val score = evaluateHeredityTraitClassification(answers.toMap()) ?: 0
+        Text("Score: $score/${heredityTraitCases.size}", fontWeight = FontWeight.Bold)
+    } else {
+        Text("Complete all six classifications before checking your answers.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    Text("Important distinction: a characteristic can have inherited and environmental components. Do not infer that a visible feature is wholly genetic, and do not assume an acquired change in body tissue alters the alleles passed through gametes.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 internal fun combineDihybridGametes(firstGamete: String, secondGamete: String): String? {
