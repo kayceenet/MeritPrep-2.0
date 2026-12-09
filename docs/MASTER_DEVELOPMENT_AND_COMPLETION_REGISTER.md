@@ -21,7 +21,8 @@
 
 ### Active development queue
 
-- **IN PROGRESS — BIO-D2-O9-PROJECT-001:** Add and verify an assessed genetic-counselling case study integrating HbA/HbS inheritance, ABO blood groups and Rh(D) sensitisation; maintain non-directive, educational scope. Then complete the D2 six-stage evidence matrix.
+- **COMPLETED — BIO-D2-O9-PROJECT-001:** Added the 20-mark genetic-counselling Project case and ninth Project verification item. Exact-head CI [48341429064](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48341429064) passed on c63b394a86cbb2bb9702ca77f97243d3d60ff43c; unit tests, debug APK build and artifact upload succeeded (artifact ID 16302538544, 20,876,909 bytes).
+- **IN PROGRESS — BIO-D2-VLAB-EXTENSION-001:** Added the meiosis/fertilisation and inherited/acquired/multifactorial trait-classification panels, bringing the Heredity Virtual Lab to fourteen panels. Source/test head 151ffc3857e9dbc840ffd09dd22d9ebd0b2609e4; exact-head CI [48343191262](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48343191262) is pending. Next: verify exact-head CI, then finish the D2 six-stage outcome evidence matrix and address only remaining evidenced gaps.
 
 - **COMPLETED — BIO-C7-EXACT-HEAD-VERIFICATION-001:** Exact-head Android CI [48098365243](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48098365243) passed on `e6fe2bcc7fda5818aef41aed9cc82de1324b3892`; the workflow uploaded `MeritPrep-debug-apk` (artifact ID `16184607390`, 20,707,320 bytes, SHA-256 `5a5d13d5e6283f114b1026018d27b3d4864beccbcaa64abbf6cb32303e752c3e`).
 - **COMPLETED — BIO-D1-ASSESSMENT-AUDIT-001:** Added `bio-variation-19` and `-20`, mode calculation including tied/no-mode handling, and adjacent-bar histogram presentation. Exact-head CI [48102459536](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48102459536) passed on `cead0cbd7bf4fa95cfb2794f97a0aa42a5666ba3`.
