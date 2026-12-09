@@ -8,6 +8,15 @@ import org.junit.Test
 
 class HeredityLearningActivitiesTest {
     @Test
+    fun gmoBiosafetyCaseStudyHasTwentyMarkEvidenceBasedRubric() {
+        assertEquals(20,gmoBiosafetyCaseStudyRubric.sumOf { it.second })
+        assertTrue(gmoBiosafetyCaseStudyRubric.all { it.first.isNotBlank() && it.second > 0 })
+        assertTrue(gmoBiosafetyCaseStudyRubric.any { it.first.contains("gene flow") })
+        assertTrue(gmoBiosafetyCaseStudyRubric.any { it.first.contains("non-target") })
+        assertTrue(gmoBiosafetyCaseStudyRubric.any { it.first.contains("monitoring") })
+    }
+
+    @Test
     fun breedingSampleCalculatesObservedPercentage() {
         val result = summariseBreedingSample(observed = 18, total = 40)
         assertNotNull(result)
