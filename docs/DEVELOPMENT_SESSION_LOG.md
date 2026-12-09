@@ -409,3 +409,17 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - Exact-head CI for the combined biosafety batch is pending. No passing test/build or APK artifact is claimed for this batch.
 - Remaining gates: full D2 outcome-by-outcome review; primary WAEC syllabus verification; independent Biology review; practical-method review; external-resource rights review; phone/tablet and physical-device acceptance.
 - Next action: verify exact-head CI for the final documentation head, then continue the next evidenced D2 teaching/assessment gap.
+
+
+## 2026-12-09 — Repair counselling regression and deepen recombinant insulin production
+
+- Task: `BIO-D2-STATEMENT-AUDIT-001`; lesson: `bio-heredity`; branch: `content/jamb-syllabus-depth-phase-1`.
+- CI finding: exact-head run [48229275686](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48229275686) on `8ce611d22e68fa29896192914fd69e0fc93a9529` compiled production and test Kotlin successfully, then ran 645 unit tests. The only failure was `sickleCellTeachingDistinguishesTheSimplePunnettModelFromClinicalDiseaseGenotypes` at line 144, which expected the literal phrase “25% probability” in the worked example. The example already stated 25% SS per conception, but did not explicitly label it as the probability of an HbSS conception. APK build and upload were skipped after the test failure.
+- Repair: expanded the example to state directly that the probability of an HbSS conception is 25% under the simplified HbA/HbS model. Source commit: `48ad66a7bd4e8d39e98c338f26cf62f42d4286fd`. This improves the explicit explanation without weakening the assertion.
+- Next audit finding: Objective 9, point 0 (“Insulin, interferons and therapeutic enzymes”) had a one-sentence insulin example. It named a bioreactor and purification but did not teach the manufacturing sequence or why the medicine must undergo quality control.
+- Content change: expanded the insulin example to cover the coding sequence and expression vector, host selection and construct expression, controlled culture/bioreactor conditions, harvest, precursor processing, downstream purification, identity/potency/purity/sterility testing and regulatory release. It clarifies that the medicine is purified insulin, not the living production strain, and that recombinant manufacture does not remove quality-control requirements.
+- Regression test: added `recombinantInsulinExampleExplainsProductionAndQualityControlStages`; no objective, teaching point or concept-check ID was added. Inventory remains 10 objectives, 22 teaching points, 36 checks and 108 mapped distractor explanations.
+- Source commit: `8c79aca940ddba7881d58020341a7f49a46dca0b`; test commit: `03c8a5ea0b42b14ba7b49b3e92723071b8724700`.
+- Verification: workflow [48231981116](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48231981116) targeted the counselling wording repair head `48ad66a7bd4e8d39e98c338f26cf62f42d4286fd` but was superseded by subsequent content commits before a final result was available. The current combined head still requires exact-head Android CI; no new pass, APK artifact or device test is claimed.
+- Remaining acceptance: exact-head CI; full JAMB D2 statement audit; authoritative WAEC syllabus confirmation; independent Biology/public-health review; practical-method review; external-resource rights validation; physical-device acceptance.
+- Next action: verify exact-head CI for the final documentation head, then continue the next evidenced D2 teaching gap without inflating the concept-check count.
