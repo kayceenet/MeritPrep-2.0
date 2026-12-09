@@ -94,6 +94,21 @@ Three project-verification questions assess homologous structures, superposition
 
 The lesson includes four structured theory tasks with marking points and model responses, totalling 27 marks. The tasks cover fossil evidence, comparative anatomy, embryological/molecular evidence and evolutionary trends. They are a WAEC-style extension and remain subject to primary WAEC syllabus verification.
 
+## 4A. JAMB E2 statement-to-teaching and assessment matrix
+
+JAMB E2 contains a general evidence objective and three specific evidence objectives. The six lesson objectives below are instructional subdivisions and must not be mistaken for six separately published JAMB objectives.
+
+| JAMB objective | Internal teaching objectives | Mapped concept checks | Direct Quiz-bank items |
+|---|---|---|---|
+| General: know evidence in support of organic evolution (`jamb-bio-e2-o1`) | All six internal objectives (fossils; anatomy; physiology; embryology; molecular evidence; evolutionary trends) | All 28 checks: `bio-evolution-evidence-01`–`-28` | All nine mapped items `bio-evo-e-001`–`-005`, `-007`–`-010` |
+| Specific: evidence from fossil records, comparative anatomy, physiology and embryology (`jamb-bio-e2-o2`) | Objectives 1–4 | `bio-evolution-evidence-01`–`-16`, plus physiology/integration check `-25` | `bio-evo-e-001`–`-004`, `-007`, `-008` |
+| Specific: evolutionary trends in plants and animals (`jamb-bio-e2-o3`) | Objective 6 | `bio-evolution-evidence-21`–`-24`, `-27`, `-28` | `bio-evo-e-009`, `bio-evo-e-010` |
+| Specific: modern evolutionary theories, including genetic studies and mutation (`jamb-bio-e2-o4`) | Objective 5 | `bio-evolution-evidence-17`–`-20`, `-26` | `bio-evo-e-005` |
+
+**Concept-stage evidence:** six instructional objectives, twelve teaching points, twenty-eight stable checks and eighty-four option-specific distractor explanations. Check distribution by objective is 4, 4, 5, 4, 5 and 6; the two teaching points in every objective are assessed. A new regression test, `evolutionEvidenceObjectivesRetainExplicitStatementToCheckTraceability`, locks this structure and the stable check-ID set.
+
+**Six-stage evidence:** Concepts use the mapped objective/point/check structure; Examples are embedded in each point; Context uses the island/mainland lizard comparison and combines homologous anatomy with DNA similarity without claiming direct ancestry; Virtual Lab uses the stratigraphy evidence workspace; Project uses the 26-mark five-category evidence matrix; Quiz retains ten original questions, nine mapped to E2 statements and the biogeography item as supporting enrichment. Four original WAEC-style written theory tasks total 27 marks and remain separately labelled from the JAMB objective bank. This is implementation traceability, not independent academic approval or proof of syllabus mastery.
+
 ## 5. Regression and verification
 
 Existing tests verify six objectives, 12 teaching points and 28 unique checks; point-to-check mapping; required E2 evidence categories; and all 84 mapped wrong-option explanations.
