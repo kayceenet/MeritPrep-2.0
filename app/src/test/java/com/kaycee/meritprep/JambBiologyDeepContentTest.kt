@@ -423,9 +423,9 @@ class JambBiologyDeepContentTest {
         assertEquals(10, objectives.size)
         assertEquals(22, objectives.sumOf { it.points.size })
         val checks = objectives.flatMap { it.checks }
-        assertEquals(32, checks.size)
-        assertEquals(32, checks.map { it.id }.toSet().size)
-        assertEquals(96, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(36, checks.size)
+        assertEquals(36, checks.map { it.id }.toSet().size)
+        assertEquals(108, checks.sumOf { it.distractorExplanations.size })
         val recombinantProductsCheck = checks.single { it.id == "bio-heredity-24" }
         assertEquals(0, recombinantProductsCheck.pointIndex)
         val namedProductsAnswer = recombinantProductsCheck.options[recombinantProductsCheck.answer].lowercase()
@@ -433,6 +433,19 @@ class JambBiologyDeepContentTest {
         assertTrue(namedProductsAnswer.contains("interferons"))
         assertTrue(namedProductsAnswer.contains("therapeutic enzymes"))
 
+        val chromosomePairCheck = checks.single { it.id == "bio-heredity-33" }
+        assertEquals(0, chromosomePairCheck.pointIndex)
+        assertTrue(chromosomePairCheck.options[chromosomePairCheck.answer].contains("Homologous chromosomes"))
+        val reductionDivisionCheck = checks.single { it.id == "bio-heredity-34" }
+        assertEquals(1, reductionDivisionCheck.pointIndex)
+        assertTrue(reductionDivisionCheck.options[reductionDivisionCheck.answer].contains("meiosis I"))
+        val independentAssortmentCheck = checks.single { it.id == "bio-heredity-35" }
+        assertEquals(0, independentAssortmentCheck.pointIndex)
+        assertTrue(independentAssortmentCheck.explanation.contains("2³ = 8"))
+        val siblingVariationCheck = checks.single { it.id == "bio-heredity-36" }
+        assertEquals(1, siblingVariationCheck.pointIndex)
+        assertTrue(siblingVariationCheck.explanation.contains("separate event"))
+        
         val randomFertilisationCheck = checks.single { it.id == "bio-heredity-26" }
         assertEquals(1, randomFertilisationCheck.pointIndex)
         val randomFertilisationAnswer = randomFertilisationCheck.options[randomFertilisationCheck.answer].lowercase()
@@ -506,8 +519,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun heredityDistractorFeedbackExplainsEveryWrongOptionWithSpecificGenetics() {
         val checks = JambBiologyDeepContent.forTopic("bio-heredity").flatMap { it.checks }
-        assertEquals(32, checks.size)
-        assertEquals(96, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(36, checks.size)
+        assertEquals(108, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
             assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
