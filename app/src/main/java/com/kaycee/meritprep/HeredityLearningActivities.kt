@@ -131,6 +131,27 @@ internal fun evaluateDihybridHeterozygoteCross():DihybridCrossResult {
     return DihybridCrossResult(gametes,grid,counts)
 }
 
+internal data class MaizeCobCountRecord(val cobLabel:String,val dominantCount:String,val recessiveCount:String)
+internal data class MaizeCobReplicateSummary(val cobLabel:String,val dominantCount:Int,val recessiveCount:Int,val total:Int,val dominantPercentage:Double,val observedRatio:String)
+internal data class MaizeCobInvestigationSummary(val pooled:MendelianPhenotypeSampleSummary,val replicates:List<MaizeCobReplicateSummary>,val meanReplicateDominantPercentage:Double)
+
+internal fun summariseMaizeCobRecords(records:List<MaizeCobCountRecord>):MaizeCobInvestigationSummary? {
+    if(records.isEmpty() || records.any { it.cobLabel.isBlank() }) return null
+    val parsed=records.map { record ->
+        val dominant=record.dominantCount.toIntOrNull() ?: return null
+        val recessive=record.recessiveCount.toIntOrNull() ?: return null
+        val summary=summariseMendelianPhenotypeSample(dominant,recessive) ?: return null
+        Triple(record.cobLabel.trim(),dominant to recessive,summary)
+    }
+    val pooledDominant=parsed.sumOf { it.second.first }
+    val pooledRecessive=parsed.sumOf { it.second.second }
+    val pooled=summariseMendelianPhenotypeSample(pooledDominant,pooledRecessive) ?: return null
+    val replicates=parsed.map { (label,counts,summary) ->
+        MaizeCobReplicateSummary(label,counts.first,counts.second,summary.total,summary.dominantPercentage,summary.observedRatio)
+    }
+    return MaizeCobInvestigationSummary(pooled,replicates,replicates.map { it.dominantPercentage }.average())
+}
+
 internal data class MendelianPhenotypeSampleSummary(val dominantCount:Int,val recessiveCount:Int,val total:Int,val observedRatio:String,val dominantPercentage:Double,val recessivePercentage:Double,val expectedDominantAtThreeToOne:Double,val expectedRecessiveAtThreeToOne:Double)
 
 internal fun summariseMendelianPhenotypeSample(dominantCount:Int,recessiveCount:Int):MendelianPhenotypeSampleSummary? {
@@ -522,32 +543,48 @@ internal fun RecombinantMedicalProductCaseStudyProject() {
 
 @Composable
 private fun MaizeCobDataPanel() {
-    var dominant by remember { mutableStateOf("30") }
-    var recessive by remember { mutableStateOf("10") }
-    var result by remember { mutableStateOf<MendelianPhenotypeSampleSummary?>(null) }
+    val cobRecords=remember { mutableStateListOf(MaizeCobCountRecord("Cob 1","30","10")) }
+    var result by remember { mutableStateOf<MaizeCobInvestigationSummary?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     Text("WAEC practical-style investigation: maize kernel colour",fontWeight=FontWeight.Bold)
-    Text("Count the two stated kernel phenotypes on a supplied or simulated maize cob. Enter the counts, calculate the observed ratio and compare it with the 3:1 phenotype ratio expected from a simple heterozygote × heterozygote monohybrid cross under complete dominance.")
-    OutlinedTextField(value=dominant,onValueChange={dominant=it;result=null;error=null},modifier=Modifier.fillMaxWidth(),label={Text("Kernels with dominant phenotype")})
-    OutlinedTextField(value=recessive,onValueChange={recessive=it;result=null;error=null},modifier=Modifier.fillMaxWidth(),label={Text("Kernels with recessive phenotype")})
-    Button(onClick={
-        val first=dominant.toIntOrNull()
-        val second=recessive.toIntOrNull()
-        val summary=if(first!=null && second!=null) summariseMendelianPhenotypeSample(first,second) else null
-        result=summary
-        error=if(summary==null) "Enter non-negative whole-number counts, with at least one kernel counted." else null
-    },modifier=Modifier.fillMaxWidth()) { Text("Analyse kernel counts") }
-    error?.let { Text(it,color=MaterialTheme.colorScheme.error) }
-    result?.let { sample ->
-        Text("Observed phenotype ratio (dominant : recessive): ${sample.observedRatio}",fontWeight=FontWeight.Bold)
-        Text("Total kernels counted: ${sample.total}")
-        Text("Dominant phenotype: ${"%.1f".format(sample.dominantPercentage)}%")
-        Text("Recessive phenotype: ${"%.1f".format(sample.recessivePercentage)}%")
-        Text("For a theoretical 3:1 model, expected counts in this sample size are approximately ${"%.1f".format(sample.expectedDominantAtThreeToOne)} dominant and ${"%.1f".format(sample.expectedRecessiveAtThreeToOne)} recessive.")
-        Text("Interpretation: compare the observed ratio with 3:1 and describe whether the difference could reasonably arise from sampling variation. Do not claim that a small sample must reproduce the exact theoretical ratio.")
+    Text("Question: do the pooled kernel counts from the supplied or simulated cobs approximate the 3:1 phenotype expectation of a heterozygote × heterozygote cross under complete dominance?")
+    Text("Materials and method: use labelled maize cobs or clearly identified simulated datasets, a tally sheet and a calculator. Define the two visible phenotypes before counting; count every kernel once on each cob; keep cob labels separate; repeat the count independently where possible and resolve disagreements before pooling.")
+    Text("Variables: the phenotype class is the recorded outcome; cob/sample identity is the replicate. Keep phenotype definitions and counting rules constant. Do not treat different cobs as genetically identical unless the exercise states that they came from the same cross.")
+    Text("Safety: handle real plant material hygienically, wash hands after handling and do not eat laboratory specimens. The example values are simulated unless the teacher supplies real specimens.")
+    Text("Record each cob separately",fontWeight=FontWeight.SemiBold)
+    cobRecords.forEachIndexed { index,record ->
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(10.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
+                OutlinedTextField(value=record.cobLabel,onValueChange={value -> cobRecords[index]=record.copy(cobLabel=value);result=null;error=null},modifier=Modifier.fillMaxWidth(),label={Text("Cob / replicate label")})
+                OutlinedTextField(value=record.dominantCount,onValueChange={value -> cobRecords[index]=record.copy(dominantCount=value);result=null;error=null},modifier=Modifier.fillMaxWidth(),label={Text("Dominant-phenotype kernels")})
+                OutlinedTextField(value=record.recessiveCount,onValueChange={value -> cobRecords[index]=record.copy(recessiveCount=value);result=null;error=null},modifier=Modifier.fillMaxWidth(),label={Text("Recessive-phenotype kernels")})
+                Button(onClick={cobRecords.removeAt(index);result=null;error=null},enabled=cobRecords.size>1) { Text("Remove cob") }
+            }
+        }
     }
-    Text("Practical record: state the phenotype definitions; record each count and the total; show the ratio in simplest whole-number form; compare with the stated Mendelian model; give two limitations (for example, uncertain phenotype classification or a small/non-random sample).")
-    Text("Scientific limitation: kernel colour inheritance depends on the maize varieties and genes involved. Use a simple dominant/recessive model only when the exercise or supplied genetic information establishes that model. This activity does not diagnose the genotype of an actual crop.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+        Button(onClick={cobRecords.add(MaizeCobCountRecord("Cob ${cobRecords.size+1}","",""));result=null;error=null},modifier=Modifier.weight(1f)) { Text("Add cob") }
+        Button(onClick={cobRecords.clear();result=null;error=null},modifier=Modifier.weight(1f)) { Text("Clear data") }
+    }
+    Button(onClick={
+        val summary=summariseMaizeCobRecords(cobRecords.toList())
+        result=summary
+        error=if(summary==null) "Give every cob a label and enter non-negative whole-number counts with at least one kernel counted per cob." else null
+    },modifier=Modifier.fillMaxWidth()) { Text("Analyse replicated counts") }
+    error?.let { Text(it,color=MaterialTheme.colorScheme.error) }
+    result?.let { investigation ->
+        val sample=investigation.pooled
+        Text("Pooled observed ratio (dominant : recessive): ${sample.observedRatio}",fontWeight=FontWeight.Bold)
+        Text("Pooled total: ${sample.total} kernels; dominant ${sample.dominantCount}; recessive ${sample.recessiveCount}.")
+        Text("Pooled percentages: dominant ${"%.1f".format(sample.dominantPercentage)}%; recessive ${"%.1f".format(sample.recessivePercentage)}%.")
+        Text("Expected counts for a 3:1 model at this pooled sample size: ${"%.1f".format(sample.expectedDominantAtThreeToOne)} dominant and ${"%.1f".format(sample.expectedRecessiveAtThreeToOne)} recessive.")
+        Text("Mean of the cob-level dominant percentages: ${"%.1f".format(investigation.meanReplicateDominantPercentage)}%. This is an unweighted mean across cobs; it may differ from the pooled percentage when cob sample sizes differ.")
+        Text("Replicate results",fontWeight=FontWeight.SemiBold)
+        investigation.replicates.forEach { cob -> Text("${cob.cobLabel}: ${cob.dominantCount}:${cob.recessiveCount} (${cob.observedRatio}); n=${cob.total}; dominant=${"%.1f".format(cob.dominantPercentage)}%.") }
+        Text("Interpretation: compare the pooled observation with 3:1 and examine whether individual cobs vary. Sampling variation can explain some differences; selection, viability, mixed parentage, linkage or an unsuitable single-gene model may also matter. The data do not prove a genotype by themselves.")
+    }
+    Text("Report: state the question and prediction; define the phenotypes; describe the counting method and repeats; retain each cob's raw counts; calculate totals, ratios and percentages; compare observed and expected counts; give an evidence-based conclusion and at least two limitations or improvements.")
+    Text("Scientific limitation: kernel colour inheritance depends on the maize varieties and genes involved. Use a simple dominant/recessive model only when the exercise or supplied genetic information establishes that model. This is a simulated/data-analysis activity, not a diagnosis of an actual crop.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
 }
 internal val dnaReplicationStages = listOf(
     "1. Unwind" to "Helicase separates the two parental DNA strands by disrupting the hydrogen bonds between complementary bases. Each exposed strand can act as a template.",
