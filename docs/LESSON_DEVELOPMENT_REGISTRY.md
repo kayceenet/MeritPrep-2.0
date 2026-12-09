@@ -316,3 +316,8 @@ After the change:
 - Leave unrelated lessons unchanged.
 
 **Definition of done for a lesson-development batch:** the target lesson and statement IDs are explicit; no duplicate owner/resource was created; changes are narrowly scoped; old content and routes remain intact; tests pass; and the registry records what changed and what remains.
+
+
+## 2026-12-09 — Biology Heredity WAEC extension
+
+The `bio-heredity` lesson now has an explicit WAEC supplemental activity route in the shared Biology Virtual Lab stage. The new activity adds original exercises for Mendelian crosses, linkage/recombination-frequency analysis and onion root-tip chromosome observation with mitotic-index calculation. The route, calculation helper and test coverage are recorded in `docs/lesson-registry/biology/bio-heredity.md`. This is a WAEC-oriented extension, not a new JAMB D2 outcome. The WAEC syllabus crosswalk remains provisional pending direct verification of a current WAEC-issued primary document.
