@@ -77,6 +77,25 @@ class JambBiologyHeredityContentTest {
     }
 
     @Test
+    fun recombinantInsulinExampleExplainsProductionAndQualityControlStages() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
+        val example = objectives[8].points[0].example.lowercase()
+
+        listOf(
+            "insulin-coding dna sequence",
+            "expression vector",
+            "production strain",
+            "selected",
+            "bioreactor",
+            "harvested",
+            "insulin precursor",
+            "purification",
+            "identity, potency, purity, sterility",
+            "purified insulin product, not the living production strain"
+        ).forEach { term -> assertTrue("Missing recombinant-production stage: $term", example.contains(term)) }
+    }
+
+    @Test
     fun biosafetyExampleAppliesRiskAssessmentToASpecificHypotheticalCrop() {
         val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
         val example = objectives[7].points[1].example.lowercase()
