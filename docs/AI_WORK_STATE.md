@@ -203,3 +203,6 @@
 - Tests updated for 33 Heredity items and 316 total Biology bank items; answer positions remain balanced A=79, B=79, C=79, D=79.
 - Source commit: `2dbe305f62b35ef634ebc00437b9e64e7e1b0722`. Test commit: `58a17dea7620d167b0cd075d5a3a24585e1017b4`.
 - Documentation updates are being recorded; exact-head CI for the new source/test batch is pending. Heredity remains IN DEVELOPMENT. WAEC syllabus verification, independent Biology review and physical-device acceptance remain open.
+
+
+CI correction note: run 48290320762 reached unit tests and exposed three stale whole-bank assertions left behind by the 316-question expansion (two expected 313; one expected the previous 79/78/78/78 key distribution). The test fixtures have now been corrected to 316 questions and 79 answers per option. No production-code failure was reported in that run. A fresh exact-head CI run is required before verification.
