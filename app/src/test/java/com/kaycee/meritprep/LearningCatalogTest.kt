@@ -381,7 +381,7 @@ class LearningCatalogTest {
         assertTrue(heredityBreedingProjectRubric.all { it.first.isNotBlank() && it.second > 0 })
 
         val questions = heredityBreedingProjectVerificationQuestions()
-        assertEquals(8, questions.size)
+        assertEquals(9, questions.size)
         questions.forEach { question ->
             assertTrue(question.first.isNotBlank())
             assertEquals(4, question.second.size)
@@ -398,6 +398,14 @@ class LearningCatalogTest {
         assertTrue(questions[6].second[questions[6].third].contains("evidence is incomplete"))
         assertTrue(questions[7].first.contains("germline gene editing"))
         assertTrue(questions[7].second[questions[7].third].contains("inherited by descendants"))
+        assertTrue(questions[8].first.contains("ABO blood groups"))
+        assertTrue(questions[8].second[questions[8].third].contains("haemoglobin genotype"))
+    }
+
+    @Test
+    fun geneticCounsellingProjectIsRegisteredInTheHeredityProjectStage() {
+        val source = java.io.File("src/main/java/com/kaycee/meritprep/LearningCatalog.kt").readText()
+        assertTrue(source.contains("GeneticCounsellingCaseStudyProject()"))
     }
 
     @Test
