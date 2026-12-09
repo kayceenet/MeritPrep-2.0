@@ -146,3 +146,33 @@ Relevant commits:
 6. Complete responsive phone/tablet, offline and physical-device verification.
 
 Do not change this lesson to VERIFIED or MASTERY-READY until these gates have evidence.
+
+
+## 8. Six-stage audit update — 9 December 2026
+
+### Context — island lizard evidence comparison
+
+The Applications/Context stage now resolves `TopicScenarioActivity("bio-evolution-evidence")` rather than using the generic reflection prompt. A conservation team compares an island lizard with a mainland population: body colour differs, while the underlying forelimb bone arrangement and several DNA sequences are similar. Learners interpret the combined evidence. Feedback explains homology, molecular similarity and common ancestry, while explicitly warning that the observations do not establish a direct ancestor or settle every species-boundary question. Regression test: `evolutionEvidenceContextCombinesHomologyAndMolecularEvidenceWithoutClaimingDirectAncestry`.
+
+### Quiz and JAMB objective traceability
+
+The topic has ten original practice-bank items. Nine are mapped directly to the three official JAMB E2 objective statements using internal traceability IDs:
+
+| JAMB objective ID | Official objective, paraphrased | Direct items |
+|---|---|---|
+| `jamb-bio-e2-o1` | Provide evidence of evolution using fossil records, comparative anatomy, physiology and embryology. | `bio-evo-e-001`–`-004`, `-007`, `-008` |
+| `jamb-bio-e2-o2` | Trace evolutionary trends in plants and animals. | `bio-evo-e-009`, `-010` |
+| `jamb-bio-e2-o3` | Provide evidence for modern evolutionary theories, including genetic studies and mutation. | `bio-evo-e-005` |
+
+The biogeography question `bio-evo-e-006` remains available as supporting evolutionary evidence but is not presented as a directly named JAMB E2 requirement. The 28 concept checks still cover all six teaching objectives and twelve teaching points, including comparative physiology, serology, embryology, molecular evidence, mutation and evolutionary trends.
+
+### Six-stage evidence status
+
+- **Concepts:** 6 objective sections, 12 teaching points, 28 checks and 84 mapped option-specific distractor explanations.
+- **Examples:** each teaching point has an applied example and examination-focus note.
+- **Context:** the new island-lizard comparison case is topic-specific and regression-tested.
+- **Virtual Lab:** `EvolutionEvidenceVirtualLab()` models fossil-bearing strata, superposition, relative dating and the limits created by geological disturbance.
+- **Project:** `EvolutionEvidenceSynthesisProject()` uses a 26-mark evidence matrix covering fossil/geological, anatomical, embryological, physiological and DNA/protein evidence.
+- **Quiz:** ten original items, nine directly mapped to E2 objectives, plus 28 concept checks. Four WAEC-style structured theory tasks remain separately labelled, with a 27-mark marking guide.
+
+The lesson remains IN DEVELOPMENT pending current-head CI, independent Biology review, WAEC primary-source verification for separately labelled extensions, and physical-device acceptance.
