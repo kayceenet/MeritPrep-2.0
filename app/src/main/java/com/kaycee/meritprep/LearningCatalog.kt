@@ -1106,10 +1106,13 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                 }
 
                 LessonStage.APPLICATIONS -> {
-                    if (topicId == "bio-heredity") HeredityContextCaseStage()
-                    Text("Apply the idea to a realistic scientific situation. Decide what the evidence supports before revealing the explanation.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    val hasScenario = TopicScenarioActivity(topicId)
-                    if (!hasScenario) TopicScenarioReflectionCard(topicId, topic.title)
+                    if (topicId == "bio-heredity") {
+                        HeredityContextCaseStage()
+                    } else {
+                        Text("Apply the idea to a realistic scientific situation. Decide what the evidence supports before revealing the explanation.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        val hasScenario = TopicScenarioActivity(topicId)
+                        if (!hasScenario) TopicScenarioReflectionCard(topicId, topic.title)
+                    }
                     // Context is a case-based application. External media resources
                     // belong only to the Virtual Lab's External Labs mode.
                 }
