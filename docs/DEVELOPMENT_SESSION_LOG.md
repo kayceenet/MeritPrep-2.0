@@ -1034,3 +1034,14 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Biology bank total: 342; answer positions A=85, B=86, C=85, D=86. Existing IDs retained.
 - Added bank regression assertions and updated aggregate bank tests. Source commit `ede198bb863f9d7599ee38f61a0fe712354f957c`; test commits `e7e930d406d416319e800a65f93d9597afe8b77e`, `4a50d06e645527c677c51f1754eee5ec8cb84e05`.
 - Previous CI runs were cancelled when follow-up commits arrived. A fresh exact-head run is required. Next: audit the ten legacy C3 items, then verify CI/APK.
+
+
+## 2026-12-09 — C3 legacy Quiz feedback audit
+
+- Audited all ten legacy Natural Habitats bank items `bio-hab-001`–`-010`: habitat/niche definitions, aquatic salinity, arboreal classification, microhabitat, niche differentiation, quadrat/transect methods, habitat fragmentation and field-observation metadata.
+- None was promoted to direct C3 objective evidence: the questions assess prerequisite vocabulary, supporting ecological concepts or field-method skills, not the two official C3 objectives. Their `syllabusObjectiveIds` remain empty intentionally.
+- Added three distinct, option-specific distractor explanations to each legacy item (30 explanations total). Existing direct-mapped items `bio-hab-011`–`-014` and their mappings are unchanged. No question IDs, correct answers, bank totals or answer-position counts changed.
+- Added regression test `legacyHabitatQuestionsRemainSupportingItemsWithSpecificDistractorFeedback` to enforce the unmapped boundary and complete feedback coverage.
+- Source commit `d641e9f1f4d41f09ee39594d49aa0824c4da6fa3`; test commit `9574548afe61a40837e8b7e415d95cb1480c8334`. Registry/crosswalk/master/live-state documentation updates follow in commits `60872ae3e4807aba598740de36266311f6a1c64d`, `2200a7a4b3ab53283612f6058bf6cbfcb1037f7a`, `3fac91866d555f17fde3cc091a73045012c73c45`, `aa9594ab35cc4b4b8d7ff6b109eac86be3415484` and `a7285377d38e2e7f4d35fc7125917ba053463e6e`.
+- C3 remains IN DEVELOPMENT. A fresh exact-head Android CI run is required after the latest source/test/documentation commits; no APK artifact, academic sign-off or physical-device acceptance is claimed.
+- Next: decide whether the two official C3 statements require a dedicated physiological-adaptation Quiz item; then verify exact-head CI and APK upload.
