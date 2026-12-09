@@ -406,3 +406,17 @@ Append a new entry after each coherent implementation or audit batch. Do not ove
 - [Product roadmap](PRODUCT_ROADMAP.md)
 - [JAMB Biology statement crosswalk](JAMB_BIOLOGY_STATEMENT_CROSSWALK.md)
 - [Provisional WAEC Biology Nigeria crosswalk](WAEC_BIOLOGY_NIGERIA_PROVISIONAL_CROSSWALK.md)
+
+
+## 2026-12-09 — Biology D2 recombinant medical-products teaching-depth batch
+
+- **Task:** `BIO-D2-STATEMENT-AUDIT-001`; lesson `bio-heredity`; branch `content/jamb-syllabus-depth-phase-1`.
+- **CI evidence:** exact-head run [48232349652](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48232349652) on `08874fd04c7bec45992acc713b30146852cc00ec` compiled production and test Kotlin and ran 646 tests; 645 passed and one failed at `JambBiologyHeredityContentTest.kt:163`. The failure was the literal contiguous phrase assertion `25% probability`; the lesson had said “probability ... is 25%”. APK build/upload were skipped after the test failure.
+- **Correction:** revised the worked counselling example to say “there is a 25% probability of an HbSS conception” under the simplified HbA/HbS AS × AS model. The assertion remains intact.
+- **Content audit:** Objective 9, point 0 named interferons and enzymes but the teaching did not explain their distinct applications. It now explains interferons as immune-signalling proteins with selected medical uses; therapeutic enzymes as products that can replace/supplement deficient enzyme activity; and recombinant enzymes as diagnostic reagents. The example distinguishes the target protein's host/process requirements from the insulin production case.
+- **Insulin production sequence retained:** expression DNA/vector, host selection and expression, controlled culture/bioreactor, harvest, precursor processing, purification, identity/potency/purity/sterility tests and release.
+- **Regression test:** `recombinantInsulinExampleExplainsProductionAndQualityControlStages` extended to assert interferon and enzyme teaching applications; existing counselling regression now has the expected explicit probability phrase. No new concept-check ID.
+- **Inventory:** 10 objectives, 22 teaching points, 36 checks, 108 mapped distractor explanations.
+- **Source commit:** `04d3589be341cfbd9e07a49110f2dcbb840d7bca`; **test commit:** `b81e564346bd28c6e920f3031bef48df71d3bfe3`.
+- **Exact-head CI for this correction:** pending; no passing build or APK artifact claimed.
+- **Next action:** verify exact-head CI, then continue the D2 audit and inspect whether the lesson's Virtual Lab, Project and Quiz stages provide distinct, assessable coverage for the same objective.

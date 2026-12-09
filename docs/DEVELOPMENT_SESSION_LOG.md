@@ -423,3 +423,18 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - Verification: workflow [48231981116](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48231981116) targeted the counselling wording repair head `48ad66a7bd4e8d39e98c338f26cf62f42d4286fd` but was superseded by subsequent content commits before a final result was available. The current combined head still requires exact-head Android CI; no new pass, APK artifact or device test is claimed.
 - Remaining acceptance: exact-head CI; full JAMB D2 statement audit; authoritative WAEC syllabus confirmation; independent Biology/public-health review; practical-method review; external-resource rights validation; physical-device acceptance.
 - Next action: verify exact-head CI for the final documentation head, then continue the next evidenced D2 teaching gap without inflating the concept-check count.
+
+
+## 2026-12-09 — Correct HbSS assertion and deepen interferon/enzyme applications
+
+- Task: `BIO-D2-STATEMENT-AUDIT-001`; Biology lesson `bio-heredity`; branch `content/jamb-syllabus-depth-phase-1`.
+- Starting head: `08874fd04c7bec45992acc713b30146852cc00ec`.
+- CI run [48232349652](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48232349652) failed one regression at `JambBiologyHeredityContentTest.kt:163`: 645/646 tests passed. The test explicitly requires “25% probability”; the example stated the probability and value in reverse word order. The failure is in a wording contract, not the underlying Punnett-square arithmetic. APK build/upload were skipped.
+- Corrected the example to say “there is a 25% probability of an HbSS conception” under the simplified HbA/HbS AS × AS model. Kept the assertion intact.
+- Reviewed Objective 9, point 0. The lesson described insulin production in depth, but interferons and enzymes were only named and briefly classified. Expanded the teaching to explain interferons as immune-signalling proteins with selected medical uses; therapeutic enzymes as products that replace or supplement deficient enzyme activity; and recombinant enzymes as diagnostic reagents.
+- Extended the insulin worked example with a comparison explaining that host and production conditions must match the target protein, and that interferon/enzyme products also require recovery, purification and product-specific quality checks.
+- Extended `recombinantInsulinExampleExplainsProductionAndQualityControlStages` to guard interferon/enzyme coverage. No new concept-check ID, objective or teaching point.
+- Inventory remains 10 objectives, 22 teaching points, 36 checks and 108 mapped distractor explanations.
+- Source commit: `04d3589be341cfbd9e07a49110f2dcbb840d7bca`; test commit: `b81e564346bd28c6e920f3031bef48df71d3bfe3`.
+- Verification: exact-head CI for the updated source/test and docs is pending. No APK or device acceptance claim.
+- Next action: verify exact-head CI; then audit whether the Virtual Lab, Project and Quiz stages for D2 Objective 9 have distinct and assessable functions before moving to another syllabus gap.
