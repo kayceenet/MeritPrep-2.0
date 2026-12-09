@@ -598,3 +598,6 @@ CI `48252909722` on `2bcf9cb645dc0f8ed58ce439ef1224318ddad961` failed during Kot
 
 
 | 2026-12-09 | `BIO-D2-LAB-MAIZE-REPLICATES-001` / replicated maize-kernel practical | Expanded the Heredity maize data panel from one aggregate count pair to multiple labelled cob observations. Added per-cob counts, ratios, sample sizes and dominant percentages; pooled observed/expected counts; and an unweighted mean replicate percentage with an explanation that it differs from pooled percentage when sample sizes vary. Added a guided practical question, materials/method, variables, repeated-count guidance, hygiene, simulated-data labelling, report requirements and limits of the single-gene model. Added tests for replicate retention, pooled-versus-mean arithmetic, invalid inputs and the 26-mark breeding rubric. Source `ed6791c164a102f86188e6e8817dbfdf5bc3cecf`; test `025a62f7ea6d474353b5ae52c7ebc76b78f78192`. Exact-head CI pending. |
+
+
+| 2026-12-09 | `BIO-D2-LAB-MAIZE-REPLICATES-001` / test arithmetic correction | Recalculated the regression fixture before CI reached unit tests. The cobs (30:10 and 0:10) pool to 30 dominant and 20 recessive kernels, 50 total and 60% dominant; the unweighted replicate mean remains 37.5%. Corrected only expected test values. Commit `9804587efbaf5bd1fb04f45be25a0312d62b762e`; fresh exact-head CI required. |
