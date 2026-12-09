@@ -404,6 +404,7 @@ private fun ABOCrossLabPanel() {
     Text("Possible combinations: "+result.fourPossibleCombinations.joinToString("  |  "),fontWeight=FontWeight.SemiBold)
     result.outcomes.forEach { Text("Group ${it.phenotype} (${it.genotype}): ${it.percentage}%") }
     Text(result.explanation)
+    Text("Phenotype does not always reveal the exact genotype: group A may be IᴬIᴬ or Iᴬi; group B may be IᴮIᴮ or Iᴮi. Group AB is IᴬIᴮ, while group O is ii. This is why a parent’s blood-group label alone may not be enough to calculate offspring probabilities; the genotype must be known or the possible genotypes considered.")
     Text("ABO is separate from Rh(D). This model teaches inheritance only; it is not a transfusion-compatibility or clinical decision tool.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
