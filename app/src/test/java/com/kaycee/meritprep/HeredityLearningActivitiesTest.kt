@@ -290,8 +290,8 @@ class HeredityLearningActivitiesTest {
         val correctAnswers = heredityTraitCases.associate { it.id to it.correctCategory }
         assertEquals(6, heredityTraitCases.size)
         assertEquals(6, evaluateHeredityTraitClassification(correctAnswers))
-        assertEquals(3, heredityTraitCases.count { it.correctCategory == HeredityTraitCategory.INHERITED })
-        assertEquals(2, heredityTraitCases.count { it.correctCategory == HeredityTraitCategory.ACQUIRED })
+        assertEquals(2, heredityTraitCases.count { it.correctCategory == HeredityTraitCategory.INHERITED })
+        assertEquals(3, heredityTraitCases.count { it.correctCategory == HeredityTraitCategory.ACQUIRED })
         assertEquals(1, heredityTraitCases.count { it.correctCategory == HeredityTraitCategory.MULTIFACTORIAL })
     }
 
