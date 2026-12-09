@@ -9,9 +9,9 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(332, questions.size)
+        assertEquals(334, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 83, 1 to 83, 2 to 83, 3 to 83), distribution)
+        assertEquals(mapOf(0 to 84, 1 to 84, 2 to 83, 3 to 83), distribution)
     }
 
     @Test
@@ -549,9 +549,9 @@ class BiologyQuestionBankTest {
         val questions = BiologyQuestionBank.heredity.associateBy { it.id }
         val expectedObjectives = (1..11).map { "jamb-bio-d2-o$it" }.toSet()
         val legacyIds = (1..18).map { "bio-her-%03d".format(it) }.toSet()
-        val addedIds = (19..49).map { "bio-her-%03d".format(it) }.toSet()
+        val addedIds = (19..51).map { "bio-her-%03d".format(it) }.toSet()
 
-        assertEquals(49, questions.size)
+        assertEquals(51, questions.size)
         assertEquals(legacyIds + addedIds, questions.keys)
         assertEquals(expectedObjectives, questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
 
@@ -586,7 +586,9 @@ class BiologyQuestionBankTest {
             "bio-her-046" to "jamb-bio-d2-o6",
             "bio-her-047" to "jamb-bio-d2-o6",
             "bio-her-048" to "jamb-bio-d2-o7",
-            "bio-her-049" to "jamb-bio-d2-o7"
+            "bio-her-049" to "jamb-bio-d2-o7",
+            "bio-her-050" to "jamb-bio-d2-o8",
+            "bio-her-051" to "jamb-bio-d2-o8"
         )
         expectedAddedMappings.forEach { (id, objective) ->
             assertEquals("Incorrect direct D2 mapping: $id", listOf(objective), questions.getValue(id).syllabusObjectiveIds)
@@ -676,6 +678,32 @@ class BiologyQuestionBankTest {
         }
         listOf(livestockPlan, breedingEvidence, inbreedingRisk, plantLine).forEach { question ->
             assertEquals(question.options.indices.filter { it != question.correctOptionIndex }.toSet(), question.distractorExplanations.keys)
+            assertTrue(question.explanation.length >= 70)
+            assertTrue(question.distractorExplanations.values.all { it.length >= 60 })
+        }
+    }
+
+    @Test
+    fun heredityOutcomeEightAssessesGmoBiosafetyGeneTherapyEvidenceAndGermlineEthics() {
+        val questions = BiologyQuestionBank.heredity.associateBy { it.id }
+        val gmo = questions.getValue("bio-her-026")
+        val somatic = questions.getValue("bio-her-027")
+        val evidence = questions.getValue("bio-her-050")
+        val germline = questions.getValue("bio-her-051")
+
+        assertTrue(gmo.prompt.contains("gene-flow routes"))
+        assertTrue(somatic.prompt.contains("somatic gene therapy"))
+        assertTrue(evidence.prompt.contains("target protein increased"))
+        assertTrue(evidence.explanation.contains("off-target effects"))
+        assertTrue(germline.explanation.contains("transmitted to descendants"))
+        assertTrue(germline.explanation.contains("consent"))
+
+        listOf(gmo, somatic, evidence, germline).forEach { question ->
+            assertEquals(listOf("jamb-bio-d2-o8"), question.syllabusObjectiveIds)
+            assertEquals(
+                question.options.indices.filter { it != question.correctOptionIndex }.toSet(),
+                question.distractorExplanations.keys
+            )
             assertTrue(question.explanation.length >= 70)
             assertTrue(question.distractorExplanations.values.all { it.length >= 60 })
         }
