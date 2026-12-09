@@ -549,8 +549,24 @@ private fun MaizeCobDataPanel() {
     Text("Practical record: state the phenotype definitions; record each count and the total; show the ratio in simplest whole-number form; compare with the stated Mendelian model; give two limitations (for example, uncertain phenotype classification or a small/non-random sample).")
     Text("Scientific limitation: kernel colour inheritance depends on the maize varieties and genes involved. Use a simple dominant/recessive model only when the exercise or supplied genetic information establishes that model. This activity does not diagnose the genotype of an actual crop.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
 }
+internal val dnaReplicationStages = listOf(
+    "1. Unwind" to "Helicase separates the two parental DNA strands by disrupting the hydrogen bonds between complementary bases. Each exposed strand can act as a template.",
+    "2. Prime" to "Primase makes short RNA primers. DNA polymerase needs an existing free 3′ hydroxyl end; it cannot begin a new DNA strand from nothing.",
+    "3. Extend" to "DNA polymerase adds complementary DNA nucleotides to the 3′ end of the growing strand. New DNA is synthesised in the 5′ to 3′ direction while the template is read in the 3′ to 5′ direction.",
+    "4. Join" to "The leading strand is made continuously towards the replication fork. The lagging strand is made in short Okazaki fragments; RNA primers are replaced with DNA and DNA ligase joins the fragments.",
+    "5. Check the result" to "Replication is semi-conservative: each daughter DNA molecule contains one parental strand and one newly synthesised strand. Base pairing helps preserve sequence information, while proofreading and repair reduce but do not eliminate errors."
+)
+
 @Composable
 private fun DNAReplicationModelPanel() {
+    var selectedStage by remember { mutableIntStateOf(0) }
+    Text("Replication process",fontWeight=FontWeight.SemiBold)
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+        dnaReplicationStages.forEachIndexed { index,stage ->
+            FilterChip(selected=selectedStage==index,onClick={selectedStage=index},label={Text(stage.first)})
+        }
+    }
+    Text(dnaReplicationStages[selectedStage].second)
     var template by remember { mutableStateOf("ATGC") }
     val normalised=template.filterNot { it.isWhitespace() }.uppercase()
     val complement=complementaryDnaStrand(template)
