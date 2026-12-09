@@ -28,12 +28,12 @@ The existing lesson is retained, not recreated: **3 instructional objectives, 9 
 - **Context:** Added a school-field quadrat comparison. Five random 0.25 m² quadrats contain 12, 9, 15, 8 and 11 target plants; the worked mean is 11 plants per quadrat and estimated density is 44 plants m⁻². Feedback explains random placement, equal area, replication and placement bias.
 - **Virtual Lab:** Added an interactive quadrat-sampling model with simulated grassland, forest-floor and pond-margin datasets. Learners collect five replicates, inspect the raw counts and calculate mean density using the quadrat area. These are explicitly simulated data and a supplementary ecology-practical skill, not a claim that quadrat sampling is a separate official C3 objective.
 - **Project:** Added a 20-mark field investigation: compare plant distribution across habitat zones, use random/systematic quadrats or a transect, record raw replicates, calculate density or percentage cover, graph results, interpret cautiously and evaluate limitations. Four project-verification questions assess sampling design, calculation, raw-data retention and cautious inference.
-- **Quiz:** The lesson has ten legacy bank items (`bio-hab-001`–`-010`). Their direct mapping to the two official C3 objective keys and their option-specific feedback have not yet been verified; do not count them as mapped objective coverage.
+- **Quiz:** The lesson now has four new objective-mapped bank items: `bio-hab-011` maps to `jamb-bio-c3-o1`; `bio-hab-012`–`-014` map to the relevant `o1`/`o2` association and adaptation outcomes. Each new item has three option-specific distractor explanations. The ten legacy items `bio-hab-001`–`-010` remain unmapped and require feedback review; do not count them as mapped objective coverage.
 
 ## Outstanding work and verification boundary
 
 1. Audit every official C3 statement against teaching points and checks, distinguishing direct evidence from prerequisite and cross-topic enrichment.
-2. Add runtime objective mappings and specific distractor feedback to the relevant C3 bank items; add new checks only for demonstrated gaps.
+2. Audit the ten legacy Quiz items `bio-hab-001`–`-010` for objective mapping and distractor feedback; add new checks only for demonstrated gaps.
 3. Review biological accuracy and Nigerian habitat examples independently.
 4. Verify any WAEC extension against a current WAEC-issued syllabus; review external-resource rights and test on a physical device.
 5. Run Android CI against the exact current branch head and confirm the debug APK artifact.
