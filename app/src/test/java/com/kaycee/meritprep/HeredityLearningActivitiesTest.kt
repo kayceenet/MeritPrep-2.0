@@ -65,6 +65,15 @@ class HeredityLearningActivitiesTest {
         assertEquals(3,summary.replicateSummaries[1].totalOffspring)
         assertEquals(2,summary.replicateSummaries[1].targetTraitCount)
         assertEquals(listOf("Rain-fed"),summary.replicateSummaries[1].environmentConditions)
+        assertEquals(2,summary.environmentSummaries.size)
+        assertEquals("Irrigated",summary.environmentSummaries[0].environment)
+        assertEquals(1,summary.environmentSummaries[0].targetTraitCount)
+        assertEquals(2,summary.environmentSummaries[0].totalOffspring)
+        assertEquals(50.0,summary.environmentSummaries[0].targetTraitPercentage,0.000001)
+        assertEquals("Rain-fed",summary.environmentSummaries[1].environment)
+        assertEquals(2,summary.environmentSummaries[1].targetTraitCount)
+        assertEquals(3,summary.environmentSummaries[1].totalOffspring)
+        assertEquals(200.0/3.0,summary.environmentSummaries[1].targetTraitPercentage,0.000001)
     }
 
     @Test
