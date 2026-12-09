@@ -322,3 +322,10 @@ This supports practical/data interpretation around cross-breeding and inheritanc
 
 
 **D2 Virtual Lab update (9 December 2026):** The existing `HeredityInheritanceLab()` route now contains eight panels. The ABO panel explicitly distinguishes phenotype from genotype (A: IᴬIᴬ or Iᴬi; B: IᴮIᴮ or Iᴮi; AB: IᴬIᴮ; O: ii). The DNA/chromosome panel includes a root-tip cell-stage count and mitotic-index calculation as a WAEC-style practical extension. The eight panels and their scope are inventoried in `docs/lesson-registry/biology/bio-heredity.md`. These additions do not change the eleven official JAMB D2 outcome summaries or claim WAEC syllabus verification.
+
+
+### D2 quiz-bank depth refinement — 9 December 2026
+
+A count of the objective-mapped Heredity bank showed only one direct item for D2 outcomes o1 (heritable/non-heritable characters), o6 (application to crop/livestock improvement) and o7 (advantages/disadvantages of inbreeding and outbreeding). Added three original items: `bio-her-031` assesses genotype–environment interaction and controlled comparison; `bio-her-032` assesses selection across segregating generations and replicated crop trials; `bio-her-033` assesses balanced inbreeding/outbreeding trade-offs. Each has a correct-answer explanation and three option-specific distractor rationales.
+
+The 33-item Heredity bank now maps all eleven D2 outcomes with at least two direct practice items per outcome. This improves question-bank depth but does not replace the 36 deep lesson concept checks, practical/project evidence or independent academic review. Exact-head CI remains required.
