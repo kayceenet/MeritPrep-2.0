@@ -161,6 +161,31 @@ internal fun summariseMendelianPhenotypeSample(dominantCount:Int,recessiveCount:
     val divisor=when { dominantCount==0 -> recessiveCount; recessiveCount==0 -> dominantCount; else -> gcd(dominantCount,recessiveCount) }
     return MendelianPhenotypeSampleSummary(dominantCount,recessiveCount,total,"${dominantCount/divisor}:${recessiveCount/divisor}",dominantCount.toDouble()/total*100.0,recessiveCount.toDouble()/total*100.0,total*0.75,total*0.25)
 }
+internal data class RootTipMitoticIndex(
+    val interphase:Int,
+    val prophase:Int,
+    val metaphase:Int,
+    val anaphase:Int,
+    val telophase:Int
+) {
+    val totalCells:Int get() = interphase + prophase + metaphase + anaphase + telophase
+    val dividingCells:Int get() = prophase + metaphase + anaphase + telophase
+    val mitoticIndexPercentage:Double get() = dividingCells.toDouble() / totalCells * 100.0
+}
+
+/** Returns a mitotic-index summary from non-negative stage counts; blank or zero-total data is rejected. */
+internal fun summariseRootTipMitoticIndex(
+    interphase:String,
+    prophase:String,
+    metaphase:String,
+    anaphase:String,
+    telophase:String
+):RootTipMitoticIndex? {
+    val values=listOf(interphase,prophase,metaphase,anaphase,telophase).map { it.trim().toIntOrNull() ?: return null }
+    if(values.any { it < 0 } || values.sum() <= 0) return null
+    return RootTipMitoticIndex(values[0],values[1],values[2],values[3],values[4])
+}
+
 internal fun complementaryDnaStrand(sequence:String):String? {
     val bases=sequence.filterNot { it.isWhitespace() }.uppercase()
     if(bases.isEmpty() || bases.any { it !in "ATGC" }) return null
@@ -627,4 +652,49 @@ private fun DNAReplicationModelPanel() {
     Text("WAEC chromosome-observation practical",fontWeight=FontWeight.Bold)
     Text("Use a permanently prepared slide of a dividing cell or an onion/lily root tip. Begin with low power to locate the meristematic region, then use higher power to examine cells. Identify a cell with visible condensed chromosomes, make a clear biological drawing, label only structures you can see and record the magnification. Compare cells at different stages of mitosis; do not assume every cell in the field is at the same stage.")
     Text("Safety and method: handle slides carefully, follow the teacher's microscope instructions and use prepared material. The model above demonstrates base pairing; it is not a physical image of a chromosome or a measured laboratory result.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+
+    var interphase by remember { mutableStateOf("30") }
+    var prophase by remember { mutableStateOf("12") }
+    var metaphase by remember { mutableStateOf("4") }
+    var anaphase by remember { mutableStateOf("2") }
+    var telophase by remember { mutableStateOf("2") }
+    var indexResult by remember { mutableStateOf<RootTipMitoticIndex?>(null) }
+    var indexError by remember { mutableStateOf<String?>(null) }
+    Text("Root-tip cell-count investigation",fontWeight=FontWeight.Bold)
+    Text("Enter the number of cells observed in each stage from one microscope field or a defined set of fields. These starting values are simulated practice data; replace them with your own counts when using a prepared slide.")
+    listOf(
+        "Interphase" to interphase,
+        "Prophase" to prophase,
+        "Metaphase" to metaphase,
+        "Anaphase" to anaphase,
+        "Telophase" to telophase
+    ).forEach { (stage,value) ->
+        OutlinedTextField(
+            value=value,
+            onValueChange={next ->
+                when(stage) {
+                    "Interphase" -> interphase=next
+                    "Prophase" -> prophase=next
+                    "Metaphase" -> metaphase=next
+                    "Anaphase" -> anaphase=next
+                    "Telophase" -> telophase=next
+                }
+                indexResult=null
+                indexError=null
+            },
+            modifier=Modifier.fillMaxWidth(),
+            label={Text("$stage cells")}
+        )
+    }
+    Button(onClick={
+        indexResult=summariseRootTipMitoticIndex(interphase,prophase,metaphase,anaphase,telophase)
+        indexError=if(indexResult==null) "Enter non-negative whole-number counts with at least one cell in total." else null
+    },modifier=Modifier.fillMaxWidth()) { Text("Calculate mitotic index") }
+    indexError?.let { Text(it,color=MaterialTheme.colorScheme.error) }
+    indexResult?.let { counts ->
+        Text("Total cells counted: ${counts.totalCells}; cells in mitosis: ${counts.dividingCells}.",fontWeight=FontWeight.SemiBold)
+        Text("Mitotic index = (cells in mitosis ÷ total cells) × 100 = ${"%.1f".format(counts.mitoticIndexPercentage)}%.")
+        Text("Interpretation: a higher mitotic index means a larger proportion of the counted cells were visibly in mitosis in this sample. It does not, by itself, establish a faster growth rate; sampling location, time, tissue condition and scoring accuracy matter.")
+        Text("Report the specimen, magnification, number of fields, stage counts, calculation and at least two limitations. Count interphase in the total, but not in the mitotic numerator.")
+    }
 }
