@@ -713,3 +713,11 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Initial CI on head `724488a7d0e82249d460501a871a64f6f7a0fb4e` exposed a stray semicolon at the end of q037. Removed it in `9c0671b81f70d413b616cad372b7dcbefd481be3`. The next CI exposed one short q036 distractor rationale; expanded it in `c291ce697f0a4f77d179206177a8878358af7218`.
 - Exact-head CI [48305974574](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48305974574) **PASSED** on `c291ce697f0a4f77d179206177a8878358af7218`: 673 unit tests, debug APK build and artifact upload all passed. Artifact ID `16286036093`, size 20,845,155 bytes, SHA-256 `59de9742eb770d9dc4c2166e7526bae9c1cd61233a69edeab118cdc03b42d7c6`.
 - Remaining: final D2 academic evidence audit, independent Biology review, WAEC primary syllabus verification and physical-device acceptance. D2 is not certified complete.
+
+
+## 2026-12-09 — Documentation-head verification
+
+- After updating the live work state, Heredity registry, JAMB D2 statement crosswalk, session log and master register, exact documentation-head CI [48306970278](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48306970278) passed on `a8c7b447ffa6ebb0fa0f3c2310d76de09a9d668a`.
+- 673 unit tests passed; debug APK build and artifact upload succeeded. Artifact ID `16287105696`, size 20,845,154 bytes, SHA-256 `2bdf7e6f7c880c4d19f099f20da3fe383bda19c6ae5d6acb0265f07c1ecd1672`.
+- The source/test head `c291ce697f0a4f77d179206177a8878358af7218` also passed exact-head CI [48305974574](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48305974574) with 673 tests and artifact ID `16286036093`.
+- Next: continue the academic audit of all eleven D2 outcomes, including lesson-stage traceability and source-level review. WAEC primary-syllabus verification, independent Biology review and device acceptance remain open.
