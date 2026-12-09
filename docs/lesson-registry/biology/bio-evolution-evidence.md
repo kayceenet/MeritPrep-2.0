@@ -163,7 +163,7 @@ The topic has ten original practice-bank items. Nine are mapped directly to the 
 | `jamb-bio-e2-o1` | Know evidence in support of organic evolution (the general evidence objective). | All nine mapped items: `bio-evo-e-001`–`-005`, `-007`–`-010`. |
 | `jamb-bio-e2-o2` | Provide evidence from fossil records, comparative anatomy, physiology and embryology. | `bio-evo-e-001`–`-004`, `-007`, `-008`. |
 | `jamb-bio-e2-o3` | Trace evolutionary trends in plants and animals. | `bio-evo-e-009`, `-010`. |
-| `jamb-bio-e2-o4` | Provide evidence for modern evolutionary theories, including genetic studies and mutation. | `bio-evo-e-005`.
+| `jamb-bio-e2-o4` | Provide evidence for modern evolutionary theories, including genetic studies and mutation. | `bio-evo-e-005`. |
 
 The biogeography question `bio-evo-e-006` remains available as supporting evolutionary evidence but is not presented as a directly named JAMB E2 requirement. The 28 concept checks still cover all six teaching objectives and twelve teaching points, including comparative physiology, serology, embryology, molecular evidence, mutation and evolutionary trends.
 
