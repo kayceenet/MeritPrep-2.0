@@ -576,3 +576,10 @@ CI `48252909722` on `2bcf9cb645dc0f8ed58ce439ef1224318ddad961` failed during Kot
 - Added a teaching regression assertion to prevent the unverified statement from returning.
 - No stable lesson/check/question IDs or counts changed.
 - Exact-head CI pending.
+
+
+### Biology bank aggregate test correction — 9 December 2026
+
+- CI 48265849442 on 4cf62b1372a3bebcfd20b15a50062dc9298bbd19 compiled Kotlin and ran 652 tests: 651 passed; one failed because LearningCatalogTest.originalBiologyQuestionsCoverEverySyllabusUnit still expected 301 questions after the bank grew to 313.
+- Updated that aggregate expectation to 313. Production content, question IDs and answer keys are unchanged.
+- The 77ec051 academic-audit commit was superseded before its workflow completed; the latest exact-head CI must be checked.

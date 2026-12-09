@@ -4,7 +4,7 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Current branch head at this handover:** `4cf62b1372a3bebcfd20b15a50062dc9298bbd19` before the current academic-audit batch.
+**Current branch head at this handover:** `77ec051d3e88ff5d8b5e2c20955e317673039eae` before the aggregate-count test correction.
 
 ## Current work item
 
@@ -115,3 +115,11 @@
 - Added a regression assertion preventing the unsupported WAEC claim from returning.
 - No lesson IDs, objective counts, teaching-point counts, concept-check IDs, question IDs or answer positions changed.
 - Current status: source/tests/docs updated; exact-head CI pending. Academic review of the full bank and current WAEC syllabus confirmation remain open.
+
+
+## 2026-12-09 — Biology question-bank aggregate test correction
+
+- Exact-head CI run 48265849442 on commit 4cf62b1372a3bebcfd20b15a50062dc9298bbd19 compiled production and test Kotlin and executed 652 unit tests; 651 passed and one failed.
+- The sole failure was LearningCatalogTest.originalBiologyQuestionsCoverEverySyllabusUnit, whose expected aggregate Biology question count remained 301 after the Heredity bank expansion increased the total to 313.
+- Corrected the stale expected count to 313. No production source, question content, IDs, objective mappings or answer positions changed.
+- The subsequent academic-audit batch is commit 77ec051d3e88ff5d8b5e2c20955e317673039eae; its exact-head CI was superseded by this test correction. Verify the latest commit's full unit-test, APK-build and artifact-upload run before technical acceptance.
