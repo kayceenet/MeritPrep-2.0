@@ -103,4 +103,17 @@ class TopicScenarioActivitiesTest {
         assertTrue(scenario.setting.contains("island", ignoreCase = true))
     }
 
+
+    @Test
+    fun naturalHabitatsContextTestsUnbiasedQuadratSamplingAndDensityCalculation() {
+        val scenario = TopicScenarioLibrary.find("bio-habitats")
+        requireNotNull(scenario)
+        assertEquals(3, scenario.options.size)
+        assertEquals(0, scenario.answer)
+        listOf("random", "quadrat", "0.25", "44 plants m⁻²", "placement bias").forEach { term ->
+            assertTrue("Natural habitats context is missing: $term", scenario.explanation.contains(term, ignoreCase = true))
+        }
+        assertTrue(scenario.setting.contains("five", ignoreCase = true))
+    }
+
 }
