@@ -33,11 +33,26 @@ class WaecHereditySupplementalActivitiesTest {
     }
 
     @Test
+    fun recombinationFrequencyFlagsImpossibleObservedValueAboveFiftyPercent() {
+        val summary = summariseLinkageFrequency("20", "80")
+
+        assertEquals(80.0, summary?.frequencyPercent ?: 0.0, 0.001)
+        assertTrue(summary?.interpretation?.contains("above 50%") == true)
+    }
+
+    @Test
     fun rootTipPracticalUsesTheSharedMitoticIndexCalculation() {
         val summary = summariseRootTipMitoticIndex("40", "25", "15", "10", "10")
 
         assertEquals(100, summary?.totalCells)
         assertEquals(60, summary?.dividingCells)
         assertEquals(60.0, summary?.mitoticIndexPercentage ?: 0.0, 0.001)
+    }
+
+    @Test
+    fun rootTipMitoticIndexRejectsNegativeOrEmptyCounts() {
+        assertNull(summariseRootTipMitoticIndex("10", "-1", "2", "3", "4"))
+        assertNull(summariseRootTipMitoticIndex("", "1", "2", "3", "4"))
+        assertNull(summariseRootTipMitoticIndex("0", "0", "0", "0", "0"))
     }
 }
