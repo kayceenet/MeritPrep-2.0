@@ -607,3 +607,6 @@ CI `48252909722` on `2bcf9cb645dc0f8ed58ce439ef1224318ddad961` failed during Kot
 
 
 | 2026-12-09 | BIO-D2-LAB-ABO-GENOTYPE-001 / phenotype-genotype clarification | Audited the ABO multiple-allele cross panel. The six parental genotype options and cross calculations were already present, but the learner explanation did not state that phenotype A can be IᴬIᴬ or Iᴬi and phenotype B can be IᴮIᴮ or Iᴮi. Added a phenotype-to-compatible-genotype mapping, displayed the distinction in the panel, and added regression coverage for A, B, AB, O and invalid input. Source commits c258a3384282f0496778c208c757ef8451d0b263 and cf08241487c63f399f7321d8618b2255fc1d4df1; test commit c01cd3042707904b54a36dca53b082c510eea0ce. Exact-head CI pending. X-linked panel audit found its existing genotype outcomes and transmission explanations adequate for the current simplified model; no duplicate text was added. |
+
+
+| 2026-12-09 | BIO-D2-LAB-ABO-GENOTYPE-001 / exact-head verification | Exact-head Android CI run 48286200707 passed on commit `0906e8e61ad5c44478c5438d0eae3bd61f1ae9de`: unit tests, debug APK build and artifact upload succeeded. Artifact `MeritPrep-debug-apk`, ID `16275145498`, SHA-256 `860ec51d8112dcc6acc4bdbaf2107e15dfa825ac67855fa7c797ac6d2cc3be48`. X-linked audit found existing content sufficient for the simplified recessive model; no duplicate material added. |
