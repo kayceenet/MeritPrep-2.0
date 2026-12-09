@@ -592,3 +592,6 @@ CI `48252909722` on `2bcf9cb645dc0f8ed58ce439ef1224318ddad961` failed during Kot
 
 
 | 2026-12-09 | BIO-D2-PRACTICAL-DATA-001 / environment-group analysis | Added per-environment target-trait counts, sample sizes and percentages to the breeding raw-data analysis, alongside existing replicate and combined summaries. Added regression assertions for irrigated and rain-fed groups. The UI cautions that observed association does not prove environmental causation. Source commit 23fa42b98b48ba652d7d428b1898b56ee1dad037; test commit 8c71100f76c727a4a7d184b36119f79ef0bc3a88. Exact-head CI pending. |
+
+
+| 2026-12-09 | BIO-D2-LAB-DNA-001 / guided replication sequence | Expanded the existing interactive DNA complementary-strand panel with five guided stages: unwinding, priming, strand extension, leading/lagging strand joining, and semi-conservative outcome/proofreading. Added strand-direction and enzyme-stage regression assertions. Source commit `ba52babd0caf995f7c45dfd239c218ac2096ab8f`; test commit `eeab96a3f7fdbf43cc225d326eaa554df1c98990`. Prior exact-head run 48271237433 passed before this change; new exact-head CI required. |
