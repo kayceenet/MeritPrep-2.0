@@ -285,3 +285,15 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - Current lesson inventory: 10 objectives, 22 teaching points, 32 concept checks, 96 mapped distractor explanations. WAEC-only checks `bio-heredity-31` and `-32` remain separately classified and are not counted as additional JAMB D2 outcomes.
 - Status remains IN DEVELOPMENT. No successful current-head unit-test, APK-build, artifact, physical-device or independent academic-review result is claimed.
 - Next action: run and inspect exact-head Android CI after the assertion correction. Require all unit tests, debug APK build and artifact upload before claiming technical verification; then continue the D2 statement-by-statement audit.
+
+
+## 2026-12-09 — Heredity 32-check exact-head technical verification
+
+- Task: `BIO-D2-STATEMENT-AUDIT-001`; branch: `content/jamb-syllabus-depth-phase-1`.
+- Exact head: `c9a3d80ed27db703644cf601359bda941d6927f3`.
+- Android CI [48217086386](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48217086386) completed successfully. The job steps confirm setup, Android SDK/build tools installation, unit tests, debug APK build and upload all succeeded.
+- Uploaded artifact: `MeritPrep-debug-apk`, artifact ID `16243324547`, 20,738,706 bytes, SHA-256 `acc54daaf4b6254dc6b7d4b02c2a529de7ebba59b0c25b1efa2f7b687ecc1c89`; expires 23 December 2026.
+- This exact-head run verifies the committed 32-check Heredity content and the corrected 32/96 regression expectation. It does not establish physical-device acceptance, independent academic review, WAEC primary-syllabus confirmation or final lesson mastery.
+- The prior failed run [48216649740](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48216649740) remains recorded: 639 tests ran, one stale 30/90 assertion failed, and build/upload were skipped. Corrected by test commit `8135a22ad31c3c74b5c966daa0ef9e235df5d18a`.
+- Current inventory: 10 objectives, 22 teaching points, 32 checks and 96 mapped distractor explanations; checks `bio-heredity-31` and `-32` are WAEC-specific extensions.
+- Next action: continue the D2 statement-by-statement academic audit, preserving the 11 JAMB outcomes as the controlling scope and keeping WAEC extensions separate.
