@@ -4,7 +4,7 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest code/test batch:** `b74f0d75e08ec55a5085b3d351526fbd2f498198` (adds explicit GMO non-target-effects wording and cross-breeding data interpretation check `bio-heredity-30`; updates regression counts).  
+**Latest code/test batch:** source `c98dd64d16a0c303cb22573639991482bc632ad9`; focused test `988f5381d97fce00425ff7d317b2193d5b467242`; deep test `b42b9686366cc47c0547caf49f75f7df905e6d0d` (adds WAEC practical check `bio-heredity-31` for onion root-tip chromosome observation; inventory now 31 checks / 93 distractor explanations).  
 **Related PR:** [#6](https://github.com/kayceenet/MeritPrep-2.0/pull/6)
 
 ## Current work item
@@ -15,7 +15,7 @@
 - **Syllabus topic:** JAMB D2 — Heredity.
 - **Current subtask:** Correct the explicit GMO biosafety teaching traceability failure and add direct cross-breeding data interpretation assessment.
 - **Implemented content:** Stable check `bio-heredity-25` assesses haemophilia A and red-green colour-vision deficiency as standard X-linked recessive examples and common pattern baldness as usually sex-influenced and often polygenic. Check `bio-heredity-26` directly assesses random union of genetically varied gametes at fertilisation (Objective 3, point index 1). New check `bio-heredity-27` compares inbreeding/outbreeding trade-offs (Objective 6, point index 2). Check `bio-heredity-28` directly assesses case-specific GMO biosafety (Objective 8, point index 1). Check `bio-heredity-29` distinguishes ABO/Rh typing from haemoglobin-genotype testing in pre-marital genetic counselling (Objective 7, point index 0). New check `bio-heredity-30` interprets a 48:52 outcome from a Tt × tt cross and correctly treats the observed result as consistent with, but not proof of, the expected 1:1 model (Objective 4, point index 1). All earlier IDs are preserved.
-- **Lesson inventory:** 10 objective sections, 22 teaching points, 30 concept checks and 90 distractor explanations.
+- **Lesson inventory:** 10 objective sections, 22 teaching points, 31 concept checks and 93 distractor explanations.
 - **CI failure diagnosis:** Run 48141457512 failed one test: `heredityDistractorFeedbackExplainsEveryWrongOptionWithSpecificGenetics` expected 24 checks but found 25. The test was corrected to expect 26/78 after check 26, and the separate Evolution Theory and Biotechnology 24/72 baselines were restored. The latest assessment adds check 27 and updates Heredity-only totals to 27/81.
 - **Outstanding acceptance:** Exact-head CI for the corrected 30-check batch; statement-by-statement D2 review; WAEC primary-source confirmation; independent Biology review; project/practical-method review; external-resource rights validation; physical-device acceptance.
 - **Files in correction batch:** `app/src/test/java/com/kaycee/meritprep/JambBiologyDeepContentTest.kt`, `app/src/test/java/com/kaycee/meritprep/JambBiologyHeredityContentTest.kt`, `docs/lesson-registry/biology/bio-heredity.md`, `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`, `docs/AI_WORK_STATE.md`, `docs/DEVELOPMENT_SESSION_LOG.md`.
@@ -28,9 +28,9 @@
 | Last verified lesson batch | D1 Variation: 6 objectives, 12 teaching points, 26 checks, 78 distractor explanations; exact-head CI [48132556436](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48132556436) passed on `cf2ca6002ae8436c69389e504f00fccfcbf7245a`. |
 | Current task | `BIO-D2-STATEMENT-AUDIT-001` — continue JAMB D2 statement-level teaching/assessment audit after CI rerun. |
 | Current totals | `bio-heredity`: 10 objectives, 22 teaching points, 26 checks, 78 distractor explanations. |
-| Latest CI evidence | Run [48144017474](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48144017474) failed on `146fa3dcd88969f563265451eab064908e1f3a5c` due to one exact-phrase teaching assertion (`non-target effects`); unit tests: 639 run, 1 failed; APK build/upload skipped. Corrected content/tests now add `bio-heredity-30`; exact-head CI pending. |
+| Latest CI evidence | Run [48144017474](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48144017474) failed on `146fa3dcd88969f563265451eab064908e1f3a5c` because the GMO teaching omitted the exact phrase `non-target effects`; superseded. Run [48215941355](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48215941355) on 30-check head `4d31fe1a71df35cd83ae42c905106a610998bf86` passed all unit tests, but its debug APK build was cancelled after later commits superseded the run and artifact upload was skipped. The corrected 31-check source/test batch adds `bio-heredity-31`; fresh exact-head CI is required. |
 | Blockers | Corrected-head CI; WAEC primary source; independent academic review; project/practical review; device acceptance. |
-| Next action | Corrected 30-check batch and its source/test/registry/crosswalk/register/session-log updates are committed. Trigger and inspect CI for the latest branch head; require all unit tests, debug APK build and artifact upload. Then continue the 11-outcome D2 review against the primary syllabus and verify the WAEC strand against a current primary syllabus. |
+| Next action | 31-check batch is committed with the WAEC-only root-tip chromosome-observation check and updated registry/crosswalk/register. Trigger and inspect exact-head CI; require all unit tests, debug APK build and artifact upload. Continue the 11-outcome D2 review and verify WAEC heredity against a direct WAEC primary syllabus source. Do not count the WAEC practical check as a JAMB D2 outcome. |
 
 ## Rules for keeping this state live
 
