@@ -138,3 +138,14 @@
 - Verification boundary: run 48270259971 was created for commit `98954c19434ca3414beae56c56d9de9fc60f0691`; the follow-up rubric display correction is commit `94eb63fcc3c324759fbc788360d4f65544d0087d`. Do not treat the earlier run as exact-head verification of the corrected commit.
 
 - Latest source head includes the raw-offspring entry model, replicate/environment summaries, input validation and the corrected 26-mark rubric display. Exact-head automated verification is still required; the cancelled prior run is not accepted.
+
+
+## 2026-12-09 — Breeding investigation environmental-group analysis
+
+- Practical audit finding: individual offspring records already retained replicate labels and environmental-condition labels, but the result view only summarised replicates. That made environmental conditions visible as labels without directly comparing trait frequencies by condition.
+- Added BreedingEnvironmentSummary and grouped calculations for target-trait count, total offspring and percentage within each recorded environmental condition. The project result now displays replicate-level and environment-level comparisons, followed by a caution that association does not establish environmental causation; parent genotype, sample size, trial design and other variables must be considered.
+- Added regression assertions to breedingRawDataRetainsIndividualObservationsAndSummarisesReplicates for irrigated and rain-fed group totals and percentages. Existing raw-row, replicate, combined sample and 26-mark rubric behavior is preserved.
+- Source commit: 23fa42b98b48ba652d7d428b1898b56ee1dad037; test commit: 8c71100f76c727a4a7d184b36119f79ef0bc3a88.
+- The prior exact-head run 48270544709 is for de279373b2835a2f5f3ff8af0098de3625d4032c; it passed unit tests but was still building the debug APK when checked. It cannot verify these later changes. Trigger and verify a new exact-head CI after documentation updates.
+- Academic limitation: environment grouping is descriptive. It does not adjust for confounders or prove causation. A sound report must discuss controls, sample size and repeatability.
+- Next: complete exact-head CI/artifact verification, then review the complete D2 teaching and practical assessment against each official outcome. WAEC primary syllabus confirmation and physical-device acceptance remain open.
