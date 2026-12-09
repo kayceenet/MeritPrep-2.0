@@ -79,7 +79,7 @@ class HeredityLearningActivitiesTest {
         assertEquals(20, recombinantMedicalProductProjectRubric.sumOf { it.second })
         assertTrue(recombinantMedicalProductProjectRubric.all { it.first.isNotBlank() && it.second > 0 })
         assertTrue(recombinantMedicalProductProjectRubric.any { it.first.contains("host-selection") })
-        assertTrue(recombinantMedicalProductProjectRubric.any { it.first.contains("quality") })
+        assertTrue(recombinantMedicalProductProjectRubric.any { it.first.contains("purity") })
         RecombinantMedicalProduct.entries.forEach { product ->
             assertEquals(5, recombinantProductionStages(product).size)
         }
