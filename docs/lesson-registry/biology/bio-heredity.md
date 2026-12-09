@@ -229,3 +229,8 @@ The Project stage now contains a second assessed task alongside the existing 26-
 The shared `heredityBreedingProjectVerificationQuestions()` now contains six checks: the original three breeding checks plus three recombinant-product checks on host suitability, product quality checks and the purified insulin product. The verification UI now reports the actual number of checks instead of hard-coding “three”. `LearningCatalogTest.heredityBreedingProjectHasAssessedRubricAndSpecificVerification` verifies all six.
 
 The existing breeding project and rubric remain unchanged. No additional lesson objective, teaching point or deep concept-check ID was created.
+
+
+### Project/Quiz regression repair note — 9 December 2026
+
+Exact-head CI [48235874769](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48235874769) compiled the Kotlin source and tests, then ran 649 unit tests. Two assertions failed: the new 20-mark project test looked for “quality” in a rubric criterion that explicitly says “purity”, and `LearningCatalogTest.originalBiologyQuestionsCoverEverySyllabusUnit` retained the old 297-item bank total. The rubric test now checks “purity”, and the global topic-bank test now expects 301. No production source defect was indicated by these two failures. The workflow skipped debug APK build and upload; the corrected test expectations require exact-head CI.

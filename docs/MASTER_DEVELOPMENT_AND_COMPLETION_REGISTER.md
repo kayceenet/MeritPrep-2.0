@@ -457,3 +457,8 @@ Append a new entry after each coherent implementation or audit batch. Do not ove
 - **Inventory:** Biology question bank 301 (A/B/C/D correct-option counts 76/75/75/75); Heredity deep lesson remains 10 objectives, 22 teaching points, 36 concept checks and 108 mapped distractor explanations.
 - **Verification:** final-head Android CI pending; no APK artifact or physical-device test claimed.
 - **Next action:** consolidate final source/tests/docs and verify exact-head CI, then continue the D2 statement audit.
+
+
+### Verification correction — recombinant products Project/Quiz batch (9 December 2026)
+
+Exact-head CI [48235874769](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48235874769) on `bb7ff4d0a2220bb05ace42139f681c8d9e49c167` compiled source/tests and ran 649 unit tests; two assertions failed. `HeredityLearningActivitiesTest.recombinantMedicalProductCaseStudyHasCompleteTwentyMarkRubric` expected a “quality” rubric label although the rubric criterion uses “purity”; corrected to assert “purity”. `LearningCatalogTest.originalBiologyQuestionsCoverEverySyllabusUnit` expected 297 after the bank had grown to 301; corrected to 301. APK build/upload were skipped. No passing verification claim until exact-head rerun.

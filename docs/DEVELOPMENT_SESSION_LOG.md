@@ -479,3 +479,14 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - Inventory remains 10 objectives, 22 teaching points, 36 checks and 108 mapped distractor explanations. Biology question bank remains 301, with balanced answer positions A/B/C/D = 76/75/75/75.
 - Exact-head CI pending; no APK/device acceptance claim.
 - Next action: finish documentation, trigger exact-head Android CI, then continue the D2 outcome audit.
+
+
+## 2026-12-09 — Repair two test expectations in recombinant-products batch
+
+- Exact-head CI [48235874769](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48235874769) on `bb7ff4d0a2220bb05ace42139f681c8d9e49c167` compiled Kotlin source and tests and ran 649 tests; 647 passed and two failed.
+- Failure 1: `HeredityLearningActivitiesTest.recombinantMedicalProductCaseStudyHasCompleteTwentyMarkRubric`, line 82, expected the rubric to contain the word “quality”. The rubric criterion accurately says “purity and safety”; corrected the test to assert “purity”.
+- Failure 2: `LearningCatalogTest.originalBiologyQuestionsCoverEverySyllabusUnit`, line 56, expected 297 after four original Heredity Quiz items increased the total to 301; corrected the expected count.
+- Neither failure required weakening scientific content or removing the new project/quiz coverage. Kotlin compilation succeeded; unit tests failed, so debug APK build and artifact upload were skipped.
+- Test commits: `6d59ea4d47428b38cf9ceed4a14b6f0c25f34411` (rubric assertion) and `206e49397d064d404c96f2653f4480a79e6c6ce6` (301 bank total).
+- Exact-head CI after these corrections is pending; no APK/device acceptance claim.
+- Next action: verify exact-head CI, then continue the D2 statement audit.
