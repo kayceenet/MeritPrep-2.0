@@ -385,3 +385,24 @@ For the D2 outcome applying heredity to marriage counselling (including sickle-c
 
 
 **D2 outcome 8 Virtual Lab extension — 9 December 2026:** A twelfth Heredity Virtual Lab panel now focuses specifically on gene-therapy evidence literacy, complementing the existing GMO biosafety panel. It lets learners compare somatic and germline targets, select gene addition/editing/silencing as broad approaches, and inspect seven evidence domains with an open-question list. It does not provide clinical recommendations, treatment ranking or a safety score. Source `bd2a4756dd6ca9dd8bf2708b3daaa4036d706a6b`; tests `829cfbe3797f08d7e7b76d8dc6f5dc3af20c5eae`; interpolation correction `60a293ac6dcb439e4f8d1ed1d0bd7d2054f9a734`. Exact-head CI pending.
+
+
+### D2 Heredity — Examples and Context stage traceability update (9 December 2026)
+
+The Examples stage now displays all 22 existing worked applications from the ten Heredity lesson objectives. The Context stage now presents twelve case-based applications and maps them to all eleven local D2 traceability keys. These keys are repository identifiers, not official JAMB numbering.
+
+| Local D2 key | Context application now routed |
+|---|---|
+| o1 | Genotype and environment in crop growth; inherited versus acquired effects |
+| o2 | Antiparallel DNA complementary-strand interpretation |
+| o3 | Allele segregation and gamete formation for unlinked loci |
+| o4 | Random fertilisation distinguished from meiotic recombination |
+| o5 | Observed-versus-expected offspring data under a stated cross |
+| o6 | Multi-generation crop cross-breeding and replicated field evaluation |
+| o7 | Inbreeding/outbreeding trade-offs in a small livestock population |
+| o8 | Separate GMO biosafety evidence review and somatic/germline gene-therapy case |
+| o9 | HbA/HbS probability distinguished from ABO/Rh(D) typing and clinical counselling |
+| o10 | Recombinant medical-product recovery, purification and quality testing |
+| o11 | X-linked recessive inheritance and maternal X transmission in the common XX/XY model |
+
+Implementation: JambBiologyHeredityExamplesStage() and HeredityContextCaseStage() in HeredityStageActivities.kt. The previous single generic Tt × Tt Heredity Context scenario is not rendered alongside the new case library. The existing 36 concept checks, 37 mapped quiz items, twelve Virtual Lab panels and Project-stage case studies are retained. New-stage regression tests and exact-head CI are required before technical acceptance; academic completeness remains IN DEVELOPMENT.
