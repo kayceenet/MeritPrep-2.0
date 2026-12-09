@@ -873,3 +873,12 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Failure 2: `heredityOutcomeEightAssessesGmoBiosafetyGeneTherapyEvidenceAndGermlineEthics` searched the GMO prompt for the phrase `gene-flow routes`, which is expressed in the item's answer explanation. Updated the assertion to verify `gene flow` in the explanation. The content was not changed.
 - Both targeted corrections committed in `baed9a8dbaa00b0b17d24498fd21dd6e6d59b3dd`. APK build/upload were skipped in the failed run. A fresh exact-head CI run is required; no pass or artifact is claimed.
 - Next: verify the final documentation-head CI, including all unit tests, debug APK build and artifact upload; then continue the D2 audit at outcome 9.
+
+
+## 2026-12-09 — D2 outcomes 9–10 audit and genotype-option regression correction
+
+- Outcome 9 audit confirmed four mapped quiz items (`bio-her-028`, `-029`, `-036`, `-037`), three separate HbA/HbS, ABO and Rh(D) inheritance models, tests across all model genotype combinations, a 20-mark genetic-counselling Project and a dedicated project-verification item. No additional Lab or Project was justified.
+- Outcome 10 audit confirmed four mapped quiz items (`bio-her-015`–`-018`) covering insulin production, product purification/quality, interferons and therapeutic enzymes; a product-specific three-class Virtual Lab with five production stages; and a 20-mark recombinant medical-product case-study Project with product, host, process, purification, quality and evidence criteria. No duplicate activity was created.
+- CI run 48357752256 on `50b724369f8e5081405be3672956c325524290c4` passed the two previous test corrections but failed one bank-wide option uniqueness check: the genotype strings in `bio-her-045` differ by case, but the test lowercases them and collapses all four. The question now includes explanatory genotype labels (`AABB`, `AaBb`, `Aabb`, `aabb` with their allele states) so the options remain distinct after normalisation. Source commit `d523a0d7a358bee87b5549d685aff6c572358a22`.
+- Current totals remain Heredity 51 / Biology 334; D2 counts o1=3, o2=5, o3=4, o4=4, o5=9, o6=4, o7=4, o8=4, o9=4, o10=4, o11=6; answer positions A=84, B=84, C=83, D=83. No concept-check, Virtual Lab or Project counts changed in this audit.
+- Next: verify exact-head Android CI on the final documentation head, then audit D2 outcome 11 and reconcile the full D2 statement matrix. D2 remains IN DEVELOPMENT.
