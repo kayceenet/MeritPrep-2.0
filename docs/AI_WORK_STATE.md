@@ -30,7 +30,7 @@
 | Current totals | `bio-heredity`: 10 objectives, 22 teaching points, 26 checks, 78 distractor explanations. |
 | Latest CI evidence | Run [48144017474](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48144017474) failed on `146fa3dcd88969f563265451eab064908e1f3a5c` due to one exact-phrase teaching assertion (`non-target effects`); unit tests: 639 run, 1 failed; APK build/upload skipped. Corrected content/tests now add `bio-heredity-30`; exact-head CI pending. |
 | Blockers | Corrected-head CI; WAEC primary source; independent academic review; project/practical review; device acceptance. |
-| Next action | Trigger exact-head Android CI for the corrected 30-check batch. Require all unit tests, debug APK build and artifact upload. Then continue the 11-outcome D2 review against the primary syllabus and verify the WAEC strand against a current primary syllabus. |
+| Next action | Corrected 30-check batch and its source/test/registry/crosswalk/register/session-log updates are committed. Trigger and inspect CI for the latest branch head; require all unit tests, debug APK build and artifact upload. Then continue the 11-outcome D2 review against the primary syllabus and verify the WAEC strand against a current primary syllabus. |
 
 ## Rules for keeping this state live
 
