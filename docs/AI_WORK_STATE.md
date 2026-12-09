@@ -227,3 +227,6 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - The panel explicitly limits itself to the simplified HbA/HbS model; it excludes HbC, beta-thalassaemia and other variants and is not a clinical risk calculator. It separates haemoglobin inheritance from ABO and Rh(D) typing and directs real decisions to verified testing and qualified non-directive counselling.
 - Source commits: `b34de4b` (model), `1e1c534` (tests), `32a0db3` (Compose panel).
 - Exact-head CI pending. No physical-device verification. Heredity remains IN DEVELOPMENT.
+
+
+CI trigger note: the complete HbA/HbS laboratory batch is recorded through verification commit `abf2c80`; the final content tree is unchanged by that verification-only commit. A subsequent documentation commit will trigger the required exact-head workflow run.
