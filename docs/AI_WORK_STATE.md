@@ -4,33 +4,33 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest implementation/test commits:** Heredity question-bank additions `2dbe305f62b35ef634ebc00437b9e64e7e1b0722`; mapped-bank test updates `58a17dea7620d167b0cd075d5a3a24585e1017b4`; final stale-count test correction `4b5269276f1d678ccdd18d578a5c71edecb7d862`; latest documentation commit `9e81c513209d50cba2a44db827916a1d2265064c`. Run `48294354568` is still in progress on its earlier head `5dd568f47d1a594ff5643b8807f991c85962cbd8`; the final documentation head `9e81c513209d50cba2a44db827916a1d2265064c` requires its own exact-head CI.
+**Current implementation head:** `12945296f49abaadcfa0fee8ed6adca55de93a63` (Rh(D) Virtual Lab model, panel and tests).  
+**Most recent completed CI:** run [48298159708](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48298159708) passed on the preceding head `f9630fe7e5fa57dfc73dc040a95d5a77dd7f9d31`, including unit tests, debug APK build and artifact upload. Artifact ID `16280872564`, size 20,807,741 bytes, SHA-256 `0a90d84467cc3270cf8d84f0766ae2f3049841a6ea29dc8ce3cc3b0ee3091c35`.  
+**Current exact-head CI:** run [48298957770](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48298957770) is running against `12945296f49abaadcfa0fee8ed6adca55de93a63`; do not claim this batch passed until it completes.
 
 ## Current work item
 
 - **Task ID:** `BIO-D2-STATEMENT-AUDIT-001`
-- **Status:** IN DEVELOPMENT. The Heredity lesson has 10 objective-level sections, 22 teaching points and 36 concept checks; its 33-item JAMB D2 practice bank maps to all eleven local D2 outcome keys with at least two direct items per outcome. The nine-panel Virtual Lab includes monohybrid, dihybrid, X-linked, ABO, DNA, maize-data, breeding-risk, recombinant-product and HbA/HbS inheritance investigations. The breeding project now captures individual offspring records and summarises combined, replicate and environmental-group results.
+- **Status:** IN DEVELOPMENT. The Heredity lesson has 10 objective-level sections, 22 teaching points, 36 concept checks and 108 mapped distractor explanations; its 33-item JAMB D2 practice bank maps all eleven local D2 outcome keys with at least two direct items per outcome. The Virtual Lab now has ten panels: monohybrid, dihybrid, X-linked, ABO, DNA replication, maize data, breeding risk, recombinant products, HbA/HbS inheritance and Rh(D) inheritance.
 - **Subject / lesson:** Biology / `bio-heredity` — Heredity and Genetics.
 - **Syllabus topic:** JAMB D2 — Heredity, with separately labelled WAEC extensions.
-- **Current subtopic:** JAMB D2 statement-level audit after completion of the root-tip prepared-slide data-capture extension; verify remaining objective-to-teaching/check/lab/project/quiz traceability without duplicating adequate content.
-- **Latest implementation:** DNA replication panel has a five-stage guide for helicase, primase/RNA primers, polymerase 5′→3′ synthesis, leading/lagging strands and Okazaki fragments/ligase, semi-conservative outcome and proofreading. The maize-kernel panel now accepts separately labelled cob records and compares replicate ratios/percentages with pooled counts and the expected 3:1 model; it explains pooled versus unweighted replicate means and includes method, variables, repeats, safety, simulated-data and report guidance.
-- **Practical/project evidence:** Breeding project captures one row per offspring with replicate and environment labels, plus target-trait presence/absence. It reports combined, replicate and environmental-group counts/percentages. The 26-mark rubric requires research question/hypothesis, parent rationale, inheritance model, expected probabilities, sampling/raw data, observed-versus-expected calculations, breeding/diversity evaluation and environmental/ethical limitations. The written report remains necessary; the data-entry UI alone is not a complete investigation.
-- **Assessment inventory:** 10 objectives, 22 teaching points, 36 concept checks and 108 mapped concept-check distractor explanations; 33 Heredity quiz questions. All eleven D2 outcomes have at least two directly mapped practice items. Biology question bank: 316 items; correct-option distribution A/B/C/D = 79/79/79/79. Virtual Lab: nine panels.
-- **New regressions:** `maizeCobInvestigationRetainsReplicatesAndDistinguishesPooledFromMeanPercentages`, `maizeCobInvestigationRejectsMissingLabelsAndInvalidOrEmptyCounts`, and `heredityBreedingProjectRubricTotalsTwentySixMarks`; DNA regression remains `dnaReplicationLabExplainsTheFiveCoreStagesAndStrandDirection`.
-- **Verification:** The whole-bank correction passed exact-head CI [48296525287](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48296525287) on `4023a0d24ad7af591307f3547dfebb3a3f782c97` (unit tests, debug APK build and artifact upload; SHA-256 `69d7ee67b4a467d6fe211e8455ba25d187bf30229cb4e5d9e8764e578632bd4b`). The HbA/HbS lab batch is awaiting exact-head CI on its final documentation head. No device acceptance is claimed.
-- **Outstanding:** current exact-head CI and artifact check; independent Biology review; statement-by-statement D2 academic sign-off; current WAEC-issued syllabus verification; external-resource rights validation; physical-device acceptance.
-- **Next action:** Verify run 48294354568 and trigger/check exact-head CI for `9e81c513209d50cba2a44db827916a1d2265064c`; if the final-head run passes, record the APK artifact digest. Then finish the D2 statement-by-statement academic evidence audit. Keep WAEC claims provisional until a current WAEC-issued primary syllabus is directly verified.
+- **Current subtopic:** D2 statement-to-teaching/check/lab/project/quiz audit; the Rh(D) inheritance model has just been added to complete the interactive treatment of the blood-group counselling strand without conflating Rh inheritance with maternal sensitisation.
+- **Latest implementation:** Rh(D) single-locus teaching model with DD, Dd and dd parent genotypes, four gamete combinations, offspring genotype/phenotype counts and percentages. The Compose panel explains that Rh(D)-positive phenotype does not distinguish DD from Dd, and explicitly separates inheritance from anti-D sensitisation and antenatal care.
+- **Latest source/test commits:** UI `9c84122051a62496736b18eafac11e4f3e3a859a`; model `e4f602c29a80b61770ad3f74c606478b01bb0508`; tests `12945296f49abaadcfa0fee8ed6adca55de93a63`.
+- **Model boundary:** This is a simplified D-antigen teaching approximation, not a complete Rh blood-group model, transfusion-compatibility tool or pregnancy-risk calculator. Clinical assessment and prevention require qualified antenatal care.
+- **Outstanding:** exact-head CI and artifact check for the Rh(D) batch; statement-by-statement D2 academic evidence audit; current WAEC-issued syllabus verification; independent Biology review; external-resource rights validation; physical-device acceptance.
+- **Next action:** verify run 48298957770 on the exact head above. If it passes, record its artifact digest and update this state. Then complete the D2 statement-level evidence matrix and retain WAEC status as provisional until a current WAEC primary syllabus is directly verified.
 
 ## Rules for keeping this state live
 
-1. **Before starting:** confirm branch and HEAD; read this file; inspect the single next task in the master register; read only task-relevant lesson/feature registry entries, crosswalk sections, source files and tests. Read the full onboarding pack only for a new takeover, major release audit or unresolved contradiction.
-2. **When entering a lesson/topic:** record subject, stable lesson ID, topic/objective IDs, exact current subtopic and next subtopic in sequence.
-3. **During work:** update the current item and checklist when work moves to a new objective, stage, file group or implementation milestone. Record partial work explicitly.
-4. **When finishing a coherent batch:** update the lesson registry and relevant crosswalk if lesson content changed; update the master register; append the session log; then update this file with completed work, remaining work, next task, files and commit.
-5. **Before handover:** state one exact next action. If blocked, state what is missing and do not substitute a guess.
-6. **No repetition:** implemented and verified items are frozen. Reopen only for a documented new requirement, reproducible defect, review finding or invalidated verification.
-7. **Evidence:** record test names/results and CI run against the exact commit SHA. Never promote status based on intention or an earlier commit.
-8. **Single source of truth:** this file is the live pointer; the master register owns project-wide priorities; the lesson registry owns lesson inventory and stable IDs; crosswalks own syllabus traceability; source/tests/CI own implementation evidence.
+1. Confirm branch and HEAD; read this file; inspect the single next task in the master register; read only task-relevant lesson/feature registry entries, crosswalk sections, source files and tests.
+2. Record exact lesson, objective IDs and current subtopic when entering a lesson.
+3. Update the checklist when moving to a new objective, stage, file group or milestone.
+4. After each coherent batch, update the lesson registry, relevant crosswalk, master register, session log and this file.
+5. Before handover, state one exact next action.
+6. Freeze implemented and verified items. Reopen only for a documented requirement, defect, review finding or invalidated verification.
+7. Record test names/results and CI against the exact commit SHA. Never promote status based on intention or an earlier commit.
+8. This file is the live pointer; master register owns priorities; lesson registry owns lesson inventory; crosswalks own syllabus traceability; source/tests/CI own implementation evidence.
 
 ## 2026-12-09 — X-linked regression assertion correction
 
