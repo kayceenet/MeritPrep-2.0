@@ -208,3 +208,13 @@
 CI correction note: run 48290320762 reached unit tests and exposed three stale whole-bank assertions left behind by the 316-question expansion (two expected 313; one expected the previous 79/78/78/78 key distribution). The test fixtures have now been corrected to 316 questions and 79 answers per option. No production-code failure was reported in that run. A fresh exact-head CI run is required before verification.
 
 CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e6c303073c1b5a832a5d3af183` failed one remaining unit assertion in `BiologyQuestionBankTest.completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem`: that test still expected 313 items although the bank contains 316. The log showed 660 tests passing and this single assertion failing; compilation succeeded, and APK build/upload were skipped because the test task failed. Corrected the remaining assertion to 316 in commit `4b5269276f1d678ccdd18d578a5c71edecb7d862`. This clarifies the earlier correction note: the prior test repair had updated the LearningCatalog total and answer-key distribution but had missed this separate duplicate-prompt test. A new exact-head CI run is required; no pass is claimed yet.
+
+
+## 2026-12-09 — WAEC genetic-probability wording correction
+
+- The statement-level audit found one stale sentence in the WAEC-strand dihybrid teaching point claiming that formal probability computation is not required. This contradicted the earlier source-qualification correction in the crosswalk.
+- Replaced it with question-led guidance: learners should calculate ratios or probabilities when the question requests them, compare expected and observed results, and avoid treating probabilities as guaranteed outcomes in small samples. The lesson no longer asserts an unverified WAEC syllabus exclusion.
+- Added a regression assertion in `JambBiologyDeepContentTest.heredityUnitCoversTenObjectivesAndEveryTeachingPointIsAssessed` to enforce the corrected wording and reject the old claim.
+- Source commit: `0fa4500f40550ba0dcc5e007244aa67b88081833`; test commit: `1925b6ca97fbc9f9f8df9a5dc4aabdac28082af0`.
+- Run `48294672078` on prior head `e5dbdf943deff4088b4c57bd8f930fa877afacab` initially failed before test execution because Maven Central returned HTTP 429 while resolving `org.json:json:20240303`; it is an external dependency-rate-limit failure, not a Kotlin/test assertion. The failed job was rerun, but that rerun does not verify the new source/test commits. Exact-head CI is required.
+- Heredity remains IN DEVELOPMENT. WAEC primary-syllabus verification, independent academic review and physical-device acceptance remain open.
