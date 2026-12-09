@@ -132,6 +132,40 @@ internal fun recombinantProductionStages(product:RecombinantMedicalProduct):List
 }
 
 @Composable
+private fun InbreedingOutbreedingLabPanel() {
+    val genotypes=MendelianGenotype.values()
+    var first by remember { mutableIntStateOf(1) }
+    var second by remember { mutableIntStateOf(1) }
+    val result=remember(first,second) {
+        MendelianInheritanceSimulation.evaluate(genotypes[first],genotypes[second])
+    }
+    Text("Inbreeding and outbreeding: investigate a specified genetic cross",fontWeight=FontWeight.Bold)
+    Text("Choose the known genotype of each parent. This single-gene model assumes complete dominance, equal gamete probabilities and no mutation or selection.")
+    Text("Parent 1 genotype")
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+        genotypes.forEachIndexed { index,value ->
+            FilterChip(selected=first==index,onClick={first=index},label={Text(value.notation)})
+        }
+    }
+    Text("Parent 2 genotype")
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+        genotypes.forEachIndexed { index,value ->
+            FilterChip(selected=second==index,onClick={second=index},label={Text(value.notation)})
+        }
+    }
+    Text("Cross: ${result.parentOne} × ${result.parentTwo}",fontWeight=FontWeight.SemiBold)
+    Text("Possible gamete combinations: " + result.fourPossibleCombinations.joinToString("  |  "))
+    Text("Expected offspring genotypes",fontWeight=FontWeight.SemiBold)
+    result.outcomes.forEach { outcome ->
+        Text("${outcome.genotype}: ${outcome.countOutOfFour}/4 (${outcome.percentage}%)")
+    }
+    Text("Expected recessive-homozygote proportion: ${result.recessivePhenotypePercentage}%")
+    Text(result.explanation)
+    Text("How this relates to breeding strategy: repeated mating among close relatives can make it more likely that both parents carry the same allele inherited from a shared ancestor. If both are known carriers (Aa × Aa), this model gives 25% aa offspring. A less-related mating with a partner known to be AA (Aa × AA) gives no aa offspring in this cross. The second result follows from the stated AA genotype, not from unrelatedness by itself.")
+    Text("Interpretation: inbreeding tends to increase homozygosity and can expose harmful recessive alleles already present. Outbreeding often increases heterozygosity, but cannot guarantee that a harmful allele is absent or that hybrid vigour will occur. It may also disrupt useful locally adapted gene combinations.")
+    Text("Model limits: kinship cannot be calculated from one gene or from these two crosses. Real populations contain many loci, and the genotype of an unrelated partner is not automatically AA. This is an illustrative probability investigation, not a prediction about a real family or breeding population.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+}
+@Composable
 private fun RecombinantMedicalProductsLabPanel() {
     var selectedProduct by remember { mutableStateOf(RecombinantMedicalProduct.INSULIN) }
     var selectedStage by remember { mutableIntStateOf(0) }
@@ -161,7 +195,7 @@ private fun RecombinantMedicalProductsLabPanel() {
 @Composable
 internal fun HeredityInheritanceLab() {
     var tab by remember { mutableIntStateOf(0) }
-    val labels=listOf("One gene","Two genes","Sex-linked","ABO groups","DNA model","Maize data","Recombinant products")
+    val labels=listOf("One gene","Two genes","Sex-linked","ABO groups","DNA model","Maize data","Breeding risk","Recombinant products")
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
             Text("Heredity and inheritance laboratory",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -176,6 +210,7 @@ internal fun HeredityInheritanceLab() {
                 3 -> ABOCrossLabPanel()
                 4 -> DNAReplicationModelPanel()
                 5 -> MaizeCobDataPanel()
+                6 -> InbreedingOutbreedingLabPanel()
                 else -> RecombinantMedicalProductsLabPanel()
             }
         }
