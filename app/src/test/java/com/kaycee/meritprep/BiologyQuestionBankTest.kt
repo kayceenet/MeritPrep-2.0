@@ -9,9 +9,9 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(320, questions.size)
+        assertEquals(324, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 80, 1 to 80, 2 to 80, 3 to 80), distribution)
+        assertEquals(mapOf(0 to 81, 1 to 81, 2 to 81, 3 to 81), distribution)
     }
 
     @Test
@@ -549,9 +549,9 @@ class BiologyQuestionBankTest {
         val questions = BiologyQuestionBank.heredity.associateBy { it.id }
         val expectedObjectives = (1..11).map { "jamb-bio-d2-o$it" }.toSet()
         val legacyIds = (1..18).map { "bio-her-%03d".format(it) }.toSet()
-        val addedIds = (19..37).map { "bio-her-%03d".format(it) }.toSet()
+        val addedIds = (19..41).map { "bio-her-%03d".format(it) }.toSet()
 
-        assertEquals(37, questions.size)
+        assertEquals(41, questions.size)
         assertEquals(legacyIds + addedIds, questions.keys)
         assertEquals(expectedObjectives, questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
 
@@ -574,7 +574,11 @@ class BiologyQuestionBankTest {
             "bio-her-034" to "jamb-bio-d2-o2",
             "bio-her-035" to "jamb-bio-d2-o2",
             "bio-her-036" to "jamb-bio-d2-o9",
-            "bio-her-037" to "jamb-bio-d2-o9"
+            "bio-her-037" to "jamb-bio-d2-o9",
+            "bio-her-038" to "jamb-bio-d2-o5",
+            "bio-her-039" to "jamb-bio-d2-o5",
+            "bio-her-040" to "jamb-bio-d2-o5",
+            "bio-her-041" to "jamb-bio-d2-o5"
         )
         expectedAddedMappings.forEach { (id, objective) ->
             assertEquals("Incorrect direct D2 mapping: $id", listOf(objective), questions.getValue(id).syllabusObjectiveIds)
