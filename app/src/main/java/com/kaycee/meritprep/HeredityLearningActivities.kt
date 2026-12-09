@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -32,6 +33,25 @@ internal data class BreedingSampleSummary(
     val differencePercentagePoints:Double? get() = expectedPercentage?.let { percentage - it }
 }
 
+internal data class BreedingOffspringRecord(
+    val replicate:String,
+    val targetTraitPresent:Boolean,
+    val environment:String
+)
+
+internal data class BreedingReplicateSummary(
+    val replicate:String,
+    val targetTraitCount:Int,
+    val totalOffspring:Int,
+    val targetTraitPercentage:Double,
+    val environmentConditions:List<String>
+)
+
+internal data class BreedingRawDataSummary(
+    val sample:BreedingSampleSummary,
+    val replicateSummaries:List<BreedingReplicateSummary>
+)
+
 internal fun summariseBreedingSample(
     observed:Int,
     total:Int,
@@ -41,6 +61,30 @@ internal fun summariseBreedingSample(
         expectedPercentage?.let { !it.isFinite() || it !in 0.0..100.0 } == true
     ) return null
     return BreedingSampleSummary(observed,total,observed.toDouble()/total*100.0,expectedPercentage)
+}
+
+/** Summarises individual offspring records while retaining replicate and environment evidence. */
+internal fun summariseBreedingRawData(
+    records:List<BreedingOffspringRecord>,
+    expectedPercentage:Double? = null
+):BreedingRawDataSummary? {
+    if(records.isEmpty() ||
+        records.any { it.replicate.isBlank() || it.environment.isBlank() }
+    ) return null
+    val total=records.size
+    val targetCount=records.count { it.targetTraitPresent }
+    val sample=summariseBreedingSample(targetCount,total,expectedPercentage) ?: return null
+    val replicates=records.groupBy { it.replicate.trim() }.map { (label,rows) ->
+        val target=rows.count { it.targetTraitPresent }
+        BreedingReplicateSummary(
+            replicate=label,
+            targetTraitCount=target,
+            totalOffspring=rows.size,
+            targetTraitPercentage=target.toDouble()/rows.size*100.0,
+            environmentConditions=rows.map { it.environment.trim() }.distinct()
+        )
+    }
+    return BreedingRawDataSummary(sample,replicates)
 }
 
 internal val heredityBreedingProjectRubric = listOf(
@@ -306,16 +350,15 @@ internal fun HeredityBreedingProject() {
     var goal by remember { mutableStateOf("Improve drought tolerance while retaining acceptable yield") }
     var parentA by remember { mutableStateOf("Locally adapted line") }
     var parentB by remember { mutableStateOf("High-yielding line") }
-    var observed by remember { mutableStateOf("18") }
-    var total by remember { mutableStateOf("40") }
     var expected by remember { mutableStateOf("") }
     var method by remember { mutableStateOf("Cross-breeding") }
-    var result by remember { mutableStateOf<BreedingSampleSummary?>(null) }
+    val offspringRecords=remember { mutableStateListOf<BreedingOffspringRecord>() }
+    var result by remember { mutableStateOf<BreedingRawDataSummary?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
             Text("Applied genetics project: plan and evaluate a breeding programme",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
-            Text("Choose a crop or livestock example. Define a heritable target, select parent lines, record offspring evidence and evaluate the breeding strategy. Use simulated or approved public data; do not collect private family genetic information.")
+            Text("Choose a crop or livestock example. Define a heritable target, select parent lines, and enter one record for each offspring assessed. Keep replicate labels and environmental conditions so results can be compared without losing the original observations. Use simulated or approved public data; do not collect private family genetic information.")
             OutlinedTextField(value=organism,onValueChange={organism=it},modifier=Modifier.fillMaxWidth(),label={Text("Crop or livestock")})
             OutlinedTextField(value=goal,onValueChange={goal=it},modifier=Modifier.fillMaxWidth(),label={Text("Breeding objective")},minLines=2)
             OutlinedTextField(value=parentA,onValueChange={parentA=it},modifier=Modifier.fillMaxWidth(),label={Text("Parent line A and its trait")})
@@ -324,42 +367,76 @@ internal fun HeredityBreedingProject() {
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
                 listOf("Cross-breeding","Inbreeding","Outbreeding").forEach { option -> FilterChip(selected=method==option,onClick={method=option},label={Text(option)}) }
             }
-            OutlinedTextField(value=observed,onValueChange={observed=it;result=null;error=null},modifier=Modifier.fillMaxWidth(),label={Text("Offspring showing target trait")})
-            OutlinedTextField(value=total,onValueChange={total=it;result=null;error=null},modifier=Modifier.fillMaxWidth(),label={Text("Total offspring assessed")})
             OutlinedTextField(value=expected,onValueChange={expected=it;result=null;error=null},modifier=Modifier.fillMaxWidth(),label={Text("Expected target-trait proportion from your cross (%) — optional")})
+            Text("Raw offspring observations",fontWeight=FontWeight.SemiBold)
+            Text("Enter each offspring once. Use the same replicate label for offspring from the same trial; record the condition under which that replicate was assessed.")
+            offspringRecords.forEachIndexed { index,record ->
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(10.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
+                        Text("Offspring ${index+1}",fontWeight=FontWeight.SemiBold)
+                        OutlinedTextField(
+                            value=record.replicate,
+                            onValueChange={value -> offspringRecords[index]=record.copy(replicate=value);result=null;error=null},
+                            modifier=Modifier.fillMaxWidth(),
+                            label={Text("Replicate / trial label")}
+                        )
+                        OutlinedTextField(
+                            value=record.environment,
+                            onValueChange={value -> offspringRecords[index]=record.copy(environment=value);result=null;error=null},
+                            modifier=Modifier.fillMaxWidth(),
+                            label={Text("Environmental condition")}
+                        )
+                        Text("Target heritable trait observed?")
+                        Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                            FilterChip(selected=record.targetTraitPresent,onClick={offspringRecords[index]=record.copy(targetTraitPresent=true);result=null;error=null},label={Text("Present")})
+                            FilterChip(selected=!record.targetTraitPresent,onClick={offspringRecords[index]=record.copy(targetTraitPresent=false);result=null;error=null},label={Text("Absent")})
+                            Button(onClick={offspringRecords.removeAt(index);result=null;error=null}) { Text("Remove") }
+                        }
+                    }
+                }
+            }
+            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                Button(onClick={offspringRecords.add(BreedingOffspringRecord("R1",false,"Field condition A"));result=null;error=null},modifier=Modifier.weight(1f)) { Text("Add offspring record") }
+                Button(onClick={offspringRecords.clear();result=null;error=null},modifier=Modifier.weight(1f)) { Text("Clear records") }
+            }
             Button(onClick={
-                val n=total.toIntOrNull(); val k=observed.toIntOrNull()
                 val expectedValue=if(expected.isBlank()) null else expected.trim().toDoubleOrNull()
                 val expectedInvalid=expected.isNotBlank() && (expectedValue==null || !expectedValue.isFinite() || expectedValue !in 0.0..100.0)
-                val summary=if(n!=null && k!=null && !expectedInvalid) summariseBreedingSample(k,n,expectedValue) else null
+                val summary=if(!expectedInvalid) summariseBreedingRawData(offspringRecords.toList(),expectedValue) else null
                 result=summary
                 error=when {
                     expectedInvalid -> "Expected percentage must be a number from 0 to 100, or leave it blank."
-                    summary==null -> "Enter whole numbers with total greater than zero and target-trait count between zero and total."
+                    offspringRecords.isEmpty() -> "Add at least one individual offspring record."
+                    offspringRecords.any { it.replicate.isBlank() || it.environment.isBlank() } -> "Every offspring record needs a replicate label and environmental condition."
+                    summary==null -> "The raw data could not be summarised. Check each observation and the expected percentage."
                     else -> null
                 }
-            },modifier=Modifier.fillMaxWidth()) { Text("Analyse offspring sample") }
+            },modifier=Modifier.fillMaxWidth()) { Text("Analyse raw offspring data") }
             error?.let { Text(it,color=MaterialTheme.colorScheme.error) }
-            result?.let {
-                Text("Observed target-trait proportion: ${it.observed}/${it.total} = ${"%.1f".format(it.percentage)}%")
-                it.expectedPercentage?.let { expectedValue ->
-                    Text("Expected: ${"%.1f".format(expectedValue)}%; observed difference: ${"%+.1f".format(it.differencePercentagePoints)} percentage points.")
+            result?.let { summary ->
+                Text("Combined sample: ${summary.sample.observed}/${summary.sample.total} offspring show the target trait (${"%.1f".format(summary.sample.percentage)}%).",fontWeight=FontWeight.SemiBold)
+                summary.sample.expectedPercentage?.let { expectedValue ->
+                    Text("Expected: ${"%.1f".format(expectedValue)}%; observed difference: ${"%+.1f".format(summary.sample.differencePercentagePoints)} percentage points.")
+                }
+                Text("Replicate comparison",fontWeight=FontWeight.SemiBold)
+                summary.replicateSummaries.forEach { replicate ->
+                    Text("${replicate.replicate}: ${replicate.targetTraitCount}/${replicate.totalOffspring} (${"%.1f".format(replicate.targetTraitPercentage)}%); conditions: ${replicate.environmentConditions.joinToString()}")
                 }
             }
-            Text("Project report must include: research question; hypothesis; definition of the inherited trait; parent selection rationale; expected cross or breeding strategy; sample size and raw data; observed versus expected result; advantages and disadvantages; environmental influences; genetic-diversity risks; conclusion and limitations.")
+            Text("Project report must include: research question; hypothesis; definition of the inherited trait; parent selection rationale; expected cross or breeding strategy; complete raw offspring records; replicate-level and combined results; sample size; observed versus expected result; advantages and disadvantages; environmental influences; genetic-diversity risks; conclusion and limitations.")
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
                     Text("Project assessment rubric — 26 marks",fontWeight=FontWeight.Bold)
                     heredityBreedingProjectRubric.forEach { (criterion,marks) ->
                         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
                             Text(criterion,modifier=Modifier.weight(1f),style=MaterialTheme.typography.bodySmall)
-                            Text("$marks",fontWeight=FontWeight.SemiBold)
+                            Text("$"+"{marks}",fontWeight=FontWeight.SemiBold)
                         }
                     }
                     Text("Total: ${heredityBreedingProjectRubric.sumOf { it.second }} marks",fontWeight=FontWeight.Bold)
                 }
             }
-            Text("Do not infer genotype from phenotype unless the inheritance model supports it. A single small offspring sample cannot prove that a breeding strategy will work in every environment.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Do not infer genotype from phenotype unless the inheritance model supports it. Replicates under different conditions should be compared before pooling; environmental effects can influence phenotype expression. A single small offspring sample cannot prove that a breeding strategy will work in every environment.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

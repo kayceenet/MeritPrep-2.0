@@ -43,6 +43,39 @@ class HeredityLearningActivitiesTest {
     }
 
     @Test
+    fun breedingRawDataRetainsIndividualObservationsAndSummarisesReplicates() {
+        val records=listOf(
+            BreedingOffspringRecord("R1",true,"Irrigated"),
+            BreedingOffspringRecord("R1",false,"Irrigated"),
+            BreedingOffspringRecord("R2",true,"Rain-fed"),
+            BreedingOffspringRecord("R2",true,"Rain-fed"),
+            BreedingOffspringRecord("R2",false,"Rain-fed")
+        )
+        val summary=summariseBreedingRawData(records,50.0)
+        assertNotNull(summary)
+        assertEquals(3,summary!!.sample.observed)
+        assertEquals(5,summary.sample.total)
+        assertEquals(60.0,summary.sample.percentage,0.000001)
+        assertEquals(50.0,summary.sample.expectedPercentage!!,0.000001)
+        assertEquals(10.0,summary.sample.differencePercentagePoints!!,0.000001)
+        assertEquals(2,summary.replicateSummaries.size)
+        assertEquals(2,summary.replicateSummaries[0].totalOffspring)
+        assertEquals(50.0,summary.replicateSummaries[0].targetTraitPercentage,0.000001)
+        assertEquals(listOf("Irrigated"),summary.replicateSummaries[0].environmentConditions)
+        assertEquals(3,summary.replicateSummaries[1].totalOffspring)
+        assertEquals(2,summary.replicateSummaries[1].targetTraitCount)
+        assertEquals(listOf("Rain-fed"),summary.replicateSummaries[1].environmentConditions)
+    }
+
+    @Test
+    fun breedingRawDataRejectsMissingReplicateOrEnvironmentAndEmptyRecords() {
+        assertNull(summariseBreedingRawData(emptyList()))
+        assertNull(summariseBreedingRawData(listOf(BreedingOffspringRecord("",true,"Field"))))
+        assertNull(summariseBreedingRawData(listOf(BreedingOffspringRecord("R1",true," "))))
+        assertNull(summariseBreedingRawData(listOf(BreedingOffspringRecord("R1",true,"Field")),100.1))
+    }
+
+    @Test
     fun maizeKernelCountsReduceRatioAndCompareExpectedThreeToOneCounts() {
         val result = summariseMendelianPhenotypeSample(30, 10)
         assertNotNull(result)
