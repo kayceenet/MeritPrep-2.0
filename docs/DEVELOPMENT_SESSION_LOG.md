@@ -633,3 +633,13 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Source commit: `0fa4500f40550ba0dcc5e007244aa67b88081833`; test commit: `1925b6ca97fbc9f9f8df9a5dc4aabdac28082af0`.
 - CI context: run `48294672078` on the previous head failed before tests because Maven Central returned HTTP 429 for `org.json:json:20240303`. The job was rerun; neither attempt verifies the new source/test head. Exact-head CI is required.
 - Next: verify exact-head CI, then continue remaining D2 statement-to-lab/project/quiz alignment. WAEC primary-syllabus verification, independent academic review and device acceptance remain open.
+
+
+### 9 December 2026 — HbA/HbS inheritance Virtual Lab
+
+- Task: extend the existing D2 medical-genetics learning activity without duplicating the generic Mendelian cross simulator.
+- Added `HaemoglobinInheritanceSimulation` with HbAA, HbAS and HbSS parental genotypes, four gamete combinations, genotype counts and probabilities. Added regression tests for HbAS × HbAS (25/50/25), all cross probability totals, and HbSS × HbSS.
+- Added the ninth lab panel `Hb genotypes` with explicit model boundaries: HbA/HbS only; no HbC or beta-thalassaemia modelling; no diagnosis or clinical risk advice; ABO and Rh(D) remain separate.
+- Commits: `b34de4b` model, `1e1c534` tests, `32a0db3` Compose panel.
+- CI and APK build on the final documentation head remain pending. Physical-device verification has not been performed.
+- Next: exact-head CI, inspect artifact, then continue the D2 outcome-to-assessment audit. WAEC primary-syllabus verification and independent academic review remain open.
