@@ -4,22 +4,22 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Current implementation head:** `12945296f49abaadcfa0fee8ed6adca55de93a63` (Rh(D) Virtual Lab model, panel and tests).  
+**Latest code/test batch head:** `aa0d82b33de9300d810f8f5524d276cfb0233af1` (GMO/biosafety panel, model, Project route and rubric tests). **Current documentation head before this state-file update:** `7c110ae42ca13c8b631efd81c127cd77df6f93aa`.  
 **Most recent completed CI:** run [48298159708](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48298159708) passed on the preceding head `f9630fe7e5fa57dfc73dc040a95d5a77dd7f9d31`, including unit tests, debug APK build and artifact upload. Artifact ID `16280872564`, size 20,807,741 bytes, SHA-256 `0a90d84467cc3270cf8d84f0766ae2f3049841a6ea29dc8ce3cc3b0ee3091c35`.  
 **Current exact-head CI:** run [48298957770](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48298957770) is running against `12945296f49abaadcfa0fee8ed6adca55de93a63`; do not claim this batch passed until it completes.
 
 ## Current work item
 
 - **Task ID:** `BIO-D2-STATEMENT-AUDIT-001`
-- **Status:** IN DEVELOPMENT. The Heredity lesson has 10 objective-level sections, 22 teaching points, 36 concept checks and 108 mapped distractor explanations; its 33-item JAMB D2 practice bank maps all eleven local D2 outcome keys with at least two direct items per outcome. The Virtual Lab now has ten panels: monohybrid, dihybrid, X-linked, ABO, DNA replication, maize data, breeding risk, recombinant products, HbA/HbS inheritance and Rh(D) inheritance.
+- **Status:** IN DEVELOPMENT. The Heredity lesson has 10 objective-level sections, 22 teaching points, 36 concept checks and 108 mapped distractor explanations; its 33-item JAMB D2 practice bank maps all eleven local D2 outcome keys with at least two direct items per outcome. The Virtual Lab now has eleven panels: monohybrid, dihybrid, X-linked, ABO, DNA replication, maize data, breeding risk, recombinant products, HbA/HbS inheritance, Rh(D) inheritance and GMO biosafety evidence review.
 - **Subject / lesson:** Biology / `bio-heredity` — Heredity and Genetics.
 - **Syllabus topic:** JAMB D2 — Heredity, with separately labelled WAEC extensions.
 - **Current subtopic:** D2 statement-to-teaching/check/lab/project/quiz audit; the Rh(D) inheritance model has just been added to complete the interactive treatment of the blood-group counselling strand without conflating Rh inheritance with maternal sensitisation.
-- **Latest implementation:** Rh(D) single-locus teaching model with DD, Dd and dd parent genotypes, four gamete combinations, offspring genotype/phenotype counts and percentages. The Compose panel explains that Rh(D)-positive phenotype does not distinguish DD from Dd, and explicitly separates inheritance from anti-D sensitisation and antenatal care.
-- **Latest source/test commits:** UI `9c84122051a62496736b18eafac11e4f3e3a859a`; model `e4f602c29a80b61770ad3f74c606478b01bb0508`; test correction `c8b3debfc2c270c3151384960d3f7bab3c0a363c`.
+- **Latest implementation:** GMO/biosafety evidence-review model and eleventh Virtual Lab panel. It covers insect resistance and herbicide tolerance, pollen/seed gene-flow routes, receiving-environment evidence, non-target effects, food/feed safety where relevant, trait-specific resistance management and post-release monitoring. The result lists recorded evidence and unresolved questions; it does not calculate a numerical risk score or declare a crop safe/unsafe. Added a separate 20-mark GMO biosafety case-study project to the Project stage. The previous Rh(D) model remains as panel ten and explicitly separates inheritance from anti-D sensitisation and antenatal care.
+- **Latest GMO source/test commits:** panel/project UI `db9ab97e1eb00f97260bb6d67838d3b9d32fc28b`; model `5a3f1772e75f8fd1fd2513a96f4c2eeb693a22d6`; model tests `fa424d547a25308ade8817e484aa7bd910170b62`; Project-stage route `d7e71a784fb0d938138f19e65428d287eea49d47`; rubric test `aa0d82b33de9300d810f8f5524d276cfb0233af1`.
 - **Model boundary:** This is a simplified D-antigen teaching approximation, not a complete Rh blood-group model, transfusion-compatibility tool or pregnancy-risk calculator. Clinical assessment and prevention require qualified antenatal care.
 - **Outstanding:** exact-head CI and artifact check for the Rh(D) batch; statement-by-statement D2 academic evidence audit; current WAEC-issued syllabus verification; independent Biology review; external-resource rights validation; physical-device acceptance.
-- **Next action:** verify run 48298957770 on the exact head above. If it passes, record its artifact digest and update this state. Then complete the D2 statement-level evidence matrix and retain WAEC status as provisional until a current WAEC primary syllabus is directly verified.
+- **Next action:** verify the exact-head workflow triggered by the last documentation commit, record its result and APK digest, then review o4 mapping semantics and perform the complete D2 evidence audit. Retain WAEC status as provisional until a current WAEC primary syllabus is directly verified.
 
 ## Rules for keeping this state live
 
