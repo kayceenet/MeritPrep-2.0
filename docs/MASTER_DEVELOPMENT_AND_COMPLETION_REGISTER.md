@@ -554,3 +554,8 @@ Academic review of the Heredity DNA/chromosome lab found that the prepared-slide
 ### 9 December 2026 — ABO genotype inference clarification
 
 The existing ABO cross simulator already models all six parental genotypes and calculates phenotype outcomes. The learner panel now explicitly distinguishes phenotype from genotype: A may be IᴬIᴬ or Iᴬi; B may be IᴮIᴮ or Iᴮi; AB is IᴬIᴮ; O is ii. Added a small tested mapping helper and explanatory panel text. This prevents learners from assuming that an A or B blood-group label uniquely identifies the genotype needed for a cross. Commits: c258a3384282f0496778c208c757ef8451d0b263, cf08241487c63f399f7321d8618b2255fc1d4df1, c01cd3042707904b54a36dca53b082c510eea0ce. Exact-head CI pending; no device or academic certification claimed.
+
+
+### 9 December 2026 — ABO inheritance panel exact-head verification
+
+The ABO panel now states the genotype ambiguity for phenotype A and B, and the phenotype mapping helper is regression-tested for A, B, AB, O and unsupported input. The X-linked panel audit found the existing model already covers paternal X-to-daughter/Y-to-son transmission, carrier status, affected offspring and conditional versus overall risk; no duplicate content was added. Exact-head Android CI [48286200707](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48286200707) passed on `0906e8e61ad5c44478c5438d0eae3bd61f1ae9de`: unit tests, debug APK build and upload succeeded. Artifact `MeritPrep-debug-apk`, ID `16275145498`, SHA-256 `860ec51d8112dcc6acc4bdbaf2107e15dfa825ac67855fa7c797ac6d2cc3be48`. The Heredity lesson remains IN DEVELOPMENT pending remaining statement-level review, current WAEC primary syllabus confirmation, independent Biology review and device acceptance.
