@@ -90,7 +90,7 @@ Important distinctions include:
 
 ### Virtual Lab — inheritance models
 
-`HeredityInheritanceLab()` is routed from the Virtual Lab stage and now contains eight panels:
+`HeredityInheritanceLab()` is routed from the Virtual Lab stage and now contains nine panels:
 
 1. Monohybrid inheritance with selectable parental genotypes and offspring probabilities.
 2. Dihybrid inheritance with a 4×4 gamete grid and the assumptions behind the 9:3:3:1 ratio.
@@ -100,6 +100,7 @@ Important distinctions include:
 6. Maize kernel data analysis.
 7. Recombinant medical-product process model for insulin, interferon and therapeutic enzymes.
 8. Breeding-risk investigation comparing specified parental genotypes and explaining inbreeding/outbreeding limits.
+9. HbA/HbS inheritance with selectable HbAA, HbAS and HbSS parental genotypes.
 
 The models state their assumptions and limits. Expected ratios are probabilities, not guaranteed counts for a small family or offspring sample. The ABO panel is an educational inheritance model, not a clinical transfusion compatibility tool.
 
