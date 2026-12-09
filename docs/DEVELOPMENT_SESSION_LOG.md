@@ -438,3 +438,19 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - Source commit: `04d3589be341cfbd9e07a49110f2dcbb840d7bca`; test commit: `b81e564346bd28c6e920f3031bef48df71d3bfe3`.
 - Verification: exact-head CI for the updated source/test and docs is pending. No APK or device acceptance claim.
 - Next action: verify exact-head CI; then audit whether the Virtual Lab, Project and Quiz stages for D2 Objective 9 have distinct and assessable functions before moving to another syllabus gap.
+
+
+## 2026-12-09 — Add recombinant medical-products Virtual Lab panel
+
+- Task: `BIO-D2-STATEMENT-AUDIT-001`; lesson `bio-heredity`; D2 Objective 9, point 0.
+- Reviewed the current Virtual Lab route. `HeredityInheritanceLab()` already exposed six panels: one-gene cross, two-gene cross, sex-linked inheritance, ABO groups, DNA replication and maize kernel data. It had no panel for recombinant medical-product production.
+- Added a seventh panel, “Recombinant products”, to the existing lab route. The learner selects insulin, interferon or therapeutic enzyme, reads the product's role and application, considers host-system requirements, and navigates five ordered stages: identify the gene; build expression construct; introduce/select host; culture/recover; process, purify and test.
+- Added pure helpers `recombinantProductLearningProfile` and `recombinantProductionStages` so product-specific distinctions and process sequence can be tested without rendering Compose UI.
+- Added regression test `recombinantMedicalProductLabDistinguishesThreeProductClassesAndTheirQualityNeeds` covering product roles, applications, host considerations, stage count/order and quality testing.
+- Confirmed separation of learning purposes: the Virtual Lab models recombinant medical-product manufacture; the existing 26-mark Project remains a crop/livestock breeding programme; the Quiz remains the mapped lesson question bank. No new objective, teaching point or concept-check ID.
+- Also corrected the HbSS worked-example wording to include “25% probability”, as required by the existing counselling regression test.
+- Source commit: `83a1ae11fb60ef5ff6a6daa1d59c40a792d50dac`; test commit: `a35ccd92327dd4d9847f3709c37c349e68b0b39e`.
+- Inventory remains 10 objectives, 22 teaching points, 36 checks and 108 mapped distractor explanations.
+- CI: the previous run [48234495151](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48234495151) was cancelled by a newer documentation commit; it is not a pass. Exact-head CI for the combined final source/test/docs batch is pending.
+- Remaining acceptance: exact-head Android CI; audit Objective 9 Quiz/Project alignment; full D2 statement-by-statement review; authoritative WAEC syllabus confirmation; independent academic and practical-method review; external-resource rights validation; physical-device acceptance.
+- Next action: verify final-head CI, then continue the D2 outcome audit.

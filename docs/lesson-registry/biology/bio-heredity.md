@@ -200,3 +200,12 @@ Regression tests:
 - `recombinantInsulinExampleExplainsProductionAndQualityControlStages` now also checks interferon and enzyme applications.
 
 No new objective, teaching point or concept-check ID was added. Inventory remains 10 objectives, 22 teaching points, 36 checks and 108 mapped distractor explanations. CI [48232349652](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48232349652) failed at the former probability phrase assertion (645/646 tests passed); this correction and the expanded application regression require exact-head CI. The lesson remains IN DEVELOPMENT, not independently approved.
+
+
+### Recombinant medical-products Virtual Lab (9 December 2026)
+
+The existing Heredity Virtual Lab has a seventh selectable panel, “Recombinant products”. It is part of the existing `HeredityInheritanceLab()` route in the Virtual Lab stage; no new lesson route or duplicate activity was created. The learner selects insulin, interferon or therapeutic enzyme and navigates five stages: identify the gene; build the expression construct; introduce/select the host; culture/recover the protein; process, purify and test the product. Product profiles state each class's biological role, application, host-system consideration and quality checks. The panel explicitly describes itself as a conceptual process model, not a sterile manufacturing protocol.
+
+The pure model helpers `recombinantProductLearningProfile` and `recombinantProductionStages` are tested by `recombinantMedicalProductLabDistinguishesThreeProductClassesAndTheirQualityNeeds`. The test checks the different product roles and applications, protein-specific host considerations, five ordered process stages and product-specific quality testing.
+
+The Virtual Lab complements rather than duplicates the 26-mark applied breeding Project: the lab focuses on recombinant medical-product manufacture, while the project plans and evaluates conventional crop/livestock breeding. The Quiz stage still draws on the lesson's mapped question bank; a separate topic-specific WAEC theory/practical assessment for recombinant production has not been added. Do not imply that this model is a physical wet lab or that all recombinant proteins use the same host or production process.

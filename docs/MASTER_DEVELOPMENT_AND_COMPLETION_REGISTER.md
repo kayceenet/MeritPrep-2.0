@@ -420,3 +420,16 @@ Append a new entry after each coherent implementation or audit batch. Do not ove
 - **Source commit:** `04d3589be341cfbd9e07a49110f2dcbb840d7bca`; **test commit:** `b81e564346bd28c6e920f3031bef48df71d3bfe3`.
 - **Exact-head CI for this correction:** pending; no passing build or APK artifact claimed.
 - **Next action:** verify exact-head CI, then continue the D2 audit and inspect whether the lesson's Virtual Lab, Project and Quiz stages provide distinct, assessable coverage for the same objective.
+
+
+## 2026-12-09 — Add recombinant medical-products Virtual Lab panel
+
+- **Task:** `BIO-D2-STATEMENT-AUDIT-001`; lesson `bio-heredity`; D2 Objective 9, point 0.
+- **Gap:** the existing Heredity Virtual Lab had six panels (monohybrid, dihybrid, sex-linked, ABO, DNA replication and maize data) but no interactive activity for recombinant medical-product production, despite Objective 9 covering insulin, interferons and enzymes.
+- **Implementation:** added a seventh “Recombinant products” panel inside the existing `HeredityInheritanceLab()` route. Learners select insulin, interferon or therapeutic enzyme and navigate five process stages: gene identification; expression construct; host introduction/selection; culture/recovery; processing/purification/testing. Each product has its own role, application, host-system consideration and quality-check explanation. The panel is labelled a conceptual model, not a sterile manufacturing protocol.
+- **Separation of purposes:** the existing 26-mark Project remains an applied conventional breeding programme. The new Virtual Lab covers recombinant medical-product manufacture. The Quiz remains the existing lesson question bank; no separate WAEC recombinant-production practical/theory paper has been claimed.
+- **Tests:** added `recombinantMedicalProductLabDistinguishesThreeProductClassesAndTheirQualityNeeds`; also corrected the HbSS probability phrase required by `sickleCellTeachingDistinguishesTheSimplePunnettModelFromClinicalDiseaseGenotypes`. The prior workflow [48234495151](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48234495151) was cancelled when the following documentation update superseded its head, and is not counted as verification.
+- **Source commit:** `83a1ae11fb60ef5ff6a6daa1d59c40a792d50dac`; **test commit:** `a35ccd92327dd4d9847f3709c37c349e68b0b39e`.
+- **Inventory:** unchanged at 10 objectives, 22 teaching points, 36 checks and 108 mapped distractor explanations.
+- **Verification:** final exact-head Android CI pending; no APK artifact or physical-device test claimed.
+- **Next action:** verify the final-head tests/build/artifact, then inspect the Objective 9 Quiz/Project alignment and continue the D2 syllabus audit.
