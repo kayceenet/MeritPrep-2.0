@@ -98,6 +98,17 @@ internal object TopicScenarioLibrary {
             1,
             "Tt × Tt produces TT, Tt, Tt and tt in the expected 1:2:1 genotype ratio. Three genotypes express the dominant tall phenotype for every one short."
         )
+        "bio-ecology-factors" -> TopicScenario(
+            "A biology class surveys mangrove seedlings at three stations along an estuary. Mean salinity readings are 5, 18 and 30 parts per thousand; the corresponding seedling densities are 16, 9 and 2 plants per square metre. The class sampled each station once, and substrate and tidal exposure also differed.",
+            "Which conclusion is most scientifically defensible from these observations?",
+            listOf(
+                "The data prove salinity alone determines mangrove seedling distribution.",
+                "The seedlings deliberately move towards water with lower salt concentration.",
+                "Seedling density is lower at the more saline stations in this sample, but other habitat differences and limited sampling prevent a causal conclusion."
+            ),
+            2,
+            "The observations show an association: stations with higher measured salinity had lower seedling density in this small survey. They do not prove that salinity alone caused the pattern because substrate and tidal exposure also differed and each station was sampled only once. A stronger investigation would use replicated quadrats and transects, record salinity at a consistent tidal stage, measure substrate and light, and compare several locations or dates. Salinity can affect water potential and ion balance, but the tolerance of the particular mangrove species and other interacting factors must be considered."
+        )
         "bio-evolution-theory" -> TopicScenario(
             "A bacterial population contains inherited variation. Before treatment, a small proportion of cells carry a heritable variant that makes them less susceptible to an antibiotic. The antibiotic is then used against the population.",
             "Which explanation best describes why the resistant variant becomes more common over successive generations?",
