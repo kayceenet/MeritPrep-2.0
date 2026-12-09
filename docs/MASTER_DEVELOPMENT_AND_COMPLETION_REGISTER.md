@@ -21,6 +21,7 @@
 
 ### Active development queue
 
+- **IN PROGRESS — BIO-D2-O9-PROJECT-001:** Add and verify an assessed genetic-counselling case study integrating HbA/HbS inheritance, ABO blood groups and Rh(D) sensitisation; maintain non-directive, educational scope. Then complete the D2 six-stage evidence matrix.
 
 - **COMPLETED — BIO-C7-EXACT-HEAD-VERIFICATION-001:** Exact-head Android CI [48098365243](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48098365243) passed on `e6fe2bcc7fda5818aef41aed9cc82de1324b3892`; the workflow uploaded `MeritPrep-debug-apk` (artifact ID `16184607390`, 20,707,320 bytes, SHA-256 `5a5d13d5e6283f114b1026018d27b3d4864beccbcaa64abbf6cb32303e752c3e`).
 - **COMPLETED — BIO-D1-ASSESSMENT-AUDIT-001:** Added `bio-variation-19` and `-20`, mode calculation including tied/no-mode handling, and adjacent-bar histogram presentation. Exact-head CI [48102459536](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48102459536) passed on `cead0cbd7bf4fa95cfb2794f97a0aa42a5666ba3`.
