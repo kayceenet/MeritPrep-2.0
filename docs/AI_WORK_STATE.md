@@ -4,7 +4,7 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest implementation/test commits:** Heredity question-bank additions `2dbe305f62b35ef634ebc00437b9e64e7e1b0722`; mapped-bank test updates `58a17dea7620d167b0cd075d5a3a24585e1017b4`; final stale-count test correction `4b5269276f1d678ccdd18d578a5c71edecb7d862`; latest documentation commit `5dd568f47d1a594ff5643b8807f991c85962cbd8`. Exact-head CI run `48294354568` is in progress on the latest head.
+**Latest implementation/test commits:** Heredity question-bank additions `2dbe305f62b35ef634ebc00437b9e64e7e1b0722`; mapped-bank test updates `58a17dea7620d167b0cd075d5a3a24585e1017b4`; final stale-count test correction `4b5269276f1d678ccdd18d578a5c71edecb7d862`; latest documentation commit `9e81c513209d50cba2a44db827916a1d2265064c`. Run `48294354568` is still in progress on its earlier head `5dd568f47d1a594ff5643b8807f991c85962cbd8`; the final documentation head `9e81c513209d50cba2a44db827916a1d2265064c` requires its own exact-head CI.
 
 ## Current work item
 
@@ -19,7 +19,7 @@
 - **New regressions:** `maizeCobInvestigationRetainsReplicatesAndDistinguishesPooledFromMeanPercentages`, `maizeCobInvestigationRejectsMissingLabelsAndInvalidOrEmptyCounts`, and `heredityBreedingProjectRubricTotalsTwentySixMarks`; DNA regression remains `dnaReplicationLabExplainsTheFiveCoreStagesAndStrandDirection`.
 - **Verification:** Previous focused runs passed for the maize practical and ABO panel, but neither covers the latest whole-bank expansion. Exact-head run [48291913746](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48291913746) failed one remaining stale count assertion in `BiologyQuestionBankTest`; corrected in `4b5269276f1d678ccdd18d578a5c71edecb7d862`. Fresh exact-head run [48294354568](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48294354568) is in progress on `5dd568f47d1a594ff5643b8807f991c85962cbd8`; no pass or APK artifact is claimed yet.
 - **Outstanding:** current exact-head CI and artifact check; independent Biology review; statement-by-statement D2 academic sign-off; current WAEC-issued syllabus verification; external-resource rights validation; physical-device acceptance.
-- **Next action:** Verify run 48294354568 against the exact head; if it passes, record artifact digest. Then complete the D2 statement-by-statement evidence audit, reconcile current counts in the crosswalk/register and continue searching for a current WAEC-issued primary syllabus. Keep WAEC claims provisional until directly verified.
+- **Next action:** Verify run 48294354568 and trigger/check exact-head CI for `9e81c513209d50cba2a44db827916a1d2265064c`; if the final-head run passes, record the APK artifact digest. Then finish the D2 statement-by-statement academic evidence audit. Keep WAEC claims provisional until a current WAEC-issued primary syllabus is directly verified.
 
 ## Rules for keeping this state live
 
