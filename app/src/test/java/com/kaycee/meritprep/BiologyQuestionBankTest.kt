@@ -9,7 +9,7 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(297, questions.size)
+        assertEquals(301, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
         assertEquals(mapOf(0 to 75, 1 to 74, 2 to 74, 3 to 74), distribution)
     }
@@ -524,6 +524,26 @@ class BiologyQuestionBankTest {
             assertTrue(question.source.startsWith("MeritPrep original practice item"))
         }
     }
+    @Test
+    fun heredityQuizAssessesRecombinantInsulinInterferonAndEnzymeApplications() {
+        val questions = BiologyQuestionBank.heredity.associateBy { it.id }
+        val insulinProcess = questions.getValue("bio-her-015")
+        val insulinQuality = questions.getValue("bio-her-016")
+        val interferon = questions.getValue("bio-her-017")
+        val enzyme = questions.getValue("bio-her-018")
+
+        assertTrue(insulinProcess.prompt.contains("recombinant human insulin"))
+        assertTrue(insulinProcess.options[insulinProcess.correctOptionIndex].contains("expression vector"))
+        assertTrue(insulinQuality.options[insulinQuality.correctOptionIndex].contains("Purification"))
+        assertTrue(interferon.options[interferon.correctOptionIndex].contains("immune-signalling"))
+        assertTrue(enzyme.options[enzyme.correctOptionIndex].contains("replace or supplement"))
+        listOf(insulinProcess, insulinQuality, interferon, enzyme).forEach { question ->
+            assertEquals("bio-heredity", question.topicId)
+            assertTrue(question.explanation.isNotBlank())
+            assertTrue(question.source.contains("Recombinant"))
+        }
+    }
+
     @Test
     fun biotechnologyBankHasUniqueIdsAndValidKeys() {
         val questions = BiologyQuestionBank.biotechnology
