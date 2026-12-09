@@ -47,6 +47,17 @@ class JambBiologyHeredityContentTest {
     }
 
     @Test
+    fun crossBreedingExampleComparesObservedAndExpectedDataAcrossTwoCrosses() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
+        val example = objectives[3].points[1].example
+        assertTrue(example.contains("44 dominant and 16 recessive"))
+        assertTrue(example.contains("45 dominant and 15 recessive"))
+        assertTrue(example.contains("31 dominant and 29 recessive"))
+        assertTrue(example.contains("30 of each"))
+        assertTrue(example.contains("neither proves its genetic model"))
+    }
+
+    @Test
     fun meiosisAndIndependentAssortmentChecksAssessTheCorrectTeachingPoints() {
         val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
         val chromosomeTransmission = objectives[1]
