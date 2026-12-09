@@ -411,4 +411,19 @@ The D2 stage audit identified two opportunities for more direct interaction in t
 - Pure helpers: combineDihybridGametes() and evaluateHeredityTraitClassification().
 - Regression tests: gamete combination/invalid notation; complete and incomplete trait responses; correct and incorrect classification scoring; panel registration.
 - Source commits: 89d629f02d82f5e32a5e5af94796a4efc0d54d6f, 0b79345c893b3dc150b59eb731e77dffc82578a1. Test commits: 4dc2682216f8442ad7b879f4353857e0c273113e, 151ffc3857e9dbc840ffd09dd22d9ebd0b2609e4.
-- Exact-head CI for the source/test head is pending. D2 remains IN DEVELOPMENT pending the completed statement-level audit, independent Biology review, current WAEC primary-syllabus verification, rights validation and physical-device acceptance.
+- Exact-head CI run [48344186642](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48344186642) is being retried on documentation head `49a669538baec2e9a2d8cd9bd1c6b9166bd68979` after Maven Central returned HTTP 429 during test-dependency resolution. The retry has not yet completed; no APK artifact is claimed. D2 remains IN DEVELOPMENT pending the completed statement-level audit, independent Biology review, current WAEC primary-syllabus verification, rights validation and physical-device acceptance.
+
+
+## D2 statement-to-stage reconciliation — 9 December 2026
+
+The crosswalk's eleven outcome rows have been refreshed to include the current activity inventory. Outcome 1 now records Virtual Lab panel 14 (inherited, acquired and multifactorial trait classification). Outcomes 3–4 record panel 13 (meiosis, gamete formation and random fertilisation), with the limitation that this simplified unlinked AaBb model does not animate chromosome movement or calculate linked-gene recombination frequency. Outcome 8 records the two distinct evidence-review panels and the GMO/gene-therapy Project tracks.
+
+Current D2 stage inventory:
+- **Concepts:** ten lesson objectives, 22 teaching points, 36 unique concept checks and 108 option-specific distractor explanations. Every teaching point has at least one explicitly indexed check; all checks are required for Concepts completion.
+- **Examples:** all 22 existing worked examples are surfaced in the separate Examples stage with examination-focus notes.
+- **Context:** twelve interactive cases cover all eleven local D2 outcome keys; GMO and gene therapy are separate cases under outcome 8.
+- **Virtual Lab:** fourteen panels, including panel 13 (meiosis/fertilisation) and panel 14 (trait classification).
+- **Project:** five assessed tracks — breeding programme, recombinant medical products, GMO biosafety, gene therapy and genetic counselling. Rubrics and verification checks are tracked separately; a project is not claimed for every outcome where a distinct assessed project is not pedagogically necessary.
+- **Quiz:** 37 original JAMB practice items map to all eleven outcome keys. Mapping counts are not equivalent to full examination-depth coverage or independent academic sign-off.
+
+The crosswalk and registry now reflect the current 14-panel/five-project inventory. Exact-head CI retry is pending after a transient Maven Central HTTP 429; no new technical verification or APK artifact is claimed until that run succeeds. D2 remains IN DEVELOPMENT.
