@@ -170,6 +170,18 @@ class HeredityLearningActivitiesTest {
     }
 
     @Test
+    fun dnaReplicationLabExplainsTheFiveCoreStagesAndStrandDirection() {
+        assertEquals(5,dnaReplicationStages.size)
+        assertTrue(dnaReplicationStages[0].second.contains("Helicase"))
+        assertTrue(dnaReplicationStages[1].second.contains("RNA primers"))
+        assertTrue(dnaReplicationStages[2].second.contains("5′ to 3′"))
+        assertTrue(dnaReplicationStages[3].second.contains("Okazaki fragments"))
+        assertTrue(dnaReplicationStages[3].second.contains("DNA ligase"))
+        assertTrue(dnaReplicationStages[4].second.contains("semi-conservative"))
+        assertTrue(dnaReplicationStages[4].second.contains("proofreading"))
+    }
+
+    @Test
     fun dnaModelBuildsComplementaryStrandInTemplateOrder() {
         assertEquals("TACG", complementaryDnaStrand("ATGC"))
         assertEquals("TACG", complementaryDnaStrand("at gc"))
