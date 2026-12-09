@@ -513,3 +513,15 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - **Commit:** c1af5eaa4a2b2d7f965dd21e92c90024200dd16e.
 - **Verification:** Exact-head CI rerun pending. No APK artifact or device test is claimed.
 - **Next action:** Verify Android CI for this exact commit; if green, continue the D2 statement-level audit and official-syllabus reconciliation.
+
+
+## 2026-12-09 — Add Objective 6 breeding-risk Virtual Lab investigation
+
+- **Task:** `BIO-D2-STATEMENT-AUDIT-001`; lesson `bio-heredity`; JAMB D2 Objective 6.
+- **Audit finding:** Objective 6 teaching, concept checks, maize-kernel ratio activity and assessed breeding project already existed. The existing seven-panel Heredity Virtual Lab had no distinct inbreeding/outbreeding genetic-risk investigation.
+- **Implementation:** Added the “Breeding risk” eighth tab to `HeredityInheritanceLab()`. Learners select known parent genotypes and inspect expected offspring genotype proportions using `MendelianInheritanceSimulation`. The panel compares Aa × Aa (25% aa) and Aa × AA (0% aa), explains that parental genotype rather than the kinship label determines the cross outcome, and states the limits of a one-locus model. It teaches inbreeding-related homozygosity and the possible exposure of existing harmful recessive alleles, plus outbreeding benefits and trade-offs.
+- **Regression:** `breedingRiskInvestigationDistinguishesSpecifiedCarrierCrossFromAaByAaCross`.
+- **Preserved:** No new lesson, objective, teaching point, concept-check ID or question-bank item. Existing maize data activity and 26-mark breeding project remain separate.
+- **Commits:** Source `b78bed6a7dc841b39426af23c9ed4999be1cf7fe`; test `2e47b0fd71c35d2793187e0777a159f9265c7aaa`.
+- **Verification:** Exact-head CI run 48241231801 was queued/running for the implementation head when the documentation update began. Verify the exact documentation-head workflow; do not claim APK/device acceptance until confirmed.
+- **Next action:** Verify exact-head Android CI; if green, continue D2 question-bank/assessment quality review and preserve current concept-check count unless a genuine statement-level gap is proven.

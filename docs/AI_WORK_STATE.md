@@ -1,24 +1,26 @@
 # MeritPrep 2.0 — Live AI Work State
 
-> **Read this file first when continuing an existing task.** This is the fast handover pointer, not a replacement for source code, lesson records, syllabus crosswalks or verification evidence. Update it whenever development starts, advances, completes, is blocked or is handed over.
+> **Read this file first when continuing an existing task.** This is the fast handover pointer, not a replacement for source code, lesson records, syllabus crosswalks or verification evidence.
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest branch head:** c1af5eaa4a2b2d7f965dd21e92c90024200dd16e. Exact-head CI 48238193502 failed during unit tests: 650 tests ran, one failed in the new X-linked regression because the test expected “no father-to-son transmission” while the teaching correctly says “absence of father-to-son transmission”. The test assertion has been aligned to the source wording in c1af5eaa4a2b2d7f965dd21e; a new exact-head CI run is required. The previous successful baseline 48236310547 predates the X-linked changes and does not verify them.
+**Implementation head before this documentation update:** `2e47b0fd71c35d2793187e0777a159f9265c7aaa`. Source and regression-test commits are included in this head. Documentation update commit follows this implementation head.
 
 ## Current work item
 
 - **Task ID:** `BIO-D2-STATEMENT-AUDIT-001`
-- **Status:** IN DEVELOPMENT. X-linked teaching and its focused regression are implemented. Exact-head CI 48238193502 exposed one brittle phrase assertion in the test, not a production-source compilation error. The assertion was corrected to match the source wording (“absence of father-to-son transmission”) in commit c1af5eaa4a2b2d7f965dd21e. Rerun exact-head CI before proceeding.
-- **Subject / lesson: Biology / `bio-heredity` — Heredity and Genetics.
+- **Status:** IN DEVELOPMENT. Objective 6 teaching and the existing breeding project were already present. A distinct inbreeding/outbreeding Virtual Lab investigation is now implemented, using the existing Mendelian cross engine; a focused regression test was added. Exact-head CI for implementation commit `2e47b0fd71c35d2793187e0777a159f9265c7aaa` was queued/running when this handover update began; its result must be checked. CI for the documentation commit is also required.
+- **Subject / lesson:** Biology / `bio-heredity` — Heredity and Genetics.
 - **Syllabus topic:** JAMB D2 — Heredity, with separately labelled WAEC extensions.
-- **Current subtopic:** Sex-linked inheritance (Objective 5, teaching point index 1). The example now works through all four outcomes for carrier mother `XᴴXʰ` × unaffected father `XᴴY`, distinguishes 25% affected-child risk from 50% affected-son risk, and explains the relevant conditional probability and pedigree clues. Teaching now explains hemizygosity and the absence of father-to-son transmission. Previous slices addressed Objective 9 recombinant medical products, Objective 8 GMO biosafety, Objective 7 genetic counselling, Objective 6 selective breeding, Objective 4 cross-breeding data analysis and Objective 3 linkage.
-- **Reason for correction:** Previous `bio-heredity-36` repeated the random-fertilisation learning outcome already assessed by `bio-heredity-26`. Stable ID `-36` has been retained and retargeted to linked genes tending to be inherited together, with crossing over able to separate them. The teaching point already covers linkage; no extra objective or teaching point was added.
-- **Current assessment inventory:** 10 objectives, 22 teaching points, 36 checks and 108 distractor explanations. The wider Biology practice bank now has 301 questions (up from 297), with balanced correct-answer positions A/B/C/D = 76/75/75/75. Checks `-31` and `-32` remain WAEC extensions. Check `-35` and retargeted `-36` map to Objective 3, point 0; `-26` remains Objective 3, point 1 for random fertilisation.
-- **Verification status:** Latest exact-head run 48238193502 ran 650 tests (649 passed, 1 failed). Kotlin production and test compilation succeeded. APK build/upload were skipped. The test-only correction is committed at c1af5eaa4a2b2d7f965dd21e; rerun pending.
-- **Files changed in current batch:** `app/src/main/java/com/kaycee/meritprep/JambBiologyHeredityContent.kt`; `app/src/main/java/com/kaycee/meritprep/HeredityLearningActivities.kt`; `app/src/main/java/com/kaycee/meritprep/LearningCatalog.kt`; `app/src/main/java/com/kaycee/meritprep/BiologyQuestionBank.kt`; tests `JambBiologyHeredityContentTest.kt`, `HeredityLearningActivitiesTest.kt`, `LearningCatalogTest.kt`, `BiologyQuestionBankTest.kt`; `docs/AI_WORK_STATE.md`; `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`; `docs/lesson-registry/biology/bio-heredity.md`; `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`; `docs/DEVELOPMENT_SESSION_LOG.md`.
-- **Outstanding acceptance:** Exact-head CI for the combined batch; detailed review of all 11 D2 outcomes; authoritative WAEC syllabus verification; independent Biology review; practical-method review; external-resource rights validation; physical-device acceptance.
-- **Next action:** Run and inspect Android CI for exact head c1af5eaa4a2b2d7f965dd21e. If green, continue the remaining D2 statement-level academic review and reconcile the lesson against the full official syllabus; do not add concept checks merely to increase the count.
+- **Current subtopic:** Objective 6 — apply heredity to agricultural breeding and compare inbreeding with outbreeding.
+- **Completed in this slice:** Added an eighth Virtual Lab tab, “Breeding risk”, with selectable parent genotypes and live expected offspring genotype proportions. It contrasts a known carrier × carrier cross (Aa × Aa: 25% AA, 50% Aa, 25% aa) with a known carrier × homozygous-dominant cross (Aa × AA: 50% AA, 50% Aa, 0% aa). The panel explicitly explains that these outcomes follow from the specified parental genotypes, not from kinship labels alone; an unrelated partner is not automatically AA. It explains increased homozygosity and possible expression of existing recessive alleles under inbreeding, the potential heterozygosity benefit and trade-offs of outbreeding, and the single-locus model's limits.
+- **Existing resources preserved:** Objective 6 teaching points 0–2, checks `bio-heredity-11`, `-12`, `-23`, `-27`, maize-kernel data practical and 26-mark breeding project remain in place. The new lab does not replace or duplicate the data-counting activity or project.
+- **Assessment inventory:** 10 objectives, 22 teaching points, 36 concept checks, 108 mapped distractor explanations. Biology question bank: 301 items; correct-option positions A/B/C/D = 76/75/75/75. No concept-check ID or question-bank item was added.
+- **Regression test:** `breedingRiskInvestigationDistinguishesSpecifiedCarrierCrossFromAaByAaCross` checks the 25% recessive-homozygote outcome for Aa × Aa and the 0% outcome for Aa × AA under the stated model.
+- **Verification:** Previous exact-head CI [48240302015](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48240302015) passed on `29a1a857ea9e7d3ffd490788ad6a9c92f5c9190f`; it verifies the preceding X-linked assertion correction, not this lab. CI [48241231801](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48241231801) targets implementation head `2e47b0fd71c35d2793187e0777a159f9265c7aaa`; check final status and test/build/artifact steps. The exact documentation-head CI will supersede it if the implementation-head run is cancelled by this documentation commit.
+- **Files changed in implementation:** `app/src/main/java/com/kaycee/meritprep/HeredityLearningActivities.kt`; `app/src/test/java/com/kaycee/meritprep/HeredityLearningActivitiesTest.kt`. Documentation in this batch: this file, master register, Heredity lesson registry, JAMB Biology crosswalk and session log.
+- **Outstanding:** exact-head CI and APK artifact verification; independent Biology review; full review of all 11 D2 outcomes; WAEC primary-source verification; external-resource rights validation; practical-method review; physical-device acceptance.
+- **Next action:** Verify CI for the exact documentation commit. If green, continue the D2 statement-level question-bank and assessment review; retain the 36-check inventory unless a documented coverage gap requires a targeted new check.
 
 ## Rules for keeping this state live
 
@@ -46,3 +48,13 @@
 - `BIO-C5-ASSESSMENT-GAPS-001`: added `bio-pop-27`–`bio-pop-30`; all ten C5 requirements mapped to direct checks.
 - `BIO-C5-EXACT-HEAD-VERIFICATION-001`: corrected stale per-lesson feedback assertions; exact-head run 47989483535 passed unit tests, debug APK build and artifact upload.
 - `BIO-C7-ASSESSMENT-GAPS-001`: added `bio-environment-41`–`bio-environment-51`; updated lesson regression tests, statement matrix, lesson registry, JAMB crosswalk and master queue. Awaiting exact-head CI.
+
+
+## 2026-12-09 — Objective 6 breeding-risk Virtual Lab investigation
+
+- Added a dedicated “Breeding risk” tab to the existing Heredity Virtual Lab. It uses the existing Mendelian inheritance simulation, with selectable genotypes for both parents and expected offspring outcomes.
+- The investigation compares Aa × Aa with Aa × AA and explicitly warns that relatedness alone does not determine a specific offspring ratio: parental genotypes must be known. It explains homozygosity, recessive allele expression, heterozygosity, hybrid-vigour uncertainty and model limitations.
+- Preserved existing Objective 6 teaching, checks, maize data investigation and 26-mark breeding project. No new stable check or question-bank item.
+- Added regression test `breedingRiskInvestigationDistinguishesSpecifiedCarrierCrossFromAaByAaCross`.
+- Implementation commits: source `b78bed6a7dc841b39426af23c9ed4999be1cf7fe`; test `2e47b0fd71c35d2793187e0777a159f9265c7aaa`.
+- Exact-head CI for the implementation head is pending final inspection. Documentation commit is the current handover update; verify its exact-head CI before continuing.

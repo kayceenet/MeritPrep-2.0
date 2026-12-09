@@ -243,3 +243,10 @@ Regression: `xLinkedWorkedExampleDistinguishesOverallAndConditionalRiskAndPedigr
 
 
 **Verification note (9 December 2026):** The X-linked inheritance regression initially failed because its literal phrase expectation differed from the equivalent source wording (“absence of father-to-son transmission”). The assertion was aligned with the existing teaching in test-only commit c1af5eaa4a2b2d7f965dd21e92c90024200dd16e. Exact-head CI rerun is pending; this does not alter syllabus mapping or claim independent academic review.
+
+
+### D2 Objective 6 — inbreeding/outbreeding practical model (9 December 2026)
+
+The lesson's Objective 6, points 0–2, existing checks `bio-heredity-11`, `-12`, `-23`, `-27`, maize data activity and 26-mark breeding project were preserved. A distinct “Breeding risk” panel was added to the Heredity Virtual Lab. Learners choose known parental genotypes and compare expected outcomes for Aa × Aa (25% aa) and Aa × AA (0% aa) under a single-gene complete-dominance model. The explanation stresses that these results follow from the stated parental genotypes and cannot be attributed to relatedness alone; an unrelated mate is not necessarily AA. It discusses inbreeding-related homozygosity and exposure of existing recessive alleles, alongside outbreeding trade-offs.
+
+Regression: `breedingRiskInvestigationDistinguishesSpecifiedCarrierCrossFromAaByAaCross`. No new syllabus outcome, teaching point, concept-check ID or question-bank item. Technical and independent academic verification remain pending.

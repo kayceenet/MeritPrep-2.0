@@ -248,3 +248,12 @@ Regression test: `xLinkedWorkedExampleDistinguishesOverallAndConditionalRiskAndP
 ### Verification correction — X-linked inheritance regression (9 December 2026)
 
 The first exact-head CI run 48238193502 ran 650 tests, with 649 passing and the new X-linked test failing only because it searched for “no father-to-son transmission” while the lesson states “absence of father-to-son transmission”. Corrected the assertion to match the existing accurate wording. No lesson content or stable IDs changed. Test correction commit: c1af5eaa4a2b2d7f965dd21e92c90024200dd16e. Await exact-head CI; the failed run skipped APK build/upload.
+
+
+### JAMB D2 Objective 6 — distinct breeding-risk Virtual Lab investigation (9 December 2026)
+
+The existing lesson already teaches selective breeding, cross-fertilisation, inbreeding and outbreeding (Objective 6, points 0–2), includes direct checks `bio-heredity-11`, `-12`, `-23`, `-27`, and has a 26-mark breeding-programme project. The existing maize-kernel activity analyses observed phenotype counts against an expected Mendelian ratio. Audit found no dedicated Virtual Lab panel for the genetic-risk comparison, so an eighth panel, “Breeding risk”, was added without replacing those resources.
+
+Learners select known parent genotypes and inspect expected offspring outcomes using the existing Mendelian cross engine. The panel compares Aa × Aa (25% AA, 50% Aa, 25% aa) with Aa × AA (50% AA, 50% Aa, 0% aa). It explicitly states that the outcomes arise from the specified genotypes, not from relatedness alone; unrelated parents are not assumed to have AA genotypes. It explains that inbreeding can increase homozygosity and expose existing harmful recessive alleles, while outbreeding can increase heterozygosity but may disrupt locally useful combinations and does not guarantee hybrid vigour.
+
+Regression test: `breedingRiskInvestigationDistinguishesSpecifiedCarrierCrossFromAaByAaCross`. The existing 10-objective, 22-point, 36-check, 108-distractor inventory and 301-item Biology question bank are unchanged. This is implemented and awaiting exact-head CI and academic review; it does not complete D2 or the lesson.
