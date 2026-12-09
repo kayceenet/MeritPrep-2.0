@@ -86,6 +86,20 @@ The displayed rubric totals 26 marks:
 
 Three project-verification questions assess natural selection, antibiotic resistance and the distinction between genetic drift and selection.
 
+## 4A. JAMB E1 statement-to-teaching and assessment matrix
+
+JAMB E1 has two official objective statements, represented by the repository traceability keys below. The six teaching objectives are instructional subdivisions; they must not be mistaken for six separate JAMB-published objectives.
+
+| JAMB objective | Lesson teaching objectives | Teaching points | Mapped concept checks | Quiz-bank direct items |
+|---|---|---|---|---|
+| `jamb-bio-e1-o1` — relate organic evolution to the accumulation of adaptive changes and resulting diversity over long periods | 1. Explain organic evolution as inherited population change; 5. interpret natural-selection examples and distinguish adaptation from acclimatisation/artificial selection | Meaning and scope; variation, inheritance and adaptation; natural selection in observable populations; natural/artificial/sexual selection and acclimatisation | `bio-evolution-theory-01`–`-04`; `-17`–`-20` | `bio-evo-t-001`, `bio-evo-t-010` |
+| `jamb-bio-e1-o2` — examine Lamarck's and Darwin's contributions to evolutionary theory | 2. Describe Lamarck's historical theory; 3. explain Darwin's contribution and natural selection; 6. compare the theories and evaluate common claims | Use/disuse and acquired characteristics; why ordinary acquired changes are not generally inherited; Darwin's observations and selection; differential reproduction; theory comparison and misconceptions | `bio-evolution-theory-05`–`-08`; `-09`–`-12`; `-21`–`-24` | `bio-evo-t-002`, `bio-evo-t-003` |
+| Supporting depth, not a separately counted E1 objective | 4. Describe modern biological explanations of variation and population change | Mutation and recombination; gene flow; genetic drift; modern synthesis | `bio-evolution-theory-13`–`-16` | Six broader bank items remain supporting depth and are not presented as direct E1 coverage. |
+
+**Concept-stage evidence:** six teaching objectives, twelve teaching points, twenty-four uniquely identified checks (four per objective), and seventy-two option-specific distractor explanations. Each teaching point has substantive teaching text, an applied example and an examination-focus note. The new regression test `evolutionTheoryObjectivesRetainExplicitStatementToCheckTraceability` locks the 24 stable check IDs to their teaching-objective groups and verifies that both teaching points in each objective have mapped checks.
+
+**Six-stage evidence:** Concepts are covered by the objective/point/check structure above; Examples are embedded in each teaching point; Context uses the antibiotic-resistance population scenario; Virtual Lab routes to `NaturalSelectionInquiryActivity()`; Project routes to `EvolutionSelectionProject()` with a 26-mark rubric and three topic-specific reasoning checks; Quiz retains ten original items, with four mapped directly to the two E1 statements and six clearly treated as supporting modern-mechanism depth. These are implementation and test-coverage claims, not independent academic approval or proof of complete syllabus mastery.
+
 ## 5. Regression and verification
 
 Existing content tests verify the six E1 objectives, 12 teaching points, 24 unique checks and point-to-check mapping. The distractor-feedback test checks all 72 wrong-option explanations for specificity and minimum length.
