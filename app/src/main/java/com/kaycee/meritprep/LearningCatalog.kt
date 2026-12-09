@@ -1161,7 +1161,10 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     )
                     if (topicId == "bio-environment") CommunityEnvironmentalHealthProject()
                      if (topicId == "bio-variation") VariationPopulationProject()
-                    if (topicId == "bio-heredity") HeredityBreedingProject()
+                    if (topicId == "bio-heredity") {
+                        HeredityBreedingProject()
+                        RecombinantMedicalProductCaseStudyProject()
+                    }
                     if (topicId == "bio-biotechnology") BiotechnologyIndustryProject()
                     if (topicId == "bio-evolution-theory") EvolutionSelectionProject()
                     if (topicId == "bio-evolution-evidence") EvolutionEvidenceSynthesisProject()
