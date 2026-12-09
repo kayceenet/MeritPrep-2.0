@@ -119,6 +119,7 @@ internal fun recombinantProductLearningProfile(product:RecombinantMedicalProduct
     )
 }
 
+// This is a teaching sequence; host choice and quality checks remain specific to each protein.
 internal fun recombinantProductionStages(product:RecombinantMedicalProduct):List<Pair<String,String>> {
     val profile=recombinantProductLearningProfile(product)
     return listOf(
