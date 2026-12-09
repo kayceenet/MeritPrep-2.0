@@ -19,7 +19,7 @@
 - **Verified recent head:** Exact-head CI [48227826991](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48227826991) passed unit tests, debug APK build and artifact upload for `fa05dd184b8eaf26b2880957f7aa09ce662d76c2`. This verifies the selective-breeding batch, not the current genetic-counselling changes.
 - **Files changed in current batch:** `app/src/main/java/com/kaycee/meritprep/JambBiologyHeredityContent.kt`; `app/src/test/java/com/kaycee/meritprep/JambBiologyHeredityContentTest.kt`; `docs/AI_WORK_STATE.md`; `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`; `docs/lesson-registry/biology/bio-heredity.md`; `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`; `docs/DEVELOPMENT_SESSION_LOG.md`.
 - **Outstanding acceptance:** Exact-head CI for the combined batch; detailed review of all 11 D2 outcomes; authoritative WAEC syllabus verification; independent Biology review; practical-method review; external-resource rights validation; physical-device acceptance.
-- **Next action:** Verify exact-head CI for the selective-breeding batch. If green, continue D2 review at the next evidenced statement-level gap; do not add checks merely to increase the count.
+- **Next action:** Verify exact-head CI for the genetic-counselling batch. If green, continue D2 statement-level review at the next evidenced gap; do not add checks merely to increase the count.
 
 ## Rules for keeping this state live
 
