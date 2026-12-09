@@ -349,3 +349,5 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - Lesson inventory remains 10 objectives, 22 teaching points, 36 checks and 108 distractor explanations. No IDs were renumbered and no teaching point was added.
 - Next action: verify exact-head CI for the linkage correction; then continue the next D2 statement-level assessment review.
 
+
+- Documentation reconciliation follow-up: corrected the lesson audit's inventory mapping so `bio-heredity-36` maps to Objective 3 point 0 (linkage), while `bio-heredity-26` remains Objective 3 point 1 (random fertilisation). The lesson registry, JAMB D2 crosswalk and master register now describe the same mapping.
