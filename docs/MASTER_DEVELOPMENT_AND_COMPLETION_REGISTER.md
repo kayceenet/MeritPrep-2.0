@@ -631,3 +631,8 @@ A targeted audit found a stage imbalance: GMO biosafety had a dedicated Virtual 
 ## 2026-12-09 — Heredity Examples and Context exact-head CI
 
 The Examples/Context stage batch passed exact-head GitHub Actions run [48329984368](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48329984368) on `013e13e1dac0da872cf117ad2ad469426ccb77cf`. Unit tests, debug APK build and artifact upload all succeeded. Artifact ID `16299320745`, size 20,867,319 bytes, SHA-256 `85730493051865d1aab202b881a4c5cdff8bd7901bcf96fadbaec876076d667d`. This verifies the twelve Context cases and Examples-stage routing on that head; D2 academic completeness remains IN DEVELOPMENT. The verification-record refresh requires exact-head CI on its resulting documentation head.
+
+
+## 2026-12-09 — Heredity classroom progression-gate regression
+
+Audited the existing six-stage classroom sequence and the gate helpers used by the Heredity route. Added tests asserting that all 36 mapped concept checks across ten objectives are required, stage unlocks remain sequential, and the quiz mastery rule is strictly greater than 80% (80% fails; 81% passes). Test commit `eb93a8ff7424ba282a2d1e29a64591b2441959df`. Exact-head CI pending. The work validates the software gate functions, not the academic sufficiency of each objective's assessment.
