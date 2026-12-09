@@ -764,3 +764,12 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Artifact: `MeritPrep-debug-apk`, ID `16299320745`, size 20,867,319 bytes, SHA-256 `85730493051865d1aab202b881a4c5cdff8bd7901bcf96fadbaec876076d667d`.
 - This verifies the Heredity Examples/Context implementation and its documentation head. The current update records that result and therefore requires a fresh exact-head CI run.
 - D2 remains IN DEVELOPMENT; independent academic review, current WAEC primary-syllabus verification, external-resource rights validation and physical-device acceptance remain outstanding.
+
+
+## 2026-12-09 — Heredity classroom progression-gate audit
+
+- Audited the existing six-stage route: Concepts → Examples → Context/Applications → Virtual Lab → Project → Quiz.
+- Confirmed source logic requires every mapped concept check across all ten Heredity deep objectives (36 checks total) before Concepts completes; all preceding stages must be complete before a later stage unlocks; quiz mastery is strictly greater than 80%.
+- Added regression tests for missing final concept checks, sequential stage unlocking and the 80%/81% mastery boundary.
+- Test commit: `eb93a8ff7424ba282a2d1e29a64591b2441959df`.
+- Exact-head CI pending. D2 remains IN DEVELOPMENT; academic audit, independent Biology review, current WAEC primary-syllabus verification, external-resource rights validation and physical-device acceptance remain open.
