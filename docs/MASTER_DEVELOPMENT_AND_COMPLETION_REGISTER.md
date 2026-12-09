@@ -524,3 +524,8 @@ CI run 48265849442 compiled production and test Kotlin and ran 652 unit tests; 6
 - **Next:** run exact-head CI; then make a deliberate design decision on row-level raw-data/replication capture versus a clearly labelled report-only task with an attached dataset. Preserve all existing IDs and completed lab panels.
 
 - The current corrected head is `94eb63fcc3c324759fbc788360d4f65544d0087d`; workflow run 48270259971 was created against the preceding implementation commit `98954c19434ca3414beae56c56d9de9fc60f0691` and cannot certify the display correction. Exact-head verification remains required.
+
+
+### 9 December 2026 — Heredity practical environmental analysis refinement
+
+The breeding investigation now groups individual offspring records by recorded environmental condition and calculates target-trait count, total sample and observed percentage for each condition. The result view presents these alongside replicate-level and combined summaries. A caution explicitly prevents interpreting an observed association as proof that the environment caused a trait difference; parent genotype, trial design, sample size and other variables must be considered. Added assertions to the raw-data regression test. Existing project rubric and stable lesson/check/question IDs remain unchanged. Implementation commits: 23fa42b98b48ba652d7d428b1898b56ee1dad037 and 8c71100f76c727a4a7d184b36119f79ef0bc3a88. Exact-head CI for these changes is pending.
