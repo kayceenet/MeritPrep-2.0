@@ -450,6 +450,27 @@ class BiologyQuestionBankTest {
             assertTrue(question.distractorExplanations.values.all { it.length >= 70 })
         }
     }
+
+    @Test
+    fun legacyHabitatQuestionsRemainSupportingItemsWithSpecificDistractorFeedback() {
+        val questions = BiologyQuestionBank.habitats.associateBy { it.id }
+        val legacyIds = (1..10).map { "bio-hab-%03d".format(it) }.toSet()
+        assertTrue(questions.keys.containsAll(legacyIds))
+        legacyIds.forEach { id ->
+            val question = questions.getValue(id)
+            assertTrue("Supporting item should not be mislabelled as direct C3 evidence: $id", question.syllabusObjectiveIds.isEmpty())
+            assertEquals(
+                "Every incorrect option needs specific feedback: $id",
+                question.options.indices.filter { it != question.correctOptionIndex }.toSet(),
+                question.distractorExplanations.keys
+            )
+            assertTrue("Short feedback in $id", question.distractorExplanations.values.all { it.length >= 70 })
+            assertEquals(3, question.distractorExplanations.values.distinct().size)
+        }
+        assertEquals(setOf("jamb-bio-c3-o1", "jamb-bio-c3-o2"),
+            questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
+    }
+
     @Test
     fun nigerianBiomesBankHasUniqueIdsAndValidKeys() {
         val questions = BiologyQuestionBank.nigerianBiomes
