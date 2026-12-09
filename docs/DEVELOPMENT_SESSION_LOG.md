@@ -323,3 +323,17 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - Commits: source `295dd923343defcf15cb669fd9fd0f7335c1b750`; focused lesson test `cda6bca4de8ebb1d8b8fb299abdd7aa3bc16453b`; deep-content test `e3150b59cd7aded116cd3843f147183825277cef`; registry `70ffa345c024d7387456ff52f0de7d7bb14dafdf`; JAMB crosswalk `48af628f1e62a0829684b17c8079e4b2182a066f`; master register `69df0842f98064cd9783357a542f231bfbb367a7`; AI work-state `4e81983df7507d7798c0e1748896053d1a932fc4`.
 - Status: content, tests and tracking documents are committed; exact-head CI for this new batch is pending. The lesson remains IN DEVELOPMENT. WAEC primary-source verification, independent Biology review, full D2 statement sign-off, practical-performance validation and phone/tablet acceptance remain open.
 - Next action: inspect exact-head CI, correct any failures without weakening assertions, then continue D2 review with genetic-cross interpretation and statement-to-assessment traceability.
+
+
+## 2026-12-09 — Repair Heredity meiosis regression assertion
+
+- Repository / branch: `kayceenet/MeritPrep-2.0` / `content/jamb-syllabus-depth-phase-1`.
+- Starting HEAD: `e12f112e6ce3d2090b7e7e3d1cd2b6a7f29b8c6b`; task: `BIO-D2-STATEMENT-AUDIT-001`; lesson: `bio-heredity`.
+- Exact-head CI [48220772700](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48220772700) compiled Kotlin production and test sources, then executed 641 unit tests. One test failed at `JambBiologyHeredityContentTest.kt:61`: the check expected uppercase “Homologous chromosomes”, while the correctly sentence-cased question begins “What is the key difference between homologous chromosomes…”. The remaining 640 tests passed; APK build and upload were skipped after the test failure.
+- Root cause: case-sensitive test literal, not incorrect teaching content, check mapping or production compilation.
+- Repair: changed the assertion to `contains("homologous chromosomes", ignoreCase = true)`. No production source or stable content ID was changed.
+- Test repair commit: `89c8b3fff01ffbce27459a60f3141269a77f117a`. Exact-head CI for this repair is pending; no new pass or APK artifact is claimed.
+- Reconciled live work state, master register, lesson registry, lesson audit and JAMB D2 crosswalk to 10 objectives, 22 teaching points, 36 checks and 108 distractor explanations. The crosswalk now records exact objective/point mappings for checks `-03`, `-33`–`-36`.
+- Remaining acceptance: exact-head CI; continue statement-by-statement D2 audit; WAEC primary syllabus verification; independent Biology and practical review; external-resource rights validation; physical-device acceptance.
+- Next action: verify exact-head CI for `89c8b3fff01ffbce27459a60f3141269a77f117a`; if green, continue with the next unresolved D2 statement without adding redundant checks.
+
