@@ -335,3 +335,8 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 
 
 **Current JAMB D2 quiz distribution audit (9 December 2026):** The 33 Heredity questions map to the eleven local D2 outcome IDs with direct-item counts as follows: o1=2, o2=3, o3=2, o4=3, o5=5, o6=2, o7=2, o8=2, o9=2, o10=4 and o11=6. This distribution is taken from the `syllabusObjectiveIds` fields in `BiologyQuestionBank.kt`; it does not infer mapping from topic labels. The ten lesson sections combine related official outcomes for teaching, but the eleven official outcome IDs remain separately traceable. The lesson has 22 teaching points, 36 concept checks and 108 option-specific distractor explanations. Eight Virtual Lab panels and the 26-mark breeding project are recorded in the lesson registry. Status remains IN DEVELOPMENT pending complete statement-by-statement academic audit, independent review, current WAEC primary-source verification and device acceptance.
+
+
+### D2 audit correction — genetic probability wording (9 December 2026)
+
+The WAEC-strand dihybrid teaching point contained one remaining sentence claiming that formal probability computation is not required by the WAEC syllabus. This was unsupported because the current WAEC-issued syllabus PDF has not been directly verified. The sentence has been replaced with question-led instruction: calculate expected ratios or probabilities when requested, compare expected and observed results, and explain sampling variation. This correction removes a syllabus-scope claim; it does not assert that a particular calculation is required by every WAEC question. A regression assertion rejects the old wording. WAEC coverage remains PROVISIONAL pending direct primary-source verification.
