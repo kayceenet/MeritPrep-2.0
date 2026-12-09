@@ -90,7 +90,7 @@ Important distinctions include:
 
 ### Virtual Lab — inheritance models
 
-`HeredityInheritanceLab()` is routed from the Virtual Lab stage and now contains eleven panels:
+`HeredityInheritanceLab()` is routed from the Virtual Lab stage and now contains twelve panels:
 
 1. Monohybrid inheritance with selectable parental genotypes and offspring probabilities.
 2. Dihybrid inheritance with a 4×4 gamete grid and the assumptions behind the 9:3:3:1 ratio.
@@ -101,6 +101,7 @@ Important distinctions include:
 7. Recombinant medical-product process model for insulin, interferon and therapeutic enzymes.
 8. Breeding-risk investigation comparing specified parental genotypes and explaining inbreeding/outbreeding limits.
 9. HbA/HbS inheritance with selectable HbAA, HbAS and HbSS parental genotypes.\n10. Rh(D) inheritance with selectable DD, Dd and dd parental genotypes; the panel separates antigen inheritance from maternal anti-D sensitisation.\n11. GMO biosafety evidence review with selectable trait and gene-flow pathway plus receiving-environment, gene-flow, non-target, food/feed, resistance-management and monitoring evidence checks.
+12. Gene-therapy evidence review with somatic/germline target selection, broad intervention approaches and seven evidence domains; it reports recorded evidence and open questions without clinical scoring or treatment advice.
 
 The models state their assumptions and limits. Expected ratios are probabilities, not guaranteed counts for a small family or offspring sample. The ABO panel is an educational inheritance model, not a clinical transfusion compatibility tool.
 
@@ -381,3 +382,12 @@ The Heredity Project stage routes four case-study tracks: conventional breeding 
 A statement-to-stage audit of D2 outcome 8 found that GMO biosafety had its own Virtual Lab panel but gene therapy did not. Added the twelfth Heredity lab panel, `GeneTherapyEvidenceLabPanel()`, routed after the GMO biosafety panel. It is an interactive evidence-review simulation: select somatic or germline target, choose gene addition/editing/silencing as a broad approach, and mark seven evidence domains (target-cell identity/specificity, delivery, intended gene effect, immune/adverse effects, unintended/off-target changes, durability/long-term follow-up, and consent/oversight/ethical governance). It returns recorded evidence and open questions without numerical scoring, treatment ranking, clinical risk calculation or gene-editing instructions. The explanatory model distinguishes intended non-inherited somatic intervention from potentially heritable germline intervention.
 
 Regression tests: `geneTherapyEvidenceReviewDistinguishesSomaticAndGermlineInheritance` and `geneTherapyEvidenceReviewTracksMissingAndRecordedEvidenceWithoutSafetyScoring`. Source `bd2a4756dd6ca9dd8bf2708b3daaa4036d706a6b`; test `829cfbe3797f08d7e7b76d8dc6f5dc3af20c5eae`; interpolation correction `60a293ac6dcb439e4f8d1ed1d0bd7d2054f9a734`. Exact-head CI pending; academic review and physical-device acceptance remain open.
+
+
+## 8. Examples and Context stage audit — 9 December 2026
+
+The lesson's 22 JambDeepPoint.example worked applications were already present in the Concepts panel, but the separate Examples stage did not display them. Added JambBiologyHeredityExamplesStage() to surface all 22 examples with their associated teaching-point headings and examination-focus notes, grouped under the ten existing lesson objectives. No example text, objective, teaching point or concept-check ID was duplicated or renumbered.
+
+The prior Context route exposed only one generic Tt × Tt scenario. Added HeredityContextCaseStage() with twelve interactive cases mapped across all eleven local D2 outcome keys: o1 genotype/environment; o2 DNA base pairing; o3 meiotic segregation; o4 random fertilisation; o5 offspring-data interpretation; o6 crop cross-breeding; o7 inbreeding/outbreeding; o8 GMO biosafety and, separately, somatic/germline gene therapy; o9 haemoglobin-genotype counselling boundaries; o10 recombinant medical products; o11 X-linked inheritance. Each case includes a setting, decision question, three options, answer and explanatory feedback. The old generic Heredity scenario is suppressed in this stage to avoid duplicate Tt × Tt treatment.
+
+Regression tests: examplesStageExposesEveryExistingHeredityTeachingPointExample, contextStageMapsRealWorldCasesAcrossAllElevenD2Outcomes and contextStageKeepsGmoAndGeneTherapyAsSeparateApplicationsOfOutcomeEight. Source HeredityStageActivities.kt commit 1649e51095e23d3967c3b537944dcdf68804d4e3; route commits 83434e9aec7ea37f64513221e1f0f61fdc45ded5 and 37f244fd6f2dd6e63b9d6e60b325bfbb63051288; tests ad4c3bd1124a3d66a4baaddc12b75d70b6ebe275. Exact-head CI is pending. This is stage implementation and traceability evidence, not independent academic sign-off.
