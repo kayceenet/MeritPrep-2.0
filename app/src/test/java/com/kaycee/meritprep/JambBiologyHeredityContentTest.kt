@@ -10,7 +10,7 @@ class JambBiologyHeredityContentTest {
         val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
         assertEquals(10, objectives.size)
         assertEquals(22, objectives.sumOf { it.points.size })
-        assertEquals(29, objectives.sumOf { it.checks.size })
+        assertEquals(30, objectives.sumOf { it.checks.size })
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
