@@ -10,7 +10,7 @@ class JambBiologyHeredityContentTest {
         val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
         assertEquals(10, objectives.size)
         assertEquals(22, objectives.sumOf { it.points.size })
-        assertEquals(32, objectives.sumOf { it.checks.size })
+        assertEquals(36, objectives.sumOf { it.checks.size })
         assertTrue(objectives.flatMap { it.points }.any { it.teaching.contains("non-target effects", ignoreCase = true) })
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
@@ -44,6 +44,24 @@ class JambBiologyHeredityContentTest {
             "colour-vision", "baldness", "sex-influenced", "red-green", "genetically modified", "gene therapy", "biosafety",
             "recombinant dna", "insulin", "interferons", "enzymes", "gene flow", "non-target effects", "monitoring", "pre-marital", "haemoglobin-genotype testing", "mendel", "dihybrid", "linkage", "back cross", "gene replication", "root tips", "meristematic", "mitosis", "semi-conservative", "9:3:3:1", "waec", "homozygous", "heterozygous", "genotype", "phenotype", "cross-fertilisation"
         ).forEach { term -> assertTrue("Missing syllabus concept: $term", text.contains(term)) }
+    }
+
+    @Test
+    fun meiosisAndIndependentAssortmentChecksAssessTheCorrectTeachingPoints() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
+        val chromosomeTransmission = objectives[1]
+        val inheritedVariation = objectives[2]
+        val checks = (chromosomeTransmission.checks + inheritedVariation.checks).associateBy { it.id }
+
+        assertEquals(0, checks.getValue("bio-heredity-33").pointIndex)
+        assertEquals(1, checks.getValue("bio-heredity-03").pointIndex)
+        assertEquals(1, checks.getValue("bio-heredity-34").pointIndex)
+        assertEquals(0, checks.getValue("bio-heredity-35").pointIndex)
+        assertEquals(1, checks.getValue("bio-heredity-36").pointIndex)
+        assertTrue(checks.getValue("bio-heredity-33").question.contains("Homologous chromosomes"))
+        assertTrue(checks.getValue("bio-heredity-34").question.contains("reduces the chromosome number"))
+        assertTrue(checks.getValue("bio-heredity-35").question.contains("independent assortment"))
+        assertTrue(checks.getValue("bio-heredity-36").question.contains("siblings may differ genetically"))
     }
 
     @Test
