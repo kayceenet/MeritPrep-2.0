@@ -47,9 +47,17 @@ internal data class BreedingReplicateSummary(
     val environmentConditions:List<String>
 )
 
+internal data class BreedingEnvironmentSummary(
+    val environment:String,
+    val targetTraitCount:Int,
+    val totalOffspring:Int,
+    val targetTraitPercentage:Double
+)
+
 internal data class BreedingRawDataSummary(
     val sample:BreedingSampleSummary,
-    val replicateSummaries:List<BreedingReplicateSummary>
+    val replicateSummaries:List<BreedingReplicateSummary>,
+    val environmentSummaries:List<BreedingEnvironmentSummary>
 )
 
 internal fun summariseBreedingSample(
@@ -84,7 +92,16 @@ internal fun summariseBreedingRawData(
             environmentConditions=rows.map { it.environment.trim() }.distinct()
         )
     }
-    return BreedingRawDataSummary(sample,replicates)
+    val environments=records.groupBy { it.environment.trim() }.map { (label,rows) ->
+        val target=rows.count { it.targetTraitPresent }
+        BreedingEnvironmentSummary(
+            environment=label,
+            targetTraitCount=target,
+            totalOffspring=rows.size,
+            targetTraitPercentage=target.toDouble()/rows.size*100.0
+        )
+    }
+    return BreedingRawDataSummary(sample,replicates,environments)
 }
 
 internal val heredityBreedingProjectRubric = listOf(
@@ -422,6 +439,11 @@ internal fun HeredityBreedingProject() {
                 summary.replicateSummaries.forEach { replicate ->
                     Text("${replicate.replicate}: ${replicate.targetTraitCount}/${replicate.totalOffspring} (${"%.1f".format(replicate.targetTraitPercentage)}%); conditions: ${replicate.environmentConditions.joinToString()}")
                 }
+                Text("Environmental-condition comparison",fontWeight=FontWeight.SemiBold)
+                summary.environmentSummaries.forEach { environment ->
+                    Text("${environment.environment}: ${environment.targetTraitCount}/${environment.totalOffspring} offspring (${"%.1f".format(environment.targetTraitPercentage)}%)")
+                }
+                Text("Compare these groups cautiously: environmental conditions may be associated with observed differences, but this record alone does not establish that the environment caused them. Consider parent genotype, sample size, trial design and other variables.")
             }
             Text("Project report must include: research question; hypothesis; definition of the inherited trait; parent selection rationale; expected cross or breeding strategy; complete raw offspring records; replicate-level and combined results; sample size; observed versus expected result; advantages and disadvantages; environmental influences; genetic-diversity risks; conclusion and limitations.")
             Card(Modifier.fillMaxWidth()) {
