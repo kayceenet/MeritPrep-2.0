@@ -224,6 +224,23 @@ class HeredityLearningActivitiesTest {
     }
 
     @Test
+    fun rootTipMitoticIndexUsesDividingCellsOverAllCells() {
+        val summary=summariseRootTipMitoticIndex("30","12","4","2","2")
+        assertNotNull(summary)
+        assertEquals(50,summary.totalCells)
+        assertEquals(20,summary.dividingCells)
+        assertEquals(40.0,summary.mitoticIndexPercentage,0.000001)
+    }
+
+    @Test
+    fun rootTipMitoticIndexRejectsInvalidOrZeroTotalCounts() {
+        assertNull(summariseRootTipMitoticIndex("","","","",""))
+        assertNull(summariseRootTipMitoticIndex("0","0","0","0","0"))
+        assertNull(summariseRootTipMitoticIndex("3","-1","0","0","0"))
+        assertNull(summariseRootTipMitoticIndex("3","two","0","0","0"))
+    }
+
+    @Test
     fun dnaModelRejectsEmptyOrNonDnaCharacters() {
         assertNull(complementaryDnaStrand(""))
         assertNull(complementaryDnaStrand("ATGX"))
