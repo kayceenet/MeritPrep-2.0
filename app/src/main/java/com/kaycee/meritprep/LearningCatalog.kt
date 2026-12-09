@@ -1678,6 +1678,26 @@ internal fun heredityBreedingProjectVerificationQuestions(): List<Triple<String,
             "The host microorganism administered directly to the patient."
         ),
         2
+    ),
+    Triple(
+        "A GMO crop case file contains no post-release monitoring results. Which conclusion is scientifically justified?",
+        listOf(
+            "The crop is proven safe because no harm has been reported.",
+            "The crop is proven harmful because monitoring data are missing.",
+            "Monitoring is unnecessary once a crop has been approved.",
+            "The evidence is incomplete; monitoring and site-specific observations are needed before drawing a conclusion."
+        ),
+        3
+    ),
+    Triple(
+        "Which concern most clearly distinguishes germline gene editing from somatic gene therapy?",
+        listOf(
+            "A germline change may be inherited by descendants, raising intergenerational safety and consent concerns.",
+            "Somatic therapy always changes every cell in the body and is inherited by all children.",
+            "Germline editing affects only the treated person's muscle cells and cannot enter reproductive cells.",
+            "Somatic therapy requires no evidence of benefit or monitoring because it is not inherited."
+        ),
+        0
     )
 )
 
