@@ -1164,6 +1164,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     if (topicId == "bio-heredity") {
                         HeredityBreedingProject()
                         RecombinantMedicalProductCaseStudyProject()
+                        GmoBiosafetyCaseStudyProject()
                     }
                     if (topicId == "bio-biotechnology") BiotechnologyIndustryProject()
                     if (topicId == "bio-evolution-theory") EvolutionSelectionProject()
