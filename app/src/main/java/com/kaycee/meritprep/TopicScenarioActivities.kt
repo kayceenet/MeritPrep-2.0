@@ -109,6 +109,17 @@ internal object TopicScenarioLibrary {
             2,
             "The observations show an association: stations with higher measured salinity had lower seedling density in this small survey. They do not prove that salinity alone caused the pattern because substrate and tidal exposure also differed and each station was sampled only once. A stronger investigation would use replicated quadrats and transects, record salinity at a consistent tidal stage, measure substrate and light, and compare several locations or dates. Salinity can affect water potential and ion balance, but the tolerance of the particular mangrove species and other interacting factors must be considered."
         )
+        "bio-habitats" -> TopicScenario(
+            "A class compares grass cover in a school field. Five randomly placed 0.25 m² quadrats contain 12, 9, 15, 8 and 11 grass tussocks. A second zone is sampled using the same method.",
+            "Which approach gives the most defensible comparison of plant density between the two zones?",
+            listOf(
+                "Compare the mean count per quadrat after using the same quadrat area and random placement in both zones.",
+                "Choose the five densest-looking points in each zone and compare the largest counts.",
+                "Use a different quadrat size in each zone and compare the raw totals without adjustment."
+            ),
+            0,
+            "The mean count is (12 + 9 + 15 + 8 + 11) ÷ 5 = 11 plants per 0.25 m². Estimated density is 11 ÷ 0.25 = 44 plants m⁻². A fair comparison uses the same quadrat area, consistent counting rules, adequate replication and random or systematic placement. Selecting only dense-looking points creates placement bias; unequal quadrat areas make raw totals incomparable."
+        )
         "bio-interactions" -> TopicScenario(
             "After heavy rain, a farm beside a stream has recently lost much of its vegetation cover. The stream's nitrate concentration rises, and a nearby field contains leguminous crops with root nodules.",
             "Which explanation best connects the observations to ecosystem processes?",
