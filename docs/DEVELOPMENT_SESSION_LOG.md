@@ -589,3 +589,6 @@ CI `48252909722` on `2bcf9cb645dc0f8ed58ce439ef1224318ddad961` failed during Kot
 
 
 | 2026-12-09 | `BIO-D2-PRACTICAL-DATA-001` / verification boundary update | Recorded that CI run 48270259971 was created for source commit `98954c19434ca3414beae56c56d9de9fc60f0691`; the subsequent rubric mark display correction is commit `94eb63fcc3c324759fbc788360d4f65544d0087d`. The earlier run cannot certify the corrected exact head. New exact-head CI is required. |
+
+
+| 2026-12-09 | BIO-D2-PRACTICAL-DATA-001 / environment-group analysis | Added per-environment target-trait counts, sample sizes and percentages to the breeding raw-data analysis, alongside existing replicate and combined summaries. Added regression assertions for irrigated and rain-fed groups. The UI cautions that observed association does not prove environmental causation. Source commit 23fa42b98b48ba652d7d428b1898b56ee1dad037; test commit 8c71100f76c727a4a7d184b36119f79ef0bc3a88. Exact-head CI pending. |
