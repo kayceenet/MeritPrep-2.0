@@ -310,3 +310,16 @@ The DNA/chromosome Virtual Lab panel now includes a structured practical data ta
 The ABO panel now explicitly distinguishes phenotype from genotype: A may be IᴬIᴬ or Iᴬi; B may be IᴮIᴮ or Iᴮi; AB is IᴬIᴮ; O is ii. A tested helper maps each observed phenotype to its compatible genotypes. The model remains separate from Rh(D), transfusion compatibility and clinical decisions. The X-linked panel was reviewed against its model and regression tests; its current coverage already distinguishes overall risk from conditional risk among sons, carrier daughters, affected sons, paternal X-to-daughter/Y-to-son transmission and the absence of father-to-son X-linked transmission. No duplicate X-linked explanation was added.
 
 Exact-head CI [48286200707](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48286200707) passed on `0906e8e61ad5c44478c5438d0eae3bd61f1ae9de`; unit tests, debug APK build and upload succeeded. Artifact ID `16275145498`; SHA-256 `860ec51d8112dcc6acc4bdbaf2107e15dfa825ac67855fa7c797ac6d2cc3be48`. Subsequent documentation updates require their own exact-head CI. Root-tip mitotic-index activity is now present in the DNA/chromosome panel and must remain described as a WAEC-style practical extension, not an additional JAMB D2 outcome.
+
+
+### JAMB D2 question-bank depth audit — 9 December 2026
+
+A distribution audit of the 30-item mapped Heredity bank found that outcomes o1, o6 and o7 each had only one direct objective-practice item, despite having lesson teaching and concept checks. Added three original questions without changing existing IDs:
+
+- `bio-her-031` (o1): genotype–environment interaction in seedling growth; requires controlled comparison rather than attributing phenotype to genotype alone.
+- `bio-her-032` (o6): selection after crop cross-breeding, segregation in later generations and replicated trials for stability across environments.
+- `bio-her-033` (o7): balanced inbreeding/outbreeding trade-offs, including homozygosity, recessive-allele exposure, heterozygosity and possible disruption of local adaptation.
+
+The mapped D2 practice bank now contains 33 items. Direct item counts by outcome are o1=2, o2=3, o3=2, o4=3, o5=5, o6=2, o7=2, o8=2, o9=2, o10=4 and o11=6. Every item retains a single explicit D2 mapping, a correct-answer explanation and three option-specific distractor rationales. New correct-answer positions are B, C and D respectively; the complete Biology bank rises from 313 to 316 while retaining an exactly balanced key distribution of A=79, B=79, C=79 and D=79.
+
+Tests now assert 33 Heredity items, all eleven D2 objective mappings, exact mappings for the three new items, complete distractor coverage and the 316-item whole-bank total. These are implementation and automated traceability checks, not independent academic approval. Exact-head CI is required.
