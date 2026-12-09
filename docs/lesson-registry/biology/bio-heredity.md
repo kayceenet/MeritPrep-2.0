@@ -145,7 +145,7 @@ Relevant test names:
 - `breedingSampleRejectsInvalidExpectedPercentages`
 - `heredityBreedingProjectHasAssessedRubricAndSpecificVerification`
 
-The earlier heredity project and regression-test extension passed unit tests, debug APK build and artifact upload in [47731174890](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731174890). That historical run does not verify the current 32-check inventory. Exact-head CI run [48216649740](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48216649740) failed one regression assertion because the deep-content test still expected 30 checks / 90 explanations; Kotlin compilation succeeded, but APK build and upload were skipped. The assertion has been corrected to 32 / 96 and a new exact-head run is required. No physical-device or independent academic-review result is claimed.
+Exact-head Android CI [48217086386](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48217086386) passed on commit `c9a3d80ed27db703644cf601359bda941d6927f3`: unit tests, debug APK build and artifact upload all succeeded. The uploaded `MeritPrep-debug-apk` artifact is ID `16243324547`, 20,738,706 bytes, SHA-256 `acc54daaf4b6254dc6b7d4b02c2a529de7ebba59b0c25b1efa2f7b687ecc1c89`; it expires 23 December 2026. This verifies the exact 32-check source/test batch and documentation correction through that commit, but does not establish physical-device acceptance or independent academic review.
 
 ## 6. Change-control and duplicate prevention
 
