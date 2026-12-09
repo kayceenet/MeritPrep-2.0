@@ -4,7 +4,7 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Current branch head at this handover:** `325ca8cc4c1a36c5ddd2de4d0548e3bc1f7b3c40` (live work-state reconciliation; source/test changes are included).
+**Latest source/test head:** `eeab96a3f7fdbf43cc225d326eaa554df1c98990` (guided DNA replication stages and regression test). Subsequent commits in this handover update documentation only.
 
 ## Current work item
 
