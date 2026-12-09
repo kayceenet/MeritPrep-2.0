@@ -384,3 +384,15 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - Source commit: `28b37287794bc38e013d749c864c7cd0a8dc0cfa`; regression test commit: `1f3ae50445a6e5f90fa3e81232618930a1594fe9`; lesson registry commit: `de3105792c266643a9dae3cecd137d74e3695ed4`; initial crosswalk commit: `9ad103b1a65f57852100dc12d68ad02f7bf26dc2`. Subsequent reconciliation commits are recorded in Git history. Exact-head CI for the combined batch is pending; no APK artifact is claimed for this batch.
 - Remaining D2 gates: continue statement-level audit; authoritative WAEC syllabus verification; independent Biology review; practical-method review; external-resource rights review; physical-device acceptance.
 - Next action: verify exact-head CI for the final combined selective-breeding batch, then continue to the next evidenced D2 teaching or assessment gap.
+
+
+## 2026-12-09 — Integrate genetic counselling inheritance examples
+
+- Task: `BIO-D2-STATEMENT-AUDIT-001`; lesson: `bio-heredity`; branch: `content/jamb-syllabus-depth-phase-1`.
+- Verified exact-head CI [48227826991](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48227826991) passed on `fa05dd184b8eaf26b2880957f7aa09ce662d76c2`, including unit tests, debug APK build and artifact upload. This verifies the preceding selective-breeding batch only.
+- Audited Objective 7, point 0 (sickle-cell inheritance and genetic counselling). Existing teaching explained HbSS/HbSC/HbS/β-thalassaemia and the simplified AS × AS cross; check `bio-heredity-29` distinguished ABO/Rh typing from haemoglobin-genotype testing. The worked example did not yet integrate these distinct test purposes in a counselling scenario.
+- Expanded the example for two prospective parents with confirmed HbAS results: list AA, AS, AS and SS outcomes; state 25% AA, 50% AS and 25% SS per conception; clarify that each pregnancy has the same probability; separate ABO/Rh typing from haemoglobin-genotype testing; explain the possible Rh-negative mother/Rh-positive fetus sensitisation issue and antenatal care; and avoid coercive marriage advice or using a school calculation as a diagnosis.
+- Added regression test `geneticCounsellingExampleSeparatesHaemoglobinAndBloodGroupInheritance`. No new concept check was added; lesson inventory remains 10 objectives, 22 teaching points, 36 checks and 108 distractor explanations.
+- Updated the Heredity lesson registry, JAMB D2 crosswalk, master register and live work state. Source commit: `f3fa6b2e8e868757c0fdf9f1cfa19255f41dd300`; test commit: `bdb0dfa46605b34f32548b1fa8bd3728df38939c`; lesson registry: `b544f889c59cf390d8e094942a8411e26a668d5d`; crosswalk: `2b366b5b1e8ce1e1fe787cad00ebad6021f82d2a`; master register: `9515affee7b7817d5ca0605d9499aa9fba9d45a9`; live state updates follow in Git history.
+- Exact-head CI for this new combined slice is pending; no new APK or device acceptance is claimed.
+- Next action: verify exact-head CI, then continue the D2 statement-level audit at the next demonstrated teaching gap.
