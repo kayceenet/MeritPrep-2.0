@@ -9,7 +9,7 @@
 ## Current work item
 
 - **Task ID:** `BIO-D2-STATEMENT-AUDIT-001`
-- **Status:** IN DEVELOPMENT. The Objective 6 breeding-risk Virtual Lab and focused regression test are implemented. Exact-head CI 48241646771 passed tests, debug APK build and artifact upload on documentation head dad050aa3699b640b9d2225a5f03b8d1ef6660db. A D2 quiz-bank expansion is now implemented: 12 new questions (bio-her-019–bio-her-030) map across all eleven D2 outcomes and include three item-specific distractor explanations each. This new batch requires exact-head CI.
+- **Status:** IN DEVELOPMENT. The Objective 6 breeding-risk Virtual Lab and focused regression test are implemented. Exact-head CI 48241646771 passed tests, debug APK build and artifact upload on documentation head dad050aa3699b640b9d2225a5f03b8d1ef6660db. A D2 quiz-bank expansion is now implemented: 12 new questions (bio-her-019–bio-her-030) map to ten D2 outcomes; existing recombinant-product questions bio-her-015–bio-her-018 are now explicitly mapped to outcome o10. The complete 30-item Heredity bank therefore has direct mappings across all eleven D2 outcomes. This new batch requires exact-head CI.
 - **Subject / lesson:** Biology / `bio-heredity` — Heredity and Genetics.
 - **Syllabus topic:** JAMB D2 — Heredity, with separately labelled WAEC extensions.
 - **Current subtopic:** Objective 6 — apply heredity to agricultural breeding and compare inbreeding with outbreeding.
@@ -77,3 +77,12 @@
 - Refined the Tt × tt observed-data distractor explanation so it directly addresses why observed counts do not prove a parental genotype.
 - Final source/test head before this handover-document commit: a351832bb7d189f4f82103a243173ec35f6fa483.
 - Earlier push CI run 48252460615 was cancelled when the next source correction arrived; it is not accepted as verification. Verify a fresh run against the exact documentation head after this commit.
+
+
+## 2026-12-09 — D2 objective mapping reconciliation
+
+- Exact-head CI for the prior handover commit failed at Kotlin compilation because the final X-linked question's constructor call lacked a closing parenthesis. This was corrected in source commit 92c1599897b4a36d0382a7b412f5a2f579ae00b2; a separate cross-data distractor was rewritten to avoid contradicting the stated Tt × tt cross.
+- Review of the D2 crosswalk identified that the new 12-item set covers ten outcomes, not all eleven: the recombinant medical-products outcome (o10) is already assessed by legacy questions bio-her-015–bio-her-018. Those four questions now carry explicit o10 mappings.
+- The regression test now verifies all eleven objective IDs across the complete 30-item Heredity bank and explicitly checks the four legacy recombinant-product mappings.
+- Crosswalk now defines the eleven repository objective IDs as traceability keys, not JAMB-published numbering.
+- New source/test/documentation commit pending; exact-head CI must be verified before reporting technical acceptance.

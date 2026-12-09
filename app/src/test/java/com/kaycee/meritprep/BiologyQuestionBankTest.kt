@@ -553,7 +553,11 @@ class BiologyQuestionBankTest {
 
         assertEquals(30, questions.size)
         assertEquals(12, added.size)
-        assertEquals(expectedObjectives, added.values.flatMap { it.syllabusObjectiveIds }.toSet())
+        assertEquals(expectedObjectives, questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
+        assertEquals(listOf("jamb-bio-d2-o10"), questions.getValue("bio-her-015").syllabusObjectiveIds)
+        assertEquals(listOf("jamb-bio-d2-o10"), questions.getValue("bio-her-016").syllabusObjectiveIds)
+        assertEquals(listOf("jamb-bio-d2-o10"), questions.getValue("bio-her-017").syllabusObjectiveIds)
+        assertEquals(listOf("jamb-bio-d2-o10"), questions.getValue("bio-her-018").syllabusObjectiveIds)
         assertEquals(addedIds, added.keys)
         added.values.forEach { question ->
             assertEquals(1, question.syllabusObjectiveIds.size)

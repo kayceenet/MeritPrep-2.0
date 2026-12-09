@@ -200,6 +200,27 @@ This correction prevents a short summary from implying that the ovary releases a
 The lesson now contains six objective sections, twelve teaching points, twenty-six checks and seventy-eight mapped distractor explanations. This is source-level implementation/assessment mapping, not independent academic approval, proof of practical competence or certification of complete JAMB/WAEC coverage. WAEC practical scope must still be verified against a current WAEC-issued primary source.
 
 
+
+
+#### Stable objective IDs for direct JAMB D2 assessment
+
+The IDs below are repository traceability keys for the eleven candidate outcomes printed under JAMB D2; they are not a claim that JAMB publishes numbered sub-objectives.
+
+| ID | Official candidate outcome (faithful summary) |
+|---|---|
+| `jamb-bio-d2-o1` | Determine heritable and non-heritable characters with examples. |
+| `jamb-bio-d2-o2` | Illustrate the simple structure of DNA. |
+| `jamb-bio-d2-o3` | Illustrate gene segregation at meiosis and recombination at fertilisation in transmission of characters. |
+| `jamb-bio-d2-o4` | Deduce segregation during gamete formation and the random nature of recombination at fertilisation. |
+| `jamb-bio-d2-o5` | Analyse data from cross-breeding experiments. |
+| `jamb-bio-d2-o6` | Apply heredity principles to produce new crop and livestock varieties through cross-breeding. |
+| `jamb-bio-d2-o7` | Deduce advantages and disadvantages of outbreeding and inbreeding. |
+| `jamb-bio-d2-o8` | Analyse elementary contentious issues relating to GMOs, gene therapy and biosafety. |
+| `jamb-bio-d2-o9` | Apply heredity in marriage counselling with reference to blood groups, sickle-cell anaemia and Rhesus factors. |
+| `jamb-bio-d2-o10` | Examine the significance of recombinant DNA materials in producing medical products such as insulin, interferon and enzymes. |
+| `jamb-bio-d2-o11` | Identify sex-linked characters, with syllabus examples including baldness, haemophilia and colour blindness. |
+
+
 ### D2 statement-level assessment audit — 8 December 2026
 
 The official JAMB IBASS Biology syllabus lists eleven candidate outcomes under D2 Heredity. The current lesson provides the following traceability evidence; “partial” means the teaching exists but the direct assessment evidence still needs strengthening.
@@ -254,7 +275,7 @@ Regression: `breedingRiskInvestigationDistinguishesSpecifiedCarrierCrossFromAaBy
 
 ### D2 quiz-stage question-bank expansion — 9 December 2026
 
-A focused audit found that the pre-existing Heredity bank contained 18 items, with no explicit D2 objective mapping or option-specific distractor explanations for those legacy items. Twelve additional original practice questions have now been added as bio-her-019–bio-her-030 without renumbering or replacing the existing questions. The new set explicitly maps across all eleven JAMB D2 outcome IDs (jamb-bio-d2-o1–o11) and provides a distinct explanation for each incorrect option.
+A focused audit found that the pre-existing Heredity bank contained 18 items, with no explicit D2 objective mapping or option-specific distractor explanations for those legacy items. Twelve additional original practice questions have now been added as bio-her-019–bio-her-030 without renumbering or replacing the existing questions. The new set explicitly maps to ten JAMB D2 outcome IDs and provides a distinct explanation for each incorrect option. The pre-existing recombinant-product questions bio-her-015–bio-her-018 have now been explicitly mapped to o10, so the complete 30-item Heredity bank spans all eleven D2 outcomes.
 
 Coverage added:
 - Heritable versus acquired characteristics and evidence of inheritance.
@@ -268,4 +289,4 @@ Coverage added:
 - HbAS × HbAS conception probability and the distinction between ABO/Rh typing and haemoglobin-genotype testing.
 - Paternal X-linked inheritance in the common XX/XY model.
 
-The 12 added items use three correct answers at each option position A–D. The complete Biology bank therefore increases from 301 to 313 items, retaining a balanced aggregate key distribution of A=79, B=78, C=78, D=78. Automated tests assert all eleven D2 outcome mappings, stable IDs, option-specific distractor explanations and the revised bank totals. This is implementation and automated traceability evidence; it is not independent academic approval or a claim that all legacy bank items have been fully audited.
+The 12 added items use three correct answers at each option position A–D. The complete Biology bank therefore increases from 301 to 313 items, retaining a balanced aggregate key distribution of A=79, B=78, C=78, D=78. Automated tests assert all eleven D2 outcome mappings across the complete Heredity bank, the legacy o10 mappings, stable IDs, option-specific distractor explanations and revised bank totals. This is implementation and automated traceability evidence; it is not independent academic approval or a claim that all legacy bank items have been fully audited.

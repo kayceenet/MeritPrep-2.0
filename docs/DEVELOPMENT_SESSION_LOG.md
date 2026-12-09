@@ -544,3 +544,10 @@ The first D2 test update used a file-wide replacement that also altered the unre
 ### D2 assessment implementation correction and exact-head verification queue — 9 December 2026
 
 The 12 new Heredity questions were checked for correct answer ordering and balanced option positions. The test-cross data item now has a distractor rationale that directly explains why observed counts cannot prove a parental genotype. Final source/test commit: a351832bb7d189f4f82103a243173ec35f6fa483. The earlier workflow run 48252460615 was cancelled before completion and is not counted as verification. A fresh Android CI run must be checked against the exact handover-document commit before this batch can be called technically verified.
+
+
+### D2 objective-ID reconciliation and CI repair — 9 December 2026
+
+The exact-head workflow on 2bcf9cb645dc0f8ed58ce439ef1224318ddad961 failed at Kotlin compilation: the final `bio-her-030` AssessmentQuestion call was missing its closing parenthesis. Corrected in source commit 92c1599897b4a36d0382a7b412f5a2f579ae00b2. The cross-data distractor in `bio-her-023` was also rewritten so it no longer asserts an impossible TT parent within the stated Tt × tt cross.
+
+A mapping audit then showed that the 12 new questions map to ten D2 outcomes, while the existing recombinant-product questions `bio-her-015`–`bio-her-018` supply outcome o10. Those four legacy items now have explicit o10 mappings; the regression checks all eleven D2 IDs across the complete 30-item Heredity bank. The crosswalk defines the repository IDs as local traceability keys, not official JAMB numbering. The new source/test/docs commit requires exact-head CI.
