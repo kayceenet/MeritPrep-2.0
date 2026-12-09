@@ -4,9 +4,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
@@ -66,7 +64,7 @@ internal fun WaecHereditySupplementalActivity() {
                 Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                listOf("Mendelian crosses", "Linkage extension", "Root-tip practical").forEach { tab ->
+                listOf("Mendelian crosses", "Linkage extension").forEach { tab ->
                     FilterChip(selected == tab, { selected = tab }, { Text(tab) })
                 }
             }
@@ -74,8 +72,10 @@ internal fun WaecHereditySupplementalActivity() {
             when (selected) {
                 "Mendelian crosses" -> WaecMendelianCrossExercise()
                 "Linkage extension" -> WaecLinkageFrequencyExercise()
-                else -> WaecRootTipChromosomePractical()
             }
+            Text(
+                "Practical alignment: the existing Heredity Virtual Lab already provides prepared onion/lily root-tip observation, chromosome-stage recording, biological drawing and mitotic-index data analysis. Reuse that activity here; this WAEC supplement deliberately does not create a duplicate practical."
+            )
         }
     }
 }
@@ -136,34 +136,4 @@ private fun WaecLinkageFrequencyExercise() {
     Text("WAEC response checklist", fontWeight = FontWeight.SemiBold)
     Text("Identify the recombinant phenotypes before counting. Add all parental classes and all recombinant classes separately. Show the formula, substitute the values, include the percentage sign, then explain what the result suggests about linkage.")
     Text("Remember: linked genes may still be separated by crossing over. A recombination frequency near 50% behaves like independent assortment; it does not mean that crossing over occurs in every meiosis. Treat this numerical model as optional enrichment unless a current official syllabus or teacher specifically requires it.")
-}
-
-@Composable
-private fun WaecRootTipChromosomePractical() {
-    var interphase by remember { mutableStateOf("40") }
-    var prophase by remember { mutableStateOf("25") }
-    var metaphase by remember { mutableStateOf("15") }
-    var anaphase by remember { mutableStateOf("10") }
-    var telophase by remember { mutableStateOf("10") }
-    val result = remember(interphase, prophase, metaphase, anaphase, telophase) {
-        summariseRootTipMitoticIndex(interphase, prophase, metaphase, anaphase, telophase)
-    }
-    Text("Onion root-tip chromosome observation", fontWeight = FontWeight.SemiBold)
-    Text("Use a prepared, stained root-tip slide or the supplied simulated cell counts. The root apical meristem is suitable because many cells are actively dividing. Observation of chromosomes in prepared onion or lily root-tip slides is stated in the accessible harmonised WAEC syllabus copy; the mitotic-index calculation below is an optional data-analysis extension, not a confirmed required calculation.")
-    Text("Enter the number of cells observed at each stage.")
-    OutlinedTextField(interphase, { interphase = it }, Modifier.fillMaxWidth(), label = { Text("Interphase cells") }, singleLine = true)
-    OutlinedTextField(prophase, { prophase = it }, Modifier.fillMaxWidth(), label = { Text("Prophase cells") }, singleLine = true)
-    OutlinedTextField(metaphase, { metaphase = it }, Modifier.fillMaxWidth(), label = { Text("Metaphase cells") }, singleLine = true)
-    OutlinedTextField(anaphase, { anaphase = it }, Modifier.fillMaxWidth(), label = { Text("Anaphase cells") }, singleLine = true)
-    OutlinedTextField(telophase, { telophase = it }, Modifier.fillMaxWidth(), label = { Text("Telophase cells") }, singleLine = true)
-    if (result == null) {
-        Text("Enter non-negative whole-number counts. At least one cell must be recorded.")
-    } else {
-        Text("Total cells: ${result.totalCells}; cells in mitosis: ${result.dividingCells}")
-        Text("Mitotic index = (dividing cells ÷ total cells) × 100 = ${"%.1f".format(result.mitoticIndexPercentage)}%", fontWeight = FontWeight.Bold)
-    }
-    Text("Practical method", fontWeight = FontWeight.SemiBold)
-    Text("1. Identify the root apical meristem on the prepared slide. 2. Focus under low power, then use higher power as directed. 3. Locate cells with visible condensed chromosomes. 4. Identify mitotic stages from chromosome arrangement and movement. 5. Record a fixed number of cells in a results table. 6. Draw one representative cell and label only structures that are visible.")
-    Text("Safety and accuracy: follow the teacher's instructions for prepared slides, stains and glassware. Do not infer structures that cannot be seen clearly. State the total number of cells counted when reporting the mitotic index.")
-    Text("Marking guide — 6 marks: suitable meristem identified (1); safe slide observation method (1); accurate labelled drawing (2); correct count/calculation (1); valid conclusion from the data (1).")
 }
