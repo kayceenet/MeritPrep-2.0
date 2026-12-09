@@ -77,6 +77,26 @@ class JambBiologyHeredityContentTest {
     }
 
     @Test
+    fun biosafetyExampleAppliesRiskAssessmentToASpecificHypotheticalCrop() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
+        val example = objectives[7].points[1].example.lowercase()
+
+        listOf(
+            "hypothetical",
+            "insect-resistant maize",
+            "target pest",
+            "receiving environment",
+            "gene flow",
+            "non-target organisms",
+            "resistant target-pest populations",
+            "resistance-management plan",
+            "refuge arrangements",
+            "post-release monitoring",
+            "specific crop, trait, exposure and environment"
+        ).forEach { term -> assertTrue("Missing applied biosafety element: $term", example.contains(term)) }
+    }
+
+    @Test
     fun selectiveBreedingExampleTeachesGenerationalSelectionAndEnvironmentalEvaluation() {
         val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
         val example = objectives[5].points[0].example.lowercase()
