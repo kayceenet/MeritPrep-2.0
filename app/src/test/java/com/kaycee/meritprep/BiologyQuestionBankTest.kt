@@ -772,6 +772,48 @@ class BiologyQuestionBankTest {
 
 
     @Test
+    fun evolutionTheoryPracticeMapsOnlyDirectJambE1Statements() {
+        val questions = BiologyQuestionBank.evolutionTheory.associateBy { it.id }
+        val expected = mapOf(
+            "bio-evo-t-001" to "jamb-bio-e1-o1",
+            "bio-evo-t-002" to "jamb-bio-e1-o2",
+            "bio-evo-t-003" to "jamb-bio-e1-o2",
+            "bio-evo-t-010" to "jamb-bio-e1-o1"
+        )
+        assertEquals(expected.keys, questions.filterValues { it.syllabusObjectiveIds.isNotEmpty() }.keys)
+        expected.forEach { (id, objective) ->
+            assertEquals(listOf(objective), questions.getValue(id).syllabusObjectiveIds)
+        }
+        assertEquals(setOf("jamb-bio-e1-o1", "jamb-bio-e1-o2"), questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
+        assertTrue((4..9).all { questions.getValue("bio-evo-t-%03d".format(it)).syllabusObjectiveIds.isEmpty() })
+    }
+
+    @Test
+    fun evolutionEvidencePracticeMapsJambFossilAnatomyTrendAndGeneticEvidenceStatements() {
+        val questions = BiologyQuestionBank.evolutionEvidence.associateBy { it.id }
+        val expected = mapOf(
+            "bio-evo-e-001" to "jamb-bio-e2-o1",
+            "bio-evo-e-002" to "jamb-bio-e2-o1",
+            "bio-evo-e-003" to "jamb-bio-e2-o1",
+            "bio-evo-e-004" to "jamb-bio-e2-o1",
+            "bio-evo-e-005" to "jamb-bio-e2-o3",
+            "bio-evo-e-007" to "jamb-bio-e2-o1",
+            "bio-evo-e-008" to "jamb-bio-e2-o1",
+            "bio-evo-e-009" to "jamb-bio-e2-o2",
+            "bio-evo-e-010" to "jamb-bio-e2-o2"
+        )
+        assertEquals(expected.keys, questions.filterValues { it.syllabusObjectiveIds.isNotEmpty() }.keys)
+        expected.forEach { (id, objective) ->
+            assertEquals(listOf(objective), questions.getValue(id).syllabusObjectiveIds)
+        }
+        assertTrue(questions.getValue("bio-evo-e-006").syllabusObjectiveIds.isEmpty())
+        assertEquals(
+            setOf("jamb-bio-e2-o1", "jamb-bio-e2-o2", "jamb-bio-e2-o3"),
+            questions.values.flatMap { it.syllabusObjectiveIds }.toSet()
+        )
+    }
+
+    @Test
     fun correctAnswerPositionsAreBalancedAcrossTheCompleteBank() {
         val questions = BiologyQuestionBank.all
         val counts = questions.groupingBy { it.correctOptionIndex }.eachCount()
