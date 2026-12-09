@@ -66,7 +66,7 @@ Important distinctions include inherited variation versus acquired modification,
 
 ### Applied project — investigate trait-frequency change
 
-`EvolutionEvidenceProject()` is routed from the Project stage. Learners define a population and inherited variation, state a selection pressure, enter initial and later frequencies, provide evidence and record a limitation or alternative explanation.
+`EvolutionSelectionProject()` is routed from the Project stage. Learners define a population and inherited variation, state a selection pressure, enter initial and later frequencies, provide evidence and record a limitation or alternative explanation.
 
 The numerical review validates frequencies from 0–100 and reports the direction and percentage-point change. It explicitly does not prove that natural selection caused the change or validate a hypothetical dataset. The learner must distinguish real observations from labelled hypothetical data and consider drift, gene flow and other explanations.
 
@@ -132,3 +132,32 @@ Relevant commits:
 5. Complete responsive phone/tablet, offline and physical-device verification.
 
 Do not change this lesson to VERIFIED or MASTERY-READY until these gates have evidence.
+
+
+## 8. Six-stage audit update — 9 December 2026
+
+### Context — antibiotic resistance
+
+The Applications/Context stage now resolves `TopicScenarioActivity("bio-evolution-theory")` instead of falling back to the generic reflection prompt. A bacterial population contains inherited variation before antibiotic exposure. Learners select the explanation for the rise of a resistant variant; feedback distinguishes selection of heritable variants from the false claim that bacteria mutate because they need to. The explanation identifies differential survival and reproduction and population-level frequency change over generations. Regression test: `evolutionTheoryContextExplainsAntibioticResistanceThroughNaturalSelection`.
+
+### Quiz and JAMB objective traceability
+
+The topic has ten original practice-bank items. Four are mapped directly to the two official JAMB E1 objective statements using internal traceability IDs:
+
+| JAMB objective ID | Official objective, paraphrased | Direct items |
+|---|---|---|
+| `jamb-bio-e1-o1` | Relate organic evolution to accumulated adaptive change and resulting diversity over long periods. | `bio-evo-t-001`, `bio-evo-t-010` |
+| `jamb-bio-e1-o2` | Examine Lamarck's and Darwin's contributions to evolutionary theory. | `bio-evo-t-002`, `bio-evo-t-003` |
+
+The remaining six bank items (`bio-evo-t-004`–`-009`) assess modern population-genetic mechanisms and speciation as supporting depth; they are not falsely counted as direct E1 requirements. The 24 concept checks continue to assess all six teaching objectives and all twelve teaching points. The Quiz stage displays the four directly mapped E1 items in its objective-practice panel while retaining the full topic bank for broader practice.
+
+### Six-stage evidence status
+
+- **Concepts:** 6 objective sections, 12 teaching points, 24 mapped checks and 72 option-specific distractor explanations.
+- **Examples:** each teaching point has a worked or applied example and an examination-focus note.
+- **Context:** the new antibiotic-resistance case is topic-specific and regression-tested.
+- **Virtual Lab:** `NaturalSelectionInquiryActivity()` is routed through the interactive Biology lab workspace.
+- **Project:** `EvolutionSelectionProject()` uses the 26-mark rubric and three topic-specific reasoning checks; the registry's previous mistaken reference to `EvolutionEvidenceProject()` is corrected.
+- **Quiz:** ten original items, four directly mapped to E1 objectives, plus the 24 concept checks.
+
+The lesson remains IN DEVELOPMENT pending current-head CI, independent Biology review, WAEC primary-source verification for separately labelled extensions, and physical-device acceptance.
