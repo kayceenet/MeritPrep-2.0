@@ -22,6 +22,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
+internal data class RootTipMitoticIndexSummary(
+    val totalCells: Int,
+    val dividingCells: Int,
+    val mitoticIndexPercentage: Double
+)
+
+/** Calculates mitotic index from observed cells in interphase and the four mitotic stages. */
+internal fun summariseRootTipMitoticIndex(
+    interphase: String,
+    prophase: String,
+    metaphase: String,
+    anaphase: String,
+    telophase: String
+): RootTipMitoticIndexSummary? {
+    val counts = listOf(interphase, prophase, metaphase, anaphase, telophase)
+        .map { it.trim().toIntOrNull() ?: return null }
+    if (counts.any { it < 0 }) return null
+    val total = counts.sum()
+    if (total <= 0) return null
+    val dividing = counts.drop(1).sum()
+    return RootTipMitoticIndexSummary(total, dividing, dividing.toDouble() / total * 100.0)
+}
+
 internal data class LinkageFrequencySummary(
     val parentalCount: Int,
     val recombinantCount: Int,
