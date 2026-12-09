@@ -203,3 +203,6 @@ These are original teaching and assessment guides. Learners must draw and descri
 ### Heredity practical extension — root-tip mitotic-index data
 
 The Heredity lesson's existing DNA/chromosome Virtual Lab includes a prepared root-tip slide observation and labelled biological drawing task. A structured count-and-calculation activity now allows learners to record interphase, prophase, metaphase, anaphase and telophase cells and calculate the mitotic index. This is intended as WAEC-style practical preparation based on the examination archive's specimen-observation and data-reporting style. It is not treated as proof of a current WAEC syllabus requirement: this crosswalk remains PROVISIONAL until a current WAEC-issued Biology syllabus is directly verified.
+
+
+**Rh(D) inheritance panel update (9 December 2026):** The Heredity Virtual Lab now includes a simplified D-antigen inheritance model as a tenth panel. This is a JAMB D2 teaching aid, not a complete Rh-system or clinical pregnancy-risk model. The Rh(D) inheritance and sensitisation content is not evidence that the WAEC syllabus strand is fully covered; current WAEC primary-syllabus verification remains open.
