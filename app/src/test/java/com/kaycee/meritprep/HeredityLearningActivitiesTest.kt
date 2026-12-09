@@ -286,6 +286,30 @@ class HeredityLearningActivitiesTest {
     }
 
     @Test
+    fun meiosisGameteCombinationsProduceCorrectDihybridZygotes() {
+        assertEquals("AaBb", combineDihybridGametes("AB", "ab"))
+        assertEquals("Aabb", combineDihybridGametes("Ab", "ab"))
+        assertEquals("aaBB", combineDihybridGametes("aB", "aB"))
+        assertEquals("aabb", combineDihybridGametes("ab", "ab"))
+    }
+
+    @Test
+    fun meiosisGameteCombinationRejectsInvalidGameteNotation() {
+        assertNull(combineDihybridGametes("", "ab"))
+        assertNull(combineDihybridGametes("AB", "aBz"))
+        assertNull(combineDihybridGametes("AX", "ab"))
+    }
+
+    @Test
+    fun meiosisAndFertilisationLabIsRegisteredAsTheThirteenthHeredityPanel() {
+        val source = java.io.File("src/main/java/com/kaycee/meritprep/HeredityLearningActivities.kt").readText()
+        assertTrue(source.contains("Meiosis & fertilisation"))
+        assertTrue(source.contains("MeiosisFertilisationLabPanel()"))
+        assertTrue(source.contains("Homologues separate in meiosis I"))
+        assertTrue(source.contains("random fertilisation"))
+    }
+
+    @Test
     fun dnaModelRejectsEmptyOrNonDnaCharacters() {
         assertNull(complementaryDnaStrand(""))
         assertNull(complementaryDnaStrand("ATGX"))
