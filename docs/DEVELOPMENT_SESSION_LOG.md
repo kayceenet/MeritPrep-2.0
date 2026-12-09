@@ -297,3 +297,16 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - The prior failed run [48216649740](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48216649740) remains recorded: 639 tests ran, one stale 30/90 assertion failed, and build/upload were skipped. Corrected by test commit `8135a22ad31c3c74b5c966daa0ef9e235df5d18a`.
 - Current inventory: 10 objectives, 22 teaching points, 32 checks and 96 mapped distractor explanations; checks `bio-heredity-31` and `-32` are WAEC-specific extensions.
 - Next action: continue the D2 statement-by-statement academic audit, preserving the 11 JAMB outcomes as the controlling scope and keeping WAEC extensions separate.
+
+
+## 2026-12-09 — Sickle-cell inheritance terminology and Rh feedback precision
+
+- Task: `BIO-D2-STATEMENT-AUDIT-001`; lesson: `bio-heredity`.
+- Academic audit finding: the medical-genetics teaching correctly used an HbA/HbS AS × AS model for the introductory 25% HbSS calculation, but the opening sentence could be read as implying that all sickle-cell disease is caused only by HbSS. The broader clinical spectrum includes HbSS, HbSC and HbS/β-thalassaemia.
+- Content correction: clarified that sickle-cell disease is a group of inherited haemoglobin disorders caused by inheriting HbS with another abnormal beta-globin allele; named HbSS, HbSC and HbS/β-thalassaemia. Explicitly labelled the Punnett exercise as the introductory HbA/HbS model, preserving the correct 25% probability for an HbSS conception in AS × AS under that model.
+- Additional correction: removed a duplicated sentence from the Rh sensitisation distractor feedback and made the antibody effect on a later Rh-positive pregnancy explicit.
+- Regression coverage: focused Heredity test now requires the HbSS, HbSC and HbS/β-thalassaemia terms and checks that the simplified HbA/HbS model remains stated alongside the probability example.
+- Commits: source `c51e191b6e8c64c95974620ab69a6b314aba9428`; focused test `a3a45e4f9536355ae04515420ebb63e1882eccb6`.
+- Verification: prior exact-head CI [48217086386](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48217086386) passed on `c9a3d80ed27db703644cf601359bda941d6927f3`, but it predates this source/test change. Current exact-head CI is required; no current-head build/artifact pass is claimed.
+- Status: Heredity remains IN DEVELOPMENT. This correction improves scientific precision; it does not constitute independent clinical review or completion of the D2 syllabus audit.
+- Next action: verify exact-head CI for this source/test/documentation batch, then continue review of the 11 JAMB D2 outcomes.
