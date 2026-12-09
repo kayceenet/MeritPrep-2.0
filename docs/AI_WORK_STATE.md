@@ -4,7 +4,7 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest code/test batch:** `1525be5c6fe9a1c721c92ab65de28622dd9e6025` (adds direct GMO biosafety and genetic-counselling assessments `bio-heredity-28` and `-29`).  
+**Latest code/test batch:** `b74f0d75e08ec55a5085b3d351526fbd2f498198` (adds explicit GMO non-target-effects wording and cross-breeding data interpretation check `bio-heredity-30`; updates regression counts).  
 **Related PR:** [#6](https://github.com/kayceenet/MeritPrep-2.0/pull/6)
 
 ## Current work item
