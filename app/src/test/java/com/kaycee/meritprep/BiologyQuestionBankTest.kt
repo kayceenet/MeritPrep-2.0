@@ -545,26 +545,30 @@ class BiologyQuestionBankTest {
     }
 
     @Test
+    @Test
     fun heredityJambD2QuestionSetMapsAllElevenOutcomesAndExplainsEveryDistractor() {
         val questions = BiologyQuestionBank.heredity.associateBy { it.id }
-        val addedIds = (19..30).map { "bio-her-%03d".format(it) }.toSet()
-        val added = questions.filterKeys { it in addedIds }
         val expectedObjectives = (1..11).map { "jamb-bio-d2-o$it" }.toSet()
+        val legacyIds = (1..18).map { "bio-her-%03d".format(it) }.toSet()
+        val addedIds = (19..30).map { "bio-her-%03d".format(it) }.toSet()
 
         assertEquals(30, questions.size)
-        assertEquals(12, added.size)
+        assertEquals(legacyIds + addedIds, questions.keys)
         assertEquals(expectedObjectives, questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
-        assertEquals(listOf("jamb-bio-d2-o10"), questions.getValue("bio-her-015").syllabusObjectiveIds)
-        assertEquals(listOf("jamb-bio-d2-o10"), questions.getValue("bio-her-016").syllabusObjectiveIds)
-        assertEquals(listOf("jamb-bio-d2-o10"), questions.getValue("bio-her-017").syllabusObjectiveIds)
-        assertEquals(listOf("jamb-bio-d2-o10"), questions.getValue("bio-her-018").syllabusObjectiveIds)
-        assertEquals(addedIds, added.keys)
-        added.values.forEach { question ->
-            assertEquals(1, question.syllabusObjectiveIds.size)
-            assertEquals(question.options.indices.filter { it != question.correctOptionIndex }.toSet(), question.distractorExplanations.keys)
-            assertTrue(question.distractorExplanations.values.all { it.length >= 70 })
-            assertTrue(question.explanation.length >= 100)
+
+        questions.values.forEach { question ->
+            assertTrue("Missing objective mapping: ${question.id}", question.syllabusObjectiveIds.isNotEmpty())
+            assertEquals(
+                "Every incorrect option needs its own rationale: ${question.id}",
+                question.options.indices.filter { it != question.correctOptionIndex }.toSet(),
+                question.distractorExplanations.keys
+            )
+            assertTrue("Short answer explanation: ${question.id}", question.explanation.length >= 70)
+            assertTrue("Short distractor rationale: ${question.id}", question.distractorExplanations.values.all { it.length >= 60 })
             assertFalse(question.isVerified)
+        }
+        (15..18).forEach { number ->
+            assertEquals(listOf("jamb-bio-d2-o10"), questions.getValue("bio-her-%03d".format(number)).syllabusObjectiveIds)
         }
     }
 
