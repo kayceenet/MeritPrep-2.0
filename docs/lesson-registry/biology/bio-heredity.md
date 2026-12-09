@@ -11,8 +11,8 @@
 - Catalogue identity: `bio-heredity`, “Heredity and genetics”, in `LearningCatalog.kt`.
 - Canonical deep lesson content: `JambBiologyHeredityContent.kt`, dispatched through `JambBiologyDeepContent.forTopic("bio-heredity")`.
 - Virtual Lab stage: `HeredityInheritanceLab()` in `HeredityLearningActivities.kt`.
-- Applied Project stage: `HeredityBreedingProject()` in `HeredityLearningActivities.kt`.
-- Project rubric: `heredityBreedingProjectRubric` in `HeredityLearningActivities.kt`.
+- Applied Project stage: `HeredityBreedingProject()`, `RecombinantMedicalProductCaseStudyProject()`, `GmoBiosafetyCaseStudyProject()` and `GeneTherapyCaseStudyProject()` in `HeredityLearningActivities.kt`.
+- Project rubrics: `heredityBreedingProjectRubric`, `gmoBiosafetyCaseStudyRubric` and `geneTherapyCaseStudyRubric` in `HeredityLearningActivities.kt`.
 - Project reasoning checks: `heredityBreedingProjectVerificationQuestions()` in `LearningCatalog.kt`, dispatched by `TopicMasteryProjectVerification`.
 - Tests: `JambBiologyDeepContentTest.kt`, `HeredityLearningActivitiesTest.kt` and `LearningCatalogTest.kt`.
 
@@ -362,3 +362,10 @@ Model regression tests cover unassessed evidence, the requirement to document a 
 The statement-level audit found that the earlier outcome mapping for `bio-her-010` (a general mutation-definition question) was too broad for the random-fertilisation outcome. The item has been rewritten to ask which DNA change could produce a heritable variation when it occurs in a cell lineage contributing to gametes, and is now mapped to outcome o1 (heritable/non-heritable characters). Outcome o4 is now supported by direct independent-assortment and random-fertilisation items `bio-her-008` and `bio-her-022`.
 
 Added four original questions: `bio-her-034` and `-035` directly assess DNA nucleotide and double-helix structure (o2); `bio-her-036` assesses ABO genotype/phenotype (o9); `bio-her-037` assesses Rh(D) sensitisation and antenatal-care context (o9). The bank now contains 37 Heredity questions; the complete Biology bank contains 320 questions, with correct-answer positions balanced at 80 per option. Tests assert the new D2 mappings and total/balance. Exact-head CI is pending.
+
+
+### Gene-therapy Project-stage case study — 9 December 2026
+
+A focused stage audit found that the lesson explained somatic and germline gene therapy and `bio-heredity-16` directly checks the distinction, but the existing Project stage's case work covered recombinant medical products and GMO biosafety only. Added `GeneTherapyCaseStudyProject()` as a separate case study, routed within the existing `bio-heredity` Project stage. Its 20-mark rubric assesses the condition/genetic target, target-cell class, delivery/editing approach, evidence and treatment limits, immune/unintended effects, consent/privacy/access/equity and source quality/uncertainty. The activity explicitly prohibits treating it as medical advice or a treatment recommendation.
+
+Regression test: `geneTherapyCaseStudyHasCompleteTwentyMarkEthicsAndEvidenceRubric`. Implementation commits: `b0c79f6c841a40cbba6b2ce5dd131445e1341d7c` (case-study UI/rubric), `e85ca18315159470921d97127cc1f6784381db57` (Project-stage route), `ea0c93c46980cd1e1c2c735136508f897bfbaebe` (rubric test). Exact-head CI is pending; academic review, WAEC primary-source verification and device acceptance remain open.
