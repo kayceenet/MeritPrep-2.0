@@ -731,3 +731,13 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Expanded the shared Heredity Project verification set from six to eight questions and updated the regression test for both new items. No lesson IDs, D2 outcome mappings, project rubrics or quiz-bank counts changed.
 - Source commit `4afebecc6a445190d3dcc025f0d6a182e6e32183`; test commit `555a1371871c55f6eb1dc24e09a9797bb67764fb`.
 - Exact-head CI pending; academic review, WAEC primary-syllabus verification and physical-device acceptance remain open.
+
+
+### 9 December 2026 — D2 outcome 8 gene-therapy Virtual Lab extension
+
+- Added a distinct gene-therapy evidence-review Virtual Lab panel, bringing the Heredity lab inventory to twelve panels.
+- Students choose somatic/germline target and gene addition/editing/silencing approach, then review seven evidence domains and identify outstanding questions.
+- The model explains inheritance implications and avoids clinical advice, treatment ranking, risk calculation or numerical safety scoring.
+- Added regression tests for somatic/germline distinctions and complete partitioning of recorded versus outstanding evidence.
+- Source `bd2a4756dd6ca9dd8bf2708b3daaa4036d706a6b`; tests `829cfbe3797f08d7e7b76d8dc6f5dc3af20c5eae`; interpolation correction `60a293ac6dcb439e4f8d1ed1d0bd7d2054f9a734`.
+- Exact-head CI pending; D2 academic review, current WAEC syllabus verification and physical-device acceptance remain open.
