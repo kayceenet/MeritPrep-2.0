@@ -467,6 +467,10 @@ class JambBiologyDeepContentTest {
         assertTrue(biosafetyAnswer.contains("non-target effects"))
         assertTrue(biosafetyAnswer.contains("monitoring"))
 
+        val dihybridTeaching = objectives[9].points[1].teaching
+        assertTrue(dihybridTeaching.contains("calculate ratios or probabilities when requested"))
+        assertFalse(dihybridTeaching.contains("formal probability computation is not required"))
+
         val dihybridCheck = checks.single { it.id == "bio-heredity-32" }
         assertEquals(1, dihybridCheck.pointIndex)
         assertTrue(dihybridCheck.question.contains("AaBb × AaBb"))
