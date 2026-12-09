@@ -430,7 +430,7 @@ internal fun HeredityBreedingProject() {
                     heredityBreedingProjectRubric.forEach { (criterion,marks) ->
                         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
                             Text(criterion,modifier=Modifier.weight(1f),style=MaterialTheme.typography.bodySmall)
-                            Text("$"+"{marks}",fontWeight=FontWeight.SemiBold)
+                            Text("$marks",fontWeight=FontWeight.SemiBold)
                         }
                     }
                     Text("Total: ${heredityBreedingProjectRubric.sumOf { it.second }} marks",fontWeight=FontWeight.Bold)
