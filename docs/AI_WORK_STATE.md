@@ -9,18 +9,18 @@
 ## Current work item
 
 - **Task ID:** `BIO-D2-STATEMENT-AUDIT-001`
-- **Status:** IN DEVELOPMENT. Objective 6 teaching and the existing breeding project were already present. A distinct inbreeding/outbreeding Virtual Lab investigation is now implemented, using the existing Mendelian cross engine; a focused regression test was added. Exact-head CI for implementation commit `2e47b0fd71c35d2793187e0777a159f9265c7aaa` was queued/running when this handover update began; its result must be checked. CI for the documentation commit is also required.
+- **Status:** IN DEVELOPMENT. The Objective 6 breeding-risk Virtual Lab and focused regression test are implemented. Exact-head CI 48241646771 passed tests, debug APK build and artifact upload on documentation head dad050aa3699b640b9d2225a5f03b8d1ef6660db. A D2 quiz-bank expansion is now implemented: 12 new questions (bio-her-019–bio-her-030) map across all eleven D2 outcomes and include three item-specific distractor explanations each. This new batch requires exact-head CI.
 - **Subject / lesson:** Biology / `bio-heredity` — Heredity and Genetics.
 - **Syllabus topic:** JAMB D2 — Heredity, with separately labelled WAEC extensions.
 - **Current subtopic:** Objective 6 — apply heredity to agricultural breeding and compare inbreeding with outbreeding.
 - **Completed in this slice:** Added an eighth Virtual Lab tab, “Breeding risk”, with selectable parent genotypes and live expected offspring genotype proportions. It contrasts a known carrier × carrier cross (Aa × Aa: 25% AA, 50% Aa, 25% aa) with a known carrier × homozygous-dominant cross (Aa × AA: 50% AA, 50% Aa, 0% aa). The panel explicitly explains that these outcomes follow from the specified parental genotypes, not from kinship labels alone; an unrelated partner is not automatically AA. It explains increased homozygosity and possible expression of existing recessive alleles under inbreeding, the potential heterozygosity benefit and trade-offs of outbreeding, and the single-locus model's limits.
 - **Existing resources preserved:** Objective 6 teaching points 0–2, checks `bio-heredity-11`, `-12`, `-23`, `-27`, maize-kernel data practical and 26-mark breeding project remain in place. The new lab does not replace or duplicate the data-counting activity or project.
-- **Assessment inventory:** 10 objectives, 22 teaching points, 36 concept checks, 108 mapped distractor explanations. Biology question bank: 301 items; correct-option positions A/B/C/D = 76/75/75/75. No concept-check ID or question-bank item was added.
+- **Assessment inventory:** 10 objectives, 22 teaching points, 36 concept checks, 108 mapped concept-check distractor explanations. Biology question bank: 313 items; correct-option positions A/B/C/D = 79/78/78/78. Heredity bank: 30 items, including 12 newly mapped D2 questions covering all eleven outcomes. No deep concept-check ID was added.
 - **Regression test:** `breedingRiskInvestigationDistinguishesSpecifiedCarrierCrossFromAaByAaCross` checks the 25% recessive-homozygote outcome for Aa × Aa and the 0% outcome for Aa × AA under the stated model.
 - **Verification:** Previous exact-head CI [48240302015](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48240302015) passed on `29a1a857ea9e7d3ffd490788ad6a9c92f5c9190f`; it verifies the preceding X-linked assertion correction, not this lab. CI [48241231801](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48241231801) targets implementation head `2e47b0fd71c35d2793187e0777a159f9265c7aaa`; check final status and test/build/artifact steps. The exact documentation-head CI will supersede it if the implementation-head run is cancelled by this documentation commit.
 - **Files changed in implementation:** `app/src/main/java/com/kaycee/meritprep/HeredityLearningActivities.kt`; `app/src/test/java/com/kaycee/meritprep/HeredityLearningActivitiesTest.kt`. Documentation in this batch: this file, master register, Heredity lesson registry, JAMB Biology crosswalk and session log.
 - **Outstanding:** exact-head CI and APK artifact verification; independent Biology review; full review of all 11 D2 outcomes; WAEC primary-source verification; external-resource rights validation; practical-method review; physical-device acceptance.
-- **Next action:** Verify CI for the exact documentation commit. If green, continue the D2 statement-level question-bank and assessment review; retain the 36-check inventory unless a documented coverage gap requires a targeted new check.
+- **Next action:** Verify exact-head CI for the D2 question-bank expansion. If green, continue the statement-by-statement academic quality review of D2 items and legacy question mappings; retain the 36-check inventory unless a documented coverage gap requires a targeted new check.
 
 ## Rules for keeping this state live
 
@@ -58,3 +58,14 @@
 - Added regression test `breedingRiskInvestigationDistinguishesSpecifiedCarrierCrossFromAaByAaCross`.
 - Implementation commits: source `b78bed6a7dc841b39426af23c9ed4999be1cf7fe`; test `2e47b0fd71c35d2793187e0777a159f9265c7aaa`.
 - Exact-head CI for the implementation head is pending final inspection. Documentation commit is the current handover update; verify its exact-head CI before continuing.
+
+
+## 2026-12-09 — D2 quiz-stage question-bank expansion (implementation pending CI)
+
+- Audit found the existing 18-item Heredity bank did not directly cover all eleven JAMB D2 outcomes and lacked objective-level mapping/distractor explanations on its legacy items.
+- Added 12 original items, bio-her-019–bio-her-030, spanning all eleven D2 outcome IDs. Each new item has one syllabus objective mapping, a worked correct-answer explanation and three distinct option-specific distractor explanations.
+- Preserved the original 18 items and all existing IDs. No deep concept-check ID or lesson objective was changed.
+- The Biology bank grows from 301 to 313 items; answer-key distribution remains balanced at A/B/C/D = 79/78/78/78.
+- Regression tests update aggregate counts and verify all eleven outcome mappings, stable IDs and distractor coverage.
+- Files: BiologyQuestionBank.kt; BiologyQuestionBankTest.kt; Heredity registry; JAMB Biology crosswalk; master register; this state file; session log.
+- Implementation status: source and tests edited; commit and exact-head CI pending. Academic review, current WAEC source confirmation and device acceptance remain open.

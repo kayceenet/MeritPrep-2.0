@@ -250,3 +250,22 @@ Regression: `xLinkedWorkedExampleDistinguishesOverallAndConditionalRiskAndPedigr
 The lesson's Objective 6, points 0–2, existing checks `bio-heredity-11`, `-12`, `-23`, `-27`, maize data activity and 26-mark breeding project were preserved. A distinct “Breeding risk” panel was added to the Heredity Virtual Lab. Learners choose known parental genotypes and compare expected outcomes for Aa × Aa (25% aa) and Aa × AA (0% aa) under a single-gene complete-dominance model. The explanation stresses that these results follow from the stated parental genotypes and cannot be attributed to relatedness alone; an unrelated mate is not necessarily AA. It discusses inbreeding-related homozygosity and exposure of existing recessive alleles, alongside outbreeding trade-offs.
 
 Regression: `breedingRiskInvestigationDistinguishesSpecifiedCarrierCrossFromAaByAaCross`. No new syllabus outcome, teaching point, concept-check ID or question-bank item. Technical and independent academic verification remain pending.
+
+
+### D2 quiz-stage question-bank expansion — 9 December 2026
+
+A focused audit found that the pre-existing Heredity bank contained 18 items, with no explicit D2 objective mapping or option-specific distractor explanations for those legacy items. Twelve additional original practice questions have now been added as bio-her-019–bio-her-030 without renumbering or replacing the existing questions. The new set explicitly maps across all eleven JAMB D2 outcome IDs (jamb-bio-d2-o1–o11) and provides a distinct explanation for each incorrect option.
+
+Coverage added:
+- Heritable versus acquired characteristics and evidence of inheritance.
+- DNA double-helix structure and complementary base pairing.
+- Reduction division in meiosis I and homologous-chromosome separation.
+- Random fertilisation as a source of variation, distinguished from crossing over.
+- Interpretation of observed versus expected offspring data in a test cross.
+- Selection and evaluation after crop cross-breeding.
+- Inbreeding/outbreeding effects without deterministic or absolute claims.
+- Case-specific GMO biosafety and somatic gene therapy.
+- HbAS × HbAS conception probability and the distinction between ABO/Rh typing and haemoglobin-genotype testing.
+- Paternal X-linked inheritance in the common XX/XY model.
+
+The 12 added items use three correct answers at each option position A–D. The complete Biology bank therefore increases from 301 to 313 items, retaining a balanced aggregate key distribution of A=79, B=78, C=78, D=78. Automated tests assert all eleven D2 outcome mappings, stable IDs, option-specific distractor explanations and the revised bank totals. This is implementation and automated traceability evidence; it is not independent academic approval or a claim that all legacy bank items have been fully audited.

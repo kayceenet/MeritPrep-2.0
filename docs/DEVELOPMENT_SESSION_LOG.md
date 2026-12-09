@@ -525,3 +525,17 @@ The first D2 test update used a file-wide replacement that also altered the unre
 - **Commits:** Source `b78bed6a7dc841b39426af23c9ed4999be1cf7fe`; test `2e47b0fd71c35d2793187e0777a159f9265c7aaa`.
 - **Verification:** Exact-head CI run 48241231801 was queued/running for the implementation head when the documentation update began. Verify the exact documentation-head workflow; do not claim APK/device acceptance until confirmed.
 - **Next action:** Verify exact-head Android CI; if green, continue D2 question-bank/assessment quality review and preserve current concept-check count unless a genuine statement-level gap is proven.
+
+
+## 2026-12-09 — D2 Heredity quiz-stage assessment expansion
+
+- Agent/contributor: ChatGPT development session
+- Repository / branch: kayceenet/MeritPrep-2.0 / content/jamb-syllabus-depth-phase-1
+- Starting HEAD: dad050aa3699b640b9d2225a5f03b8d1ef6660db
+- Task: BIO-D2-STATEMENT-AUDIT-001
+- Audit finding: the existing Heredity quiz bank had 18 items. It did not directly cover all eleven JAMB D2 outcomes, and its legacy entries lacked explicit D2 objective mappings and option-specific distractor explanations.
+- Implementation: added twelve original items bio-her-019–bio-her-030, mapped across jamb-bio-d2-o1–jamb-bio-d2-o11. The questions assess heritable/acquired traits, DNA structure, meiosis I, random fertilisation, cross-breeding data, crop selection, inbreeding/outbreeding, GMO biosafety, somatic gene therapy, sickle-cell counselling, ABO/Rh versus haemoglobin-genotype testing, and X-linked inheritance.
+- Each new item includes a reasoned correct-answer explanation and three individual distractor explanations. The original 18 items and stable IDs were retained.
+- Biology bank inventory increases from 301 to 313. The twelve new keys are evenly distributed (three each at A, B, C and D); aggregate distribution is A=79, B=78, C=78, D=78.
+- Regression added to BiologyQuestionBankTest.kt for all eleven outcome mappings, twelve new stable IDs and complete distractor coverage; aggregate bank count/key-distribution assertions updated.
+- Status: implementation prepared; commit and exact-head CI evidence pending. No independent academic approval, WAEC primary-source confirmation or device verification is claimed.
