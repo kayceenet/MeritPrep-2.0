@@ -57,11 +57,11 @@ class JambBiologyHeredityContentTest {
         assertEquals(1, checks.getValue("bio-heredity-03").pointIndex)
         assertEquals(1, checks.getValue("bio-heredity-34").pointIndex)
         assertEquals(0, checks.getValue("bio-heredity-35").pointIndex)
-        assertEquals(1, checks.getValue("bio-heredity-36").pointIndex)
+        assertEquals(0, checks.getValue("bio-heredity-36").pointIndex)
         assertTrue(checks.getValue("bio-heredity-33").question.contains("homologous chromosomes", ignoreCase = true))
         assertTrue(checks.getValue("bio-heredity-34").question.contains("reduces the chromosome number"))
         assertTrue(checks.getValue("bio-heredity-35").question.contains("independent assortment"))
-        assertTrue(checks.getValue("bio-heredity-36").question.contains("siblings may differ genetically"))
+        assertTrue(checks.getValue("bio-heredity-36").question.contains("genes are close together"))
     }
 
     @Test
