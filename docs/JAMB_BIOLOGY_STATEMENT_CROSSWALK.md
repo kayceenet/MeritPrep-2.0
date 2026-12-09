@@ -509,6 +509,19 @@ The E1 lesson's six instructional objectives are grouped under the two official 
 
 The source content and regression tests confirm six instructional objectives, twelve teaching points, twenty-four stable concept checks (four per objective), and seventy-two option-specific distractor explanations. Each point has teaching text, an example and an examination-focus note. The six-stage route is Concepts → Examples → Context (antibiotic-resistance case) → Virtual Lab (`NaturalSelectionInquiryActivity()`) → Project (`EvolutionSelectionProject()`, 26 marks) → Quiz (ten original questions, four directly mapped to E1). This is a repository traceability audit; it does not constitute independent academic sign-off.
 
+### E2 statement-to-teaching/check traceability — 9 December 2026
+
+The E2 lesson's six instructional objectives are mapped to the four official JAMB objective statements (one general evidence objective and three specific objectives).
+
+| Official JAMB objective (repository key) | Internal teaching objectives | Direct concept checks | Direct practice items |
+|---|---|---|---|
+| General: know evidence in support of organic evolution (`jamb-bio-e2-o1`) | Objectives 1–6 | All 28 checks, `bio-evolution-evidence-01`–`-28` | `bio-evo-e-001`–`-005`, `-007`–`-010` |
+| Fossil records, comparative anatomy, physiology and embryology (`jamb-bio-e2-o2`) | Objectives 1–4 | `bio-evolution-evidence-01`–`-16`, plus `-25` | `bio-evo-e-001`–`-004`, `-007`, `-008` |
+| Evolutionary trends in plants and animals (`jamb-bio-e2-o3`) | Objective 6 | `bio-evolution-evidence-21`–`-24`, `-27`, `-28` | `bio-evo-e-009`, `bio-evo-e-010` |
+| Modern evolutionary theories, genetic studies and mutation (`jamb-bio-e2-o4`) | Objective 5 | `bio-evolution-evidence-17`–`-20`, plus `-26` | `bio-evo-e-005` |
+
+The lesson contains six instructional objectives, twelve teaching points, 28 stable concept checks and 84 option-specific distractor explanations. Check distribution is 4/4/5/4/5/6 by objective; both teaching points in each objective have mapped checks. The six-stage evidence is Concepts (objective/point/check structure), Examples (each teaching point), Context (island/mainland lizard anatomy and DNA comparison), Virtual Lab (stratigraphy), Project (26-mark five-category evidence matrix), and Quiz (ten items, nine directly mapped to E2). Four separately labelled WAEC-style written theory tasks total 27 marks. Biogeography remains supporting enrichment and is not counted as a directly named E2 requirement. This traceability record does not constitute independent academic sign-off.
+
 ### E1/E2 Context and practice-mapping audit — 9 December 2026
 
 The Context stage now has distinct scenarios for both Evolution lessons. E1 uses antibiotic resistance to assess pre-existing heritable variation, differential survival/reproduction and allele-frequency change without teleological mutation claims. E2 uses an island/mainland lizard comparison to combine homologous limb anatomy and DNA similarity while avoiding unsupported direct-ancestor claims. The scenario regression tests are `evolutionTheoryContextExplainsAntibioticResistanceThroughNaturalSelection` and `evolutionEvidenceContextCombinesHomologyAndMolecularEvidenceWithoutClaimingDirectAncestry`.
