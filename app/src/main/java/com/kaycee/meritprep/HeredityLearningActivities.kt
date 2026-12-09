@@ -328,6 +328,62 @@ internal fun HeredityBreedingProject() {
     }
 }
 
+internal val recombinantMedicalProductProjectRubric = listOf(
+    "Explain the product's biological role and intended medical or diagnostic use" to 3,
+    "Describe the gene of interest, expression construct and host-selection rationale" to 4,
+    "Explain the production sequence from host expression to product recovery" to 4,
+    "Describe product-specific processing and purification needs" to 3,
+    "Select relevant identity, activity/potency, purity and safety checks" to 3,
+    "Evaluate biosafety, ethics, limitations and source reliability" to 3
+)
+
+@Composable
+internal fun RecombinantMedicalProductCaseStudyProject() {
+    var selectedProduct by remember { mutableStateOf(RecombinantMedicalProduct.INSULIN) }
+    val profile=recombinantProductLearningProfile(selectedProduct)
+    val stages=recombinantProductionStages(selectedProduct)
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            Text("Applied biotechnology project: recombinant medical-product case study",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+            Text("Choose one product and prepare a referenced case study explaining how recombinant DNA can support its production. This is a research and process-design exercise, not a proposal to manufacture or administer a medicine.")
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+                RecombinantMedicalProduct.entries.forEach { product ->
+                    FilterChip(selected=selectedProduct==product,onClick={selectedProduct=product},label={Text(product.label)})
+                }
+            }
+            Text(profile.productRole,fontWeight=FontWeight.SemiBold)
+            Text("Intended application: " + profile.application)
+            Text("Host-selection consideration: " + profile.hostConsideration)
+            Text("Your report must explain:",fontWeight=FontWeight.SemiBold)
+            listOf(
+                "The product's function and the problem it is intended to address.",
+                "The gene of interest, expression vector and reason for selecting a suitable host.",
+                "How the host is selected, cultured and used to express the required protein.",
+                "How the product is recovered, processed and purified.",
+                "Which identity, activity or potency, purity and safety tests are appropriate.",
+                "Possible biosafety, ethical, access and regulatory considerations, with limitations of the evidence."
+            ).forEachIndexed { index,item -> Text("${index+1}. $item") }
+            Text("Process framework",fontWeight=FontWeight.SemiBold)
+            stages.forEachIndexed { index,stage ->
+                Text("${index+1}. ${stage.first}: ${stage.second}",style=MaterialTheme.typography.bodySmall)
+            }
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
+                    Text("Case-study assessment rubric — 20 marks",fontWeight=FontWeight.Bold)
+                    recombinantMedicalProductProjectRubric.forEach { (criterion,marks) ->
+                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                            Text(criterion,modifier=Modifier.weight(1f),style=MaterialTheme.typography.bodySmall)
+                            Text("$marks",fontWeight=FontWeight.SemiBold)
+                        }
+                    }
+                    Text("Total: ${recombinantMedicalProductProjectRubric.sumOf { it.second }} marks",fontWeight=FontWeight.Bold)
+                }
+            }
+            Text("Use reliable educational or scientific sources and cite them. Do not treat this simplified framework as a validated manufacturing protocol, clinical recommendation or evidence that every host can produce every protein.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
 @Composable
 private fun MaizeCobDataPanel() {
     var dominant by remember { mutableStateOf("30") }
