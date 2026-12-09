@@ -602,6 +602,25 @@ class BiologyQuestionBankTest {
     }
 
     @Test
+    fun heredityOutcomeFiveDirectlyAssessesObservedExpectedReplicateAndControlledData() {
+        val questions = BiologyQuestionBank.heredity.associateBy { it.id }
+        val observed = questions.getValue("bio-her-038")
+        val expected = questions.getValue("bio-her-039")
+        val replicate = questions.getValue("bio-her-040")
+        val controls = questions.getValue("bio-her-041")
+        assertTrue(observed.prompt.contains("76 purple-flowered"))
+        assertTrue(observed.explanation.contains("sampling variation"))
+        assertTrue(expected.explanation.contains("160 ÷ 4 = 40"))
+        assertTrue(replicate.prompt.contains("cob A") && replicate.prompt.contains("cob B"))
+        assertTrue(replicate.explanation.contains("81:27"))
+        assertTrue(controls.options[controls.correctOptionIndex].contains("same controlled conditions"))
+        listOf(observed, expected, replicate, controls).forEach { question ->
+            assertEquals(listOf("jamb-bio-d2-o5"), question.syllabusObjectiveIds)
+            assertEquals(question.options.indices.filter { it != question.correctOptionIndex }.toSet(), question.distractorExplanations.keys)
+        }
+    }
+
+    @Test
     fun biotechnologyBankHasUniqueIdsAndValidKeys() {
         val questions = BiologyQuestionBank.biotechnology
         assertTrue(questions.size >= 10)
@@ -650,7 +669,7 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem() {
         val questions = BiologyQuestionBank.all
-        assertEquals(320, questions.size)
+        assertEquals(324, questions.size)
         assertEquals(questions.size, questions.map { it.prompt.trim().lowercase() }.toSet().size)
         questions.forEach { question ->
             assertTrue(question.options.all { it.isNotBlank() })
