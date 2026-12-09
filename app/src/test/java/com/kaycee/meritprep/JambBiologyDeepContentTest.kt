@@ -423,9 +423,9 @@ class JambBiologyDeepContentTest {
         assertEquals(10, objectives.size)
         assertEquals(22, objectives.sumOf { it.points.size })
         val checks = objectives.flatMap { it.checks }
-        assertEquals(31, checks.size)
-        assertEquals(31, checks.map { it.id }.toSet().size)
-        assertEquals(93, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(32, checks.size)
+        assertEquals(32, checks.map { it.id }.toSet().size)
+        assertEquals(96, checks.sumOf { it.distractorExplanations.size })
         val recombinantProductsCheck = checks.single { it.id == "bio-heredity-24" }
         assertEquals(0, recombinantProductsCheck.pointIndex)
         val namedProductsAnswer = recombinantProductsCheck.options[recombinantProductsCheck.answer].lowercase()
@@ -452,6 +452,12 @@ class JambBiologyDeepContentTest {
         assertTrue(biosafetyAnswer.contains("gene flow"))
         assertTrue(biosafetyAnswer.contains("non-target effects"))
         assertTrue(biosafetyAnswer.contains("monitoring"))
+
+        val dihybridCheck = checks.single { it.id == "bio-heredity-32" }
+        assertEquals(1, dihybridCheck.pointIndex)
+        assertTrue(dihybridCheck.question.contains("AaBb × AaBb"))
+        assertTrue(dihybridCheck.options[dihybridCheck.answer].contains("9:3:3:1"))
+        assertTrue(dihybridCheck.explanation.contains("independently"))
 
         val rootTipPracticalCheck = checks.single { it.id == "bio-heredity-31" }
         assertEquals(2, rootTipPracticalCheck.pointIndex)
