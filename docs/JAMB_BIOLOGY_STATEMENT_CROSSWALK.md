@@ -307,3 +307,8 @@ The lesson previously stated categorically that WAEC does not require formal com
 ### D2 cross-breeding practical — environment-group evidence (9 December 2026)
 
 The structured breeding investigation now summarises individual offspring records by replicate and by recorded environmental condition, reporting the target-trait count, group sample size and observed percentage for each. This strengthens the practical evidence for analysing breeding outcomes and discussing environmental influences. It does not establish environmental causation: the learner must consider genotype, controls, sample size, repeatability and confounding variables. This is supporting practical evidence for the cross-breeding/data-analysis outcomes, not independent academic sign-off.
+
+
+### D2 DNA model — supporting molecular-process explanation (9 December 2026)
+
+The Heredity Virtual Lab's DNA panel accepts a DNA strand and generates the antiparallel complementary sequence, then displays two daughter molecules each containing one parental and one newly synthesised strand. A five-stage guided explanation now adds helicase, primase/RNA primers, DNA polymerase 5′→3′ synthesis, leading/lagging strand processing with Okazaki fragments and ligase, and proofreading/repair. This is supporting molecular-biology depth around the DNA structure/transmission statements; do not count replication-stage detail as an additional standalone JAMB D2 candidate objective. The guided explanation is not a physical experiment.
