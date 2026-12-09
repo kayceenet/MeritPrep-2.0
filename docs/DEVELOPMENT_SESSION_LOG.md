@@ -643,3 +643,18 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Commits: `b34de4b` model, `1e1c534` tests, `32a0db3` Compose panel.
 - CI and APK build on the final documentation head remain pending. Physical-device verification has not been performed.
 - Next: exact-head CI, inspect artifact, then continue the D2 outcome-to-assessment audit. WAEC primary-syllabus verification and independent academic review remain open.
+
+
+## 2026-12-09 — Rh(D) inheritance Virtual Lab extension
+
+- Repository / branch: `kayceenet/MeritPrep-2.0` / `content/jamb-syllabus-depth-phase-1`
+- Starting implementation head: `f9630fe7e5fa57dfc73dc040a95d5a77dd7f9d31`
+- Task: `BIO-D2-STATEMENT-AUDIT-001`, Biology / `bio-heredity`.
+- Audit finding: the counselling lesson already explained Rh(D) sensitisation, but the Virtual Lab had no separate interactive model for inheritance of the D antigen. Reusing the haemoglobin or ABO simulator would conflate distinct inheritance systems.
+- Implementation: added `RhDInheritanceSimulation` with DD, Dd and dd parent genotypes, gamete combinations, offspring genotype counts and Rh(D) phenotype percentages. Added a tenth Virtual Lab panel. The panel states that Rh(D)-positive phenotype may be DD or Dd, separates inherited antigen status from maternal anti-D sensitisation, and warns that this is not a complete Rh system or clinical pregnancy-risk tool.
+- Regression tests: `heterozygousPositiveByNegativeCrossGivesHalfPositiveAndHalfNegative`; `twoNegativeParentsCanOnlyProduceNegativeOffspringInThisModel`; `everyParentalCombinationHasFourOutcomesAndProbabilitiesTotalOneHundred`.
+- Commits: UI `9c84122051a62496736b18eafac11e4f3e3a859a`; model `e4f602c29a80b61770ad3f74c606478b01bb0508`; test `12945296f49abaadcfa0fee8ed6adca55de93a63`.
+- Exact-head CI: run [48298957770](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48298957770) is pending/running on the final implementation head at time of this entry. No pass or APK artifact is claimed yet.
+- Existing preceding batch CI: run [48298159708](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48298159708) passed on `f9630fe7e5fa57dfc73dc040a95d5a77dd7f9d31`.
+- Remaining gates: D2 statement-level academic evidence audit, WAEC primary syllabus verification, independent Biology review, external-resource rights review and physical-device acceptance.
+- Next task: verify exact-head CI for the Rh(D) batch, then continue the D2 statement-level audit without duplicating existing material.
