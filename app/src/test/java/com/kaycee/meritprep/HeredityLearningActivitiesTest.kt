@@ -112,6 +112,22 @@ class HeredityLearningActivitiesTest {
     }
 
     @Test
+    fun breedingRiskInvestigationDistinguishesSpecifiedCarrierCrossFromAaByAaCross() {
+        val relatedCarrierCross = MendelianInheritanceSimulation.evaluate(
+            MendelianGenotype.HETEROZYGOUS, MendelianGenotype.HETEROZYGOUS
+        )
+        val lessRelatedKnownNonCarrierCross = MendelianInheritanceSimulation.evaluate(
+            MendelianGenotype.HETEROZYGOUS, MendelianGenotype.HOMOZYGOUS_DOMINANT
+        )
+
+        assertEquals(25.0, relatedCarrierCross.recessivePhenotypePercentage, 0.000001)
+        assertEquals(50.0, relatedCarrierCross.outcomes.first { it.genotype == "Aa" }.percentage, 0.000001)
+        assertEquals(0.0, lessRelatedKnownNonCarrierCross.recessivePhenotypePercentage, 0.000001)
+        assertEquals(50.0, lessRelatedKnownNonCarrierCross.outcomes.first { it.genotype == "Aa" }.percentage, 0.000001)
+        assertTrue(lessRelatedKnownNonCarrierCross.outcomes.none { it.genotype == "aa" })
+    }
+
+    @Test
     fun dnaModelBuildsComplementaryStrandInTemplateOrder() {
         assertEquals("TACG", complementaryDnaStrand("ATGC"))
         assertEquals("TACG", complementaryDnaStrand("at gc"))
