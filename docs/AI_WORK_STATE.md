@@ -4,22 +4,22 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest verified head:** `6afc6fbcf255c676c60e93f8f113b5868995cb5e`. Exact-head Android CI [48222415164](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48222415164) passed unit tests, debug APK build and upload. Artifact: `MeritPrep-debug-apk`, ID `16245827618`, SHA-256 `41d7d725bd96502a7ad67809c265369f28f10f25955365f448c26b76d459797b`, expires 23 Dec 2026.  
-**Latest unverified batch:** Linkage assessment correction source commit `7655b1adaeb1a428f7d468555b08513b28e704ae`; regression-test commit `e5f417a0fdc58f562aaaff7fcffde8a3851d0ad3`. Exact-head CI for these changes is pending.
+**Latest verified baseline:** `6afc6fbcf255c676c60e93f8f113b5868995cb5e`. Exact-head Android CI [48222415164](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48222415164) passed unit tests, debug APK build and upload. Artifact `MeritPrep-debug-apk`, ID `16245827618`, SHA-256 `41d7d725bd96502a7ad67809c265369f28f10f25955365f448c26b76d459797b`, expires 23 Dec 2026.  
+**Current unverified batch:** Source commit `7655b1adaeb1a428f7d468555b08513b28e704ae`; regression test `e5f417a0fdc58f562aaaff7fcffde8a3851d0ad3`; lesson-audit mapping `8d16d91ca340a8b44e9fb14f32ab5a10a151f952`; session-log reconciliation `0e336d547bf713b6116b400571a47b0d22f4b980`. Exact-head Android CI for the final combined head must pass before this batch is marked technically verified.
 
 ## Current work item
 
 - **Task ID:** `BIO-D2-STATEMENT-AUDIT-001`
-- **Status:** IN DEVELOPMENT; 36-check lesson now has a targeted correction to remove a near-duplicate random-fertilisation question.
+- **Status:** IN DEVELOPMENT; a targeted assessment de-duplication correction is implemented and awaiting exact-head verification.
 - **Subject / lesson:** Biology / `bio-heredity` — Heredity and Genetics.
-- **Syllabus topic:** JAMB D2 — Heredity; separately labelled WAEC extensions.
+- **Syllabus topic:** JAMB D2 — Heredity, with separately labelled WAEC extensions.
 - **Current subtopic:** Linkage and its effect on independent assortment (Objective 3, teaching point index 0).
-- **Reason for correction:** Previous `bio-heredity-36` repeated the same learning outcome as existing `bio-heredity-26` (separate random unions of genetically varied gametes). Stable ID `-36` has been retained and its question now tests linked genes tending to be inherited together, with crossing over able to separate them. The teaching point already explains linkage, so no extra objective or teaching point is added.
-- **Current assessment inventory:** 10 objectives, 22 teaching points, 36 checks and 108 distractor explanations. Checks `-31` and `-32` remain WAEC extensions. Check `-36` now maps to Objective 3, point 0; `-35` remains Objective 3, point 0 as an independent-assortment calculation; `-26` retains random fertilisation.
-- **Verified baseline:** Exact-head CI [48222415164](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48222415164) passed unit tests, debug APK build and artifact upload for `6afc6fbcf255c676c60e93f8f113b5868995cb5e`. It predates the linkage correction.
-- **Files in current batch:** `JambBiologyHeredityContent.kt`; `JambBiologyHeredityContentTest.kt`; Heredity lesson audit; lesson registry; JAMB D2 crosswalk; master register; this state record; session log.
-- **Outstanding acceptance:** Exact-head CI for linkage correction; continue detailed review of all 11 D2 outcomes; authoritative WAEC syllabus verification; independent Biology review; practical-method review; rights validation for external learning resources; physical-device acceptance.
-- **Next action:** Verify exact-head CI for the linkage correction. If green, continue the next unresolved D2 assessment-quality gap without creating duplicate checks.
+- **Reason for correction:** Previous `bio-heredity-36` repeated the random-fertilisation learning outcome already assessed by `bio-heredity-26`. Stable ID `-36` has been retained and retargeted to linked genes tending to be inherited together, with crossing over able to separate them. The teaching point already covers linkage; no extra objective or teaching point was added.
+- **Current assessment inventory:** 10 objectives, 22 teaching points, 36 checks and 108 distractor explanations. Checks `-31` and `-32` remain WAEC extensions. Check `-35` and retargeted `-36` map to Objective 3, point 0; `-26` remains Objective 3, point 1 for random fertilisation.
+- **Verified baseline:** Exact-head CI [48222415164](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48222415164) passed unit tests, debug APK build and artifact upload for `6afc6fbcf255c676c60e93f8f113b5868995cb5e`; this predates the linkage change.
+- **Files changed:** `app/src/main/java/com/kaycee/meritprep/JambBiologyHeredityContent.kt`; `app/src/test/java/com/kaycee/meritprep/JambBiologyHeredityContentTest.kt`; `docs/AI_WORK_STATE.md`; `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`; `docs/LESSON_DEVELOPMENT_REGISTRY.md`; `docs/lesson-registry/biology/bio-heredity.md`; `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`; `docs/DEVELOPMENT_SESSION_LOG.md`.
+- **Outstanding acceptance:** Exact-head CI for the combined batch; detailed review of all 11 D2 outcomes; authoritative WAEC syllabus verification; independent Biology review; practical-method review; external-resource rights validation; physical-device acceptance.
+- **Next action:** Verify exact-head CI for the final branch head. If green, continue the next unresolved D2 assessment-quality gap without creating duplicate checks.
 
 ## Rules for keeping this state live
 
