@@ -161,3 +161,16 @@ The remaining six bank items (`bio-evo-t-004`–`-009`) assess modern population
 - **Quiz:** ten original items, four directly mapped to E1 objectives, plus the 24 concept checks.
 
 The lesson remains IN DEVELOPMENT pending current-head CI, independent Biology review, WAEC primary-source verification for separately labelled extensions, and physical-device acceptance.
+
+### Local lesson objectives mapped to official JAMB E1 statements
+
+| Local objective | Official mapping | Treatment |
+|---|---|---|
+| 1. Organic evolution as inherited population change | `jamb-bio-e1-o1` | Direct coverage of accumulated inherited change, diversity and population-level evolution. |
+| 2. Lamarck's historical theory | `jamb-bio-e1-o2` | Direct coverage of use/disuse and inheritance of acquired characteristics, with modern scientific qualification. |
+| 3. Darwin and natural selection | `jamb-bio-e1-o2` | Direct coverage of Darwin's contribution and selection. |
+| 4. Modern biological processes that change populations | Supporting depth; the mutation/genetic-evidence aspect is cross-referenced to E2 `jamb-bio-e2-o4`. | Mutation, recombination, gene flow and drift are taught for depth; they are not mislabelled as a separate E1 official objective. |
+| 5. Natural-selection examples; adaptation versus acclimatisation/artificial selection | `jamb-bio-e1-o1` and `jamb-bio-e1-o2` | Applied interpretation of organic evolution and Darwinian selection. |
+| 6. Compare Lamarckian and Darwinian explanations | `jamb-bio-e1-o2` | Direct comparison of the two named historical contributions. |
+
+Concept checks are attached to their local objective and teaching-point IDs in the source. The four directly mapped bank questions provide separate JAMB objective-practice evidence; the other six topic-bank questions remain supporting depth.
