@@ -423,9 +423,9 @@ class JambBiologyDeepContentTest {
         assertEquals(10, objectives.size)
         assertEquals(22, objectives.sumOf { it.points.size })
         val checks = objectives.flatMap { it.checks }
-        assertEquals(30, checks.size)
-        assertEquals(30, checks.map { it.id }.toSet().size)
-        assertEquals(90, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(31, checks.size)
+        assertEquals(31, checks.map { it.id }.toSet().size)
+        assertEquals(93, checks.sumOf { it.distractorExplanations.size })
         val recombinantProductsCheck = checks.single { it.id == "bio-heredity-24" }
         assertEquals(0, recombinantProductsCheck.pointIndex)
         val namedProductsAnswer = recombinantProductsCheck.options[recombinantProductsCheck.answer].lowercase()
@@ -452,6 +452,12 @@ class JambBiologyDeepContentTest {
         assertTrue(biosafetyAnswer.contains("gene flow"))
         assertTrue(biosafetyAnswer.contains("non-target effects"))
         assertTrue(biosafetyAnswer.contains("monitoring"))
+
+        val rootTipPracticalCheck = checks.single { it.id == "bio-heredity-31" }
+        assertEquals(2, rootTipPracticalCheck.pointIndex)
+        assertTrue(rootTipPracticalCheck.question.contains("onion root-tip slide"))
+        assertTrue(rootTipPracticalCheck.options[rootTipPracticalCheck.answer].contains("meristematic cells"))
+        assertTrue(rootTipPracticalCheck.explanation.contains("chromosomes condense"))
 
         val breedingDataCheck = checks.single { it.id == "bio-heredity-30" }
         assertEquals(1, breedingDataCheck.pointIndex)
