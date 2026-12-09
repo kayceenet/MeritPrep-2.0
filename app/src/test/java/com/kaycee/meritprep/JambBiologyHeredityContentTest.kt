@@ -58,6 +58,25 @@ class JambBiologyHeredityContentTest {
     }
 
     @Test
+    fun geneticCounsellingExampleSeparatesHaemoglobinAndBloodGroupInheritance() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
+        val example = objectives[6].points[0].example.lowercase()
+
+        listOf(
+            "two prospective parents",
+            "confirmed hbas",
+            "aa, as, as and ss",
+            "25% aa, 50% as and 25% ss",
+            "each pregnancy",
+            "abo type and rh(d) status",
+            "does not determine haemoglobin genotype",
+            "rh-negative",
+            "anti-d prophylaxis",
+            "without telling a couple whom to marry"
+        ).forEach { term -> assertTrue("Missing counselling distinction: $term", example.contains(term)) }
+    }
+
+    @Test
     fun selectiveBreedingExampleTeachesGenerationalSelectionAndEnvironmentalEvaluation() {
         val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
         val example = objectives[5].points[0].example.lowercase()
