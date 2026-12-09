@@ -338,6 +338,7 @@ internal val recombinantMedicalProductProjectRubric = listOf(
     "Evaluate biosafety, ethics, limitations and source reliability" to 3
 )
 
+// Assessed research task that applies the product-specific recombinant process model.
 @Composable
 internal fun RecombinantMedicalProductCaseStudyProject() {
     var selectedProduct by remember { mutableStateOf(RecombinantMedicalProduct.INSULIN) }
