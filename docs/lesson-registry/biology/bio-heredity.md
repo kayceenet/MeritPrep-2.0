@@ -400,3 +400,15 @@ The D2 statement audit found that outcome o9 (marriage counselling, sickle-cell 
 ## Classroom progression-gate audit — 9 December 2026
 
 The existing shared classroom progression helpers were audited against the Heredity route. `conceptsComplete` requires every mapped concept-check ID across all ten deep objectives (36 checks total); `isLessonStageUnlocked` requires every preceding stage to be complete; `hasPassedLessonMastery` uses a strict greater-than-80% threshold. Added three regression tests in `HeredityStageActivitiesTest.kt`: every objective remains incomplete when its final check is missing, all six stages remain sequential, and 80% fails while 81% passes. Test commit `eb93a8ff7424ba282a2d1e29a64591b2441959df`. Exact-head CI pending. This validates the shared gate logic, not device-level interaction or academic mastery.
+
+
+### D2 Virtual Lab panels 13 and 14 — meiosis and trait classification (9 December 2026)
+
+The D2 stage audit identified two opportunities for more direct interaction in the Virtual Lab.
+
+- **Panel 13 — Meiosis & fertilisation:** a two-gene unlinked AaBb model explains DNA replication, homologous pairing, independent orientation at metaphase I, homologous separation in meiosis I, sister-chromatid separation in meiosis II, and formation of AB, Ab, aB and ab gametes. Learners select an ovum and sperm and inspect the resulting zygote genotype. The model explicitly does not animate chromosome movement or calculate linked-gene recombination frequencies/crossing-over positions.
+- **Panel 14 — Trait classification:** six interactive cases ask learners to classify ABO blood group and pea seed shape as inherited, scars and learned language as acquired, adult height as multifactorial, and training-related muscle change as acquired. Each response receives an explanation; the learner must classify all six cases before checking the score.
+- Pure helpers: combineDihybridGametes() and evaluateHeredityTraitClassification().
+- Regression tests: gamete combination/invalid notation; complete and incomplete trait responses; correct and incorrect classification scoring; panel registration.
+- Source commits: 89d629f02d82f5e32a5e5af94796a4efc0d54d6f, 0b79345c893b3dc150b59eb731e77dffc82578a1. Test commits: 4dc2682216f8442ad7b879f4353857e0c273113e, 151ffc3857e9dbc840ffd09dd22d9ebd0b2609e4.
+- Exact-head CI for the source/test head is pending. D2 remains IN DEVELOPMENT pending the completed statement-level audit, independent Biology review, current WAEC primary-syllabus verification, rights validation and physical-device acceptance.
