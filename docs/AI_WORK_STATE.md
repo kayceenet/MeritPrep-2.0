@@ -267,7 +267,7 @@ CI trigger note: the complete HbA/HbS laboratory batch is recorded through verif
 - Model boundary: unlinked two-gene AaBb model; does not animate chromosome movement or simulate linked-gene crossing-over/recombination frequencies. The panel states these limitations explicitly.
 - Pure helper: `combineDihybridGametes`; regression tests cover genotype ordering, valid/invalid gametes and panel registration.
 - Source commit: `89d629f02d82f5e32a5e5af94796a4efc0d54d6f`; test commit: `4dc2682216f8442ad7b879f4353857e0c273113e`.
-- Exact-head CI [48342608330](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48342608330) is pending. D2 remains IN DEVELOPMENT.
+- The initial code/test workflow [48342608330](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48342608330) was cancelled after follow-on commits. The current code/test-head workflow [48343191262](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48343191262) is queued as attempt 2 on `151ffc3857e9dbc840ffd09dd22d9ebd0b2609e4`; documentation head `9263dda040dfbf05dff92b9977287d890e625ddb` still needs its own exact-head verification. D2 remains IN DEVELOPMENT.
 
 ## 2026-12-09 — D2 Virtual Lab extension: meiosis and trait classification
 
@@ -277,3 +277,6 @@ CI trigger note: the complete HbA/HbS laboratory batch is recorded through verif
 - Tests cover gamete genotype combinations and invalid inputs, full/incomplete trait responses, score calculation and panel routing.
 - Source commits: 89d629f02d82f5e32a5e5af94796a4efc0d54d6f, 0b79345c893b3dc150b59eb731e77dffc82578a1; test commits: 4dc2682216f8442ad7b879f4353857e0c273113e, 151ffc3857e9dbc840ffd09dd22d9ebd0b2609e4.
 - Exact-head CI for 151ffc3857e9dbc840ffd09dd22d9ebd0b2609e4 is pending; the later documentation commits also require exact-head CI. D2 remains IN DEVELOPMENT.
+
+
+CI handover correction — 9 December 2026: run 48343191262 attempt 1 was cancelled when subsequent documentation commits superseded it. Its cancelled job was explicitly re-queued as attempt 2 against the same source/test SHA 151ffc3857e9dbc840ffd09dd22d9ebd0b2609e4. The current documentation HEAD is 9263dda040dfbf05dff92b9977287d890e625ddb; no exact-head run for that documentation HEAD is currently visible. Do not claim verification until the rerun completes and the final documentation head is verified.
