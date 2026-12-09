@@ -302,7 +302,7 @@ private fun RecombinantMedicalProductsLabPanel() {
 @Composable
 internal fun HeredityInheritanceLab() {
     var tab by remember { mutableIntStateOf(0) }
-    val labels=listOf("One gene","Two genes","Sex-linked","ABO groups","DNA model","Maize data","Breeding risk","Recombinant products")
+    val labels=listOf("One gene","Two genes","Sex-linked","ABO groups","DNA model","Maize data","Breeding risk","Recombinant products","Hb genotypes")
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
             Text("Heredity and inheritance laboratory",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -318,7 +318,8 @@ internal fun HeredityInheritanceLab() {
                 4 -> DNAReplicationModelPanel()
                 5 -> MaizeCobDataPanel()
                 6 -> InbreedingOutbreedingLabPanel()
-                else -> RecombinantMedicalProductsLabPanel()
+                7 -> RecombinantMedicalProductsLabPanel()
+                else -> HaemoglobinInheritanceLabPanel()
             }
         }
     }
@@ -406,6 +407,36 @@ private fun ABOCrossLabPanel() {
     Text(result.explanation)
     Text("Phenotype does not always reveal the exact genotype: group A may be IᴬIᴬ or Iᴬi; group B may be IᴮIᴮ or Iᴮi. Group AB is IᴬIᴮ, while group O is ii. This is why a parent’s blood-group label alone may not be enough to calculate offspring probabilities; the genotype must be known or the possible genotypes considered.")
     Text("ABO is separate from Rh(D). This model teaches inheritance only; it is not a transfusion-compatibility or clinical decision tool.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun HaemoglobinInheritanceLabPanel() {
+    val genotypes = HaemoglobinGenotype.values()
+    var first by remember { mutableIntStateOf(HaemoglobinGenotype.AS.ordinal) }
+    var second by remember { mutableIntStateOf(HaemoglobinGenotype.AS.ordinal) }
+    val result = remember(first, second) {
+        HaemoglobinInheritanceSimulation.evaluate(genotypes[first], genotypes[second])
+    }
+    Text("HbA/HbS inheritance model",fontWeight=FontWeight.Bold)
+    Text("Select each parent's confirmed teaching-model genotype. Each parent contributes one beta-globin allele.")
+    Text("Parent 1")
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+        genotypes.forEachIndexed { index, value ->
+            FilterChip(selected=first==index,onClick={first=index},label={Text(value.notation)})
+        }
+    }
+    Text("Parent 2")
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+        genotypes.forEachIndexed { index, value ->
+            FilterChip(selected=second==index,onClick={second=index},label={Text(value.notation)})
+        }
+    }
+    Text("Possible combinations: "+result.fourPossibleCombinations.joinToString("  |  "),fontWeight=FontWeight.SemiBold)
+    result.outcomes.forEach { outcome ->
+        Text("${outcome.genotype}: ${outcome.countOutOfFour}/4 (${outcome.percentage}%) — ${outcome.interpretation}")
+    }
+    Text("For HbAS × HbAS, the expected outcomes per conception are 25% HbAA, 50% HbAS and 25% HbSS. The same probabilities apply to each conception; they do not guarantee the exact composition of a small family.")
+    Text("Scope and safety: this is a simplified HbA/HbS teaching model. It does not represent HbC, beta-thalassaemia or other haemoglobin variants, and it cannot assess an individual's clinical risk. Real results require reliable laboratory testing and qualified, non-directive genetic counselling. ABO and Rh(D) blood groups are separate systems.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable
