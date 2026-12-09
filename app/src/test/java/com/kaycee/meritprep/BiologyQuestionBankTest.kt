@@ -9,9 +9,9 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(328, questions.size)
+        assertEquals(332, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 82, 1 to 82, 2 to 82, 3 to 82), distribution)
+        assertEquals(mapOf(0 to 83, 1 to 83, 2 to 83, 3 to 83), distribution)
     }
 
     @Test
@@ -549,9 +549,9 @@ class BiologyQuestionBankTest {
         val questions = BiologyQuestionBank.heredity.associateBy { it.id }
         val expectedObjectives = (1..11).map { "jamb-bio-d2-o$it" }.toSet()
         val legacyIds = (1..18).map { "bio-her-%03d".format(it) }.toSet()
-        val addedIds = (19..45).map { "bio-her-%03d".format(it) }.toSet()
+        val addedIds = (19..49).map { "bio-her-%03d".format(it) }.toSet()
 
-        assertEquals(45, questions.size)
+        assertEquals(49, questions.size)
         assertEquals(legacyIds + addedIds, questions.keys)
         assertEquals(expectedObjectives, questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
 
@@ -582,7 +582,11 @@ class BiologyQuestionBankTest {
             "bio-her-042" to "jamb-bio-d2-o3",
             "bio-her-043" to "jamb-bio-d2-o3",
             "bio-her-044" to "jamb-bio-d2-o4",
-            "bio-her-045" to "jamb-bio-d2-o4"
+            "bio-her-045" to "jamb-bio-d2-o4",
+            "bio-her-046" to "jamb-bio-d2-o6",
+            "bio-her-047" to "jamb-bio-d2-o6",
+            "bio-her-048" to "jamb-bio-d2-o7",
+            "bio-her-049" to "jamb-bio-d2-o7"
         )
         expectedAddedMappings.forEach { (id, objective) ->
             assertEquals("Incorrect direct D2 mapping: $id", listOf(objective), questions.getValue(id).syllabusObjectiveIds)
@@ -644,6 +648,36 @@ class BiologyQuestionBankTest {
         }
         listOf(segregation, crossingOver, gametes, zygote).forEach { question ->
             assertEquals(question.options.indices.filter { it != question.correctOptionIndex }.toSet(), question.distractorExplanations.keys)
+        }
+    }
+
+    @Test
+    fun heredityOutcomesSixAndSevenAssessBreedingApplicationAndInbreedingTradeoffs() {
+        val questions = BiologyQuestionBank.heredity.associateBy { it.id }
+        val livestockPlan = questions.getValue("bio-her-046")
+        val breedingEvidence = questions.getValue("bio-her-047")
+        val inbreedingRisk = questions.getValue("bio-her-048")
+        val plantLine = questions.getValue("bio-her-049")
+
+        assertTrue(livestockPlan.prompt.contains("heat tolerance") && livestockPlan.prompt.contains("milk yield"))
+        assertTrue(livestockPlan.explanation.contains("Parentage records"))
+        assertTrue(breedingEvidence.prompt.contains("parasite resistance"))
+        assertTrue(breedingEvidence.explanation.contains("comparable conditions"))
+        assertTrue(inbreedingRisk.prompt.contains("fertility has declined"))
+        assertTrue(inbreedingRisk.explanation.contains("inbreeding depression"))
+        assertTrue(plantLine.prompt.contains("self-pollinates"))
+        assertTrue(plantLine.explanation.contains("increases homozygosity"))
+
+        listOf(livestockPlan, breedingEvidence).forEach {
+            assertEquals(listOf("jamb-bio-d2-o6"), it.syllabusObjectiveIds)
+        }
+        listOf(inbreedingRisk, plantLine).forEach {
+            assertEquals(listOf("jamb-bio-d2-o7"), it.syllabusObjectiveIds)
+        }
+        listOf(livestockPlan, breedingEvidence, inbreedingRisk, plantLine).forEach { question ->
+            assertEquals(question.options.indices.filter { it != question.correctOptionIndex }.toSet(), question.distractorExplanations.keys)
+            assertTrue(question.explanation.length >= 70)
+            assertTrue(question.distractorExplanations.values.all { it.length >= 60 })
         }
     }
 
