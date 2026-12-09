@@ -19,7 +19,7 @@ The existing lesson is retained, not recreated: **3 instructional objectives, 9 
 
 - **Local Objective 1 — habitat classification:** habitat, microhabitat and niche; aquatic; terrestrial and arboreal. Four checks (`bio-habitats-01`–`-04`) establish vocabulary and distinctions. This is useful foundation, not a third official C3 objective.
 - **Local Objective 2 — organism associations:** pond/lake/stream communities; seashores, estuaries and mangroves; terrestrial and arboreal organisms. Four checks (`-05`–`-08`) cover mayfly/flowing-water association, mangrove pneumatophores, epiphytes and burrowing.
-- **Local Objective 3 — adaptations, habitat change and evidence:** tolerance/resource availability; human influence; field observation. Five checks (`-09`–`-13`) cover limiting factors, nocturnal burrowing, quadrat use, association-versus-causation and wetland conversion. These include useful C1/practical cross-topic material; do not count every item as direct C3 evidence.
+- **Local Objective 3 — adaptations, habitat change and evidence:** tolerance/resource availability; human influence; field observation. Six checks (`-09`–`-14`) cover limiting factors, nocturnal burrowing, quadrat use, association-versus-causation, wetland conversion and marine-fish osmoregulation. These include useful C1/practical cross-topic material; do not count every item as direct C3 evidence.
 
 ## Six-stage evidence and new additions
 
@@ -28,7 +28,7 @@ The existing lesson is retained, not recreated: **3 instructional objectives, 9 
 - **Context:** Added a school-field quadrat comparison. Five random 0.25 m² quadrats contain 12, 9, 15, 8 and 11 target plants; the worked mean is 11 plants per quadrat and estimated density is 44 plants m⁻². Feedback explains random placement, equal area, replication and placement bias.
 - **Virtual Lab:** Added an interactive quadrat-sampling model with simulated grassland, forest-floor and pond-margin datasets. Learners collect five replicates, inspect the raw counts and calculate mean density using the quadrat area. These are explicitly simulated data and a supplementary ecology-practical skill, not a claim that quadrat sampling is a separate official C3 objective.
 - **Project:** Added a 20-mark field investigation: compare plant distribution across habitat zones, use random/systematic quadrats or a transect, record raw replicates, calculate density or percentage cover, graph results, interpret cautiously and evaluate limitations. Four project-verification questions assess sampling design, calculation, raw-data retention and cautious inference.
-- **Quiz:** The lesson has 14 original bank items. Four items (`bio-hab-011`–`-014`) map to the two official C3 objectives and each has three option-specific distractor explanations. The ten legacy items (`bio-hab-001`–`-010`) remain intentionally unmapped because they assess prerequisite vocabulary, supporting concepts or field methods rather than either official C3 objective. They now also have three specific distractor explanations each. All 14 items therefore provide option-specific feedback, while only the four directly relevant items count as mapped C3 objective evidence.
+- **Quiz:** The lesson has 15 original bank items. Five items (`bio-hab-011`–`-015`) map to the two official C3 objectives and each has three option-specific distractor explanations. The ten legacy items (`bio-hab-001`–`-010`) remain intentionally unmapped because they assess prerequisite vocabulary, supporting concepts or field methods rather than either official C3 objective. They now also have three specific distractor explanations each. All 14 items therefore provide option-specific feedback, while only the five directly relevant items count as mapped C3 objective evidence.
 
 ## Outstanding work and verification boundary
 
@@ -39,3 +39,11 @@ The existing lesson is retained, not recreated: **3 instructional objectives, 9 
 5. Run Android CI against the exact current branch head and confirm the debug APK artifact.
 
 The new Context, Virtual Lab, Project and verification questions are implemented in source. Their exact-head CI is pending. C3 remains **IN DEVELOPMENT**; no independent academic certification or device acceptance is claimed.
+
+
+## Physiological adaptation coverage update — 9 December 2026
+- Expanded Local Objective 3's teaching to explain osmoregulation in many marine bony fish: seawater intake, intestinal water absorption, active ion excretion through specialised gill cells and relatively low urine volume for water conservation. The teaching distinguishes this internal physiological process from structural and behavioural adaptations and contrasts the different osmotic challenge faced by freshwater bony fish.
+- Added concept check `bio-habitats-14` under the adaptation/tolerance teaching point, with three specific distractor explanations.
+- Added Quiz item `bio-hab-015`, mapped to `jamb-bio-c3-o2`, with three option-specific distractor explanations. It tests salt excretion through gill ion-transport cells using a separate scenario from the concept check.
+- Current C3 inventory: 3 local objectives, 9 teaching points, 14 concept checks, 42 check distractor explanations, Context, quadrat Virtual Lab, assessed field Project, and 15 Quiz items (5 direct mapped; 10 supporting/unmapped).
+- Technical CI for this batch is not yet complete. C3 remains **IN DEVELOPMENT** pending exact-head CI/APK, independent academic review, current WAEC primary-source verification and device acceptance.
