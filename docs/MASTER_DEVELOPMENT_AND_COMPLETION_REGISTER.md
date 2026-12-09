@@ -33,6 +33,10 @@
 - **FREEZE RULE:** Do not reopen implemented and verified lessons solely to recount or reformat. Reopen only with a documented trigger under `DEVELOPMENT_CONTROL_PROTOCOL.md`.
 
 
+## 0. Live continuation correction — 9 December 2026
+
+The Heredity work remains IN DEVELOPMENT. The current Rh(D) implementation head is `12945296f49abaadcfa0fee8ed6adca55de93a63`; exact-head CI run [48298957770](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48298957770) is the required verification gate. The preceding HbA/HbS implementation/documentation head `f9630fe7e5fa57dfc73dc040a95d5a77dd7f9d31` passed run [48298159708](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48298159708), including tests, debug APK build and artifact upload (artifact ID `16280872564`, SHA-256 `0a90d84467cc3270cf8d84f0766ae2f3049841a6ea29dc8ce3cc3b0ee3091c35`). The current Virtual Lab has ten panels, including separate HbA/HbS and Rh(D) inheritance models. The Rh(D) panel is a simplified D-antigen teaching model and explicitly separates inheritance from maternal anti-D sensitisation; it is not a clinical tool. The existing 10-objective, 22-teaching-point, 36-check, 108-distractor and 33-question inventory is unchanged. WAEC primary-syllabus verification, independent academic review and device acceptance remain open. Continue with exact-head CI, then complete the D2 statement-level audit.
+
 ## 1. How to use this register
 
 At the beginning of every development run:
