@@ -93,6 +93,16 @@ class JambBiologyHeredityContentTest {
             "identity, potency, purity, sterility",
             "purified insulin product, not the living production strain"
         ).forEach { term -> assertTrue("Missing recombinant-production stage: $term", example.contains(term)) }
+
+        val teaching = objectives[8].points[0].teaching.lowercase()
+        listOf(
+            "interferon products",
+            "therapeutic enzymes",
+            "replace or supplement an enzyme",
+            "diagnostic reagents"
+        ).forEach { term -> assertTrue("Missing recombinant product application: $term", teaching.contains(term)) }
+        assertTrue(example.contains("recombinant interferon"))
+        assertTrue(example.contains("therapeutic enzyme"))
     }
 
     @Test
