@@ -333,3 +333,8 @@ Outcome 11 is already adequately represented by six mapped quiz items, a worked 
 ## 2026-12-09 — Duplicate audit correction for Heredity root-tip practical
 
 A follow-up source inspection found that the prepared onion/lily root-tip slide observation, stage-count investigation and mitotic-index helper were already implemented in the canonical Heredity Virtual Lab. The new WAEC supplemental card now refers students to that existing lab instead of duplicating it. The WAEC-only new work is limited to Mendelian cross interpretation and the optional linkage-data calculator. The existing mitotic-index calculator is labelled enrichment, not a confirmed WAEC requirement. The route still exposes the WAEC supplemental card through the shared Biology Virtual Lab dispatcher.
+
+
+## 2026-12-09 — Heredity WAEC structured theory assessment
+
+The Heredity Quiz stage now includes six original WAEC-style structured-response tasks with point-by-point marking guides and local answer saving. The tasks cover Mendelian mono-/dihybrid crosses, test crosses, linkage/crossing over, X-linked characters and root-tip chromosome observation. They complement the JAMB objective bank; they are not reproduced past-paper items or an official mark scheme. The current WAEC-issued syllabus remains unverified, and optional recombination-frequency calculations are not represented as required WAEC content.
