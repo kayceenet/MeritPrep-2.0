@@ -351,3 +351,12 @@ The first D2 test update used a file-wide replacement that also altered the unre
 
 
 - Documentation reconciliation follow-up: corrected the lesson audit's inventory mapping so `bio-heredity-36` maps to Objective 3 point 0 (linkage), while `bio-heredity-26` remains Objective 3 point 1 (random fertilisation). The lesson registry, JAMB D2 crosswalk and master register now describe the same mapping.
+
+## 2026-12-09 — Repair stale linkage assertion found by exact-head CI
+
+- Task: `BIO-D2-STATEMENT-AUDIT-001`; lesson: `bio-heredity`; branch: `content/jamb-syllabus-depth-phase-1`.
+- Exact-head CI [48224607572](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48224607572) ran on `1b745246674ec674e6755c561902439a2bc8546b`. Kotlin production and test compilation succeeded; 640 of 641 unit tests passed. The sole failure was `JambBiologyDeepContentTest.heredityUnitCoversTenObjectivesAndEveryTeachingPointIsAssessed` at line 446.
+- Root cause: this broad regression test still asserted that `bio-heredity-36` mapped to Objective 3 point 1 and explained a separate random-fertilisation event. That expectation became stale when `-36` was correctly retargeted to linkage; `-26` remains the random-fertilisation check.
+- Repair: replaced the stale assertion with checks that `-36` maps to point 0, asks about genes close together and explains crossing over. No production source, lesson objective, teaching point or stable ID changed. Test repair commit: `1120189b2bc89002e09dd57ff94d0e2babc8e4e4`.
+- Updated the live work state and master register to record the actual failure and repair. Exact-head CI for the repaired commit and final documentation head is still pending; no passing result or new APK artifact is claimed.
+- Next action: verify the final documentation-head CI; if green, continue the D2 statement audit at the next uncovered assessment requirement, without inflating the check count through duplication.
