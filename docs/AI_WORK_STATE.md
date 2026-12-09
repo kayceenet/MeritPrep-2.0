@@ -194,3 +194,12 @@
 - Artifact: MeritPrep-debug-apk, ID 16275145498, 20,800,035 bytes; SHA-256 860ec51d8112dcc6acc4bdbaf2107e15dfa825ac67855fa7c797ac6d2cc3be48.
 - This verifies the ABO phenotype/genotype clarification and regression test on that exact head. It does not certify the whole Heredity lesson, independent academic review or physical-device acceptance.
 - Next: continue the D2 statement-level audit and close the stale lesson/crosswalk records for the eight-panel lab and root-tip activity; then verify the exact documentation head.
+
+
+## Latest continuation — 9 December 2026
+
+- Latest previously documented head `672a267f673eec183d7c7dcc6876b2568970096c` passed exact-head CI run [48288292722](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48288292722): unit tests, debug APK build and artifact upload succeeded. Artifact `MeritPrep-debug-apk`, ID `16275677687`, 20,800,043 bytes, SHA-256 `cc56fd97d84812b28b0d3ede0ad35001b82cf3b4a6084864bc85f48134d3cad0`.
+- Subsequent audit found o1, o6 and o7 each had only one direct objective-practice question. Added `bio-her-031`–`bio-her-033` for genotype–environment interaction, crop selection across generations and inbreeding/outbreeding trade-offs. The mapped Heredity bank now has 33 items and all eleven D2 outcomes have at least two direct bank items.
+- Tests updated for 33 Heredity items and 316 total Biology bank items; answer positions remain balanced A=79, B=79, C=79, D=79.
+- Source commit: `2dbe305f62b35ef634ebc00437b9e64e7e1b0722`. Test commit: `58a17dea7620d167b0cd075d5a3a24585e1017b4`.
+- Documentation updates are being recorded; exact-head CI for the new source/test batch is pending. Heredity remains IN DEVELOPMENT. WAEC syllabus verification, independent Biology review and physical-device acceptance remain open.
