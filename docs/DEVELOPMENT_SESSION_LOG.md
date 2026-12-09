@@ -864,3 +864,12 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Heredity bank: 51 items. Outcome counts: o1=3, o2=5, o3=4, o4=4, o5=9, o6=4, o7=4, o8=4, o9=4, o10=4, o11=6. Biology bank: 334 items; correct-answer distribution A=84, B=84, C=83, D=83. Existing 36 concept checks, 14 Virtual Lab panels, 22 Examples, 12 Context cases and five Project tracks remain unchanged.
 - The first code/test CI attempts were cancelled when later commits arrived. Run 48356905429 was queued on `f9e36cdab53c591df48d00012e2fe4139134ee3a`; documentation commits will supersede it, so verify the final documentation-head run. No current-head CI pass, APK artifact or device acceptance is claimed.
 - Next action: verify exact-head Android CI on the final documentation head; if it passes, continue the D2 audit at outcome 9 (marriage counselling, sickle-cell anaemia, blood groups and Rhesus factors), examining stage coverage and assessment depth. Keep D2 IN DEVELOPMENT.
+
+
+## 2026-12-09 — Outcome 8 regression-test corrections
+
+- CI run 48356905429 on `f9e36cdab53c591df48d00012e2fe4139134ee3a` compiled production and test Kotlin and ran 693 tests; 691 passed and two failed.
+- Failure 1: `completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem` still expected 332 after the bank increased to 334. Updated the assertion to 334.
+- Failure 2: `heredityOutcomeEightAssessesGmoBiosafetyGeneTherapyEvidenceAndGermlineEthics` searched the GMO prompt for the phrase `gene-flow routes`, which is expressed in the item's answer explanation. Updated the assertion to verify `gene flow` in the explanation. The content was not changed.
+- Both targeted corrections committed in `baed9a8dbaa00b0b17d24498fd21dd6e6d59b3dd`. APK build/upload were skipped in the failed run. A fresh exact-head CI run is required; no pass or artifact is claimed.
+- Next: verify the final documentation-head CI, including all unit tests, debug APK build and artifact upload; then continue the D2 audit at outcome 9.
