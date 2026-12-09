@@ -343,3 +343,9 @@ Final CI status correction — 9 December 2026: the rerun of 48343191262 (attemp
 - Added marine bony fish osmoregulation teaching, check `bio-habitats-14`, and mapped Quiz item `bio-hab-015` (`jamb-bio-c3-o2`). Added regression assertions for the physiological mechanism and mapping. Global Biology bank count is now 343; expected correct-answer distribution is A=86, B=86, C=85, D=86.
 - Updated C3 lesson registry and JAMB statement crosswalk. C3 inventory: 3 local objectives, 9 teaching points, 14 checks, 42 distractor explanations, 15 Quiz items (5 mapped, 10 supporting/unmapped), quadrat Virtual Lab, Context and field Project.
 - **Next action:** run exact-head Android CI after final documentation updates. Inspect any failing test logs before further content work. Do not claim APK build, academic sign-off or device acceptance until separately verified. C3 remains IN DEVELOPMENT.
+
+
+## C3 CI correction — 9 December 2026
+- Exact-head run 48405257448 compiled production and test Kotlin and executed 719 unit tests. Four failures were stale C3 concept-check count assertions in JambBiologyDeepContentTest.kt: expected 13 checks / 39 distractor explanations, actual 14 / 42. The new check is intentional and already present in the lesson source; APK build/upload were skipped.
+- Corrected the C3 regression expectations to 14 checks, objective distribution [4, 4, 6], and 42 distractor explanations. No production content was removed to satisfy stale tests.
+- The next action is a fresh exact-head Android CI run after the test and documentation corrections. Do not claim APK verification until build and upload succeed. C3 remains IN DEVELOPMENT.
