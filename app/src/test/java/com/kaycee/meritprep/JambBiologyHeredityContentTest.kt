@@ -77,6 +77,36 @@ class JambBiologyHeredityContentTest {
     }
 
     @Test
+    fun xLinkedWorkedExampleDistinguishesOverallAndConditionalRiskAndPedigreeClues() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
+        val point = objectives[4].points[1]
+        val example = point.example.lowercase()
+        val teaching = point.teaching.lowercase()
+
+        listOf(
+            "xᴴxʰ",
+            "xᴴy",
+            "four equally likely",
+            "25% carrier daughter",
+            "25% affected son",
+            "50% of sons",
+            "conditional probability",
+            "each pregnancy"
+        ).forEach { term ->
+            assertTrue("Missing X-linked inheritance detail: $term", example.contains(term))
+        }
+        listOf(
+            "hemizygous",
+            "every daughter",
+            "every son",
+            "no father-to-son transmission",
+            "pedigree"
+        ).forEach { term ->
+            assertTrue("Missing pedigree interpretation principle: $term", teaching.contains(term))
+        }
+    }
+
+    @Test
     fun recombinantInsulinExampleExplainsProductionAndQualityControlStages() {
         val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
         val example = objectives[8].points[0].example.lowercase()
