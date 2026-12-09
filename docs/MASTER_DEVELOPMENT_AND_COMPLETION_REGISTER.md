@@ -522,3 +522,5 @@ CI run 48265849442 compiled production and test Kotlin and ran 652 unit tests; 6
 - WAEC official past practicals support training in direct specimen observation, tabulated comparisons, experimental observations/results and labelled drawings (2022 and 2023 Paper 3 examples). These are exam-format references only; current WAEC syllabus scope remains unverified.
 - Exact-head CI for the test correction is pending. No APK artifact or device acceptance is claimed.
 - **Next:** run exact-head CI; then make a deliberate design decision on row-level raw-data/replication capture versus a clearly labelled report-only task with an attached dataset. Preserve all existing IDs and completed lab panels.
+
+- The current corrected head is `94eb63fcc3c324759fbc788360d4f65544d0087d`; workflow run 48270259971 was created against the preceding implementation commit `98954c19434ca3414beae56c56d9de9fc60f0691` and cannot certify the display correction. Exact-head verification remains required.
