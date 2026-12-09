@@ -997,3 +997,15 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Next: run CI on the final C1 source/test/documentation head; resolve any failures, confirm the APK artifact, then continue C2 Symbiotic Interactions, Energy Flow and Nutrient Cycling.
 
 - Follow-up source review caught a missing comma between C1 bank item `bio-eco-f-010` and the three appended questions; corrected the list separator in `32cb8daee118b0c4ee45fb6ae78ee8078a88c632` before final CI. The live handover records this correction in `4560a1f656edc41fa20fc7c73896f85d9db9a9f0`.
+
+
+## 2026-12-09 — BIO-C2-STATEMENT-MAPPING-AND-CYCLE-LAB-001
+
+- Repository/branch: `kayceenet/MeritPrep-2.0` / `content/jamb-syllabus-depth-phase-1`; starting HEAD `2e05141c547964a21c0ad1fb230ed5405f092a35`.
+- C1 exact-head CI run 48367439832 passed unit tests, debug APK build and artifact upload; artifact ID 16315493166, SHA-256 `5b4f07f9e4a70471f995fa5017d65e42b68b1a9bf15f25e4ff65bbc9d40ed664`.
+- Extended existing `bio-interactions`; no duplicate lesson, energy lab or Project created.
+- Mapped six JAMB C2 requirements: ecological interactions; habitat-linked food chains/webs; explain food chains/webs; carbon cycle and oxygen/carbon dioxide/global warming; water-cycle effects on nutrient cycles; bacteria and legume roles in nitrogen cycling.
+- Added checks `bio-interactions-21`–`-24`, Quiz item `bio-eco-i-011`, six objective keys, runoff/nitrate Context and interactive carbon/oxygen, water and nitrogen pathway lab. Existing energy-transfer lab and 20-mark food-web Project retained.
+- Counts: 4 instructional objectives, 12 teaching points, 24 checks, 72 distractor explanations, 11 mapped Quiz items; Biology bank 338 items; answer positions A=84, B=85, C=84, D=85.
+- Code/test commit `4be13fc20c095eb72311870c0ae0f9c3767acb92`; exact-head CI pending; no new APK or device verification claimed. Independent Biology review, current WAEC-issued syllabus, rights review and physical-device acceptance remain open.
+- Next: verify exact-head CI, then audit C3 Natural Habitats.

@@ -9,6 +9,12 @@
 
 ## 1. The unit of tracking
 
+### Current Biology lesson records
+
+- `bio-ecology-factors`: `docs/lesson-registry/biology/bio-ecology-factors.md`
+- `bio-interactions`: `docs/lesson-registry/biology/bio-interactions.md` (C2 statement mapping, six-stage evidence and acceptance gates)
+
+
 A lesson is a stable, identifiable learning unit, not merely a screen or a Kotlin file. Each lesson has:
 
 - A permanent `lesson_id` (never recycled).
