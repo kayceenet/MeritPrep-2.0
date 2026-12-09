@@ -938,3 +938,8 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Added regression tests for exact mappings and boundaries. No question count, answer distribution or stable question ID changed. The E1/E2 crosswalk and lesson registries now record the Context cases and objective mappings.
 - The existing E1 natural-selection inquiry lab, E1 26-mark project, E2 stratigraphy lab, E2 26-mark evidence matrix and four WAEC theory tasks / 27 marks are retained. This batch adds missing Context and mapping traceability rather than duplicating existing lab or project work.
 - Source/test commits: `50edae5450cd7c7e49c6b0ada3fe75b8ea3d6b19`, `7e7d8d87511623748ee1d0153a18c1824d2331e3`, `2d367ec12260a2e2c36090850d6b5394e107881b`, `e65c0ca9286e4ab20ab118d72d6fe7c41572ff3d`, `87d0efedbd4dc0e8426ed9f93486840d159cf5ee`. Exact-head CI pending; no APK/device acceptance claim.
+
+
+## 2026-12-09 — JAMB E2 four-objective reconciliation
+
+The official JAMB IBASS Biology PDF table was re-read in its page layout after the flattened text extract appeared to combine two adjacent objective blocks. E2 includes a general objective to know evidence in support of organic evolution, followed by specific objectives for fossil/comparative evidence, evolutionary trends in plants and animals, and modern genetic/mutation evidence. The mapping now has four internal IDs. Nine of ten existing E2 practice items carry the general evidence ID plus the appropriate specific ID; the biogeography question remains unmapped as supporting enrichment. No new questions or bank-count changes were made. Source mapping commit `0cb5d1b7d91b12ff8af9380c3d54c851c4729c74`; regression test `a2969e71caedd0fa5cfd053168353e393dc6836b`.
