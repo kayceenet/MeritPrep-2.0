@@ -4,7 +4,7 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest implementation/test commits:** source `ed6791c164a102f86188e6e8817dbfdf5bc3cecf`; tests `025a62f7ea6d474353b5ae52c7ebc76b78f78192`. Documentation commits follow; verify the final branch head below against exact-head CI.
+**Latest implementation/test commits:** root-tip practical source `8c2a983f9a514f179f175063d5e8a6d287d41219`; tests `bb8da4525988981c639e6969bd41db31f309e1b3`. Exact-head CI for the maize practical passed on `2a6a5ad1e09a62c1e9a46bfa1b282d18449daef7`; the new root-tip batch requires its own exact-head CI.
 
 ## Current work item
 
@@ -12,14 +12,14 @@
 - **Status:** IN DEVELOPMENT. The Heredity lesson has 10 objectives, 22 teaching points, 36 concept checks and a 30-item JAMB D2 question bank mapped across all eleven local D2 outcome keys. The eight-panel Virtual Lab includes monohybrid, dihybrid, X-linked, ABO, DNA, maize-data, breeding-risk and recombinant-product investigations. The breeding project now captures individual offspring records and summarises combined, replicate and environmental-group results.
 - **Subject / lesson:** Biology / `bio-heredity` — Heredity and Genetics.
 - **Syllabus topic:** JAMB D2 — Heredity, with separately labelled WAEC extensions.
-- **Current subtopic:** D2 cross-breeding practical — replicated maize-kernel data, with follow-on audit of remaining lab panels.
+- **Current subtopic:** WAEC practical extension — root-tip chromosome observation and mitotic-index data analysis; remaining D2 Virtual Lab panel audit follows.
 - **Latest implementation:** DNA replication panel has a five-stage guide for helicase, primase/RNA primers, polymerase 5′→3′ synthesis, leading/lagging strands and Okazaki fragments/ligase, semi-conservative outcome and proofreading. The maize-kernel panel now accepts separately labelled cob records and compares replicate ratios/percentages with pooled counts and the expected 3:1 model; it explains pooled versus unweighted replicate means and includes method, variables, repeats, safety, simulated-data and report guidance.
 - **Practical/project evidence:** Breeding project captures one row per offspring with replicate and environment labels, plus target-trait presence/absence. It reports combined, replicate and environmental-group counts/percentages. The 26-mark rubric requires research question/hypothesis, parent rationale, inheritance model, expected probabilities, sampling/raw data, observed-versus-expected calculations, breeding/diversity evaluation and environmental/ethical limitations. The written report remains necessary; the data-entry UI alone is not a complete investigation.
 - **Assessment inventory:** 10 objectives, 22 teaching points, 36 concept checks, 108 mapped concept-check distractor explanations; 30 Heredity quiz questions. The complete Heredity bank has direct mappings across all eleven local D2 objective IDs and answer-specific distractor explanations. Biology question bank: 313 items; correct-option distribution A/B/C/D = 79/78/78/78.
 - **New regressions:** `maizeCobInvestigationRetainsReplicatesAndDistinguishesPooledFromMeanPercentages`, `maizeCobInvestigationRejectsMissingLabelsAndInvalidOrEmptyCounts`, and `heredityBreedingProjectRubricTotalsTwentySixMarks`; DNA regression remains `dnaReplicationLabExplainsTheFiveCoreStagesAndStrandDirection`.
 - **Verification:** Exact-head CI [48277578019](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48277578019) passed on `c1ac67b595f10838b26bc72578adc2f12e1c86ce`, including unit tests, debug APK build and upload. Artifact `MeritPrep-debug-apk`, ID `16270612993`, SHA-256 `ed4af0567430f718b4d94215b456dbb8cc4764aea822a51c9c35d7976d23c0ae`. This verifies the DNA replication implementation, not the newer maize replicated-data implementation. A fresh exact-head CI is required.
 - **Outstanding:** current exact-head CI and artifact check; independent Biology review; statement-by-statement D2 academic sign-off; current WAEC-issued syllabus verification; external-resource rights validation; physical-device acceptance.
-- **Next action:** Verify exact-head CI for the replicated maize practical, then audit the remaining D2 Virtual Lab panels for briefing, method, data, limitations and outcome alignment. Keep WAEC claims provisional until a current WAEC primary syllabus is directly verified.
+- **Next action:** Verify exact-head CI for root-tip mitotic-index capture; then continue the remaining D2 panel audit. Keep WAEC claims provisional until a current WAEC primary syllabus is directly verified.
 
 ## Rules for keeping this state live
 
@@ -158,3 +158,14 @@
 - The model remains an explanatory simulation, not a measured wet-lab experiment or a full molecular animation. The complementary-strand entry remains the interactive component; the stage selector guides the replication explanation.
 - Current exact-head CI for eeab96a3f7fdbf43cc225d326eaa554df1c98990 is pending. Do not reuse run 48271237433 as verification for this new lab change.
 - Next: exact-head CI and APK artifact check; then continue D2 statement-by-statement review, with WAEC syllabus confirmation, independent Biology review and device acceptance still open.
+
+
+## 2026-12-09 — Root-tip chromosome observation: mitotic-index practical
+
+- Audited the DNA/chromosome Virtual Lab panel. It already explained chromosome observation from prepared root-tip slides but only gave a narrative method; learners could not record stage counts or calculate a practical result.
+- Added a structured cell-count investigation for interphase, prophase, metaphase, anaphase and telophase. Learners enter counts, calculate total cells and mitotic cells, and obtain mitotic index = (cells in mitosis / all cells counted) × 100.
+- The model explicitly includes interphase in the denominator but excludes it from the mitotic numerator. It labels starting values as simulated practice data and asks learners to report specimen, magnification, fields, counts, calculation and limitations.
+- Interpretation warns that a higher sample mitotic index alone does not establish faster growth; sampling location, time, tissue condition and scoring accuracy matter.
+- Added tests: `rootTipMitoticIndexUsesDividingCellsOverAllCells` and `rootTipMitoticIndexRejectsInvalidOrZeroTotalCounts`.
+- Source commit: `8c2a983f9a514f179f175063d5e8a6d287d41219`; test commit: `bb8da4525988981c639e6969bd41db31f309e1b3`.
+- Status: implemented; exact-head CI pending. This is a WAEC-style practical extension and not a newly claimed JAMB D2 outcome. Current WAEC syllabus confirmation, independent Biology review and physical-device acceptance remain open.
