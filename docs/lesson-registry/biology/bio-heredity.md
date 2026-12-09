@@ -11,8 +11,8 @@
 - Catalogue identity: `bio-heredity`, “Heredity and genetics”, in `LearningCatalog.kt`.
 - Canonical deep lesson content: `JambBiologyHeredityContent.kt`, dispatched through `JambBiologyDeepContent.forTopic("bio-heredity")`.
 - Virtual Lab stage: `HeredityInheritanceLab()` in `HeredityLearningActivities.kt`.
-- Applied Project stage: `HeredityBreedingProject()`, `RecombinantMedicalProductCaseStudyProject()`, `GmoBiosafetyCaseStudyProject()` and `GeneTherapyCaseStudyProject()` in `HeredityLearningActivities.kt`.
-- Project rubrics: `heredityBreedingProjectRubric`, `gmoBiosafetyCaseStudyRubric` and `geneTherapyCaseStudyRubric` in `HeredityLearningActivities.kt`.
+- Applied Project stage: `HeredityBreedingProject()`, `RecombinantMedicalProductCaseStudyProject()`, `GmoBiosafetyCaseStudyProject()`, `GeneTherapyCaseStudyProject()` and `GeneticCounsellingCaseStudyProject()` in `HeredityLearningActivities.kt`.
+- Project rubrics: `heredityBreedingProjectRubric`, `gmoBiosafetyCaseStudyRubric`, `geneTherapyCaseStudyRubric` and `geneticCounsellingCaseStudyRubric` in `HeredityLearningActivities.kt`.
 - Project reasoning checks: `heredityBreedingProjectVerificationQuestions()` in `LearningCatalog.kt`, dispatched by `TopicMasteryProjectVerification`.
 - Tests: `JambBiologyDeepContentTest.kt`, `HeredityLearningActivitiesTest.kt` and `LearningCatalogTest.kt`.
 
@@ -392,6 +392,10 @@ The prior Context route exposed only one generic Tt × Tt scenario. Added Heredi
 
 Regression tests: examplesStageExposesEveryExistingHeredityTeachingPointExample, contextStageMapsRealWorldCasesAcrossAllElevenD2Outcomes and contextStageKeepsGmoAndGeneTherapyAsSeparateApplicationsOfOutcomeEight. Source HeredityStageActivities.kt commit 1649e51095e23d3967c3b537944dcdf68804d4e3; route commits 83434e9aec7ea37f64513221e1f0f61fdc45ded5 and 37f244fd6f2dd6e63b9d6e60b325bfbb63051288; tests ad4c3bd1124a3d66a4baaddc12b75d70b6ebe275. Exact-head CI [48329984368](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48329984368) passed on `013e13e1dac0da872cf117ad2ad469426ccb77cf`: unit tests, debug APK build and artifact upload succeeded; artifact ID `16299320745`, size 20,867,319 bytes. This is stage implementation and traceability evidence, not independent academic sign-off. The verification-record refresh itself still requires exact-head CI.
 
+
+## Genetic-counselling Project-stage case study — 9 December 2026
+
+The D2 statement audit found that outcome o9 (marriage counselling, sickle-cell anaemia, blood groups and Rhesus factors) had direct concept checks, worked teaching, Context application and separate HbA/HbS, ABO and Rh(D) Virtual Lab models, but no assessed Project-stage case study integrating the strands. Added `GeneticCounsellingCaseStudyProject()` with a 20-mark rubric covering a labelled HbA/HbS cross and probabilities, ABO genotype limits, Rh(D) inheritance versus sensitisation, non-directive communication, consent/privacy, evidence and referral boundaries. The case is explicitly fictional/educational and must not recommend or judge relationships or substitute for laboratory testing and qualified counselling. Added a ninth Project verification question distinguishing ABO typing from haemoglobin-genotype testing. Regression tests check the rubric and verification item. This closes a Project-stage application gap for o9; it does not certify the full D2 syllabus or clinical counselling competence.
 
 ## Classroom progression-gate audit — 9 December 2026
 
