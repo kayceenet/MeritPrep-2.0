@@ -9,9 +9,9 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(338, questions.size)
+        assertEquals(342, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 84, 1 to 85, 2 to 84, 3 to 85), distribution)
+        assertEquals(mapOf(0 to 85, 1 to 86, 2 to 85, 3 to 86), distribution)
     }
 
     @Test
@@ -441,6 +441,14 @@ class BiologyQuestionBankTest {
             assertFalse(question.isVerified)
             assertTrue(question.source.startsWith("MeritPrep original practice item"))
         }
+        val mapped = questions.filter { it.id in setOf("bio-hab-011", "bio-hab-012", "bio-hab-013", "bio-hab-014") }
+        assertEquals(4, mapped.size)
+        assertEquals(setOf("jamb-bio-c3-o1", "jamb-bio-c3-o2"), mapped.flatMap { it.syllabusObjectiveIds }.toSet())
+        mapped.forEach { question ->
+            assertTrue(question.syllabusObjectiveIds.isNotEmpty())
+            assertEquals(question.options.indices.filter { it != question.correctOptionIndex }.toSet(), question.distractorExplanations.keys)
+            assertTrue(question.distractorExplanations.values.all { it.length >= 70 })
+        }
     }
     @Test
     fun nigerianBiomesBankHasUniqueIdsAndValidKeys() {
@@ -766,7 +774,7 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem() {
         val questions = BiologyQuestionBank.all
-        assertEquals(338, questions.size)
+        assertEquals(342, questions.size)
         assertEquals(questions.size, questions.map { it.prompt.trim().lowercase() }.toSet().size)
         questions.forEach { question ->
             assertTrue(question.options.all { it.isNotBlank() })
