@@ -85,10 +85,82 @@ internal fun complementaryDnaStrand(sequence:String):String? {
     return bases.map { base -> when(base) { 'A' -> 'T'; 'T' -> 'A'; 'G' -> 'C'; else -> 'G' } }.joinToString("")
 }
 
+internal enum class RecombinantMedicalProduct(val label:String) {
+    INSULIN("Insulin"),
+    INTERFERON("Interferon"),
+    ENZYME("Therapeutic enzyme")
+}
+
+internal data class RecombinantProductLearningProfile(
+    val productRole:String,
+    val application:String,
+    val hostConsideration:String,
+    val qualityChecks:String
+)
+
+internal fun recombinantProductLearningProfile(product:RecombinantMedicalProduct):RecombinantProductLearningProfile = when(product) {
+    RecombinantMedicalProduct.INSULIN -> RecombinantProductLearningProfile(
+        productRole="A protein hormone that helps regulate blood glucose.",
+        application="Purified recombinant human insulin is used as a medicine for people who need insulin treatment.",
+        hostConsideration="A suitable bacterial or yeast expression system can produce insulin or its precursor. The construct and process must support correct expression and processing.",
+        qualityChecks="Confirm identity, biological potency, purity, sterility and other required batch-quality attributes."
+    )
+    RecombinantMedicalProduct.INTERFERON -> RecombinantProductLearningProfile(
+        productRole="A group of cell-signalling proteins involved in immune responses.",
+        application="Selected recombinant interferons have medical uses; the particular interferon and indication determine the product requirements.",
+        hostConsideration="Choose an expression host and process appropriate to the specific interferon. Do not assume that a host suitable for one protein is suitable for every interferon.",
+        qualityChecks="Confirm identity, biological activity, purity and safety, using tests appropriate to the specific interferon."
+    )
+    RecombinantMedicalProduct.ENZYME -> RecombinantProductLearningProfile(
+        productRole="A protein catalyst that speeds a specific biochemical reaction.",
+        application="Some therapeutic enzymes replace or supplement deficient enzyme activity; other recombinant enzymes are used as diagnostic reagents.",
+        hostConsideration="The host and processing method must produce a correctly folded, active enzyme and any protein features needed for its intended use.",
+        qualityChecks="Confirm identity, enzyme activity, purity and safety; diagnostic reagents also require performance checks for their intended assay."
+    )
+}
+
+internal fun recombinantProductionStages(product:RecombinantMedicalProduct):List<Pair<String,String>> {
+    val profile=recombinantProductLearningProfile(product)
+    return listOf(
+        "Identify the gene" to "Identify or prepare the DNA sequence that encodes the required protein. The sequence must correspond to the intended product.",
+        "Build the expression construct" to "Join the gene to a suitable vector with regulatory sequences that the selected host can recognise.",
+        "Introduce and select the host" to "Transfer the construct into suitable host cells, then identify cells carrying the intended construct and confirm expression.",
+        "Culture and recover" to "Grow the selected cells under controlled conditions. Recover the protein from the cells or culture medium, as appropriate.",
+        "Process, purify and test" to "Process the protein into the required form and remove host-cell material and impurities. " + profile.qualityChecks
+    )
+}
+
+@Composable
+private fun RecombinantMedicalProductsLabPanel() {
+    var selectedProduct by remember { mutableStateOf(RecombinantMedicalProduct.INSULIN) }
+    var selectedStage by remember { mutableIntStateOf(0) }
+    val profile=recombinantProductLearningProfile(selectedProduct)
+    val stages=recombinantProductionStages(selectedProduct)
+    Text("Recombinant medical-product production model",fontWeight=FontWeight.Bold)
+    Text("Select a product, then move through the production stages. This is a conceptual process model, not a sterile manufacturing protocol.")
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+        RecombinantMedicalProduct.entries.forEach { product ->
+            FilterChip(selected=selectedProduct==product,onClick={selectedProduct=product;selectedStage=0},label={Text(product.label)})
+        }
+    }
+    Text(profile.productRole,fontWeight=FontWeight.SemiBold)
+    Text("Application: " + profile.application)
+    Text("Host-system consideration: " + profile.hostConsideration)
+    Text("Production sequence",fontWeight=FontWeight.SemiBold)
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+        stages.forEachIndexed { index,stage ->
+            FilterChip(selected=selectedStage==index,onClick={selectedStage=index},label={Text("${index+1}. ${stage.first}")})
+        }
+    }
+    Text(stages[selectedStage].second)
+    Text("Stage ${selectedStage+1} of ${stages.size}",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+    Text("Quality is product-specific: a protein must be shown to have the correct identity and activity, with purity and safety appropriate to its intended use.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
 @Composable
 internal fun HeredityInheritanceLab() {
     var tab by remember { mutableIntStateOf(0) }
-    val labels=listOf("One gene","Two genes","Sex-linked","ABO groups","DNA model","Maize data")
+    val labels=listOf("One gene","Two genes","Sex-linked","ABO groups","DNA model","Maize data","Recombinant products")
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
             Text("Heredity and inheritance laboratory",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
@@ -102,7 +174,8 @@ internal fun HeredityInheritanceLab() {
                 2 -> XLinkedCrossLabPanel()
                 3 -> ABOCrossLabPanel()
                 4 -> DNAReplicationModelPanel()
-                else -> MaizeCobDataPanel()
+                5 -> MaizeCobDataPanel()
+                else -> RecombinantMedicalProductsLabPanel()
             }
         }
     }
