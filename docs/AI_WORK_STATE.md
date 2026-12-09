@@ -10,7 +10,7 @@
 ## Current work item
 
 - **Task ID:** `BIO-D2-STATEMENT-AUDIT-001`
-- **Status:** IN DEVELOPMENT; linkage assessment de-duplication and stale test repair are implemented. Comparative cross-breeding data interpretation is implemented and CI-verified. The current slice deepens agricultural selective breeding with a generational example; exact-head CI is pending.
+- **Status:** IN DEVELOPMENT; linkage de-duplication, comparative cross-breeding analysis and generational selective-breeding instruction are implemented and CI-verified. The current slice deepens genetic counselling by integrating HbAS inheritance probability with separate ABO/Rh and Rh sensitisation considerations; exact-head CI is pending.
 - **Subject / lesson:** Biology / `bio-heredity` — Heredity and Genetics.
 - **Syllabus topic:** JAMB D2 — Heredity, with separately labelled WAEC extensions.
 - **Current subtopic:** Agricultural selective breeding (Objective 6, teaching point index 0); previous slices addressed comparative cross-breeding data analysis (Objective 4, point 1) and linkage (Objective 3, point 0).
