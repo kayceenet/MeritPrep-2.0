@@ -10,7 +10,7 @@ class JambBiologyHeredityContentTest {
         val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
         assertEquals(10, objectives.size)
         assertEquals(22, objectives.sumOf { it.points.size })
-        assertEquals(30, objectives.sumOf { it.checks.size })
+        assertEquals(31, objectives.sumOf { it.checks.size })
         assertTrue(objectives.flatMap { it.points }.any { it.teaching.contains("non-target effects", ignoreCase = true) })
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
@@ -42,7 +42,7 @@ class JambBiologyHeredityContentTest {
             "meiosis", "segregation", "fertilisation", "probability", "cross-breeding",
             "inbreeding", "outbreeding", "sickle-cell", "rhesus", "haemophilia",
             "colour-vision", "baldness", "sex-influenced", "red-green", "genetically modified", "gene therapy", "biosafety",
-            "recombinant dna", "insulin", "interferons", "enzymes", "gene flow", "non-target effects", "monitoring", "pre-marital", "haemoglobin-genotype testing", "mendel", "dihybrid", "linkage", "back cross", "gene replication", "root tips", "semi-conservative", "9:3:3:1", "waec", "homozygous", "heterozygous", "genotype", "phenotype", "cross-fertilisation"
+            "recombinant dna", "insulin", "interferons", "enzymes", "gene flow", "non-target effects", "monitoring", "pre-marital", "haemoglobin-genotype testing", "mendel", "dihybrid", "linkage", "back cross", "gene replication", "root tips", "meristematic", "mitosis", "semi-conservative", "9:3:3:1", "waec", "homozygous", "heterozygous", "genotype", "phenotype", "cross-fertilisation"
         ).forEach { term -> assertTrue("Missing syllabus concept: $term", text.contains(term)) }
     }
 
