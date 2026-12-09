@@ -459,7 +459,7 @@ internal fun evaluateGeneTherapyEvidenceReview(
         GeneTherapyApproach.GENE_SILENCING -> "The proposed approach reduces gene expression; degree, tissue specificity and duration require evidence."
     }
     return GeneTherapyEvidenceSummary(
-        inheritanceImplication = "$" + "{inheritance} $" + "{approachNote}",
+        inheritanceImplication = "${inheritance} ${approachNote}",
         recordedEvidence = recorded,
         openQuestions = missing
     )
