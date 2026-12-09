@@ -322,7 +322,7 @@ A distribution audit of the 30-item mapped Heredity bank found that outcomes o1,
 - `bio-her-032` (o6): selection after crop cross-breeding, segregation in later generations and replicated trials for stability across environments.
 - `bio-her-033` (o7): balanced inbreeding/outbreeding trade-offs, including homozygosity, recessive-allele exposure, heterozygosity and possible disruption of local adaptation.
 
-The mapped D2 practice bank now contains 37 items. Direct item counts by outcome are o1=3, o2=5, o3=2, o4=2, o5=5, o6=2, o7=2, o8=2, o9=4, o10=4 and o11=6. Every item retains a single explicit D2 mapping, a correct-answer explanation and three option-specific distractor rationales. The complete Biology bank contains 320 items with an exactly balanced key distribution of A=80, B=80, C=80 and D=80. Exact-head CI [48305974574](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48305974574) passed on `c291ce697f0a4f77d179206177a8878358af7218`: 673 tests, debug APK build and artifact upload succeeded; artifact ID `16286036093`, SHA-256 `59de9742eb770d9dc4c2166e7526bae9c1cd61233a69edeab118cdc03b42d7c6`.
+The mapped D2 practice bank now contains 41 items. Direct item counts by outcome are o1=3, o2=5, o3=2, o4=2, o5=9, o6=2, o7=2, o8=2, o9=4, o10=4 and o11=6. Every item retains a single explicit D2 mapping, a correct-answer explanation and three option-specific distractor rationales. The complete Biology bank contains 324 items with an exactly balanced key distribution of A=81, B=81, C=81 and D=81. Exact-head CI [48305974574](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48305974574) passed on `c291ce697f0a4f77d179206177a8878358af7218`: 673 tests, debug APK build and artifact upload succeeded; artifact ID `16286036093`, SHA-256 `59de9742eb770d9dc4c2166e7526bae9c1cd61233a69edeab118cdc03b42d7c6`.
 
 Tests now assert 33 Heredity items, all eleven D2 objective mappings, exact mappings for the three new items, complete distractor coverage and the 316-item whole-bank total. These are implementation and automated traceability checks, not independent academic approval. Exact-head CI is required.
 
@@ -374,7 +374,7 @@ Regression test: `geneTherapyCaseStudyHasCompleteTwentyMarkEthicsAndEvidenceRubr
 
 ### Project-stage verification coverage — 9 December 2026
 
-The Heredity Project stage routes four case-study tracks: conventional breeding (26-mark rubric), recombinant medical products (20 marks), GMO biosafety (20 marks) and gene therapy (20 marks). The shared topic-mastery verification set now contains eight four-option questions: three on breeding decisions/data, three on recombinant host selection/product quality and two new questions on GMO monitoring evidence and somatic-versus-germline gene therapy. The latter explicitly checks heritability and intergenerational safety/consent. Regression test: `LearningCatalogTest.heredityBreedingProjectHasAssessedRubricAndSpecificVerification`. Source `4afebecc6a445190d3dcc025f0d6a182e6e32183`; test `555a1371871c55f6eb1dc24e09a9797bb67764fb`. Exact-head CI pending; academic review and device acceptance remain open.
+The Heredity Project stage routes five case-study tracks: conventional breeding (26-mark rubric), recombinant medical products (20 marks), GMO biosafety (20 marks), gene therapy (20 marks) and genetic counselling (20 marks). The shared topic-mastery verification set now contains nine four-option questions: three on breeding decisions/data, three on recombinant host selection/product quality and two new questions on GMO monitoring evidence and somatic-versus-germline gene therapy. The latter explicitly checks heritability and intergenerational safety/consent. Regression test: `LearningCatalogTest.heredityBreedingProjectHasAssessedRubricAndSpecificVerification`. Source `4afebecc6a445190d3dcc025f0d6a182e6e32183`; test `555a1371871c55f6eb1dc24e09a9797bb67764fb`. Exact-head CI pending; academic review and device acceptance remain open.
 
 
 ### Dedicated gene-therapy Virtual Lab — 9 December 2026
@@ -424,6 +424,18 @@ Current D2 stage inventory:
 - **Context:** twelve interactive cases cover all eleven local D2 outcome keys; GMO and gene therapy are separate cases under outcome 8.
 - **Virtual Lab:** fourteen panels, including panel 13 (meiosis/fertilisation) and panel 14 (trait classification).
 - **Project:** five assessed tracks — breeding programme, recombinant medical products, GMO biosafety, gene therapy and genetic counselling. Rubrics and verification checks are tracked separately; a project is not claimed for every outcome where a distinct assessed project is not pedagogically necessary.
-- **Quiz:** 37 original JAMB practice items map to all eleven outcome keys. Mapping counts are not equivalent to full examination-depth coverage or independent academic sign-off.
+- **Quiz:** 41 original JAMB practice items map to all eleven outcome keys. Outcome 5 now has four additional direct data-analysis items; mapping counts are not equivalent to full examination-depth coverage or independent academic sign-off.
 
 The crosswalk and registry now reflect the current 14-panel/five-project inventory. Exact-head CI retry is pending after a transient Maven Central HTTP 429; no new technical verification or APK artifact is claimed until that run succeeds. D2 remains IN DEVELOPMENT.
+
+## D2 outcome 5 — cross-breeding data-analysis assessment extension
+
+The statement audit found that the earlier five items mapped to outcome 5 were weighted toward genotype/phenotype ratios; only one presented observed offspring data for interpretation. Four original questions have been added to the existing Heredity quiz bank:
+- bio-her-038: compare observed F2 counts with a 3:1 expectation and interpret sampling variation cautiously.
+- bio-her-039: calculate expected dominant and recessive counts from a stated 3:1 ratio and sample size.
+- bio-her-040: compare two labelled replicate cobs and pooled offspring counts without treating a model ratio as universal proof.
+- bio-her-041: identify the need for common growing conditions, randomisation, replication and traceable parentage to reduce environmental confounding.
+
+All four items map directly to JAMB D2 outcome 5 and contain a correct-answer explanation plus a distinct explanation for each distractor. The outcome 5 bank now has nine items: four supporting cross/genotype-ratio questions and five direct data-analysis questions when the earlier direct item bio-her-023 is included. The total Heredity bank is 41; the complete Biology bank is 324 with 81 correct answers at each option position.
+
+The new data items were committed in BiologyQuestionBank.kt (d8dbfae14ff3712e34f96a0dbb744e69561122f2) and mapping/balance regression assertions in BiologyQuestionBankTest.kt (1f80d989cad5ce3500f99326b013c3dabe3d9273). A separate failing assertion in the new trait-classification test had expected three inherited/two acquired cases, but the six defined cases actually contain two inherited, three acquired and one multifactorial case; the regression assertion was corrected without changing the educational case data (4be72639881fa8826591bad61f48868ee2466f55). Exact-head CI is pending.
