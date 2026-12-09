@@ -615,3 +615,8 @@ The D2 Heredity practice bank has 37 questions mapped to all eleven internal out
 ## 2026-12-09 — Current Heredity documentation verified
 
 Exact documentation-head CI [48306970278](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48306970278) passed on `a8c7b447ffa6ebb0fa0f3c2310d76de09a9d668a`: 673 unit tests, debug APK build and artifact upload succeeded. Artifact ID `16287105696`, SHA-256 `2bdf7e6f7c880c4d19f099f20da3fe383bda19c6ae5d6acb0265f07c1ecd1672`. The Heredity bank has 37 questions; the full Biology bank has 320 balanced questions. The D2 matrix identifies all eleven outcomes and current lesson-stage evidence, but D2 remains IN DEVELOPMENT pending academic audit and independent review. WAEC primary syllabus verification and physical-device acceptance remain outstanding.
+
+
+## 2026-12-09 — Heredity Project verification coverage extension
+
+A Project-stage audit found that the GMO biosafety and gene-therapy case studies had detailed 20-mark rubrics but no matching questions in the shared topic-mastery verification set. Added a GMO evidence-interpretation question about missing post-release monitoring data and a gene-therapy question about germline heritability and intergenerational safety/consent. The Heredity Project verification set now has eight questions: three breeding, three recombinant-product and two GMO/gene-therapy items. Existing rubrics, lesson checks, stable IDs and the 37-item D2 quiz bank are unchanged. Source `4afebecc6a445190d3dcc025f0d6a182e6e32183`; regression test `555a1371871c55f6eb1dc24e09a9797bb67764fb`. Exact-head CI pending; D2 remains IN DEVELOPMENT.
