@@ -658,3 +658,14 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Existing preceding batch CI: run [48298159708](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48298159708) passed on `f9630fe7e5fa57dfc73dc040a95d5a77dd7f9d31`.
 - Remaining gates: D2 statement-level academic evidence audit, WAEC primary syllabus verification, independent Biology review, external-resource rights review and physical-device acceptance.
 - Next task: verify exact-head CI for the Rh(D) batch, then continue the D2 statement-level audit without duplicating existing material.
+
+
+## 2026-12-09 — Rh(D) test correction, CI pass and D2 statement audit
+
+- The first Rh(D) exact-head CI run [48299147038](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48299147038) failed one new test because the expected order of the four Dd × dd gamete combinations was wrong. The model output was correct; the deterministic order is Dd, Dd, dd, dd. No model logic change was required.
+- Corrected the test expectation in commit `c8b3debfc2c270c3151384960d3f7bab3c0a363c`.
+- Exact-head CI [48300244840](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48300244840) passed on that commit: 667 unit tests, debug APK build and upload. Artifact ID `16283515896`, 20,816,477 bytes, SHA-256 `481631c7700341583aaa6525ae5b558fef6058a68ee4eec920314841f6d7a2bc`.
+- Audited the 33 Heredity question-bank items against the eleven internal JAMB D2 traceability keys. Mapped counts: o1=2, o2=3, o3=2, o4=3, o5=5, o6=2, o7=2, o8=2, o9=2, o10=4, o11=6. These are mapping counts, not independent academic approval.
+- Added an eleven-row statement-to-lesson/check/question/lab/project matrix to `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`. The audit identified a real learning-stage gap: the GMO/gene-therapy/biosafety statement has lesson and quiz evidence but no dedicated interactive Virtual Lab or assessed GMO project. It is now the next targeted development item.
+- Updated the Heredity lesson registry to ten Virtual Lab panels, including Rh(D). The WAEC syllabus remains provisional.
+- Next: build a case-based GMO/biosafety interactive assessment and project, then review the complete D2 matrix and question semantic mapping before considering certification.
