@@ -4,7 +4,7 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Current branch head at this handover:** `3bb479693272a909b58618fefea90dc520798d66` (aggregate Biology question-count test correction).
+**Current branch head at this handover:** `eeab96a3f7fdbf43cc225d326eaa554df1c98990` (guided DNA replication stages and regression test).
 
 ## Current work item
 
@@ -149,3 +149,13 @@
 - The prior exact-head run 48270544709 is for de279373b2835a2f5f3ff8af0098de3625d4032c; it passed unit tests but was still building the debug APK when checked. It cannot verify these later changes. Trigger and verify a new exact-head CI after documentation updates.
 - Academic limitation: environment grouping is descriptive. It does not adjust for confounders or prove causation. A sound report must discuss controls, sample size and repeatability.
 - Next: complete exact-head CI/artifact verification, then review the complete D2 teaching and practical assessment against each official outcome. WAEC primary syllabus confirmation and physical-device acceptance remain open.
+
+
+## 2026-12-09 — D2 lab audit: guided DNA replication stages
+
+- Exact-head CI run 48271237433 passed on commit 0dbd32763d58d7b263654b27448dd32a9fbbed1c: all unit tests, debug APK build and APK artifact upload succeeded. Artifact: MeritPrep-debug-apk; SHA-256 878cb6a14eeae4714ca8a9ad27bdf684e237061c291246016843b094295dc235. This verifies the raw-offspring environmental-group analysis and documentation at that head only.
+- Academic inspection found that the DNA lab generated complementary strands and displayed semi-conservative daughter molecules, but did not explain the main replication stages or polymerase strand direction. Added a guided five-stage sequence: helicase unwinding, RNA priming, 5′→3′ DNA synthesis, leading/lagging strand processing with Okazaki fragments and ligase, and semi-conservative outcome with proofreading/repair.
+- Added regression test dnaReplicationLabExplainsTheFiveCoreStagesAndStrandDirection. Source commit ba52babd0caf995f7c45dfd239c218ac2096ab8f; test commit eeab96a3f7fdbf43cc225d326eaa554df1c98990.
+- The model remains an explanatory simulation, not a measured wet-lab experiment or a full molecular animation. The complementary-strand entry remains the interactive component; the stage selector guides the replication explanation.
+- Current exact-head CI for eeab96a3f7fdbf43cc225d326eaa554df1c98990 is pending. Do not reuse run 48271237433 as verification for this new lab change.
+- Next: exact-head CI and APK artifact check; then continue D2 statement-by-statement review, with WAEC syllabus confirmation, independent Biology review and device acceptance still open.
