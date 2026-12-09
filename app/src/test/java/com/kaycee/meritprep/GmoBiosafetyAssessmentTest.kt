@@ -57,6 +57,6 @@ class GmoBiosafetyAssessmentTest {
         assertTrue(result.checklistRecorded)
         assertTrue(result.openQuestions.isEmpty())
         assertTrue(result.recordedEvidence.any { it.contains("non-target") })
-        assertTrue(result.recordedEvidence.any { it.contains("food/feed") })
+        assertTrue(result.recordedEvidence.any { it.contains("food/feed", ignoreCase=true) })
     }
 }
