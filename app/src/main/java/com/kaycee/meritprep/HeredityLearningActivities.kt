@@ -1114,6 +1114,7 @@ private fun DNAReplicationModelPanel() {
     Text("WAEC chromosome-observation practical",fontWeight=FontWeight.Bold)
     Text("Use a permanently prepared slide of a dividing cell or an onion/lily root tip. Begin with low power to locate the meristematic region, then use higher power to examine cells. Identify a cell with visible condensed chromosomes, make a clear biological drawing, label only structures you can see and record the magnification. Compare cells at different stages of mitosis; do not assume every cell in the field is at the same stage.")
     Text("Safety and method: handle slides carefully, follow the teacher's microscope instructions and use prepared material. The model above demonstrates base pairing; it is not a physical image of a chromosome or a measured laboratory result.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+    Text("WAEC scope: the available older harmonised syllabus copy explicitly asks for chromosome observation on prepared cell and onion/lily root-tip slides. It does not require a mitotic-index calculation; the count-and-index workspace below is an optional data-analysis extension. A current WAEC-issued syllabus must be checked before this is treated as a definitive exam specification.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
 
     var interphase by remember { mutableStateOf("30") }
     var prophase by remember { mutableStateOf("12") }
