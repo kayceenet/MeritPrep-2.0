@@ -98,6 +98,28 @@ internal object TopicScenarioLibrary {
             1,
             "Tt × Tt produces TT, Tt, Tt and tt in the expected 1:2:1 genotype ratio. Three genotypes express the dominant tall phenotype for every one short."
         )
+        "bio-evolution-theory" -> TopicScenario(
+            "A bacterial population contains inherited variation. Before treatment, a small proportion of cells carry a heritable variant that makes them less susceptible to an antibiotic. The antibiotic is then used against the population.",
+            "Which explanation best describes why the resistant variant becomes more common over successive generations?",
+            listOf(
+                "The antibiotic teaches every bacterium to develop the mutation it needs.",
+                "More susceptible bacteria are removed, while resistant variants survive and reproduce, changing variant frequency in the population.",
+                "Every surviving bacterium becomes genetically identical as soon as treatment begins."
+            ),
+            1,
+            "The population already contains heritable variation, or new variants may arise by mutation without being directed by need. The antibiotic creates a selection pressure: susceptible bacteria are less likely to survive and reproduce, while resistant variants contribute more offspring. Their inherited variant therefore becomes more common over generations. The antibiotic does not cause each bacterium to deliberately adapt, and an individual cell does not evolve genetically during its lifetime."
+        )
+        "bio-evolution-evidence" -> TopicScenario(
+            "A conservation team compares an island lizard with a mainland population. Their body colours differ, but detailed forelimb examinations show the same underlying bone arrangement and several DNA sequences are closely similar.",
+            "Which conclusion is best supported by the combined observations?",
+            listOf(
+                "The colour difference proves that the populations have no common ancestry.",
+                "Living on nearby islands proves that the lizards are the same species.",
+                "Homologous limb structure and DNA similarity support common ancestry; colour differences may reflect later adaptation, but do not identify a direct ancestor."
+            ),
+            2,
+            "A shared underlying limb-bone pattern is evidence of homology, while similar DNA sequences provide an independent molecular line of evidence. Together they support a close evolutionary relationship or common ancestry. Colour differences may have evolved under different environmental pressures. These observations do not, by themselves, prove that one present-day population is the direct ancestor of the other or settle every species-boundary question."
+        )
         "chem-separation" -> TopicScenario(
             "A dry mixture contains sand and sodium chloride. A student must recover both substances.",
             "Which sequence is appropriate?",
