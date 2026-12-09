@@ -1171,6 +1171,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                         RecombinantMedicalProductCaseStudyProject()
                         GmoBiosafetyCaseStudyProject()
                         GeneTherapyCaseStudyProject()
+                        GeneticCounsellingCaseStudyProject()
                     }
                     if (topicId == "bio-biotechnology") BiotechnologyIndustryProject()
                     if (topicId == "bio-evolution-theory") EvolutionSelectionProject()
@@ -1703,6 +1704,16 @@ internal fun heredityBreedingProjectVerificationQuestions(): List<Triple<String,
             "Somatic therapy requires no evidence of benefit or monitoring because it is not inherited."
         ),
         0
+    ),
+    Triple(
+        "A couple has been told that their ABO blood groups are compatible. What does this establish about their haemoglobin genotypes?",
+        listOf(
+            "It proves that both partners are HbAA.",
+            "It establishes that neither partner carries HbS.",
+            "It does not establish either person's haemoglobin genotype; appropriate haemoglobin testing is separate.",
+            "It guarantees that their children cannot have an inherited haemoglobin condition."
+        ),
+        2
     )
 )
 
