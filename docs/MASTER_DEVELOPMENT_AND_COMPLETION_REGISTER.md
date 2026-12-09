@@ -583,3 +583,8 @@ A further source-level audit found one stale sentence in the WAEC-strand dihybri
 ### 9 December 2026 — dedicated sickle-cell inheritance lab
 
 Added a ninth Heredity Virtual Lab panel for the simplified HbA/HbS inheritance model. It allows HbAA, HbAS and HbSS parental selections, shows the four equally likely offspring combinations and reports genotype proportions. Tests cover the carrier × carrier 1:2:1 genotype result (25% HbAA, 50% HbAS, 25% HbSS), 100% probability totals for all crosses and the HbSS × HbSS case. The interface states that HbAS is trait, not HbSS disease; excludes HbC, beta-thalassaemia and other variants; and does not provide clinical risk advice. ABO and Rh(D) remain distinct. Commits: `b34de4b`, `1e1c534`, `32a0db3`. Exact-head CI pending; device acceptance pending.
+
+
+## 2026-12-09 — Heredity D2 evidence audit update
+
+The Rh(D) panel/test batch is CI-verified on `c8b3debfc2c270c3151384960d3f7bab3c0a363c`: 667 tests passed, debug APK build and artifact upload passed (run [48300244840](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48300244840), artifact ID `16283515896`, SHA-256 `481631c7700341583aaa6525ae5b558fef6058a68ee4eec920314841f6d7a2bc`). The eleven D2 internal outcome keys have mapped quiz item counts o1=2, o2=3, o3=2, o4=3, o5=5, o6=2, o7=2, o8=2, o9=2, o10=4 and o11=6. A statement-level evidence matrix is now in `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`. It identifies outcome 8 (GMO/gene therapy/biosafety) as lacking a dedicated Virtual Lab and assessed GMO project. This is the next active work item; D2 remains IN DEVELOPMENT. WAEC primary-syllabus verification, independent Biology review and physical-device acceptance remain open.
