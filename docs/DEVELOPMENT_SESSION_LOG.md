@@ -1054,3 +1054,9 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Expected whole-bank answer positions after the repair/addition: A=86, B=86, C=85, D=86. This remains an expectation until exact-head CI confirms it.
 - Updated the C3 lesson registry, JAMB statement crosswalk, master register and live work state. C3 still has three local objectives, nine teaching points, 14 checks, 42 check distractor explanations, Context, quadrat Virtual Lab, field Project and 15 Quiz items (five directly mapped; ten supporting/unmapped).
 - Source/test commits: `165bf0cec15c92727c005c0afec58a49096789ba`, `16352caf7a1d110d8d8a452727c009b067f44317`, `faf069c1b4fb556310e3ce30b0fcf925d8fb8b92`, `72a40e18cee8a10a484555e67c6f6ecd0820ba8a`, `dece9c3dc7c983d99cbd239e5b034af7dbcc417d`. Documentation commits follow. Exact-head CI/APK, academic review and device acceptance remain pending.
+
+
+## 2026-12-09 — C3 regression expectation correction
+- Exact-head run 48405257448 completed 719 tests and failed four stale C3 assertions that expected 13 concept checks / 39 distractor explanations. The source correctly contains 14 checks / 42 explanations after adding the marine-fish osmoregulation check. Production and test Kotlin compilation succeeded; APK build/upload were skipped.
+- Corrected the affected regression expectations and objective-level count [4, 4, 6]. Updated the C3 JAMB crosswalk so physiological adaptation is represented by check bio-habitats-14 and Quiz item bio-hab-015.
+- Next: run exact-head Android CI on the fully updated branch. C3 remains IN DEVELOPMENT; independent academic review, current WAEC primary-source verification and physical-device acceptance are still outstanding.
