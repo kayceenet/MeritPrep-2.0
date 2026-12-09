@@ -741,3 +741,17 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Added regression tests for somatic/germline distinctions and complete partitioning of recorded versus outstanding evidence.
 - Source `bd2a4756dd6ca9dd8bf2708b3daaa4036d706a6b`; tests `829cfbe3797f08d7e7b76d8dc6f5dc3af20c5eae`; interpolation correction `60a293ac6dcb439e4f8d1ed1d0bd7d2054f9a734`.
 - Exact-head CI pending; D2 academic review, current WAEC syllabus verification and physical-device acceptance remain open.
+
+
+## 2026-12-09 — Heredity Examples and Context stage coverage
+
+- Repository / branch: kayceenet/MeritPrep-2.0 / content/jamb-syllabus-depth-phase-1.
+- Task: BIO-D2-STATEMENT-AUDIT-001, focused slice BIO-D2-EXAMPLES-CONTEXT-001; Biology / bio-heredity.
+- Audit finding: all 22 JambDeepPoint.example entries already existed but were displayed within the Concepts panel, not surfaced in the separate Examples stage. The Context stage had only one generic monohybrid Tt × Tt scenario, insufficiently representative of the eleven D2 outcomes.
+- Implementation: added JambBiologyHeredityExamplesStage() to display the existing 22 worked applications and exam-focus notes grouped under the ten existing lesson objectives. Added HeredityContextCaseStage() with twelve interactive evidence-based cases mapped across o1–o11; o8 has separate GMO biosafety and gene-therapy cases. The previous generic Heredity scenario is suppressed when the new case library is shown. No stable lesson, objective, teaching-point, concept-check or quiz IDs were changed.
+- Regression tests: examplesStageExposesEveryExistingHeredityTeachingPointExample; contextStageMapsRealWorldCasesAcrossAllElevenD2Outcomes; contextStageKeepsGmoAndGeneTherapyAsSeparateApplicationsOfOutcomeEight.
+- Files: created app/src/main/java/com/kaycee/meritprep/HeredityStageActivities.kt and app/src/test/java/com/kaycee/meritprep/HeredityStageActivitiesTest.kt; updated stage routing in LearningCatalog.kt; updated live state, master register, Heredity registry and JAMB D2 crosswalk.
+- Commits: stage source 1649e51095e23d3967c3b537944dcdf68804d4e3; first route 83434e9aec7ea37f64513221e1f0f61fdc45ded5; regression tests ad4c3bd1124a3d66a4baaddc12b75d70b6ebe275; route de-duplication 37f244fd6f2dd6e63b9d6e60b325bfbb63051288.
+- Prior verification: gene-therapy Virtual Lab exact-head CI [48327376443](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48327376443) passed on 4fbc77ed58851cce457d57be4c2457a3f2ef1aef with unit tests, debug APK build and artifact upload; artifact ID 16295128794, 20,852,417 bytes. This predates the new Examples/Context source and does not verify it.
+- New batch status: IMPLEMENTED; exact-head CI pending. D2 remains IN DEVELOPMENT. WAEC primary-syllabus verification, independent Biology review, external-resource rights validation and physical-device acceptance remain outstanding.
+- Next action: run and inspect exact-head CI for the completed documentation head; if it passes, continue the D2 audit by checking stage completion gates and objective-level concept-check mapping.
