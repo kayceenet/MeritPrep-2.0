@@ -136,3 +136,5 @@
 - Next action: verify the repair with exact-head CI, then decide whether the Heredity project should gain a structured raw-data/replication record or retain a clearly labelled research-report requirement with an attached dataset. Keep WAEC scope provisional pending a current official syllabus.
 
 - Verification boundary: run 48270259971 was created for commit `98954c19434ca3414beae56c56d9de9fc60f0691`; the follow-up rubric display correction is commit `94eb63fcc3c324759fbc788360d4f65544d0087d`. Do not treat the earlier run as exact-head verification of the corrected commit.
+
+- Latest source head includes the raw-offspring entry model, replicate/environment summaries, input validation and the corrected 26-mark rubric display. Exact-head automated verification is still required; the cancelled prior run is not accepted.
