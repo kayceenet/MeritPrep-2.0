@@ -690,3 +690,16 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Added `bio-her-034` and `-035` for direct DNA nucleotide/double-helix structure assessment (o2), `bio-her-036` for ABO genotype/phenotype (o9) and `bio-her-037` for Rh(D) sensitisation/antenatal context (o9).
 - Heredity bank is now 37 questions; full Biology bank is 320, balanced at A/B/C/D=80 each. Test expectations and D2 mapping assertions were updated. Latest code/test commit before documentation is `62461421466eb35ea79c3ce3a070365264620469`. Exact-head CI pending.
 - Next: verify exact-head CI, then continue checking the D2 evidence matrix and WAEC primary-syllabus limitation.
+
+
+## 2026-12-09 — D2 gene-therapy Project-stage extension
+
+- Repository / branch: `kayceenet/MeritPrep-2.0` / `content/jamb-syllabus-depth-phase-1`.
+- Task: `BIO-D2-STATEMENT-AUDIT-001`, Biology / `bio-heredity`, D2 outcome 8.
+- Audit finding: teaching on somatic/germline gene therapy and direct concept check `bio-heredity-16` already existed; GMO Virtual Lab and GMO biosafety Project case study were also present. The Project stage did not yet have a distinct gene-therapy case application.
+- Implemented `GeneTherapyCaseStudyProject()` in `HeredityLearningActivities.kt`, routed it in the existing Heredity Project stage in `LearningCatalog.kt`, and added a 20-mark rubric covering genetic target, somatic/germline target cells, delivery/editing approach, evidence/limits, safety, consent/privacy/equity and source quality/uncertainty.
+- Regression: `geneTherapyCaseStudyHasCompleteTwentyMarkEthicsAndEvidenceRubric`.
+- Commits: `b0c79f6c841a40cbba6b2ce5dd131445e1341d7c`, `e85ca18315159470921d97127cc1f6784381db57`, `ea0c93c46980cd1e1c2c735136508f897bfbaebe`.
+- Documentation updates: D2 crosswalk, Heredity lesson registry, live work state and master completion register.
+- Verification: exact-head CI not yet run for this batch. The previous 320-item question-bank run was cancelled during subsequent pushes; no current-head CI pass or APK artifact is claimed. Physical-device verification has not been performed.
+- Next action: run and verify GitHub Actions against the final documentation head, then continue the D2 statement-to-stage evidence audit.
