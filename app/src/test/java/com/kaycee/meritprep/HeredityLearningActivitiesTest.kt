@@ -286,6 +286,33 @@ class HeredityLearningActivitiesTest {
     }
 
     @Test
+    fun inheritedAcquiredAndMultifactorialTraitCasesAreCorrectlyClassified() {
+        val correctAnswers = heredityTraitCases.associate { it.id to it.correctCategory }
+        assertEquals(6, heredityTraitCases.size)
+        assertEquals(6, evaluateHeredityTraitClassification(correctAnswers))
+        assertEquals(3, heredityTraitCases.count { it.correctCategory == HeredityTraitCategory.INHERITED })
+        assertEquals(2, heredityTraitCases.count { it.correctCategory == HeredityTraitCategory.ACQUIRED })
+        assertEquals(1, heredityTraitCases.count { it.correctCategory == HeredityTraitCategory.MULTIFACTORIAL })
+    }
+
+    @Test
+    fun inheritedTraitClassificationRequiresEveryResponseAndScoresIncorrectAnswers() {
+        val incomplete = heredityTraitCases.dropLast(1).associate { it.id to it.correctCategory }
+        assertNull(evaluateHeredityTraitClassification(incomplete))
+        val answers = heredityTraitCases.associate { it.id to it.correctCategory }.toMutableMap()
+        answers["trait-height"] = HeredityTraitCategory.INHERITED
+        assertEquals(5, evaluateHeredityTraitClassification(answers))
+    }
+
+    @Test
+    fun inheritedTraitClassificationLabIsRegisteredAsTheFourteenthPanel() {
+        val source = java.io.File("src/main/java/com/kaycee/meritprep/HeredityLearningActivities.kt").readText()
+        assertTrue(source.contains("Trait classification"))
+        assertTrue(source.contains("HeredityTraitClassificationLabPanel()"))
+        assertTrue(source.contains("inherited and environmental components"))
+    }
+
+    @Test
     fun meiosisGameteCombinationsProduceCorrectDihybridZygotes() {
         assertEquals("AaBb", combineDihybridGametes("AB", "ab"))
         assertEquals("Aabb", combineDihybridGametes("Ab", "ab"))
