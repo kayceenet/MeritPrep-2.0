@@ -297,3 +297,8 @@ The 12 added items use three correct answers at each option position A–D. The 
 ### D2 quiz-bank mapping reconciliation — 9 December 2026
 
 The new twelve-item set covers ten of the eleven candidate outcomes. Existing recombinant-product items `bio-her-015`–`bio-her-018` now carry explicit o10 mappings. The complete Heredity bank's direct objective mapping therefore spans all eleven local D2 traceability IDs. The new-item test checks individual distractor explanations; the complete-bank mapping assertion checks all eleven outcomes. This is not an academic sign-off.
+
+
+### 9 December 2026 — Probability and cross-breeding source qualification
+
+The lesson previously stated categorically that WAEC does not require formal computation of genetic probability. That claim is withdrawn because a current WAEC-issued Biology syllabus PDF has not been directly verified. WAEC's official e-learning archive includes hybrid/dihybrid-cross questions and examiner expected answers, but these examples alone do not establish the complete current syllabus scope. Objective 4 teaching now covers expected ratios/counts and observed-data interpretation without a WAEC restriction claim. WAEC coverage remains PROVISIONAL pending direct syllabus verification.

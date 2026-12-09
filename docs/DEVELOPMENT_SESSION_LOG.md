@@ -566,3 +566,13 @@ CI `48252909722` on `2bcf9cb645dc0f8ed58ce439ef1224318ddad961` failed during Kot
 - Regression test now checks the full bank, not just the twelve new questions. No question IDs, item counts or answer positions changed.
 - Biology bank remains 313 questions with key distribution A=79, B=78, C=78, D=78.
 - Status: implementation pending exact-head CI and independent academic review; WAEC primary-source verification remains open.
+
+
+### D2 academic wording and traceability regression refinement — 9 December 2026
+
+- Reviewed the official JAMB D2 outcome list against the 30-item Heredity quiz bank and current lesson content.
+- Strengthened the question-bank test to assert the exact intended mapping for each new item bio-her-019–bio-her-030, rather than only asserting that the bank's combined mappings contain all eleven outcome IDs.
+- Removed the unsupported statement that WAEC does not require formal genetic-probability computation. WAEC's official e-learning archive contains hybrid/dihybrid-cross examination material, but a current WAEC-issued syllabus PDF has not yet been directly verified. Teaching now addresses expected ratios/counts and cautious interpretation without an unsupported exam-board restriction.
+- Added a teaching regression assertion to prevent the unverified statement from returning.
+- No stable lesson/check/question IDs or counts changed.
+- Exact-head CI pending.

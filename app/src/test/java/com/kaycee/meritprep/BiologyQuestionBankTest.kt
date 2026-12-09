@@ -555,6 +555,24 @@ class BiologyQuestionBankTest {
         assertEquals(legacyIds + addedIds, questions.keys)
         assertEquals(expectedObjectives, questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
 
+        val expectedAddedMappings = mapOf(
+            "bio-her-019" to "jamb-bio-d2-o1",
+            "bio-her-020" to "jamb-bio-d2-o2",
+            "bio-her-021" to "jamb-bio-d2-o3",
+            "bio-her-022" to "jamb-bio-d2-o4",
+            "bio-her-023" to "jamb-bio-d2-o5",
+            "bio-her-024" to "jamb-bio-d2-o6",
+            "bio-her-025" to "jamb-bio-d2-o7",
+            "bio-her-026" to "jamb-bio-d2-o8",
+            "bio-her-027" to "jamb-bio-d2-o8",
+            "bio-her-028" to "jamb-bio-d2-o9",
+            "bio-her-029" to "jamb-bio-d2-o9",
+            "bio-her-030" to "jamb-bio-d2-o11"
+        )
+        expectedAddedMappings.forEach { (id, objective) ->
+            assertEquals("Incorrect direct D2 mapping: $id", listOf(objective), questions.getValue(id).syllabusObjectiveIds)
+        }
+
         questions.values.forEach { question ->
             assertTrue("Missing objective mapping: ${question.id}", question.syllabusObjectiveIds.isNotEmpty())
             assertEquals(

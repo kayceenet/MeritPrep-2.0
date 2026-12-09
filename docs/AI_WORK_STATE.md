@@ -4,7 +4,7 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Current branch head at this handover:** pending documentation commit based on source/test head `9fd0a007d93e478f4435bd2a37aa9ecb287af316`.
+**Current branch head at this handover:** `4cf62b1372a3bebcfd20b15a50062dc9298bbd19` before the current academic-audit batch.
 
 ## Current work item
 
@@ -20,7 +20,7 @@
 - **Verification:** Previous exact-head CI [48240302015](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48240302015) passed on `29a1a857ea9e7d3ffd490788ad6a9c92f5c9190f`; it verifies the preceding X-linked assertion correction, not this lab. CI [48252909722](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48252909722) failed at Kotlin compilation on `2bcf9cb645dc0f8ed58ce439ef1224318ddad961`; no APK was built. CI [48265036423](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48265036423) targets the syntax-corrected source head `92c1599897b4a36d0382a7b412f5a2f579ae00b2`, not the latest mapping/documentation head. A fresh exact-head run is required for `9fd0a007d93e478f4435bd2a37aa9ecb287af316` and the following documentation commit.
 - **Files changed in implementation:** `app/src/main/java/com/kaycee/meritprep/HeredityLearningActivities.kt`; `app/src/test/java/com/kaycee/meritprep/HeredityLearningActivitiesTest.kt`; `app/src/main/java/com/kaycee/meritprep/BiologyQuestionBank.kt`; `app/src/test/java/com/kaycee/meritprep/BiologyQuestionBankTest.kt`. Documentation in this batch: this file, master register, Heredity lesson registry, JAMB Biology crosswalk and session log.
 - **Outstanding:** exact-head CI and APK artifact verification; independent Biology review; full review of all 11 D2 outcomes; WAEC primary-source verification; external-resource rights validation; practical-method review; physical-device acceptance.
-- **Next action:** Verify exact-head CI for the D2 question-bank expansion. If green, continue the statement-by-statement academic quality review of D2 items and legacy question mappings; retain the 36-check inventory unless a documented coverage gap requires a targeted new check.
+- **Next action:** Finish the statement-by-statement academic review of the D2 question bank and teaching; verify the exact-head CI for the current mapping/wording correction; then audit the practical/project evidence and WAEC strand. Retain the 36-check inventory unless a documented coverage gap requires a targeted new check.
 
 ## Rules for keeping this state live
 
@@ -105,3 +105,13 @@
 - Extended heredityJambD2QuestionSetMapsAllElevenOutcomesAndExplainsEveryDistractor to validate the entire 30-item bank.
 - Stable IDs and totals unchanged: 30 Heredity items, 313 Biology items; answer-key distribution remains A=79, B=78, C=78, D=78.
 - Status: implementation committed; exact-head CI pending. Academic review and WAEC primary-source verification remain outstanding.
+
+
+## 2026-12-09 — D2 academic wording and traceability regression refinement
+
+- Reviewed the official JAMB D2 outcomes against the lesson and the full 30-item Heredity bank. The 12 new items `bio-her-019`–`bio-her-030` map one-to-one to the relevant local D2 outcome keys, with two items each for outcomes o8 and o9; the other outcomes in this set have one item each.
+- Strengthened `heredityJambD2QuestionSetMapsAllElevenOutcomesAndExplainsEveryDistractor` to assert each new question's exact outcome mapping, not merely the union of all outcome IDs.
+- Removed an unsupported categorical statement from the Objective 4 teaching that WAEC does not require formal genetic-probability computation. The available WAEC syllabus evidence is provisional, while WAEC's own published examination archive includes hybrid/dihybrid-cross tasks. The revised teaching focuses on expected ratios/counts and cautious interpretation without making an unverified syllabus restriction.
+- Added a regression assertion preventing the unsupported WAEC claim from returning.
+- No lesson IDs, objective counts, teaching-point counts, concept-check IDs, question IDs or answer positions changed.
+- Current status: source/tests/docs updated; exact-head CI pending. Academic review of the full bank and current WAEC syllabus confirmation remain open.

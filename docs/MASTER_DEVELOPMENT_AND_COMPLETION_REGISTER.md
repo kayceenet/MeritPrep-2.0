@@ -503,3 +503,8 @@ The first exact-head CI on `2bcf9cb645dc0f8ed58ce439ef1224318ddad961` failed at 
 ### 9 December 2026 — D2 Heredity legacy assessment feedback audit
 
 Completed the legacy feedback/mapping pass for bio-her-001–bio-her-018. All 18 existing questions now carry explicit D2 traceability and three separate distractor explanations, matching the standard applied to the twelve new questions. The 30-item Heredity bank now has direct mapping across all eleven repository D2 objective IDs and answer-specific feedback for every option. Total Biology bank remains 313; no IDs or correct-answer positions changed. Regression test now validates the entire 30-item bank. Status remains IN DEVELOPMENT pending exact-head CI, independent Biology review and official WAEC source verification.
+
+
+### 9 December 2026 — D2 academic wording and traceability regression refinement
+
+Reviewed the D2 teaching and 30-item bank against the official JAMB D2 outcomes. The twelve new items bio-her-019–bio-her-030 now have an exact-mapping regression assertion for their intended outcome IDs; this prevents the weaker condition of merely having the union of all eleven IDs. Objective 4 teaching no longer asserts that WAEC excludes formal genetic-probability computation. That categorical statement was not supported by a directly verified current WAEC-issued syllabus; WAEC's own examination archive does show hybrid/dihybrid-cross assessment. Teaching now focuses on calculating expected proportions, comparing observed data and explaining sampling variation without claiming an unverified restriction. Existing lesson/check/question inventories remain unchanged. Status: IN DEVELOPMENT pending exact-head CI, independent academic review and current WAEC syllabus confirmation.

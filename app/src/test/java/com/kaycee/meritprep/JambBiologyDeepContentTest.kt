@@ -50,6 +50,10 @@ class JambBiologyDeepContentTest {
         assertEquals(5, objectives.size)
         assertEquals(17, objectives.sumOf { it.points.size })
         val checks = objectives.flatMap { it.checks }
+        val breedingDataTeaching = objectives[3].points[1].teaching
+        assertTrue(breedingDataTeaching.contains("calculation of expected proportions"))
+        assertTrue(breedingDataTeaching.contains("interpretation of observed breeding data"))
+        assertFalse(breedingDataTeaching.contains("WAEC Biology syllabus specifies that formal computation"))
         assertEquals(19, checks.size)
         assertEquals(57, checks.sumOf { it.distractorExplanations.size })
         assertEquals(19, checks.map { it.id }.toSet().size)
