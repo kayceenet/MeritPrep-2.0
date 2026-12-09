@@ -564,3 +564,6 @@ The ABO panel now states the genotype ambiguity for phenotype A and B, and the p
 ### 9 December 2026 — Heredity D2 assessment depth
 
 The Heredity bank has been expanded from 30 to 33 objective-mapped questions after an audit found outcomes o1, o6 and o7 each had only one direct practice item. New items cover genotype–environment interaction, crop selection through segregating generations/replicated trials, and balanced inbreeding/outbreeding trade-offs. All eleven D2 outcome IDs now have at least two direct mapped bank questions. Global Biology bank count is 316 with balanced correct-answer positions A=79, B=79, C=79, D=79. Automated tests updated; exact-head CI pending. This is not independent academic sign-off or lesson completion.
+
+
+CI correction: exact-head run 48290320762 failed only in three stale test expectations after the Heredity bank expansion: two still expected 313 total questions and one expected the old 79/78/78/78 key distribution. Updated the assertions to 316 and 79 per answer position. Re-run required; do not treat the previous CI as a pass.
