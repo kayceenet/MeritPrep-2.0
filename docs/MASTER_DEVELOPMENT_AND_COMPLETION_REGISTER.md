@@ -620,3 +620,8 @@ Exact documentation-head CI [48306970278](https://github.com/kayceenet/MeritPrep
 ## 2026-12-09 — Heredity Project verification coverage extension
 
 A Project-stage audit found that the GMO biosafety and gene-therapy case studies had detailed 20-mark rubrics but no matching questions in the shared topic-mastery verification set. Added a GMO evidence-interpretation question about missing post-release monitoring data and a gene-therapy question about germline heritability and intergenerational safety/consent. The Heredity Project verification set now has eight questions: three breeding, three recombinant-product and two GMO/gene-therapy items. Existing rubrics, lesson checks, stable IDs and the 37-item D2 quiz bank are unchanged. Source `4afebecc6a445190d3dcc025f0d6a182e6e32183`; regression test `555a1371871c55f6eb1dc24e09a9797bb67764fb`. Exact-head CI pending; D2 remains IN DEVELOPMENT.
+
+
+## 2026-12-09 — D2 outcome 8 gene-therapy Virtual Lab extension
+
+A targeted audit found a stage imbalance: GMO biosafety had a dedicated Virtual Lab, while gene therapy was addressed only through lesson teaching, a concept check and Project case study. Added a twelfth Heredity Virtual Lab panel for gene-therapy evidence review. It distinguishes somatic and germline targets, compares broad gene-addition/editing/silencing approaches, and tracks seven evidence domains without calculating a pseudo-clinical risk score or recommending treatment. Added regression tests for inheritance implications and evidence-domain accounting. Source `bd2a4756dd6ca9dd8bf2708b3daaa4036d706a6b`; tests `829cfbe3797f08d7e7b76d8dc6f5dc3af20c5eae`; interpolation correction `60a293ac6dcb439e4f8d1ed1d0bd7d2054f9a734`. Exact-head CI pending; D2 remains IN DEVELOPMENT.
