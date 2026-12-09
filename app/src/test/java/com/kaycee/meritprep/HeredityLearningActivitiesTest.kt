@@ -227,9 +227,10 @@ class HeredityLearningActivitiesTest {
     fun rootTipMitoticIndexUsesDividingCellsOverAllCells() {
         val summary=summariseRootTipMitoticIndex("30","12","4","2","2")
         assertNotNull(summary)
-        assertEquals(50,summary.totalCells)
-        assertEquals(20,summary.dividingCells)
-        assertEquals(40.0,summary.mitoticIndexPercentage,0.000001)
+        val validSummary=summary!!
+        assertEquals(50,validSummary.totalCells)
+        assertEquals(20,validSummary.dividingCells)
+        assertEquals(40.0,validSummary.mitoticIndexPercentage,0.000001)
     }
 
     @Test
