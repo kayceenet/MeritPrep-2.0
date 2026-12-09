@@ -574,3 +574,8 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 ### 9 December 2026 — D2 WAEC probability-claim correction
 
 A further source-level audit found one stale sentence in the WAEC-strand dihybrid teaching point that claimed formal probability computation was not required. That claim had been withdrawn in documentation but remained in the lesson source. Replaced it with neutral, question-led instruction to calculate ratios or probabilities when the question requests them and compare expected with observed outcomes. Added a regression assertion that rejects the old exclusion claim. Source commit `0fa4500f40550ba0dcc5e007244aa67b88081833`; test commit `1925b6ca97fbc9f9f8df9a5dc4aabdac28082af0`. Exact-head CI remains pending. Do not claim WAEC syllabus scope verified: the current WAEC-issued syllabus PDF has not been directly verified. Heredity remains IN DEVELOPMENT.
+
+
+### 9 December 2026 — dedicated sickle-cell inheritance lab
+
+Added a ninth Heredity Virtual Lab panel for the simplified HbA/HbS inheritance model. It allows HbAA, HbAS and HbSS parental selections, shows the four equally likely offspring combinations and reports genotype proportions. Tests cover the carrier × carrier 1:2:1 genotype result (25% HbAA, 50% HbAS, 25% HbSS), 100% probability totals for all crosses and the HbSS × HbSS case. The interface states that HbAS is trait, not HbSS disease; excludes HbC, beta-thalassaemia and other variants; and does not provide clinical risk advice. ABO and Rh(D) remain distinct. Commits: `b34de4b`, `1e1c534`, `32a0db3`. Exact-head CI pending; device acceptance pending.
