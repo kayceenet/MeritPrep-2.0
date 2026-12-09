@@ -292,6 +292,16 @@ class HeredityLearningActivitiesTest {
         assertNull(complementaryDnaStrand("123"))
     }
     @Test
+    fun geneticCounsellingCaseStudyHasTwentyMarkNonDirectiveEvidenceRubric() {
+        assertEquals(20, geneticCounsellingCaseStudyRubric.sumOf { it.second })
+        assertTrue(geneticCounsellingCaseStudyRubric.all { it.first.isNotBlank() && it.second > 0 })
+        assertTrue(geneticCounsellingCaseStudyRubric.any { it.first.contains("haemoglobin genotype") && it.first.contains("ABO/Rh(D)") })
+        assertTrue(geneticCounsellingCaseStudyRubric.any { it.first.contains("probabilities") })
+        assertTrue(geneticCounsellingCaseStudyRubric.any { it.first.contains("non-directive") && it.first.contains("privacy") })
+        assertTrue(geneticCounsellingCaseStudyRubric.any { it.first.contains("qualified testing/counselling") })
+    }
+
+    @Test
     fun geneTherapyCaseStudyHasCompleteTwentyMarkEthicsAndEvidenceRubric() {
         assertEquals(20, geneTherapyCaseStudyRubric.sumOf { it.second })
         assertTrue(geneTherapyCaseStudyRubric.all { it.first.isNotBlank() && it.second > 0 })
