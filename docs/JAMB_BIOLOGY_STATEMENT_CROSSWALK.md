@@ -497,6 +497,18 @@ The official WAEC Nigeria 2026 timetable confirms that Biology Paper 3 (Practica
 The onion/lily root-tip observation and mitotic-index data workspace were already present in the Heredity Virtual Lab before the WAEC extension. The new WAEC supplemental activity points to that existing workspace; it does not create a second root-tip practical. The new supplemental exercises are Mendelian cross interpretation and an optional linkage-data calculator. The existing mitotic-index calculator and the new recombination-frequency calculator are explicitly enrichment, not confirmed WAEC-required calculations. The older harmonised syllabus copy available in this audit states that genetic probability computation is not required; because this copy is an old third-party mirror rather than a current WAEC-issued syllabus, this qualification is provisional. Current WAEC syllabus verification remains open.
 
 
+### E1 statement-to-teaching/check traceability — 9 December 2026
+
+The E1 lesson's six instructional objectives are grouped under the two official JAMB objective statements, not counted as six official syllabus objectives.
+
+| Official JAMB objective (repository key) | Internal teaching objectives | Direct concept-check IDs | Direct practice-bank items |
+|---|---|---|---|
+| Accumulated inherited adaptive change and resulting diversity over long periods (`jamb-bio-e1-o1`) | E1 teaching objectives 1 and 5 | `bio-evolution-theory-01`–`-04`; `-17`–`-20` | `bio-evo-t-001`, `bio-evo-t-010` |
+| Lamarck's and Darwin's contributions (`jamb-bio-e1-o2`) | E1 teaching objectives 2, 3 and 6 | `bio-evolution-theory-05`–`-08`; `-09`–`-12`; `-21`–`-24` | `bio-evo-t-002`, `bio-evo-t-003` |
+| Supporting modern-mechanism depth (not a separately counted E1 objective) | E1 teaching objective 4 | `bio-evolution-theory-13`–`-16` | Six bank items remain supporting depth; not counted as direct E1 items. |
+
+The source content and regression tests confirm six instructional objectives, twelve teaching points, twenty-four stable concept checks (four per objective), and seventy-two option-specific distractor explanations. Each point has teaching text, an example and an examination-focus note. The six-stage route is Concepts → Examples → Context (antibiotic-resistance case) → Virtual Lab (`NaturalSelectionInquiryActivity()`) → Project (`EvolutionSelectionProject()`, 26 marks) → Quiz (ten original questions, four directly mapped to E1). This is a repository traceability audit; it does not constitute independent academic sign-off.
+
 ### E1/E2 Context and practice-mapping audit — 9 December 2026
 
 The Context stage now has distinct scenarios for both Evolution lessons. E1 uses antibiotic resistance to assess pre-existing heritable variation, differential survival/reproduction and allele-frequency change without teleological mutation claims. E2 uses an island/mainland lizard comparison to combine homologous limb anatomy and DNA similarity while avoiding unsupported direct-ancestor claims. The scenario regression tests are `evolutionTheoryContextExplainsAntibioticResistanceThroughNaturalSelection` and `evolutionEvidenceContextCombinesHomologyAndMolecularEvidenceWithoutClaimingDirectAncestry`.
