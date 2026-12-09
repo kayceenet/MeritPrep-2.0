@@ -16,7 +16,7 @@
 - Project reasoning checks: `heredityBreedingProjectVerificationQuestions()` in `LearningCatalog.kt`, dispatched by `TopicMasteryProjectVerification`.
 - Tests: `JambBiologyDeepContentTest.kt`, `HeredityLearningActivitiesTest.kt` and `LearningCatalogTest.kt`.
 
-The stable lesson ID and all existing concept-check IDs are preserved. Checks `bio-heredity-31` and `-32` remain separately labelled WAEC extensions; `bio-heredity-33` to `-36` deepen JAMB D2 chromosome structure, meiosis I reduction division, independent assortment and random fertilisation assessment. The project workspace is extended in place; no duplicate heredity lesson or second project route is created.
+The stable lesson ID and all existing concept-check IDs are preserved. Checks `bio-heredity-31` and `-32` remain separately labelled WAEC extensions; `bio-heredity-33` to `-36` deepen JAMB D2 chromosome structure, meiosis I reduction division, independent-assortment calculation and linkage assessment. Check `-26` remains the direct random-fertilisation item; `-36` was retargeted from a duplicate sibling-variation question to linked-gene inheritance. The project workspace is extended in place; no duplicate heredity lesson or second project route is created.
 
 ## 2. Syllabus mapping
 
@@ -62,7 +62,7 @@ Objective/check map:
 |---|---:|---|
 | Heritable/non-heritable characters and molecular basis | 2 | `bio-heredity-01`, `-02`, `-22` |
 | Chromosome transmission from parents to offspring | 2 | `bio-heredity-33`, `-03`, `-34`, `-04` (homologues versus sister chromatids; reduction division in meiosis I) |
-| Random fertilisation, recombination and inherited variation | 2 | `bio-heredity-35`, `-05`, `-06`, `-36`, `-26` (`-35` calculates independent-assortment combinations; `-36` assesses separate random gamete unions and sibling variation; `-26` assesses random union of genetically varied gametes at fertilisation) |
+| Random fertilisation, recombination and inherited variation | 2 | `bio-heredity-35`, `-05`, `-06`, `-26`, `-36` (`-35` calculates independent-assortment combinations; `-26` assesses random union of genetically varied gametes at fertilisation; `-36` assesses linkage and the effect of crossing over) |
 | Genetic probability, monohybrid and dihybrid crosses | 2 | `bio-heredity-07`, `-08` |
 | Sex determination and sex-linked inheritance | 3 | `bio-heredity-09`, `-10`, `-25` (`-25` assesses X-linked examples and the sex-influenced baldness distinction) |
 | Agricultural inheritance and breeding strategies | 3 | `bio-heredity-11`, `-12`, `-23`, `-27` (`-27` compares inbreeding/outbreeding effects and trade-offs) |
