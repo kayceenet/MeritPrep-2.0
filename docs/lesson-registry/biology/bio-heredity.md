@@ -322,7 +322,7 @@ A distribution audit of the 30-item mapped Heredity bank found that outcomes o1,
 - `bio-her-032` (o6): selection after crop cross-breeding, segregation in later generations and replicated trials for stability across environments.
 - `bio-her-033` (o7): balanced inbreeding/outbreeding trade-offs, including homozygosity, recessive-allele exposure, heterozygosity and possible disruption of local adaptation.
 
-The mapped D2 practice bank now contains 41 items. Direct item counts by outcome are o1=3, o2=5, o3=2, o4=2, o5=9, o6=2, o7=2, o8=2, o9=4, o10=4 and o11=6. Every item retains a single explicit D2 mapping, a correct-answer explanation and three option-specific distractor rationales. The complete Biology bank contains 324 items with an exactly balanced key distribution of A=81, B=81, C=81 and D=81. Exact-head CI [48305974574](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48305974574) passed on `c291ce697f0a4f77d179206177a8878358af7218`: 673 tests, debug APK build and artifact upload succeeded; artifact ID `16286036093`, SHA-256 `59de9742eb770d9dc4c2166e7526bae9c1cd61233a69edeab118cdc03b42d7c6`.
+The mapped D2 practice bank now contains 45 items. Direct item counts by outcome are o1=3, o2=5, o3=4, o4=4, o5=9, o6=2, o7=2, o8=2, o9=4, o10=4 and o11=6. Every item retains a single explicit D2 mapping, a correct-answer explanation and three option-specific distractor rationales. The complete Biology bank contains 328 items with an exactly balanced key distribution of A=82, B=82, C=82 and D=82. Exact-head CI [48305974574](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48305974574) passed on `c291ce697f0a4f77d179206177a8878358af7218`: 673 tests, debug APK build and artifact upload succeeded; artifact ID `16286036093`, SHA-256 `59de9742eb770d9dc4c2166e7526bae9c1cd61233a69edeab118cdc03b42d7c6`.
 
 Tests now assert 33 Heredity items, all eleven D2 objective mappings, exact mappings for the three new items, complete distractor coverage and the 316-item whole-bank total. These are implementation and automated traceability checks, not independent academic approval. Exact-head CI is required.
 
@@ -424,7 +424,7 @@ Current D2 stage inventory:
 - **Context:** twelve interactive cases cover all eleven local D2 outcome keys; GMO and gene therapy are separate cases under outcome 8.
 - **Virtual Lab:** fourteen panels, including panel 13 (meiosis/fertilisation) and panel 14 (trait classification).
 - **Project:** five assessed tracks — breeding programme, recombinant medical products, GMO biosafety, gene therapy and genetic counselling. Rubrics and verification checks are tracked separately; a project is not claimed for every outcome where a distinct assessed project is not pedagogically necessary.
-- **Quiz:** 41 original JAMB practice items map to all eleven outcome keys. Outcome 5 now has four additional direct data-analysis items; mapping counts are not equivalent to full examination-depth coverage or independent academic sign-off.
+- **Quiz:** 45 original JAMB practice items map to all eleven outcome keys. Outcomes 3 and 4 now include four additional direct items on meiotic allele segregation, crossing over, independent-assortment gamete types and zygote formation; outcome 5 retains its four additional direct data-analysis items. Mapping counts are not equivalent to full examination-depth coverage or independent academic sign-off.
 
 The crosswalk and registry now reflect the current 14-panel/five-project inventory. Exact-head CI retry is pending after a transient Maven Central HTTP 429; no new technical verification or APK artifact is claimed until that run succeeds. D2 remains IN DEVELOPMENT.
 
@@ -439,3 +439,15 @@ The statement audit found that the earlier five items mapped to outcome 5 were w
 All four items map directly to JAMB D2 outcome 5 and contain a correct-answer explanation plus a distinct explanation for each distractor. The outcome 5 bank now has nine items: four supporting cross/genotype-ratio questions and five direct data-analysis questions when the earlier direct item bio-her-023 is included. The total Heredity bank is 41; the complete Biology bank is 324 with 81 correct answers at each option position.
 
 The new data items were committed in BiologyQuestionBank.kt (d8dbfae14ff3712e34f96a0dbb744e69561122f2) and mapping/balance regression assertions in BiologyQuestionBankTest.kt (1f80d989cad5ce3500f99326b013c3dabe3d9273). A separate failing assertion in the new trait-classification test had expected three inherited/two acquired cases, but the six defined cases actually contain two inherited, three acquired and one multifactorial case; the regression assertion was corrected without changing the educational case data (4be72639881fa8826591bad61f48868ee2466f55). Exact-head CI is pending.
+
+## D2 outcomes 3–4 — meiosis, segregation and fertilisation assessment extension
+
+The statement-level audit found that the previous outcome 3/4 assessment contained only two direct questions per outcome. The four-item extension adds:
+- bio-her-042 (o3): one allele from an allelic pair enters each normal haploid gamete.
+- bio-her-043 (o3): crossing over occurs between non-sister chromatids of homologous chromosomes during prophase I; it is not fertilisation.
+- bio-her-044 (o4): identify AB, Ab, aB and ab as the four expected gamete types from an unlinked AaBb parent under the stated equal-viability assumptions.
+- bio-her-045 (o4): combine Ab and aB gametes locus by locus to derive the AaBb zygote.
+
+The panel 13 simulation remains a simplified independent-assortment/random-union model; it does not simulate chromosome movement or linked-gene recombination frequencies. The new questions extend assessment without claiming those limits have been modelled.
+
+Question-bank totals are now 45 Heredity items and 328 Biology items. Outcome counts: o1=3, o2=5, o3=4, o4=4, o5=9, o6=2, o7=2, o8=2, o9=4, o10=4, o11=6. The complete Biology bank's correct-answer positions remain balanced at A=82, B=82, C=82 and D=82. Exact-head CI is pending.
