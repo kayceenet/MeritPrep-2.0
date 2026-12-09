@@ -279,3 +279,8 @@ The 30-item Heredity practice bank (bio-her-001–bio-her-030) now has explicit 
 ### Academic wording correction — probability and cross-breeding data
 
 Objective 4, point 1 no longer states that WAEC does not require formal genetic-probability computation. The current WAEC-issued syllabus has not been directly verified in this project; WAEC's own e-learning archive provides examples of hybrid/dihybrid-cross questions and expected answers. The lesson therefore teaches expected ratios/counts and cautious interpretation of observed breeding data without asserting a syllabus restriction. The JAMB-specific probability requirements remain explicit. This is a source-qualification correction, not a change to the objective or concept-check inventory.
+
+
+### Breeding investigation — environment-group analysis (9 December 2026)
+
+The breeding project captures one row per offspring with a replicate label, target-trait presence/absence and environmental-condition label. Its analysis now reports combined sample totals, replicate-level counts/percentages and environment-level counts/percentages. Students must interpret differences cautiously: the grouped observations show association only and do not establish causation. Parent genotype, sample size, controls, repeatability and other variables belong in the evaluation. Regression assertions cover the environment summaries. No objective, stable check, question or rubric mark allocation changed.
