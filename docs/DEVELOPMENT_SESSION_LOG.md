@@ -981,3 +981,5 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Updated live handover. E1 and E2 now have statement-to-teaching/check matrices. Both remain IN DEVELOPMENT pending independent academic review, current WAEC primary-source verification for extensions, resource-rights validation, physical-device acceptance and exact-head CI.
 - Commits: E2 regression test `a569ba2475f9cdacc6a2ff34dab5d69ef4cbdd7f`; lesson registry `863b202fc65a195f20cdb5d3f51a2578960e34c4`; crosswalk `61e2e949517225f40d5b1f18a0e194b1b9bb88d4`; live handover `a3ac86f1bbe7a2796456e168f079c78cfdb5eb23`.
 - Next: verify CI on the latest documentation/test head, then proceed to the next Biology syllabus topic. No APK or device acceptance is claimed for this batch.
+
+- Administrative reconciliation: master completion register updated in `8ae36e47351835712bfae6d2d19803aa4394c8f9`; lesson development index updated in `fc8abce0de40408e9bd1cd71f537c1cb6a138e07`. These entries retain both Evolution lessons as IN DEVELOPMENT.
