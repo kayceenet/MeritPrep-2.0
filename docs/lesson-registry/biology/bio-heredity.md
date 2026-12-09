@@ -16,7 +16,7 @@
 - Project reasoning checks: `heredityBreedingProjectVerificationQuestions()` in `LearningCatalog.kt`, dispatched by `TopicMasteryProjectVerification`.
 - Tests: `JambBiologyDeepContentTest.kt`, `HeredityLearningActivitiesTest.kt` and `LearningCatalogTest.kt`.
 
-The stable lesson ID and all existing concept-check IDs are preserved. Checks `bio-heredity-31` and `-32` remain separately labelled WAEC extensions; `bio-heredity-33` to `-36` deepen JAMB D2 meiosis, segregation, independent assortment and random fertilisation assessment. The project workspace is extended in place; no duplicate heredity lesson or second project route is created.
+The stable lesson ID and all existing concept-check IDs are preserved. Checks `bio-heredity-31` and `-32` remain separately labelled WAEC extensions; `bio-heredity-33` to `-36` deepen JAMB D2 chromosome structure, meiosis I reduction division, independent assortment and random fertilisation assessment. The project workspace is extended in place; no duplicate heredity lesson or second project route is created.
 
 ## 2. Syllabus mapping
 
