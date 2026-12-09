@@ -1646,6 +1646,36 @@ internal fun heredityBreedingProjectVerificationQuestions(): List<Triple<String,
             "Conclude that environmental factors cannot influence the phenotype."
         ),
         2
+    ),
+    Triple(
+        "Why must a manufacturer choose an expression host for the specific recombinant protein?",
+        listOf(
+            "Different proteins may require different folding, processing or other host-cell capabilities.",
+            "Every host produces every human protein in exactly the same way.",
+            "The host's only purpose is to colour the final medicine.",
+            "The host is always administered to the patient with the product."
+        ),
+        0
+    ),
+    Triple(
+        "Which quality checks are relevant before a recombinant therapeutic protein is released?",
+        listOf(
+            "Colour and smell alone.",
+            "Identity, biological activity or potency, purity and safety tests appropriate to the product.",
+            "The speed at which the host cells divide only.",
+            "The number of plasmids remaining in the production tank only."
+        ),
+        1
+    ),
+    Triple(
+        "What is the intended therapeutic product in recombinant insulin manufacture?",
+        listOf(
+            "The unprocessed culture broth containing live production cells.",
+            "The plasmid vector by itself.",
+            "The correctly processed and purified insulin product that meets required quality standards.",
+            "The host microorganism administered directly to the patient."
+        ),
+        2
     )
 )
 
@@ -1770,7 +1800,7 @@ fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Un
                 Text("Project verification", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text(score.toString() + "/" + questions.size, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             }
-            Text("Answer all three checks correctly to verify the scientific reasoning in your project.")
+            Text("Answer all ${questions.size} checks correctly to verify the scientific reasoning in your project.")
             questions.forEachIndexed { index, question ->
                 Text((index + 1).toString() + ". " + question.first, fontWeight = FontWeight.SemiBold)
                 question.second.forEachIndexed { optionIndex, option ->
