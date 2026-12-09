@@ -4,8 +4,8 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest implementation batch:** Gene-therapy case study added to the existing Heredity Project stage; source/UI commit `b0c79f6c841a40cbba6b2ce5dd131445e1341d7c`, route commit `e85ca18315159470921d97127cc1f6784381db57`, rubric test commit `ea0c93c46980cd1e1c2c735136508f897bfbaebe`. Prior GMO exact-head CI [48303131431](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48303131431) passed on `889afb986e1eee9e92d45e7127242f1da79c5958`; later D2 question-bank updates and this gene-therapy Project addition require fresh exact-head CI.  
-**Current code/test head before documentation refresh:** `ea0c93c46980cd1e1c2c735136508f897bfbaebe`; confirm final branch HEAD and exact-head workflow before handover.
+**Latest implementation batch:** Heredity Project-stage verification now includes specific questions for breeding, recombinant products, GMO biosafety and gene therapy. Source commit `4afebecc6a445190d3dcc025f0d6a182e6e32183`; regression-test commit `555a1371871c55f6eb1dc24e09a9797bb67764fb`. Prior documentation-head CI [48307652028](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48307652028) passed on `ab5bb1d95b7eec41c91d5443e4d49cc38efa69ba`; this new code/test batch requires exact-head CI.  
+**Current code/test head:** `555a1371871c55f6eb1dc24e09a9797bb67764fb`; documentation refresh and exact-head CI are pending.
 
 ## Current work item
 
@@ -18,7 +18,7 @@
 - **Latest GMO source/test commits:** panel/project UI `db9ab97e1eb00f97260bb6d67838d3b9d32fc28b`; model `5a3f1772e75f8fd1fd2513a96f4c2eeb693a22d6`; model tests `fa424d547a25308ade8817e484aa7bd910170b62`; Project-stage route `d7e71a784fb0d938138f19e65428d287eea49d47`; rubric test `aa0d82b33de9300d810f8f5524d276cfb0233af1`. Quiz additions/corrections: bank `b7cbd256fa9d08111f0bbce8f2b602e92943e5c9`; tests `62aa2683a75a791dbfa7474fb9b6fd2917823619`, `0cab12c135a32fd8c0f0ba8bc4ec76a4194f55ac`, `62461421466eb35ea79c3ce3a070365264620469`.
 - **Model boundary:** This is a simplified D-antigen teaching approximation, not a complete Rh blood-group model, transfusion-compatibility tool or pregnancy-risk calculator. Clinical assessment and prevention require qualified antenatal care.
 - **Outstanding:** exact-head CI and artifact check for the Rh(D) batch; statement-by-statement D2 academic evidence audit; current WAEC-issued syllabus verification; independent Biology review; external-resource rights validation; physical-device acceptance.
-- **Next action:** verify exact-head CI for the gene-therapy Project and documentation batch; then finish the statement-level D2 stage audit and confirm o4 item mapping (independent assortment `bio-her-008`, random fertilisation `bio-her-022`). Retain WAEC status as provisional until a current WAEC primary syllabus is directly verified.
+- **Next action:** verify exact-head CI for the expanded Project verification; then continue the statement-level D2 evidence audit, including whether all four case-study project tracks have adequate topic-specific verification. Retain WAEC status as provisional until a current WAEC primary syllabus is directly verified.
 
 ## Rules for keeping this state live
 
@@ -242,3 +242,12 @@ CI trigger note: the complete HbA/HbS laboratory batch is recorded through verif
 
 
 **Documentation-head verification:** Documentation-head CI [48306970278](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48306970278) **PASSED** on `a8c7b447ffa6ebb0fa0f3c2310d76de09a9d668a`: 673 unit tests passed, debug APK build succeeded, and artifact upload succeeded. Artifact ID `16287105696`, size 20,845,154 bytes, SHA-256 `2bdf7e6f7c880c4d19f099f20da3fe383bda19c6ae5d6acb0265f07c1ecd1672`. This run verifies the current documentation head as well as the previously verified code/test head `c291ce697f0a4f77d179206177a8878358af7218`. Academic sign-off and physical-device acceptance remain open.
+
+
+## 2026-12-09 — Heredity Project verification coverage extension
+
+- Stage audit finding: the Project stage already displayed four assessed case-study tracks (breeding, recombinant medical products, GMO biosafety and gene therapy), but the shared topic-mastery verification set contained only three breeding questions and three recombinant-product questions. The GMO and gene-therapy projects had rubrics but no corresponding verification questions.
+- Added two four-option verification questions to `heredityBreedingProjectVerificationQuestions()`: one tests the correct conclusion when post-release GMO monitoring evidence is missing; the other distinguishes germline editing from somatic gene therapy by heritability and intergenerational safety/consent concerns.
+- Updated `LearningCatalogTest.heredityBreedingProjectHasAssessedRubricAndSpecificVerification` to require eight unique-option questions and assert both new answer rationales. Existing project rubrics and question-bank items are unchanged; Heredity remains 37 JAMB practice items and Biology remains 320.
+- Source commit `4afebecc6a445190d3dcc025f0d6a182e6e32183`; test commit `555a1371871c55f6eb1dc24e09a9797bb67764fb`.
+- Exact-head CI pending. D2 remains IN DEVELOPMENT; academic review, current WAEC primary-syllabus verification and device acceptance remain open.
