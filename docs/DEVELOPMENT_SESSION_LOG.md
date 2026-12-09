@@ -721,3 +721,13 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - 673 unit tests passed; debug APK build and artifact upload succeeded. Artifact ID `16287105696`, size 20,845,154 bytes, SHA-256 `2bdf7e6f7c880c4d19f099f20da3fe383bda19c6ae5d6acb0265f07c1ecd1672`.
 - The source/test head `c291ce697f0a4f77d179206177a8878358af7218` also passed exact-head CI [48305974574](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48305974574) with 673 tests and artifact ID `16286036093`.
 - Next: continue the academic audit of all eleven D2 outcomes, including lesson-stage traceability and source-level review. WAEC primary-syllabus verification, independent Biology review and device acceptance remain open.
+
+
+### 9 December 2026 — Heredity Project verification coverage extension
+
+- Audit found that the Project stage routed breeding, recombinant medical-product, GMO biosafety and gene-therapy case studies, but the shared verification question set assessed only breeding and recombinant-product reasoning.
+- Added a four-option GMO biosafety question: missing post-release monitoring data means evidence is incomplete, not proof of safety or harm.
+- Added a four-option gene-therapy question: germline editing may be inherited by descendants and raises intergenerational safety and consent concerns, unlike the intended non-inherited scope of somatic therapy.
+- Expanded the shared Heredity Project verification set from six to eight questions and updated the regression test for both new items. No lesson IDs, D2 outcome mappings, project rubrics or quiz-bank counts changed.
+- Source commit `4afebecc6a445190d3dcc025f0d6a182e6e32183`; test commit `555a1371871c55f6eb1dc24e09a9797bb67764fb`.
+- Exact-head CI pending; academic review, WAEC primary-syllabus verification and physical-device acceptance remain open.
