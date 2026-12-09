@@ -615,3 +615,6 @@ CI `48252909722` on `2bcf9cb645dc0f8ed58ce439ef1224318ddad961` failed during Kot
 ## 9 December 2026 — Heredity D2 mapped assessment depth
 
 Audited the objective distribution of the 30-item Heredity D2 bank. Outcomes o1, o6 and o7 each had only one direct bank item, although their teaching and deep checks were already present. Added three original items: `bio-her-031` on genotype–environment interaction, `bio-her-032` on crop cross-breeding and selection across generations, and `bio-her-033` on inbreeding/outbreeding trade-offs. Updated the mapping regression and complete-bank size assertion. The Heredity bank is now 33 items; all eleven outcomes have at least two direct items. Whole Biology bank is 316 with exactly balanced answer positions (79 each). Source commit `2dbe305f62b35ef634ebc00437b9e64e7e1b0722`; test commit `58a17dea7620d167b0cd075d5a3a24585e1017b4`. Exact-head CI pending. WAEC primary-source verification, independent review and device acceptance remain open.
+
+
+CI correction after the D2 expansion: run 48290320762 failed three unit assertions because two tests still expected 313 bank items and another expected the previous 79/78/78/78 key distribution. Corrected both total-count assertions to 316 and the explicit distribution to 79 each. Fresh exact-head CI pending.
