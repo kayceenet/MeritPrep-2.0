@@ -943,3 +943,12 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 ## 2026-12-09 — JAMB E2 four-objective reconciliation
 
 The official JAMB IBASS Biology PDF table was re-read in its page layout after the flattened text extract appeared to combine two adjacent objective blocks. E2 includes a general objective to know evidence in support of organic evolution, followed by specific objectives for fossil/comparative evidence, evolutionary trends in plants and animals, and modern genetic/mutation evidence. The mapping now has four internal IDs. Nine of ten existing E2 practice items carry the general evidence ID plus the appropriate specific ID; the biogeography question remains unmapped as supporting enrichment. No new questions or bank-count changes were made. Source mapping commit `0cb5d1b7d91b12ff8af9380c3d54c851c4729c74`; regression test `a2969e71caedd0fa5cfd053168353e393dc6836b`.
+
+
+## 2026-12-09 — E2 objective reconciliation and Heredity compile repair
+
+- Re-read the JAMB IBASS Biology PDF table on page 38. The Evidence of Evolution block includes a general objective to know evidence in support of organic evolution, then specific objectives for fossil/comparative evidence, plant/animal evolutionary trends, and genetic studies/mutation. E2 is therefore traced with four internal IDs, not three.
+- Nine of ten E2 practice items map to the general evidence objective plus the appropriate specific objective. The biogeography item remains supporting enrichment. The plant/animal trends question was rewritten to directly assess trends across branching plant and animal lineages; its test checks the prompt and explanation.
+- Mapping commit `0cb5d1b7d91b12ff8af9380c3d54c851c4729c74`; trend item commit `9aeacde1470371a1d10ad3d2a345cf96d3dd7a64`; objective-mapping test `a2969e71caedd0fa5cfd053168353e393dc6836b`; trend-question test `41e9d1bda8bb9f713683053fb3d8889ced429fc0`.
+- The earlier exact-head CI run 48363650638 failed at Kotlin compilation in the Heredity question bank. A number of question entries had malformed parentheses around `syllabusObjectiveIds` and `distractorExplanations`, placing named arguments outside the constructor. The delimiter repair commit `d6b5f427f1c6b3011890291e4c96c98cf9774fb8` restores the option-list/constructor boundaries across the affected Heredity entries. This is a compile repair; question wording, stable IDs and mapped content are preserved.
+- The current branch head has a fresh exact-head CI run pending. Do not claim APK build or artifact upload until that run completes successfully.
