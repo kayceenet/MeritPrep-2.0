@@ -514,3 +514,11 @@ The outcome 8 stage audit confirmed that the lesson already had distinct teachin
 ### Duplicate-prevention correction — 9 December 2026
 
 A source audit confirmed that the onion/lily root-tip observation, stage-count input and mitotic-index helper already existed in the canonical Heredity Virtual Lab in `HeredityLearningActivities.kt`. The new WAEC supplemental card therefore does not create a second root-tip practical; it points learners to the existing activity. The only new WAEC supplemental interactive content is Mendelian cross interpretation and the optional linkage-data calculator. The existing mitotic-index calculation is explicitly labelled enrichment, not a confirmed WAEC requirement. This correction preserves one owner for the practical and calculation.
+
+
+### WAEC structured theory practice — 9 December 2026
+
+- Added `HeredityWaecTheoryPractice()` to the Heredity Quiz stage, alongside the existing JAMB `ObjectivePracticePanel` and main lesson assessment. The six original structured tasks cover Mendel's monohybrid experiment, dihybrid crosses, test crosses, linkage/crossing over, X-linked characters and prepared root-tip chromosome observation.
+- Every task has a declared mark total and point-by-point marking guide. Students write and save their response locally before revealing the guide. The guide is explicitly a MeritPrep learning aid, not an official WAEC mark scheme.
+- The tasks avoid claiming formal genetic-probability calculation as a WAEC requirement. The separate recombination-frequency calculator remains optional enrichment pending primary-syllabus verification. The existing root-tip slide/drawing/counting practical is reused, not duplicated.
+- Source commit: `d7547a103c70b6b1bb8dc69775d6a96d7f662627`; Quiz-stage route: `e3148dcc31413e1ec049202e1bf317fe9b2f75b8`; assessment tests: `d04d0af0e375c46eb46725fc63daf4f9cea448a5`. Exact-head CI pending after the latest documentation commit.
