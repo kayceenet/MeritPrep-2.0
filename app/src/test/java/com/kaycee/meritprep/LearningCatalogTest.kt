@@ -381,7 +381,7 @@ class LearningCatalogTest {
         assertTrue(heredityBreedingProjectRubric.all { it.first.isNotBlank() && it.second > 0 })
 
         val questions = heredityBreedingProjectVerificationQuestions()
-        assertEquals(6, questions.size)
+        assertEquals(8, questions.size)
         questions.forEach { question ->
             assertTrue(question.first.isNotBlank())
             assertEquals(4, question.second.size)
@@ -394,6 +394,10 @@ class LearningCatalogTest {
         assertTrue(questions[3].second[questions[3].third].contains("folding, processing"))
         assertTrue(questions[4].second[questions[4].third].contains("biological activity"))
         assertTrue(questions[5].second[questions[5].third].contains("purified insulin"))
+        assertTrue(questions[6].first.contains("post-release monitoring"))
+        assertTrue(questions[6].second[questions[6].third].contains("evidence is incomplete"))
+        assertTrue(questions[7].first.contains("germline gene editing"))
+        assertTrue(questions[7].second[questions[7].third].contains("inherited by descendants"))
     }
 
     @Test
