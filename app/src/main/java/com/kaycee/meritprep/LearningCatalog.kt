@@ -1193,6 +1193,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                 LessonStage.QUIZ -> {
                     if (GrowthWaecAssessmentRoutes.hasObjectivePractice(topicId)) GrowthWaecObjectivePractice()
                     if (topicId == "bio-growth") GrowthWaecTheoryPractice()
+                    if (topicId == "bio-heredity") HeredityWaecTheoryPractice()
                     if (topicId == "bio-coordination") CoordinationWaecTheoryPractice()
                     if (topicId == "bio-evolution-evidence") EvolutionEvidenceWaecTheoryPractice()
                     if (topicId == "bio-ecology-factors") EcologyFactorsWaecPracticalAssessment()
