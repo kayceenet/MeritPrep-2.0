@@ -423,9 +423,9 @@ class JambBiologyDeepContentTest {
         assertEquals(10, objectives.size)
         assertEquals(22, objectives.sumOf { it.points.size })
         val checks = objectives.flatMap { it.checks }
-        assertEquals(29, checks.size)
-        assertEquals(29, checks.map { it.id }.toSet().size)
-        assertEquals(87, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(30, checks.size)
+        assertEquals(30, checks.map { it.id }.toSet().size)
+        assertEquals(90, checks.sumOf { it.distractorExplanations.size })
         val recombinantProductsCheck = checks.single { it.id == "bio-heredity-24" }
         assertEquals(0, recombinantProductsCheck.pointIndex)
         val namedProductsAnswer = recombinantProductsCheck.options[recombinantProductsCheck.answer].lowercase()
@@ -452,6 +452,12 @@ class JambBiologyDeepContentTest {
         assertTrue(biosafetyAnswer.contains("gene flow"))
         assertTrue(biosafetyAnswer.contains("non-target effects"))
         assertTrue(biosafetyAnswer.contains("monitoring"))
+
+        val breedingDataCheck = checks.single { it.id == "bio-heredity-30" }
+        assertEquals(1, breedingDataCheck.pointIndex)
+        assertTrue(breedingDataCheck.question.contains("48 are tall and 52 are short"))
+        assertTrue(breedingDataCheck.options[breedingDataCheck.answer].contains("consistent with the simple model"))
+        assertTrue(breedingDataCheck.explanation.contains("do not prove it uniquely"))
 
         val counsellingCheck = checks.single { it.id == "bio-heredity-29" }
         assertEquals(0, counsellingCheck.pointIndex)
@@ -488,8 +494,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun heredityDistractorFeedbackExplainsEveryWrongOptionWithSpecificGenetics() {
         val checks = JambBiologyDeepContent.forTopic("bio-heredity").flatMap { it.checks }
-        assertEquals(29, checks.size)
-        assertEquals(87, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(30, checks.size)
+        assertEquals(90, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
             assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
