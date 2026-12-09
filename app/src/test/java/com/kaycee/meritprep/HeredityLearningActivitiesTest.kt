@@ -256,4 +256,14 @@ class HeredityLearningActivitiesTest {
         assertNull(complementaryDnaStrand("ATGX"))
         assertNull(complementaryDnaStrand("123"))
     }
+    @Test
+    fun geneTherapyCaseStudyHasCompleteTwentyMarkEthicsAndEvidenceRubric() {
+        assertEquals(20, geneTherapyCaseStudyRubric.sumOf { it.second })
+        assertTrue(geneTherapyCaseStudyRubric.all { it.first.isNotBlank() && it.second > 0 })
+        assertTrue(geneTherapyCaseStudyRubric.any { it.first.contains("somatic") && it.first.contains("germline") })
+        assertTrue(geneTherapyCaseStudyRubric.any { it.first.contains("immune response") })
+        assertTrue(geneTherapyCaseStudyRubric.any { it.first.contains("consent") && it.first.contains("equity") })
+        assertTrue(geneTherapyCaseStudyRubric.any { it.first.contains("uncertainty") })
+    }
+
 }
