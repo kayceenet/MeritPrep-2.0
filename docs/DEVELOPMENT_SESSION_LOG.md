@@ -799,3 +799,11 @@ CI follow-up — 9 December 2026: exact-head run 48291913746 on `89b0c93e534e43e
 - Source commits: 89d629f02d82f5e32a5e5af94796a4efc0d54d6f and 0b79345c893b3dc150b59eb731e77dffc82578a1. Test commits: 4dc2682216f8442ad7b879f4353857e0c273113e and 151ffc3857e9dbc840ffd09dd22d9ebd0b2609e4.
 - Exact-head CI [48343191262](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48343191262) for the latest code/test commit is pending. The subsequent documentation commits require a new exact-head CI run as well.
 - D2 remains IN DEVELOPMENT. The next task is to verify CI and reconcile the six-stage outcome matrix. Independent Biology review, current WAEC-issued syllabus verification, external-resource rights validation and physical-device acceptance remain outstanding.
+
+
+## 2026-12-09 — D2 Virtual Lab CI cancellation and handover correction
+
+- The first exact-head run for the trait-classification code/test commit was superseded by documentation commits and cancelled. The explicit rerun of job 148445399579 (run 48343191262, attempt 2) was also cancelled during Android SDK setup.
+- Logs show checkout and JDK setup succeeded, but Android SDK setup was cancelled before Gradle setup, unit tests, debug APK build or artifact upload. This is not a code/test pass or failure; the new panels remain IMPLEMENTED, NOT CI-VERIFIED.
+- Current branch head after the live-state correction: 289ea5e4de440c44a3bdd498c34f4130f0e0fb8e. No exact-head workflow run is currently available for this head.
+- Next action: obtain a fresh exact-head CI run for the current branch head; inspect unit tests, debug APK build and artifact upload. Only then continue the remaining D2 academic review.
