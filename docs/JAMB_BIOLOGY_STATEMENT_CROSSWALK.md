@@ -302,3 +302,8 @@ The new twelve-item set covers ten of the eleven candidate outcomes. Existing re
 ### 9 December 2026 — Probability and cross-breeding source qualification
 
 The lesson previously stated categorically that WAEC does not require formal computation of genetic probability. That claim is withdrawn because a current WAEC-issued Biology syllabus PDF has not been directly verified. WAEC's official e-learning archive includes hybrid/dihybrid-cross questions and examiner expected answers, but these examples alone do not establish the complete current syllabus scope. Objective 4 teaching now covers expected ratios/counts and observed-data interpretation without a WAEC restriction claim. WAEC coverage remains PROVISIONAL pending direct syllabus verification.
+
+
+### D2 cross-breeding practical — environment-group evidence (9 December 2026)
+
+The structured breeding investigation now summarises individual offspring records by replicate and by recorded environmental condition, reporting the target-trait count, group sample size and observed percentage for each. This strengthens the practical evidence for analysing breeding outcomes and discussing environmental influences. It does not establish environmental causation: the learner must consider genotype, controls, sample size, repeatability and confounding variables. This is supporting practical evidence for the cross-breeding/data-analysis outcomes, not independent academic sign-off.
