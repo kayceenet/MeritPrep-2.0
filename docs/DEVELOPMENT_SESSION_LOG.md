@@ -1012,3 +1012,16 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 
 
 - Follow-up review strengthened the new amensalism distractor feedback to meet the existing 70-character minimum. No stable IDs or question counts changed. Documentation handover commit: `9d38a39522db00f9746500dce8976a1bd56b1657`; current correction commit pending exact-head CI.
+
+
+## 2026-12-09 — BIO-C3-NATURAL-HABITATS-AUDIT-001
+
+- Existing C3 lesson audited before modification; retained 3 local objectives, 9 teaching points, 13 stable checks and 39 distractor explanations.
+- Official JAMB C3 has two candidate objectives: associate plants/animals with aquatic, terrestrial and arboreal habitats; relate adaptive features to habitats. Local habitat-classification material is prerequisite content; habitat change and field-evidence checks are recorded as supporting/cross-topic material.
+- Added a quadrat-sampling Virtual Lab using three simulated habitat datasets and five replicates per habitat; density calculation is mean count divided by quadrat area.
+- Added a school-field Context case: five 0.25 m² quadrats with counts 12, 9, 15, 8, 11; mean count 11; estimated density 44 plants m⁻². The explanation addresses random placement, replication and sampling bias.
+- Added a 20-mark field investigation Project and four project-verification questions covering sampling, calculation, raw data and cautious interpretation.
+- Tests added for scenario reasoning, density calculations, invalid inputs, dataset consistency and project-verification content.
+- Source commits: `79eaacc520aa349ef9511eed321d45e55dc1de1c`, `6aca4ae406458bde294f3232bf88c14ed028cc08`, `473a3c8a3319b29b01e3102113418d3df22a7472`; test commits: `f8b2188a7bedc1aee6ef32dc6052dbd4bc6ee3ef`, `64879368bcf09899c66a944d4b87ac1d6d8f53d9`.
+- Exact-head CI run `48402947673` is in progress on `64879368bcf09899c66a944d4b87ac1d6d8f53d9`. Do not claim APK artifact or device verification yet.
+- Next: audit/map the ten legacy C3 Quiz items to the two official objective keys, then verify CI/APK and update this record with the exact result.
