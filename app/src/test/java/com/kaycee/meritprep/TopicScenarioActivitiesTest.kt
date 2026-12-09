@@ -54,6 +54,19 @@ class TopicScenarioActivitiesTest {
     }
 
     @Test
+    fun ecologyFactorsContextDistinguishesAssociationFromCausationInHabitatSurvey() {
+        val scenario = TopicScenarioLibrary.find("bio-ecology-factors")
+        requireNotNull(scenario)
+        assertEquals(3, scenario.options.size)
+        assertEquals(2, scenario.answer)
+        listOf("association", "salinity", "substrate", "tidal", "replicated").forEach { term ->
+            assertTrue("Ecology factors context is missing: $term", scenario.explanation.contains(term, ignoreCase = true))
+        }
+        assertTrue(scenario.setting.contains("mangrove", ignoreCase = true))
+        assertTrue(scenario.setting.contains("parts per thousand", ignoreCase = true))
+    }
+
+    @Test
     fun evolutionTheoryContextExplainsAntibioticResistanceThroughNaturalSelection() {
         val scenario = TopicScenarioLibrary.find("bio-evolution-theory")
         requireNotNull(scenario)
