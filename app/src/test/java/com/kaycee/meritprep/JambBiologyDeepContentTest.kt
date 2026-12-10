@@ -1483,6 +1483,7 @@ class JambBiologyDeepContentTest {
         val checks = objectives.flatMap { it.checks }.associateBy { it.id }
         assertEquals(2, checks.getValue("bio-soil-19").pointIndex)
         assertEquals(2, checks.getValue("bio-soil-27").pointIndex)
+        assertEquals(2, checks.getValue("bio-soil-27").pointIndex)
         assertEquals(2, checks.getValue("bio-soil-20").pointIndex)
         assertEquals(2, checks.getValue("bio-soil-21").pointIndex)
         assertEquals(2, checks.getValue("bio-soil-22").pointIndex)
@@ -1491,6 +1492,7 @@ class JambBiologyDeepContentTest {
         assertEquals(0, checks.getValue("bio-soil-25").pointIndex)
         assertEquals(2, checks.getValue("bio-soil-26").pointIndex)
         assertTrue(checks.getValue("bio-soil-19").question.contains("particle-size", ignoreCase = true))
+        assertTrue(checks.getValue("bio-soil-27").question.contains("water-retention", ignoreCase = true))
         assertTrue(checks.getValue("bio-soil-27").question.contains("water-retention", ignoreCase = true))
         assertTrue(checks.getValue("bio-soil-20").question.contains("soil air", ignoreCase = true))
         assertTrue(checks.getValue("bio-soil-21").question.contains("same crop variety", ignoreCase = true))
