@@ -1,7 +1,7 @@
 # Biology C7 — statement-to-teaching-to-assessment matrix
 
 **Lesson:** `bio-environment` — Humans, Health and the Environment  
-**Status:** STATEMENT-LEVEL ASSESSMENT GAPS CLOSED IN SOURCE; lesson remains IN DEVELOPMENT pending independent academic review, WAEC primary-source verification and device acceptance.  
+**Status:** STATEMENT-LEVEL ASSESSMENT GAPS CLOSED IN SOURCE; exact-head Android CI passed on `1774a5999e911ce38c8aab1f72b7334391399a12` (run [48593964338](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48593964338)). Lesson remains IN DEVELOPMENT pending independent academic/public-health review, WAEC primary-source verification, external-resource rights and device acceptance.  
 **Primary syllabus:** [Official JAMB IBASS Biology PDF, C7, pages 35–36](https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf#page=9)  
 **Checked:** 7 December 2026
 
