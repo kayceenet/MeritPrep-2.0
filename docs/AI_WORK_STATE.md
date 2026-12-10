@@ -19,6 +19,7 @@
 - **Biology bank:** 347 items; expected correct-answer positions A=87, B=87, C=86, D=87.
 - **Files modified:** `BiologyQuestionBank.kt`, `BiologyQuestionBankTest.kt`, `LearningCatalogTest.kt`, `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`, `docs/LESSON_DEVELOPMENT_REGISTRY.md`, `docs/lesson-registry/biology/bio-biomes.md`, C3 audit record, this file, master register and session log.
 - **Tests added/updated:** `nigerianBiomesPracticeMapsOnlyDirectC4ObjectivesAndExplainsEveryDistractor`; aggregate Biology bank count and answer-balance assertions.
+- **Latest targeted correction:** `bio-biome-013` now directly tests the syllabus-listed desert features and explicitly distinguishes the semi-arid Sahel transition; regression assertions added. Source `7209bf244113e726615e7ff91591d3548aec7bd0`; test `93ec2a38d64a13f12b6acbbbe778b389a30ba994`.
 - **CI:** C3 exact-head run `48503811284` passed on `c8170292d58964804c46b699edd8c5906ae5e4bf`; C4 exact-head CI pending after current documentation commits.
 - **Outstanding:** independent review of Nigerian regional examples and ecological boundaries; current WAEC syllabus verification; external media rights; physical-device acceptance.
 - **Next action:** verify final C4 documentation-head Android CI, inspect any failures, then continue C4 academic review without rewriting completed teaching.
