@@ -41,7 +41,7 @@ class SoilWaterMovementAnalysisTest {
 
     @Test
     fun calculatesWaterContentAirFilledPoresAndOrganicMatterEstimate() {
-        assertEquals(22.0, SoilCompositionAnalysis.gravimetricWaterContentPercent(100.0, 82.0), 0.000001)
+        assertEquals(21.95121951219512, SoilCompositionAnalysis.gravimetricWaterContentPercent(100.0, 82.0), 0.000001)
         assertEquals(34.0, SoilCompositionAnalysis.airFilledPoreVolumeEstimateMl(100.0, 34.0), 0.000001)
         assertEquals(5.0, SoilCompositionAnalysis.lossOnIgnitionOrganicMatterPercent(100.0, 95.0), 0.000001)
     }
