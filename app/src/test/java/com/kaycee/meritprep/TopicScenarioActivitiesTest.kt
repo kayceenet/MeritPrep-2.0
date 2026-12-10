@@ -110,7 +110,7 @@ class TopicScenarioActivitiesTest {
         requireNotNull(scenario)
         assertEquals(3, scenario.options.size)
         assertEquals(1, scenario.answer)
-        listOf("Guinea savanna", "Sudan savanna", "Sahel", "shorter wet season", "gradual transitions").forEach { term ->
+        listOf("Guinea savanna", "Sudan savanna", "Sahel", "shorter rainy season", "gradual transitions").forEach { term ->
             assertTrue("Nigerian biomes context is missing: $term", scenario.explanation.contains(term, ignoreCase = true))
         }
         assertTrue(scenario.setting.contains("Lake Chad", ignoreCase = true))
