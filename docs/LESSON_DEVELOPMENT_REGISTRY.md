@@ -359,3 +359,8 @@ The Heredity Quiz stage now includes six original WAEC-style structured-response
 ### E2 objective-count reconciliation — 9 December 2026
 
 Re-read the JAMB IBASS Biology PDF page 38 as a table, not as a flattened text extract. The Evidence of Evolution objective list includes the general requirement to know evidence in support of organic evolution, followed by the specific requirements for fossil/comparative evidence, evolutionary trends, and genetic/mutation evidence. The crosswalk therefore uses four internal E2 IDs: `jamb-bio-e2-o1` (general evidence), `-o2` (fossil/anatomical/physiological/embryological evidence), `-o3` (plant and animal trends), and `-o4` (genetic studies/mutation). Nine of ten topic-bank items map to the relevant general and specific objectives; biogeography remains supporting enrichment. Regression test `evolutionEvidencePracticeMapsAllFourJambE2ObjectivesWithoutOverclaimingBiogeography` checks all four IDs.
+
+
+## 2026-12-10 — C4 CI feedback repair
+
+The exact-head CI attempt on `1c425a42011a09b214106bee5ee4bda8b80e6b4a` ran 721 tests and exposed two test failures (719 passed): one existing distractor explanation was one character below the lesson's 70-character minimum, and the Context regression expected “shorter wet season” although the explanation correctly used “shorter rainy season”. The distractor explanation was extended and the Context assertion aligned to the wording. No question IDs, correct answers, objective mappings, concept checks or Context content changed. Repair commits: `a0246b2e0710875c1944706ca013cc1ef9eafbd8` and `4dc86e62ce88e37a07e12aaff217875f01f2dc93`. Exact-head CI remains required.
