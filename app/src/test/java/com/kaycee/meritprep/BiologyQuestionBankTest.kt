@@ -9,9 +9,9 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(343, questions.size)
+        assertEquals(347, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 86, 1 to 86, 2 to 85, 3 to 86), distribution)
+        assertEquals(mapOf(0 to 87, 1 to 87, 2 to 86, 3 to 87), distribution)
     }
 
     @Test
@@ -507,6 +507,37 @@ class BiologyQuestionBankTest {
         }
     }
     @Test
+    fun nigerianBiomesPracticeMapsOnlyDirectC4ObjectivesAndExplainsEveryDistractor() {
+        val questions = BiologyQuestionBank.nigerianBiomes.associateBy { it.id }
+        val expected = mapOf(
+            "bio-biome-001" to listOf("jamb-bio-c4-o1", "jamb-bio-c4-o2"),
+            "bio-biome-004" to listOf("jamb-bio-c4-o2"),
+            "bio-biome-005" to listOf("jamb-bio-c4-o2"),
+            "bio-biome-007" to listOf("jamb-bio-c4-o2"),
+            "bio-biome-008" to listOf("jamb-bio-c4-o1", "jamb-bio-c4-o2"),
+            "bio-biome-011" to listOf("jamb-bio-c4-o1"),
+            "bio-biome-012" to listOf("jamb-bio-c4-o1"),
+            "bio-biome-013" to listOf("jamb-bio-c4-o1", "jamb-bio-c4-o2"),
+            "bio-biome-014" to listOf("jamb-bio-c4-o1", "jamb-bio-c4-o2")
+        )
+        assertEquals(14, questions.size)
+        assertEquals(expected.keys, questions.filterValues { it.syllabusObjectiveIds.isNotEmpty() }.keys)
+        expected.forEach { (id, objectiveIds) ->
+            assertEquals(objectiveIds, questions.getValue(id).syllabusObjectiveIds)
+        }
+        listOf("bio-biome-002", "bio-biome-003", "bio-biome-006", "bio-biome-009", "bio-biome-010").forEach { id ->
+            assertTrue(questions.getValue(id).syllabusObjectiveIds.isEmpty())
+        }
+        assertEquals(setOf("jamb-bio-c4-o1", "jamb-bio-c4-o2"), questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
+        questions.values.forEach { question ->
+            val wrongOptions = question.options.indices.filter { it != question.correctOptionIndex }
+            assertEquals(wrongOptions.toSet(), question.distractorExplanations.keys)
+            assertEquals(3, question.distractorExplanations.values.distinct().size)
+            assertTrue(question.distractorExplanations.values.all { it.length >= 70 })
+        }
+    }
+
+    @Test
     fun populationsBankHasUniqueIdsAndValidKeys() {
         val questions = BiologyQuestionBank.populations
         assertTrue(questions.size >= 10)
@@ -815,7 +846,7 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem() {
         val questions = BiologyQuestionBank.all
-        assertEquals(343, questions.size)
+        assertEquals(347, questions.size)
         assertEquals(questions.size, questions.map { it.prompt.trim().lowercase() }.toSet().size)
         questions.forEach { question ->
             assertTrue(question.options.all { it.isNotBlank() })
