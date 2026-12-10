@@ -38,4 +38,28 @@ class SoilWaterMovementAnalysisTest {
             SoilWaterMovementAnalysis.calculate(100, 101)
         }
     }
+
+    @Test
+    fun calculatesWaterContentAirFilledPoresAndOrganicMatterEstimate() {
+        assertEquals(22.0, SoilCompositionAnalysis.gravimetricWaterContentPercent(100.0, 82.0), 0.000001)
+        assertEquals(34.0, SoilCompositionAnalysis.airFilledPoreVolumeEstimateMl(100.0, 34.0), 0.000001)
+        assertEquals(5.0, SoilCompositionAnalysis.lossOnIgnitionOrganicMatterPercent(100.0, 95.0), 0.000001)
+    }
+
+    @Test
+    fun rejectsInvalidSoilCompositionMeasurements() {
+        assertThrows(IllegalArgumentException::class.java) {
+            SoilCompositionAnalysis.gravimetricWaterContentPercent(80.0, 100.0)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            SoilCompositionAnalysis.gravimetricWaterContentPercent(100.0, 0.0)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            SoilCompositionAnalysis.airFilledPoreVolumeEstimateMl(100.0, 101.0)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            SoilCompositionAnalysis.lossOnIgnitionOrganicMatterPercent(100.0, 101.0)
+        }
+    }
+
 }
