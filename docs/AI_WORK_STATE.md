@@ -4,12 +4,12 @@
 
 **Repository:** kayceenet/MeritPrep-2.0  
 **Working branch:** content/jamb-syllabus-depth-phase-1  
-**Latest verified batch:** C4 Nigerian Biomes exact-head Android CI passed on `b46da1d71beae9f1948727badb26de4ef9aacfe7` (run [48555043834](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48555043834)): unit tests, debug APK build and artifact upload succeeded. Artifact `16409168024`, 20,962,841 bytes, SHA-256 `da55ba90331eeb027833bf55da2503c630e9ff44feb6326ece080a431ee8aac6`. C4 remains IN DEVELOPMENT pending academic review, WAEC primary-source verification, rights and device acceptance. C5 Ecology of Populations has a ten-statement teaching/check audit; all ten requirements have direct assessment evidence after checks `bio-pop-27`–`-30`. **Current active task:** `BIO-C6-SOIL-PRACTICAL-AND-CONSERVATION-AUDIT-001` (Biology / `bio-soil`). C6 now has six objectives, 16 teaching points, 27 concept checks and 81 distractor explanations. The Virtual Lab now contains separate drainage/retention and soil-composition/capillarity investigations; new assessment covers soil measurement methods, fertility loss, degradation processes and named conservation practices. Exact-head CI for C6 is pending. C2 and C3 retain their prior exact-head CI pass; both remain open for academic, WAEC, rights and device acceptance. Other Biology work remains subject to the release gates recorded in the master register.
+**Latest verified batch:** C6 Soil exact-head Android CI passed on `250d930f1df62461d8b7a8eaa52da786f3700120` (run [48592655268](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48592655268)): unit tests, debug APK build and artifact upload succeeded. Artifact `16427695952`, 20,972,484 bytes, SHA-256 `a6afb24ff841baad704bdcbc6d61db87c431c610cd39264f3830894b297679c2`. C6 remains IN DEVELOPMENT pending academic review, WAEC primary-source verification, practical-method review, rights and device acceptance. **Current active task:** `BIO-C7-ASSESSMENT-GAPS-001` exact-head verification for Biology / `bio-environment`. C7 now has eight objective blocks (seven JAMB-mapped plus one supplementary), 18 teaching points and 51 checks; new checks `bio-environment-41`–`-51` address remaining statement-level assessment gaps. Its latest source/test/documentation head has not yet received exact-head CI. C2–C6 technical implementation evidence is recorded in the master register; their academic, WAEC, rights and device release gates remain open.
 
 ## Current work item
 
 - **Task ID:** BIO-C6-SOIL-PRACTICAL-AND-CONSERVATION-AUDIT-001
-- **Status:** IN DEVELOPMENT; content, practical and regression-test extensions committed; exact-head CI pending.
+- **Status:** IN DEVELOPMENT; content, practical and regression-test extensions committed; exact-head CI passed on `250d930f1df62461d8b7a8eaa52da786f3700120` (run `48592655268`).
 - **Subject / lesson:** Biology / `bio-soil`.
 - **Topic:** C6 — Soil.
 - **Official syllabus source:** JAMB IBASS Biology PDF, Topic 6, printed page 35.
@@ -20,7 +20,8 @@
 - **Calculation tests:** gravimetric water content, approximate air-filled pore volume and loss-on-ignition organic-matter estimate, including invalid-input boundaries.
 - **Changed files:** `JambBiologySoilContent.kt`, `SoilWaterMovementLab.kt`, `BiologySupplementalActivities.kt`, `JambBiologyDeepContentTest.kt`, `SoilWaterMovementAnalysisTest.kt`, C6 crosswalk, soil lesson record, lesson registry and this live state/master log.
 - **Academic/verification limits:** loss-on-ignition estimates organic matter, not chemically pure humus; furnace work is supervised-lab-only. Air-filled pore estimate assumes a dry known-volume sample and minimal trapped air. WAEC primary-source mapping, independent Biology review, resource rights and device acceptance remain open.
-- **Next action:** run exact-head Android CI for the complete C6 content/test/documentation batch; fix any failing assertions, then update the exact verified SHA and continue any academic gaps without duplicating completed practical activities.
+- **Verification:** run `48592655268` passed all unit tests, debug APK build and artifact upload. Artifact `MeritPrep-debug-apk`, ID `16427695952`, 20,972,484 bytes, archive SHA-256 `a6afb24ff841baad704bdcbc6d61db87c431c610cd39264f3830894b297679c2`.
+- **Next action:** verify exact-head CI for the latest C7 assessment-gap batch (`bio-environment-41`–`-51`), repair only evidenced failures, and retain C7's independent academic, WAEC, rights and device gates.
 
 
 ## Rules for keeping this state live
