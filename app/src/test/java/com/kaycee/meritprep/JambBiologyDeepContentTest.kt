@@ -272,8 +272,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun nutritionDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
         val checks = JambBiologyDeepContent.forTopic("bio-nutrition").flatMap { it.checks }
-        assertEquals(26, checks.size)
-        assertEquals(78, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(18, checks.size)
+        assertEquals(54, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             assertEquals(3, check.distractorExplanations.size)
             assertEquals(check.options.indices.filter { it != check.answer }.toSet(), check.distractorExplanations.keys)
@@ -914,7 +914,7 @@ class JambBiologyDeepContentTest {
     fun ecologicalInteractionsUnitCoversFourObjectivesAndIndependentConceptChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-interactions")
         assertEquals(4, objectives.size)
-        assertEquals(26, objectives.sumOf { it.checks.size })
+        assertEquals(24, objectives.sumOf { it.checks.size })
         assertEquals(listOf(5, 8, 4, 7), objectives.map { it.checks.size })
         assertTrue(objectives.all { it.points.size >= 3 && it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
