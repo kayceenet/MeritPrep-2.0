@@ -362,8 +362,6 @@ class HeredityLearningActivitiesTest {
         assertTrue(geneTherapyCaseStudyRubric.any { it.first.contains("uncertainty") })
     }
 
-}
-
 
     @Test
     fun heredityContextCasesCoverEveryD2OutcomeWithValidReasoningOptions() {
@@ -402,3 +400,4 @@ class HeredityLearningActivitiesTest {
             }
         }
     }
+}
