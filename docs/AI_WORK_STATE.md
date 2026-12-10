@@ -363,3 +363,11 @@ Final CI status correction — 9 December 2026: the rerun of 48343191262 (attemp
 - Started `BIO-C4-BIOME-TRACEABILITY-001`. Official JAMB C4 has two objectives: locate the listed biomes in regions and apply their features to identify regional characteristics. Existing six-objective/18-point/26-check teaching was preserved.
 - Audited ten existing C4 bank questions. Added `bio-biome-011`–`-014` for regional sequence, named highland locations, northern semi-arid conditions and Guinea savanna comparison. Nine of 14 questions map to the two official C4 objective keys; five supporting items remain unmapped. All 14 now have three distinct option-specific distractor explanations.
 - Biology bank total is 347; expected answer positions A=87, B=87, C=86, D=87. Focused mapping/feedback regression and aggregate count tests were updated. Exact-head CI for final documentation head remains pending.
+
+
+## 2026-12-10 — C4 exact-head CI failure triage and repair
+
+- Android CI run [48510003952](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48510003952) on `1c425a42011a09b214106bee5ee4bda8b80e6b4a` compiled production and test Kotlin and executed 721 tests; 719 passed and two failed. The APK build and upload were skipped.
+- `BiologyQuestionBankTest.nigerianBiomesPracticeMapsOnlyDirectC4ObjectivesAndExplainsEveryDistractor` found one legacy Sudan-savanna distractor explanation at 69 characters, below the documented 70-character minimum. Expanded the explanation without changing the question, answer or ID.
+- `TopicScenarioActivitiesTest.nigerianBiomesContextInterpretsRegionalEvidenceAcrossGuineaSudanAndSahel` expected the literal phrase “shorter wet season”, while the accurate Context explanation says “shorter rainy season”. Aligned the regression assertion to the teaching wording; no production Context content changed.
+- Repair commits: bank explanation `a0246b2e0710875c1944706ca013cc1ef9eafbd8`; Context test assertion `4dc86e62ce88e37a07e12aaff217875f01f2dc93`. Fresh exact-head CI is required. Do not claim APK build, academic sign-off or device acceptance until separately verified.
