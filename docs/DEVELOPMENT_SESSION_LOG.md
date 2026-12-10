@@ -1137,3 +1137,12 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - C7 inventory: eight objective blocks (seven mapped to JAMB C7 plus one supplementary drug-abuse block), 18 teaching points, 51 concept checks and 153 mapped distractor explanations. Checks `bio-environment-41`–`-51` close the identified source-level assessment gaps. This does not constitute independent academic approval.
 - Remaining C7 gates: independent Biology/public-health review, current WAEC-issued syllabus verification, external-resource rights and device acceptance.
 - Next: reconcile the D2 Heredity task queue against current source/tests and choose one precise unfinished stage/statement requirement; preserve existing IDs, activities and learner progress.
+
+## 2026-12-10 — D2 Heredity Context feedback enhancement
+
+- Task: `BIO-D2-EXAMPLES-CONTEXT-001`, lesson `bio-heredity`.
+- Audited the existing Examples and Context stage source before editing. The lesson already had 22 worked Examples and twelve Context cases covering all eleven D2 outcome keys (o8 has separate GMO and gene-therapy cases); these were retained.
+- Added two distinct option-specific explanations to each of the twelve Context cases. When a learner selects an incorrect option, the stage now explains why that particular choice is wrong before revealing the correct answer and its rationale. Retry behaviour and all case IDs, outcome mappings and correct answers are preserved.
+- Added regression tests `heredityContextCasesCoverEveryD2OutcomeWithValidReasoningOptions` and `heredityExamplesStageProvidesWorkedApplicationAndExamFocusForEveryTeachingPoint`. The tests check all eleven outcome keys, unique case IDs/options, valid answer indices, complete distinct distractor explanations and example/exam-focus coverage across all 22 teaching points.
+- Source commit: `b7db55ba8cd8031ed05bfd7dc66087affa75e9b9`; test commits: `62b7116be660b4eeda293f3c9ba5161dcadb5460`, `58867bf605cdca34cf4132179251b5c05e1c173e`.
+- Documentation commits follow; exact-head CI is pending. D2 remains IN DEVELOPMENT pending independent Biology review, current WAEC primary-source verification, rights review and device acceptance.
