@@ -44,6 +44,30 @@ object SoilWaterMovementAnalysis {
     }
 }
 
+/** Controlled calculations used by the soil-composition practical model. */
+object SoilCompositionAnalysis {
+    fun gravimetricWaterContentPercent(fieldMoistMassG: Double, ovenDryMassG: Double): Double {
+        require(ovenDryMassG > 0.0) { "Oven-dry mass must be greater than zero." }
+        require(fieldMoistMassG >= ovenDryMassG) { "Field-moist mass cannot be below oven-dry mass." }
+        return (fieldMoistMassG - ovenDryMassG) / ovenDryMassG * 100.0
+    }
+
+    fun airFilledPoreVolumeEstimateMl(sampleVolumeCm3: Double, waterToSaturateMl: Double): Double {
+        require(sampleVolumeCm3 > 0.0) { "Soil sample volume must be greater than zero." }
+        require(waterToSaturateMl in 0.0..sampleVolumeCm3) {
+            "Saturation water must be between zero and the sample volume."
+        }
+        return waterToSaturateMl
+    }
+
+    /** Loss on ignition estimates organic matter, not chemically pure humus. */
+    fun lossOnIgnitionOrganicMatterPercent(ovenDryMassG: Double, ashMassG: Double): Double {
+        require(ovenDryMassG > 0.0) { "Oven-dry mass must be greater than zero." }
+        require(ashMassG in 0.0..ovenDryMassG) { "Ash mass must be between zero and oven-dry mass." }
+        return (ovenDryMassG - ashMassG) / ovenDryMassG * 100.0
+    }
+}
+
 /**
  * A quantitative teaching model for comparing soil drainage and apparent water retention.
  * The starting readings are an explicitly illustrative practice dataset, not field observations.
