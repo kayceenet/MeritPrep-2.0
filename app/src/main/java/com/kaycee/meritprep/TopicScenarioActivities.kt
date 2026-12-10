@@ -109,6 +109,17 @@ internal object TopicScenarioLibrary {
             2,
             "The observations show an association: stations with higher measured salinity had lower seedling density in this small survey. They do not prove that salinity alone caused the pattern because substrate and tidal exposure also differed and each station was sampled only once. A stronger investigation would use replicated quadrats and transects, record salinity at a consistent tidal stage, measure substrate and light, and compare several locations or dates. Salinity can affect water potential and ion balance, but the tolerance of the particular mangrove species and other interacting factors must be considered."
         )
+        "bio-biomes" -> TopicScenario(
+            "A field team follows an inland transect from wetter central Nigeria towards the far north. Site A has a relatively long wet season, taller grasses and more developed woody cover. Site B has a shorter wet season, shorter grasses and widely spaced drought-tolerant trees. Site C has low, unreliable rainfall and sparse vegetation near the Lake Chad region.",
+            "Which site is most consistent with the Sudan savanna?",
+            listOf(
+                "Site A, because the longest wet season and taller grasses identify the drier northern savanna.",
+                "Site B, because its shorter wet season and more open drought-tolerant vegetation fit Sudan savanna.",
+                "Site C, because sparse vegetation and low unreliable rainfall identify the humid tropical rainforest."
+            ),
+            1,
+            "Site B is most consistent with Sudan savanna: it is generally drier than Guinea savanna, has a shorter rainy season and commonly supports shorter grasses with more widely spaced woody plants. Site A is more consistent with a wetter Guinea savanna belt. Site C is closer to the semi-arid Sahel transition, not tropical rainforest. This is a broad regional interpretation; confirm it with mapped location and field evidence, because rainfall, soil, fire, grazing and land use create gradual transitions."
+        )
         "bio-habitats" -> TopicScenario(
             "A class compares grass cover in a school field. Five randomly placed 0.25 m² quadrats contain 12, 9, 15, 8 and 11 grass tussocks. A second zone is sampled using the same method.",
             "Which approach gives the most defensible comparison of plant density between the two zones?",
