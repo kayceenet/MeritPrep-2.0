@@ -90,3 +90,8 @@ Updated aggregate Biology bank expectations from 343 to 347 and correct-answer p
 - Test the lesson and new Quiz items on supported phone/tablet layouts and a physical Android device.
 
 C4 remains **IN DEVELOPMENT**. The implementation and mapping work must not be described as academically certified or fully complete.
+
+
+## 6A. C4 exact-head CI repair (10 December 2026)
+
+The first C4 exact-head CI run (48510003952, commit `1c425a42011a09b214106bee5ee4bda8b80e6b4a`) executed 721 tests; 719 passed and two failed. The first failure was a 69-character legacy distractor explanation against the explicit 70-character regression threshold. The second was a phrase mismatch between the Context assertion (“shorter wet season”) and the scenario's accurate wording (“shorter rainy season”). Both were repaired without changing lesson objectives, question IDs, answer keys or Context teaching. Source/test commits: `a0246b2e0710875c1944706ca013cc1ef9eafbd8`, `4dc86e62ce88e37a07e12aaff217875f01f2dc93`. Fresh exact-head CI remains mandatory.
