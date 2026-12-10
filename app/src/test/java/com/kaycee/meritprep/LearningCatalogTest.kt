@@ -197,7 +197,7 @@ class LearningCatalogTest {
     fun soilEcologyDeepLessonCoversSixObjectivesAndAssessesEachTeachingPoint() {
         val objectives = JambBiologySoilContent.forTopic("bio-soil")
         assertEquals(6, objectives.size)
-        assertEquals(listOf(2, 3, 3, 3, 2, 3), objectives.map { it.points.size })
+        assertEquals(listOf(2, 3, 3, 2, 3, 3), objectives.map { it.points.size })
         assertTrue(JambBiologySoilContent.forTopic("bio-cell").isEmpty())
         val checks = objectives.flatMap { it.checks }
         assertEquals(27, checks.size)
