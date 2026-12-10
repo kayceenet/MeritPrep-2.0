@@ -1120,3 +1120,12 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 
 
 - Final source syntax audit found and corrected the missing list separator between the newly added particle-size check `bio-soil-19` and water-retention check `bio-soil-27`; fix commit `71c1c759a1dac5d167efb9cd4eade64ab6272a2e`. This is a Kotlin syntax correction only; question wording, answer keys, IDs, mappings and teaching content are unchanged. Exact-head CI must run on a commit including this fix and this log update.
+
+## 2026-12-10 — C6 Soil exact-head verification and C7 handover
+
+- Repository / branch: `kayceenet/MeritPrep-2.0` / `content/jamb-syllabus-depth-phase-1`.
+- Task: `BIO-C6-SOIL-PRACTICAL-AND-CONSERVATION-AUDIT-001`.
+- Verified exact implementation head `250d930f1df62461d8b7a8eaa52da786f3700120` using Android CI run [48592655268](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48592655268). All unit tests passed; debug APK build and artifact upload succeeded.
+- Artifact: `MeritPrep-debug-apk`, ID `16427695952`, 20,972,484 bytes, archive SHA-256 `a6afb24ff841baad704bdcbc6d61db87c431c610cd39264f3830894b297679c2`.
+- C6 inventory remains six objectives, 16 teaching points, 27 concept checks and 81 option-specific distractor explanations. Technical verification does not close independent academic, WAEC primary-source, practical-method, rights or device gates.
+- Next task: `BIO-C7-ASSESSMENT-GAPS-001` — run exact-head CI for the latest C7 `bio-environment-41`–`-51` expansion and associated 51-check lesson/test/documentation inventory. Do not duplicate earlier C7 content; inspect the exact head and repair only reproducible failures.
