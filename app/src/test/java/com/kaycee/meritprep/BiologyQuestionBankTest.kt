@@ -529,6 +529,8 @@ class BiologyQuestionBankTest {
             assertTrue(questions.getValue(id).syllabusObjectiveIds.isEmpty())
         }
         assertEquals(setOf("jamb-bio-c4-o1", "jamb-bio-c4-o2"), questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
+        assertTrue(questions.getValue("bio-biome-013").prompt.contains("desert biome", ignoreCase = true))
+        assertTrue(questions.getValue("bio-biome-013").explanation.contains("semi-arid Sahel", ignoreCase = true))
         questions.values.forEach { question ->
             val wrongOptions = question.options.indices.filter { it != question.correctOptionIndex }
             assertEquals(wrongOptions.toSet(), question.distractorExplanations.keys)
