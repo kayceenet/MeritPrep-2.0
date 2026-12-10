@@ -50,20 +50,20 @@ The provisional WAEC map places soil conservation under “Conservation of Natur
 Current canonical content:
 
 - 6 objective-level sections.
-- 12 teaching points.
-- 18 concept checks.
-- 54 mapped incorrect-option explanations.
+- 16 teaching points.
+- 27 concept checks.
+- 81 mapped incorrect-option explanations.
 - Every teaching point is linked to at least one concept check.
 - Every check has four distinct options, one correct answer and three mapped distractor explanations.
 
 Objective coverage:
 
 1. Main soil components and interactions between living and non-living components.
-2. Comparison of sandy, clayey and loamy soils by particle size, water retention, drainage and plant-growth suitability.
-3. Texture, porosity, permeability, infiltration and capillarity, including air and water movement.
+2. Comparison of sandy, clayey and loamy soils by particle size, water retention, drainage and plant-growth suitability, including simple sieve/sedimentation and controlled water-retention measurements.
+3. Texture, porosity, permeability, infiltration and capillarity, including experimental determination of soil air, water, organic matter and capillary rise.
 4. Soil profiles/horizons and humus formation and importance.
 5. Soil properties and organisms in plant growth, fertility and ecosystem function.
-6. Soil degradation and conservation methods.
+6. Soil degradation and conservation methods, including fertility loss from repeated monocropping and the application of contour ridging, terracing, mulching, poly-cropping, strip-cropping, fertilisers, crop rotation and shifting cultivation.
 
 Important distinctions taught include:
 
@@ -79,7 +79,7 @@ Important distinctions taught include:
 
 ### Virtual Lab
 
-The canonical native interactive is `SoilWaterMovementLab()`:
+The canonical Virtual Lab route presents two complementary native investigations: `SoilWaterMovementLab()` and the soil-composition/capillarity practical (`SoilExplorer()`). They are distinct rather than duplicate soil-water simulations.
 
 - Compares sand, loam and clay using a clearly labelled illustrative practice dataset.
 - Uses equal sample mass, applied water, container, packing and drainage time as controlled conditions.
@@ -87,7 +87,7 @@ The canonical native interactive is `SoilWaterMovementLab()`:
 - Distinguishes apparent retention from plant-available water.
 - Requires students to consider repeats, means, graphing and evaluation for a WAEC-style record.
 
-The separate five-minute coefficient simulation (`soilWaterModel` / `SoilInfiltrationVirtualLab`) was removed because it duplicated the more complete soil-water lab. The remaining soil-water lab is kept in the Virtual Lab workspace and is not repeated in the Examples stage.
+The separate five-minute coefficient simulation (`soilWaterModel` / `SoilInfiltrationVirtualLab`) was removed because it duplicated the more complete soil-water lab. The two current practicals are complementary: one measures drainage/retention; the other explores air-filled pores, water content, organic-matter estimation and capillary rise. Neither is repeated in Examples.
 
 ### Guided investigation
 
@@ -136,8 +136,8 @@ Three topic-specific verification checks assess percentage cover, the distinctio
 
 Existing tests include:
 
-- Six-objective and 12-teaching-point mapping.
-- 18 unique concept checks and 54 mapped distractor explanations.
+- Six-objective and 16-teaching-point mapping.
+- 27 unique concept checks and 81 mapped distractor explanations.
 - A minimum 70-character specific-feedback audit for every wrong option.
 - Required soil concepts: porosity, permeability, capillarity, infiltration, humus, soil profile, Rhizobium, nitrogen fixation, erosion forms, salinisation, leaching, compaction and conservation.
 - Soil-water calculation boundaries and invalid measurement rejection.
@@ -156,7 +156,8 @@ The earlier cross-unit Biology distractor-feedback CI run [47726189647](https://
 ## 6. Duplicate-prevention and change-control decisions
 
 - Retained the existing `bio-soil` lesson ID and 18 concept-check IDs.
-- Retained the existing canonical `SoilWaterMovementLab` rather than maintaining two overlapping soil-water simulations.
+- Retained the existing canonical `SoilWaterMovementLab` for controlled drainage/retention comparisons.
+- Reused the previously un-routed `SoilExplorer()` composable as a separate soil-composition/capillarity investigation; it does not duplicate the drainage/retention calculator.
 - Removed the unused duplicate soil-water model and its obsolete test.
 - Removed the duplicate lab call from the main Virtual Lab stage.
 - Prevented the soil supplemental water lab from appearing again in the Examples stage.
@@ -179,11 +180,38 @@ Relevant commits:
 
 Remaining gates:
 
-1. Verify CI run 47728552100 on the latest branch head, including unit tests, APK build and artifact upload.
-2. Review the lesson against every current JAMB C6 statement and record any remaining assessment gaps.
-3. Obtain and verify the current WAEC-issued Biology syllabus before upgrading WAEC mapping status.
-4. Obtain independent Biology subject-specialist review of the lesson and field project.
-5. Confirm actual field-project usability and practical safety in a school setting.
-6. Complete responsive phone/tablet, offline and physical-device verification.
+1. Run exact-head Android CI for the new C6 teaching, assessment and Virtual Lab extension; verify unit tests, debug APK build and artifact upload.
+2. Obtain and verify the current WAEC-issued Biology syllabus before upgrading WAEC mapping status.
+3. Obtain independent Biology subject-specialist review of the lesson and field project.
+4. Confirm actual field-project usability and practical safety in a school setting, including the supervised-only loss-on-ignition method.
+5. Complete responsive phone/tablet, offline and physical-device verification.
 
 Do not change this lesson to VERIFIED or MASTERY-READY until these gates have evidence.
+
+
+## 8. JAMB C6 statement audit and 10 December 2026 extension
+
+The official JAMB IBASS Biology syllabus, Topic 6 (printed page 35), requires simple measurement of particle size, porosity and water retention; experimental determination of air, water, humus and capillarity; linking soil properties and components to healthy plant growth; explaining fertility loss from loss of inorganic matter, compaction, leaching, topsoil erosion and repeated cropping with one variety; and applying the named soil-conservation practices.
+
+The audit found that the previous 18-check inventory had not directly assessed several of these explicit practical and management outcomes. The extension adds four teaching points and nine stable checks, bio-soil-19 through bio-soil-27. The current lesson inventory is six objectives, 16 points, 27 checks and 81 option-specific distractor explanations. Existing checks bio-soil-01 through bio-soil-18 remain unchanged.
+
+New teaching coverage:
+- Simple measurement of particle-size fractions using sieves and controlled sedimentation; a fair water-retention comparison with equal dry masses, water volumes, packing and drainage times.
+- Practical determination of water content by oven-drying, approximate air-filled pore volume by controlled saturation of a known dry sample, organic matter by supervised loss on ignition, and capillary rise using equal packed soil columns.
+- Fertility loss from continuous monocropping, repeated nutrient removal and crop-specific pest/disease pressure; renewal through suitable legume rotations, organic inputs and soil-test-guided mineral fertiliser.
+- Direct teaching of contour ridging, terracing, mulching, poly-cropping, strip-cropping, crop rotation, organic/inorganic fertilisers and shifting cultivation, including the need for sufficiently long fallow periods.
+
+New checks:
+- bio-soil-19: simple particle-size measurement.
+- bio-soil-20: experimental methods for soil air, water, organic matter and capillarity.
+- bio-soil-21: fertility loss under repeated monocropping.
+- bio-soil-22: contour ridging, terracing and mulching for slope runoff.
+- bio-soil-23: distinction between strip-cropping and poly-cropping.
+- bio-soil-24: conditions under which shifting cultivation can permit recovery.
+- bio-soil-25: direct comparison of compaction, leaching, erosion and nutrient depletion.
+- bio-soil-26: combined crop rotation, organic input and soil-test-guided mineral fertiliser.
+- bio-soil-27: fair measurement of water-retention ability.
+
+The Virtual Lab route now contains two complementary investigations. The original SoilWaterMovementLab remains the quantitative drainage/retention comparison. The previously un-routed SoilExplorer() is now used for the soil-composition/capillarity practical, with adjustable illustrative data for gravimetric water content, approximate air-filled pore volume, loss-on-ignition organic-matter estimate and capillary rise. The display labels the data as simulated, distinguishes organic matter from chemically pure humus, explains method limitations and restricts furnace work to supervised laboratory personnel. The guided investigation and 26-mark field Project remain separate.
+
+Regression coverage now requires 16 teaching points, 27 unique checks, valid point mappings, 81 option-specific explanations and boundary-tested calculation helpers for water content, air-filled pore volume and loss-on-ignition estimate. Exact-head CI is pending for this extension. The lesson remains IN DEVELOPMENT; the matrix is implementation evidence, not independent academic sign-off or proof of WAEC coverage.
