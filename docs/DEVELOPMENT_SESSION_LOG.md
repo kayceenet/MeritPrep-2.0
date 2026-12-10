@@ -1108,3 +1108,12 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - **Documentation commits:** C6 crosswalk `b826e0a3532d3acde2c6876f22c3f5543a60e4f5`; soil lesson audit `686e1de334b449689762e5dfde30522b5e203b9c`; lesson registry `df6a29c10e663fa92e1e1c1d162e0d877ae7712b`; master queue `46729b20c0dbd2377fe55abe8864333a119e0851`; live work state `1398aea2601a8e1c1baf270d022d7060398f46ef`.
 - **Verification status:** C6 exact-head Android CI has not yet run on the final documentation head. Do not claim compile/test/APK success until that run passes. C6 remains IN DEVELOPMENT; WAEC primary-source verification, independent academic review, field-method review, rights and physical-device acceptance remain open.
 - **Next action:** run exact-head Android CI on the final C6 batch, inspect test/build logs, repair any failures without changing stable IDs or weakening assertions, then record the final SHA and continue to the next unfinished syllabus item.
+
+
+### C6 final coverage reconciliation before exact-head CI
+
+- Added the ninth new C6 check, `bio-soil-27`, to directly assess a fair comparison of water-retention ability using equal dry masses, water volumes, packing and drainage time. It maps to the new Objective 2, point 3.
+- Updated C6 regression expectations to 27 checks / 81 option-specific distractor explanations and explicitly asserted the point mapping for `bio-soil-27` in commit `3288190bb1894ad43bbef2c295a4bf5317866fb8`.
+- Repositioned all four new teaching points inside their owning objective point lists and corrected Kotlin list separators in commit `fa8f81743f7fa09f622b0a462ad59a2fa303bfa2`. The final source inventory is six objectives, 16 teaching points and 27 checks.
+- The water-content calculation test uses the exact gravimetric result for an 18 g loss from 82 g oven-dry mass (approximately 21.9512%), not an inaccurately exact 22.0%: commit `41522e13ff7b8fd5b51b0a053a06be0bfc2289ad`.
+- C6 remains IN DEVELOPMENT until Android CI passes on the final documentation head. No CI/build/device claim is made for this batch yet.
