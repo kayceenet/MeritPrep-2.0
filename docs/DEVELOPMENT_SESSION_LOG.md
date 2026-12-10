@@ -1077,3 +1077,11 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Refined `bio-biome-013` to test true desert characteristics and explicitly distinguish them from the semi-arid Sahel transition. It remains mapped to C4 objectives o1 and o2, and retains correct-answer position C so aggregate answer balance is unchanged.
 - Added regression assertions that the prompt addresses the syllabus-listed desert biome and the explanation explicitly identifies the semi-arid Sahel. Source `7209bf244113e726615e7ff91591d3548aec7bd0`; test `93ec2a38d64a13f12b6acbbbe778b389a30ba994`.
 - Final documentation head requires a fresh exact-head Android CI run.
+
+
+## 2026-12-10 — C4 dedicated Context stage
+
+- Stage audit found C4 had a generic application-reflection fallback rather than a topic-specific Context case. The Examples, Virtual Lab, Project and Quiz routes were already present and were retained.
+- Added a dedicated `bio-biomes` entry to `TopicScenarioLibrary`: learners interpret a northward field transect and distinguish Guinea savanna, Sudan savanna and the Sahel using rainfall seasonality and vegetation structure. The explanation explicitly treats boundaries as gradual and notes soil, fire, grazing and land use as additional influences.
+- Added `nigerianBiomesContextInterpretsRegionalEvidenceAcrossGuineaSudanAndSahel` to validate the setting, decision and explanation. Context source `d4b3567c4f74be013a25bc27a4a7cc329af1c868`; test `136b68280fe9c22d7687d2d645677c22db6a952e`.
+- Exact-head CI must cover the C4 bank mapping, desert/Sahel distinction, Context scenario, aggregate bank count and all documentation updates.
