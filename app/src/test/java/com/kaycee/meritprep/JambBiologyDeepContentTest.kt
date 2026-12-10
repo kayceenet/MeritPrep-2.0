@@ -1601,7 +1601,7 @@ class JambBiologyDeepContentTest {
 
         assertEquals(3, objectives.size)
         assertEquals(9, objectives.sumOf { it.points.size })
-        assertEquals(13, checks.size)
+        assertEquals(14, checks.size)
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
@@ -1626,7 +1626,7 @@ class JambBiologyDeepContentTest {
     fun habitatsDistractorFeedbackIsSpecificForEveryWrongOption() {
         val checks = JambBiologyDeepContent.forTopic("bio-habitats").flatMap { it.checks }
 
-        assertEquals(39, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(42, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             assertEquals(3, check.distractorExplanations.values.distinct().size)
             check.distractorExplanations.forEach { (optionIndex, feedback) ->
