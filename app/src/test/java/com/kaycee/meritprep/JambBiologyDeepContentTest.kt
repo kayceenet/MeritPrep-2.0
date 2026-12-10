@@ -1466,7 +1466,7 @@ class JambBiologyDeepContentTest {
 
         assertEquals(6, objectives.size)
         assertEquals(16, objectives.sumOf { it.points.size })
-        assertEquals(24, objectives.sumOf { it.checks.size })
+        assertEquals(26, objectives.sumOf { it.checks.size })
         assertEquals(listOf(2, 3, 3, 2, 3, 3), objectives.map { it.points.size })
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
@@ -1508,8 +1508,8 @@ class JambBiologyDeepContentTest {
     fun soilEcologyDistractorFeedbackExplainsEveryIncorrectOption() {
         val checks = JambBiologyDeepContent.forTopic("bio-soil").flatMap { it.checks }
 
-        assertEquals(18, checks.size)
-        assertEquals(54, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(26, checks.size)
+        assertEquals(78, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             assertEquals(3, check.distractorExplanations.size)
             assertEquals(check.options.indices.filter { it != check.answer }.toSet(), check.distractorExplanations.keys)
@@ -1524,8 +1524,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun soilEcologyDistractorFeedbackExplainsEveryWrongOptionWithSpecificSoilScience() {
         val checks = JambBiologyDeepContent.forTopic("bio-soil").flatMap { it.checks }
-        assertEquals(18, checks.size)
-        assertEquals(54, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(26, checks.size)
+        assertEquals(78, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
             assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
