@@ -95,3 +95,10 @@ C4 remains **IN DEVELOPMENT**. The implementation and mapping work must not be d
 ## 6A. C4 exact-head CI repair (10 December 2026)
 
 The first C4 exact-head CI run (48510003952, commit `1c425a42011a09b214106bee5ee4bda8b80e6b4a`) executed 721 tests; 719 passed and two failed. The first failure was a 69-character legacy distractor explanation against the explicit 70-character regression threshold. The second was a phrase mismatch between the Context assertion (“shorter wet season”) and the scenario's accurate wording (“shorter rainy season”). Both were repaired without changing lesson objectives, question IDs, answer keys or Context teaching. Source/test commits: `a0246b2e0710875c1944706ca013cc1ef9eafbd8`, `4dc86e62ce88e37a07e12aaff217875f01f2dc93`. Fresh exact-head CI remains mandatory.
+
+
+### Exact-head CI verification — 10 December 2026
+
+Android CI run [48555043834](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48555043834) passed on exact branch commit `b46da1d71beae9f1948727badb26de4ef9aacfe7`. Unit tests, debug APK build and artifact upload succeeded. Artifact `MeritPrep-debug-apk`, ID `16409168024`, 20,962,841 bytes, SHA-256 `da55ba90331eeb027833bf55da2503c630e9ff44feb6326ece080a431ee8aac6`.
+
+This clears the automated technical verification gate for that exact C4 commit. It does not constitute independent academic approval, current WAEC syllabus verification, rights clearance or physical-device acceptance. C4 remains IN DEVELOPMENT pending those gates.
