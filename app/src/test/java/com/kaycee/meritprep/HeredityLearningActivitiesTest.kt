@@ -381,6 +381,10 @@ class HeredityLearningActivitiesTest {
             assertEquals(3, case.options.toSet().size)
             assertTrue(case.answer in case.options.indices)
             assertTrue(case.explanation.length >= 70)
+            val incorrectOptionIndices = case.options.indices.filter { it != case.answer }.toSet()
+            assertEquals(incorrectOptionIndices, case.distractorExplanations.keys)
+            assertEquals(incorrectOptionIndices.size, case.distractorExplanations.values.toSet().size)
+            assertTrue(case.distractorExplanations.values.all { it.length >= 70 })
         }
     }
 
