@@ -1085,3 +1085,11 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Added a dedicated `bio-biomes` entry to `TopicScenarioLibrary`: learners interpret a northward field transect and distinguish Guinea savanna, Sudan savanna and the Sahel using rainfall seasonality and vegetation structure. The explanation explicitly treats boundaries as gradual and notes soil, fire, grazing and land use as additional influences.
 - Added `nigerianBiomesContextInterpretsRegionalEvidenceAcrossGuineaSudanAndSahel` to validate the setting, decision and explanation. Context source `d4b3567c4f74be013a25bc27a4a7cc329af1c868`; test `136b68280fe9c22d7687d2d645677c22db6a952e`.
 - Exact-head CI must cover the C4 bank mapping, desert/Sahel distinction, Context scenario, aggregate bank count and all documentation updates.
+
+
+## 2026-12-10 — C4 exact-head CI triage
+
+- Checked the exact C4 candidate run `48510003952` on `1c425a42011a09b214106bee5ee4bda8b80e6b4a`. Production/test Kotlin compilation succeeded; 721 unit tests ran, with 719 passing and two failing. Debug APK build and artifact upload were skipped.
+- Failure 1: `BiologyQuestionBankTest.nigerianBiomesPracticeMapsOnlyDirectC4ObjectivesAndExplainsEveryDistractor` caught a 69-character distractor explanation against the established 70-character minimum. Extended that explanation in source commit `a0246b2e0710875c1944706ca013cc1ef9eafbd8`.
+- Failure 2: `TopicScenarioActivitiesTest.nigerianBiomesContextInterpretsRegionalEvidenceAcrossGuineaSudanAndSahel` expected “shorter wet season”, but the correct scenario explanation says “shorter rainy season”. Updated only the test assertion in `4dc86e62ce88e37a07e12aaff217875f01f2dc93`.
+- No stable IDs, answer keys, lesson objectives, concept checks, mappings or Context instructional content changed. Fresh exact-head CI required; no APK/device acceptance claimed.
