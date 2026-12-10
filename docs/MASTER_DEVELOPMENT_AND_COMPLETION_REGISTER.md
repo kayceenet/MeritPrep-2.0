@@ -682,3 +682,9 @@ The existing Heredity Project continues to collect row-level offspring data, rep
 
 
 **C3 exact-head CI correction — 9 December 2026:** Run 48405257448 compiled successfully but failed four stale assertions in JambBiologyDeepContentTest that still expected 13 checks and 39 distractor explanations. Actual lesson inventory is 14 checks / 42 explanations after the new osmoregulation check. Those regression expectations have been corrected to 14 / 42 and local objective distribution [4, 4, 6]. APK build/upload were skipped. Fresh exact-head CI remains required; no APK artifact or device acceptance is claimed.
+
+
+### C4 exact-head CI triage — 10 December 2026
+- Run [48510003952](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48510003952) on `1c425a42011a09b214106bee5ee4bda8b80e6b4a` compiled production and test Kotlin; 721 tests ran, 719 passed and two failed. APK build/upload were skipped.
+- Failures were limited to one 69-character legacy distractor explanation against the test's 70-character rule, and a Context test expecting “shorter wet season” when the scenario accurately used “shorter rainy season”. Both were repaired without changing stable IDs or instructional content. Source/test commits: `a0246b2e0710875c1944706ca013cc1ef9eafbd8`, `4dc86e62ce88e37a07e12aaff217875f01f2dc93`.
+- Fresh exact-head CI is required; C4 remains IN DEVELOPMENT.
