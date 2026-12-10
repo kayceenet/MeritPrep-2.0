@@ -43,7 +43,7 @@ Some material is supporting or cross-topic rather than a separate official C4 re
 The existing ten-item `nigerianBiomes` bank was retained. The audit found that its items lacked runtime JAMB objective IDs and option-specific distractor explanations. Four original questions were added:
 - `bio-biome-011`: northward rainforest–Guinea–Sudan regional sequence.
 - `bio-biome-012`: correct state locations of Jos, Mambilla and Obudu highlands.
-- `bio-biome-013`: far-northern semi-arid Sahel conditions, carefully distinguished from the core hyper-arid Sahara.
+- `bio-biome-013`: the JAMB-listed desert features and the distinction between a true desert and Nigeria's semi-arid Sahel transition.
 - `bio-biome-014`: southern-versus-northern Guinea savanna rainfall and vegetation comparison.
 
 Nine of the 14 questions are directly mapped:
