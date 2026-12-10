@@ -180,7 +180,7 @@ Relevant commits:
 
 Remaining gates:
 
-1. Run exact-head Android CI for the new C6 teaching, assessment and Virtual Lab extension; verify unit tests, debug APK build and artifact upload.
+1. **Technical gate passed:** exact-head Android CI [48592655268](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48592655268) on `250d930f1df62461d8b7a8eaa52da786f3700120` passed unit tests, debug APK build and artifact upload. Artifact `MeritPrep-debug-apk`, ID `16427695952`, 20,972,484 bytes, archive SHA-256 `a6afb24ff841baad704bdcbc6d61db87c431c610cd39264f3830894b297679c2`.
 2. Obtain and verify the current WAEC-issued Biology syllabus before upgrading WAEC mapping status.
 3. Obtain independent Biology subject-specialist review of the lesson and field project.
 4. Confirm actual field-project usability and practical safety in a school setting, including the supervised-only loss-on-ignition method.
@@ -214,4 +214,4 @@ New checks:
 
 The Virtual Lab route now contains two complementary investigations. The original SoilWaterMovementLab remains the quantitative drainage/retention comparison. The previously un-routed SoilExplorer() is now used for the soil-composition/capillarity practical, with adjustable illustrative data for gravimetric water content, approximate air-filled pore volume, loss-on-ignition organic-matter estimate and capillary rise. The display labels the data as simulated, distinguishes organic matter from chemically pure humus, explains method limitations and restricts furnace work to supervised laboratory personnel. The guided investigation and 26-mark field Project remain separate.
 
-Regression coverage now requires 16 teaching points, 27 unique checks, valid point mappings, 81 option-specific explanations and boundary-tested calculation helpers for water content, air-filled pore volume and loss-on-ignition estimate. Exact-head CI is pending for this extension. The lesson remains IN DEVELOPMENT; the matrix is implementation evidence, not independent academic sign-off or proof of WAEC coverage.
+Regression coverage now requires 16 teaching points, 27 unique checks, valid point mappings, 81 option-specific explanations and boundary-tested calculation helpers for water content, air-filled pore volume and loss-on-ignition estimate. Exact-head CI passed on `250d930f1df62461d8b7a8eaa52da786f3700120` (run `48592655268`); see the verification record in Section 5. The lesson remains IN DEVELOPMENT; the matrix is implementation evidence, not independent academic sign-off or proof of WAEC coverage.
