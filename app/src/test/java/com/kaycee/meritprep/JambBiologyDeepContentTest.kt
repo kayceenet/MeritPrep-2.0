@@ -272,8 +272,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun nutritionDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
         val checks = JambBiologyDeepContent.forTopic("bio-nutrition").flatMap { it.checks }
-        assertEquals(24, checks.size)
-        assertEquals(72, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(26, checks.size)
+        assertEquals(78, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             assertEquals(3, check.distractorExplanations.size)
             assertEquals(check.options.indices.filter { it != check.answer }.toSet(), check.distractorExplanations.keys)
@@ -914,7 +914,7 @@ class JambBiologyDeepContentTest {
     fun ecologicalInteractionsUnitCoversFourObjectivesAndIndependentConceptChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-interactions")
         assertEquals(4, objectives.size)
-        assertEquals(24, objectives.sumOf { it.checks.size })
+        assertEquals(26, objectives.sumOf { it.checks.size })
         assertEquals(listOf(5, 8, 4, 7), objectives.map { it.checks.size })
         assertTrue(objectives.all { it.points.size >= 3 && it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
@@ -1487,12 +1487,16 @@ class JambBiologyDeepContentTest {
         assertEquals(2, checks.getValue("bio-soil-22").pointIndex)
         assertEquals(2, checks.getValue("bio-soil-23").pointIndex)
         assertEquals(2, checks.getValue("bio-soil-24").pointIndex)
+        assertEquals(0, checks.getValue("bio-soil-25").pointIndex)
+        assertEquals(2, checks.getValue("bio-soil-26").pointIndex)
         assertTrue(checks.getValue("bio-soil-19").question.contains("particle-size", ignoreCase = true))
         assertTrue(checks.getValue("bio-soil-20").question.contains("soil air", ignoreCase = true))
         assertTrue(checks.getValue("bio-soil-21").question.contains("same crop variety", ignoreCase = true))
         assertTrue(checks.getValue("bio-soil-22").options.any { it.contains("Contour ridging", ignoreCase = true) })
         assertTrue(checks.getValue("bio-soil-23").question.contains("strip-cropping", ignoreCase = true))
         assertTrue(checks.getValue("bio-soil-24").question.contains("shifting cultivation", ignoreCase = true))
+        assertTrue(checks.getValue("bio-soil-25").question.contains("degradation process", ignoreCase = true))
+        assertTrue(checks.getValue("bio-soil-26").question.contains("soil test", ignoreCase = true))
         assertTrue(objectives.flatMap { it.checks }.all {
             it.options.size == 4 && it.answer in it.options.indices &&
                 it.explanation.isNotBlank() &&
