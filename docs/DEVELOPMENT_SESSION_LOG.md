@@ -1060,3 +1060,12 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Exact-head run 48405257448 completed 719 tests and failed four stale C3 assertions that expected 13 concept checks / 39 distractor explanations. The source correctly contains 14 checks / 42 explanations after adding the marine-fish osmoregulation check. Production and test Kotlin compilation succeeded; APK build/upload were skipped.
 - Corrected the affected regression expectations and objective-level count [4, 4, 6]. Updated the C3 JAMB crosswalk so physiological adaptation is represented by check bio-habitats-14 and Quiz item bio-hab-015.
 - Next: run exact-head Android CI on the fully updated branch. C3 remains IN DEVELOPMENT; independent academic review, current WAEC primary-source verification and physical-device acceptance are still outstanding.
+
+
+## 2026-12-10 — C3 exact-head verification and C4 quiz traceability
+
+- Verified C3 exact-head Android CI [48503811284](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48503811284) on `c8170292d58964804c46b699edd8c5906ae5e4bf`: unit tests, debug APK build and artifact upload succeeded. Artifact `16381218884`, 20,956,054 bytes, SHA-256 `4ad4b7279a5b71121706d731c5eec8d144903e3c37078800f560aadee0d92c9a`.
+- Began `BIO-C4-BIOME-TRACEABILITY-001` after inspecting the canonical C4 lesson and JAMB primary source. Preserved six local objectives, 18 teaching points and 26 concept checks.
+- Audited ten existing C4 Quiz items; added `bio-biome-011`–`-014` for regional sequence, named highland locations, far-northern semi-arid conditions and Guinea savanna comparison. Nine of 14 questions map to the two official C4 objective keys; five supporting items remain unmapped. All 14 now have three distinct option-specific distractor explanations.
+- Biology bank total is 347; expected answer positions A=87, B=87, C=86, D=87. Added focused mapping/feedback regression and updated aggregate bank assertions.
+- Source commit `88e44bca17188b145b07183c9b346cb45d62f5ae`; focused test commit `aac8d933758dfd3dca5ccda9dd02f0871c9bcebf`; aggregate test commit `26f6cfb1bb63e7860fbdc7e179145a08545de996`. Final documentation head requires exact-head CI.
