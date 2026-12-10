@@ -47,7 +47,7 @@ fun BiologySupplementalLessonActivity(topicId: String) {
             EcologyFactorsWaecPracticalAssessment()
         }
         "bio-habitats", "bio-biomes" -> HabitatExplorer(topicId)
-        "bio-soil" -> SoilWaterMovementLab()
+        "bio-soil" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { SoilWaterMovementLab(); SoilExplorer() }
         "bio-environment" -> PollutionExplorer()
         "bio-variation" -> VariationExplorer()
         "bio-biotechnology" -> FermentationExplorer()
@@ -425,18 +425,54 @@ private fun HabitatExplorer(topicId: String) {
 @Composable
 private fun SoilExplorer() {
     var soil by remember { mutableStateOf("Loam") }
-    val properties = mapOf(
-        "Sand" to "Large particles; rapid drainage and aeration; low water and nutrient retention.",
-        "Clay" to "Very small particles; high water retention and capillarity, but slow drainage and poor aeration when compacted.",
-        "Loam" to "A balanced mixture of sand, silt and clay with useful drainage, aeration and water retention."
-    )
-    BiologyModelCard("Soil texture and water movement", "Select a soil type and compare its expected drainage, aeration and water-holding behaviour.", "Qualitative comparison only; real soil behaviour also depends on structure, organic matter, compaction and mineral composition.") {
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            properties.keys.forEach { item -> FilterChip(soil == item, { soil = item }, { Text(item) }) }
+    var fieldMoistMass by remember { mutableFloatStateOf(140f) }
+    var saturationWater by remember { mutableFloatStateOf(32f) }
+    var ashMass by remember { mutableFloatStateOf(95f) }
+    var capillaryRise by remember { mutableFloatStateOf(12f) }
+
+    fun loadProfile(type: String) {
+        soil = type
+        when (type) {
+            "Sand" -> { fieldMoistMass = 125f; saturationWater = 38f; ashMass = 98f; capillaryRise = 4f }
+            "Clay" -> { fieldMoistMass = 150f; saturationWater = 26f; ashMass = 92f; capillaryRise = 20f }
+            else -> { fieldMoistMass = 140f; saturationWater = 32f; ashMass = 95f; capillaryRise = 12f }
         }
-        Text(soil, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-        Text(properties[soil].orEmpty())
-        Text("Investigation prompt: use equal dry masses of soil, the same water volume and the same drainage time. Measure water retained and water collected; repeat before comparing means.")
+    }
+
+    val waterContent = SoilCompositionAnalysis.gravimetricWaterContentPercent(fieldMoistMass.toDouble(), 100.0)
+    val airVolume = SoilCompositionAnalysis.airFilledPoreVolumeEstimateMl(100.0, saturationWater.toDouble())
+    val organicMatter = SoilCompositionAnalysis.lossOnIgnitionOrganicMatterPercent(100.0, ashMass.toDouble())
+
+    BiologyModelCard(
+        "Soil composition and capillarity practical",
+        "Investigate how soil samples can be compared by particle size, water content, air-filled pore space, organic matter and capillary rise.",
+        "All adjustable starting values are illustrative practice data, not measured properties of every sand, loam or clay. Real results depend on sampling, structure, organic matter, compaction and moisture."
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf("Sand", "Loam", "Clay").forEach { item ->
+                FilterChip(soil == item, { loadProfile(item) }, { Text(item) })
+            }
+        }
+        Text("SIMULATED 100 g / 100 cm³ SAMPLE", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+        ModelSlider("Field-moist mass before oven drying", fieldMoistMass, 100f..160f, "g") { fieldMoistMass = it }
+        Text("Gravimetric water content: " + waterContent.roundToInt() + "% of oven-dry mass", fontWeight = FontWeight.SemiBold)
+        Text("Calculation: (field-moist mass − oven-dry mass) ÷ oven-dry mass × 100. Water content is not the same as water-holding capacity.")
+        HorizontalDivider()
+        ModelSlider("Water needed to saturate 100 cm³ of initially dry soil", saturationWater, 0f..60f, "mL") { saturationWater = it }
+        Text("Approximate air-filled pore volume: " + airVolume.roundToInt() + " mL", fontWeight = FontWeight.SemiBold)
+        Text("Under this simplified method, water entering the dry pore spaces estimates the air initially occupying them. Trapped air, incomplete saturation and wetting effects limit accuracy.")
+        HorizontalDivider()
+        ModelSlider("Ash mass after supervised ignition of 100 g oven-dry soil", ashMass, 80f..100f, "g") { ashMass = it }
+        Text("Estimated loss on ignition: " + organicMatter.roundToInt() + "% organic matter", fontWeight = FontWeight.SemiBold)
+        Text("This estimates organic matter, not pure humus. A trained teacher or technician must use suitable furnace equipment, heat protection and laboratory controls; never perform this procedure at home.")
+        HorizontalDivider()
+        ModelSlider("Wetting-front rise above water level after a fixed time", capillaryRise, 0f..30f, "cm") { capillaryRise = it }
+        Text("Recorded capillary rise: " + capillaryRise.roundToInt() + " cm", fontWeight = FontWeight.SemiBold)
+        Text("For a fair comparison, use identical narrow columns, equal dry soil masses, the same packing density, equal immersion depth and the same measurement time.")
+        HorizontalDivider()
+        Text("Particle-size method", fontWeight = FontWeight.Bold)
+        Text("Use a sieve series for coarse fractions. Disperse finer particles and compare sedimentation under controlled conditions; sand settles first, silt later and clay remains suspended longest. A settling jar is a qualitative demonstration unless the method is standardised.")
+        Text("Practical record: soil type, sample mass and volume, initial moisture, water added, water drained, drying masses, ash mass, capillary-rise height, units, repeats, mean and limitations.")
     }
 }
 
