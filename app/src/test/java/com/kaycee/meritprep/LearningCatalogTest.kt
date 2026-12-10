@@ -197,6 +197,7 @@ class LearningCatalogTest {
     fun soilEcologyDeepLessonCoversSixObjectivesAndAssessesEachTeachingPoint() {
         val objectives = JambBiologySoilContent.forTopic("bio-soil")
         assertEquals(6, objectives.size)
+        assertEquals(listOf(2, 3, 3, 3, 2, 3), objectives.map { it.points.size })
         assertTrue(JambBiologySoilContent.forTopic("bio-cell").isEmpty())
         val checks = objectives.flatMap { it.checks }
         assertEquals(27, checks.size)
@@ -207,7 +208,8 @@ class LearningCatalogTest {
                 objective.points.all { point -> point.heading.isNotBlank() &&
                     point.teaching.length >= 700 && point.example.isNotBlank() && point.examFocus.isNotBlank()
                 } && objective.checks.isNotEmpty() &&
-                objective.points.indices.all { index -> objective.checks.any { it.pointIndex == index } }
+                objective.points.indices.all { index -> objective.checks.any { it.pointIndex == index } } &&
+                objective.checks.all { it.pointIndex != null && it.pointIndex in objective.points.indices }
         })
         assertTrue(checks.all { check -> check.question.isNotBlank() &&
             check.options.size == 4 && check.options.toSet().size == 4 &&
