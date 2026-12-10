@@ -88,6 +88,14 @@ Important distinctions include:
 
 ## 4. Learning activities and project assessment
 
+### Examples and Context stages
+
+- `JambBiologyHeredityExamplesStage()` presents the 22 worked applications attached to the 22 teaching points across all ten lesson objectives. Each application is paired with its examination-focus note.
+- `HeredityContextCaseStage()` presents twelve applied cases mapped to all eleven local D2 outcome keys; outcome o8 is deliberately represented by separate GMO biosafety and somatic/germline gene-therapy cases.
+- Each Context case has three distinct answer options, a checked answer and an overall explanation. A selected incorrect option now receives its own option-specific explanation before the correct answer is revealed. Learners can retry each case.
+- These Context cases are instructional applications, not a substitute for the separate JAMB Quiz bank.
+
+
 ### Virtual Lab — inheritance models
 
 `HeredityInheritanceLab()` is routed from the Virtual Lab stage and now contains fourteen panels:
@@ -144,6 +152,8 @@ Tests now verify:
 - The 26-mark breeding-project rubric and all three topic-specific project verification questions.
 - Sickle-cell teaching distinguishes the simplified HbA/HbS AS × AS probability model from the broader clinical disease-genotype spectrum, including HbSS, HbSC and HbS/β-thalassaemia; the worked example explicitly states a 25% probability of an HbSS conception per pregnancy under that model, and the focused regression test guards this distinction.
 - `recombinantInsulinExampleExplainsProductionAndQualityControlStages` checks the applied manufacturing sequence and product-quality controls in the worked insulin example.
+- `heredityContextCasesCoverEveryD2OutcomeWithValidReasoningOptions` checks all twelve cases, all eleven D2 outcome keys, unique three-option sets, valid answer indices and distinct, sufficiently detailed explanations for both incorrect options.
+- `heredityExamplesStageProvidesWorkedApplicationAndExamFocusForEveryTeachingPoint` checks all ten objectives and all 22 teaching points for a non-empty worked application and examination-focus note.
 
 Relevant test names:
 
@@ -161,7 +171,8 @@ Exact-head Android CI [48217086386](https://github.com/kayceenet/MeritPrep-2.0/a
 - Extended the existing `HeredityBreedingProject()` route; no second breeding project was created.
 - Added an optional expected-percentage comparison without changing existing two-argument calls to `summariseBreedingSample`.
 - Added one 26-mark rubric and one topic-specific verification function.
-- Preserved the six existing Virtual Lab panels and their scientific assumptions.
+- Preserved all fourteen Virtual Lab panels and their scientific assumptions.
+- Extended the existing twelve Context cases in place with two option-specific distractor explanations per case; stable case IDs, outcomes, correct answers and overall rationales are unchanged.
 - No private family genetic data, human sample collection or medical decision-making is required.
 
 Relevant commits:
@@ -178,7 +189,7 @@ Relevant commits:
 
 Remaining gates:
 
-1. Verify CI on the latest branch head, including unit tests, debug APK build and artifact upload.
+1. Verify exact-head CI for the latest Examples/Context feedback and documentation batch, including unit tests, debug APK build and artifact upload.
 2. Review every JAMB D2 statement against the primary syllabus and confirm the exact teaching/check evidence.
 3. Verify the current WAEC-issued Biology syllabus and update the provisional crosswalk only from primary-source evidence.
 4. Obtain independent Biology review of Mendelian assumptions, linkage, sex-linked inheritance, sickle-cell probability, Rh sensitisation, genetic engineering and gene therapy.
