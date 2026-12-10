@@ -6,6 +6,17 @@
 **Working branch:** content/jamb-syllabus-depth-phase-1  
 **Latest verified batch:** C7 Humans and Environment exact-head Android CI passed on `1774a5999e911ce38c8aab1f72b7334391399a12` (run [48593964338](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48593964338)): all unit tests passed, debug APK built and artifact upload succeeded. This run includes the C6 verification documentation and the C7 assessment expansion. C7 has eight objective blocks (seven JAMB-mapped plus one supplementary), 18 teaching points and 51 checks (153 distractor explanations); its targeted statement-level assessment gaps are closed in source. C7 remains IN DEVELOPMENT pending independent Biology/public-health review, WAEC primary-source verification, rights and device acceptance. C6's exact-head CI passed separately on `250d930f1df62461d8b7a8eaa52da786f3700120` (run `48592655268`); academic, WAEC, practical-method, rights and device gates remain open. **Next registered task:** continue the D2 Heredity stage/statement audit without duplicating existing 10 objectives, 22 teaching points, 36 concept checks, 14 Virtual Lab panels, 22 Examples, 12 Context cases and existing Project tracks. Exact branch head and D2 subtask must be reconciled against the master register before editing.
 
+## Current work item
+
+- **Task ID:** BIO-D2-EXAMPLES-CONTEXT-001
+- **Status:** IN DEVELOPMENT; source and tests committed; exact-head CI pending.
+- **Subject / lesson:** Biology / `bio-heredity`.
+- **Scope:** Twelve existing Context cases mapped across all eleven D2 outcome keys, with o8 represented by separate GMO and gene-therapy cases.
+- **Change:** Each case now has option-specific feedback for both incorrect choices; the UI explains the selected distractor before showing the correct answer and its rationale. Stable case IDs, outcomes, correct answers, 22 Examples and all other lesson stages are preserved.
+- **Regression tests:** `heredityContextCasesCoverEveryD2OutcomeWithValidReasoningOptions`; `heredityExamplesStageProvidesWorkedApplicationAndExamFocusForEveryTeachingPoint`.
+- **Changed files:** `HeredityStageActivities.kt`, `HeredityLearningActivitiesTest.kt`, Heredity lesson audit, lesson registry, JAMB Biology crosswalk, master register, this live state and session log.
+- **Next action:** run exact-head Android CI after documentation updates; repair only evidenced failures. Keep D2 IN DEVELOPMENT pending independent Biology review, current WAEC primary-source verification, rights review and device acceptance.
+
 ## Last completed verification
 
 - **Task ID:** BIO-C7-ASSESSMENT-GAPS-001
