@@ -9,7 +9,7 @@
 ## Current work item
 
 - **Task ID:** BIO-D2-EXAMPLES-CONTEXT-001
-- **Status:** IN DEVELOPMENT; source and tests committed; exact-head CI pending.
+- **Status:** IN DEVELOPMENT; source and tests committed; test-class boundary corrected in `b9f44c9f5d507d956c6912d665e82e1c48e5aecd`; exact-head CI pending.
 - **Subject / lesson:** Biology / `bio-heredity`.
 - **Scope:** Twelve existing Context cases mapped across all eleven D2 outcome keys, with o8 represented by separate GMO and gene-therapy cases.
 - **Change:** Each case now has option-specific feedback for both incorrect choices; the UI explains the selected distractor before showing the correct answer and its rationale. Stable case IDs, outcomes, correct answers, 22 Examples and all other lesson stages are preserved.
