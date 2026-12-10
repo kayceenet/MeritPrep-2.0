@@ -70,7 +70,7 @@ Added `nigerianBiomesPracticeMapsOnlyDirectC4ObjectivesAndExplainsEveryDistracto
 
 Updated aggregate Biology bank expectations from 343 to 347 and correct-answer position counts from A=86/B=86/C=85/D=86 to A=87/B=87/C=86/D=87. The four added questions use correct answer positions A, B, C and D respectively.
 
-**Implementation commits:** bank `88e44bca17188b145b07183c9b346cb45d62f5ae`; focused tests `aac8d933758dfd3dca5ccda9dd02f0871c9bcebf`; aggregate test update `26f6cfb1bb63e7860fbdc7e179145a08545de996`. Exact-head CI is pending; do not claim tests/build/APK verification until the workflow completes on the final documentation head.
+**Implementation commits:** initial bank expansion `88e44bca17188b145b07183c9b346cb45d62f5ae`; initial focused mapping test `aac8d933758dfd3dca5ccda9dd02f0871c9bcebf`; aggregate count/balance update `26f6cfb1bb63e7860fbdc7e179145a08545de996`; refined `bio-biome-013` to test the official desert content while distinguishing Nigeria's Sahel transition in source commit `7209bf244113e726615e7ff91591d3548aec7bd0`; added explicit desert/Sahel regression assertions in `93ec2a38d64a13f12b6acbbbe778b389a30ba994`. Exact-head CI remains pending; do not claim tests/build/APK verification until the workflow completes on the final documentation head.
 
 ## 5. Outstanding review and release gates
 
