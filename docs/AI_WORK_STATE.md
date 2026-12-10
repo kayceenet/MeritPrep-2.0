@@ -14,12 +14,12 @@
 - **Subject / lesson:** Biology / `bio-biomes`.
 - **Topic:** C4 — Local (Nigerian) biomes.
 - **Official objectives:** `jamb-bio-c4-o1` locate biomes in regions; `jamb-bio-c4-o2` apply listed-biome features to determine regional characteristics.
-- **Existing work preserved:** Six local objectives, 18 teaching points and 26 concept checks; no lesson/check IDs changed.
+- **Existing work preserved:** Six local objectives, 18 teaching points and 26 concept checks; no lesson/check IDs changed. Existing Examples/Lab/Project/Quiz routes retained; added a dedicated Context case for interpreting regional field evidence.
 - **New work:** Four Quiz items `bio-biome-011`–`-014`; nine of 14 Quiz items directly mapped; five supporting/cross-topic items intentionally unmapped; all 14 have three distinct option-specific distractor explanations.
 - **Biology bank:** 347 items; expected correct-answer positions A=87, B=87, C=86, D=87.
-- **Files modified:** `BiologyQuestionBank.kt`, `BiologyQuestionBankTest.kt`, `LearningCatalogTest.kt`, `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`, `docs/LESSON_DEVELOPMENT_REGISTRY.md`, `docs/lesson-registry/biology/bio-biomes.md`, C3 audit record, this file, master register and session log.
-- **Tests added/updated:** `nigerianBiomesPracticeMapsOnlyDirectC4ObjectivesAndExplainsEveryDistractor`; aggregate Biology bank count and answer-balance assertions.
-- **Latest targeted correction:** `bio-biome-013` now directly tests the syllabus-listed desert features and explicitly distinguishes the semi-arid Sahel transition; regression assertions added. Source `7209bf244113e726615e7ff91591d3548aec7bd0`; test `93ec2a38d64a13f12b6acbbbe778b389a30ba994`.
+- **Files modified:** `BiologyQuestionBank.kt`, `BiologyQuestionBankTest.kt`, `LearningCatalogTest.kt`, `TopicScenarioActivities.kt`, `TopicScenarioActivitiesTest.kt`, `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`, `docs/LESSON_DEVELOPMENT_REGISTRY.md`, `docs/lesson-registry/biology/bio-biomes.md`, C3 audit record, this file, master register and session log.
+- **Tests added/updated:** `nigerianBiomesContextInterpretsRegionalEvidenceAcrossGuineaSudanAndSahel`; `nigerianBiomesPracticeMapsOnlyDirectC4ObjectivesAndExplainsEveryDistractor`; aggregate Biology bank count and answer-balance assertions.
+- **Latest targeted corrections:** `bio-biome-013` directly tests the syllabus-listed desert features and distinguishes the semi-arid Sahel transition; added Context scenario for regional field evidence. Context source/test `d4b3567c4f74be013a25bc27a4a7cc329af1c868` / `136b68280fe9c22d7687d2d645677c22db6a952e`; desert source/test `7209bf244113e726615e7ff91591d3548aec7bd0` / `93ec2a38d64a13f12b6acbbbe778b389a30ba994`. Source `7209bf244113e726615e7ff91591d3548aec7bd0`; test `93ec2a38d64a13f12b6acbbbe778b389a30ba994`.
 - **CI:** C3 exact-head run `48503811284` passed on `c8170292d58964804c46b699edd8c5906ae5e4bf`; C4 exact-head CI pending after current documentation commits.
 - **Outstanding:** independent review of Nigerian regional examples and ecological boundaries; current WAEC syllabus verification; external media rights; physical-device acceptance.
 - **Next action:** verify final C4 documentation-head Android CI, inspect any failures, then continue C4 academic review without rewriting completed teaching.
