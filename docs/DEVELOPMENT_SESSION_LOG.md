@@ -1129,3 +1129,11 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Artifact: `MeritPrep-debug-apk`, ID `16427695952`, 20,972,484 bytes, archive SHA-256 `a6afb24ff841baad704bdcbc6d61db87c431c610cd39264f3830894b297679c2`.
 - C6 inventory remains six objectives, 16 teaching points, 27 concept checks and 81 option-specific distractor explanations. Technical verification does not close independent academic, WAEC primary-source, practical-method, rights or device gates.
 - Next task: `BIO-C7-ASSESSMENT-GAPS-001` — run exact-head CI for the latest C7 `bio-environment-41`–`-51` expansion and associated 51-check lesson/test/documentation inventory. Do not duplicate earlier C7 content; inspect the exact head and repair only reproducible failures.
+
+## 2026-12-10 — C7 exact-head verification and D2 handover
+
+- Task: `BIO-C7-ASSESSMENT-GAPS-001`, Biology / `bio-environment`.
+- Exact documentation/source head `1774a5999e911ce38c8aab1f72b7334391399a12` passed Android CI run [48593964338](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48593964338): unit tests, debug APK build and artifact upload all succeeded.
+- C7 inventory: eight objective blocks (seven mapped to JAMB C7 plus one supplementary drug-abuse block), 18 teaching points, 51 concept checks and 153 mapped distractor explanations. Checks `bio-environment-41`–`-51` close the identified source-level assessment gaps. This does not constitute independent academic approval.
+- Remaining C7 gates: independent Biology/public-health review, current WAEC-issued syllabus verification, external-resource rights and device acceptance.
+- Next: reconcile the D2 Heredity task queue against current source/tests and choose one precise unfinished stage/statement requirement; preserve existing IDs, activities and learner progress.
