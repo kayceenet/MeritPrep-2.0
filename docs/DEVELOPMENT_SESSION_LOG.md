@@ -1069,3 +1069,11 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Audited ten existing C4 Quiz items; added `bio-biome-011`–`-014` for regional sequence, named highland locations, far-desert-versus-Sahel distinction and Guinea savanna comparison. Nine of 14 questions map to the two official C4 objective keys; five supporting items remain unmapped. All 14 now have three distinct option-specific distractor explanations.
 - Biology bank total is 347; expected answer positions A=87, B=87, C=86, D=87. Added focused mapping/feedback regression and updated aggregate bank assertions.
 - Source commit `88e44bca17188b145b07183c9b346cb45d62f5ae`; focused test commit `aac8d933758dfd3dca5ccda9dd02f0871c9bcebf`; aggregate test commit `26f6cfb1bb63e7860fbdc7e179145a08545de996`. Final documentation head requires exact-head CI.
+
+
+## 2026-12-10 — C4 desert/Sahel precision correction
+
+- During academic review of the new C4 bank, confirmed that the JAMB-listed desert content must be taught directly while Nigeria's far north must not be inaccurately labelled as the core hyper-arid Sahara.
+- Refined `bio-biome-013` to test true desert characteristics and explicitly distinguish them from the semi-arid Sahel transition. It remains mapped to C4 objectives o1 and o2, and retains correct-answer position C so aggregate answer balance is unchanged.
+- Added regression assertions that the prompt addresses the syllabus-listed desert biome and the explanation explicitly identifies the semi-arid Sahel. Source `7209bf244113e726615e7ff91591d3548aec7bd0`; test `93ec2a38d64a13f12b6acbbbe778b389a30ba994`.
+- Final documentation head requires a fresh exact-head Android CI run.
