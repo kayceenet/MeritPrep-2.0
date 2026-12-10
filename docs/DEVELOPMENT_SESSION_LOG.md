@@ -1117,3 +1117,6 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Repositioned all four new teaching points inside their owning objective point lists and corrected Kotlin list separators in commit `fa8f81743f7fa09f622b0a462ad59a2fa303bfa2`. The final source inventory is six objectives, 16 teaching points and 27 checks.
 - The water-content calculation test uses the exact gravimetric result for an 18 g loss from 82 g oven-dry mass (approximately 21.9512%), not an inaccurately exact 22.0%: commit `41522e13ff7b8fd5b51b0a053a06be0bfc2289ad`.
 - C6 remains IN DEVELOPMENT until Android CI passes on the final documentation head. No CI/build/device claim is made for this batch yet.
+
+
+- Final source syntax audit found and corrected the missing list separator between the newly added particle-size check `bio-soil-19` and water-retention check `bio-soil-27`; fix commit `71c1c759a1dac5d167efb9cd4eade64ab6272a2e`. This is a Kotlin syntax correction only; question wording, answer keys, IDs, mappings and teaching content are unchanged. Exact-head CI must run on a commit including this fix and this log update.
