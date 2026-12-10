@@ -28,7 +28,7 @@ The existing lesson is retained, not recreated: **3 instructional objectives, 9 
 - **Context:** Added a school-field quadrat comparison. Five random 0.25 m² quadrats contain 12, 9, 15, 8 and 11 target plants; the worked mean is 11 plants per quadrat and estimated density is 44 plants m⁻². Feedback explains random placement, equal area, replication and placement bias.
 - **Virtual Lab:** Added an interactive quadrat-sampling model with simulated grassland, forest-floor and pond-margin datasets. Learners collect five replicates, inspect the raw counts and calculate mean density using the quadrat area. These are explicitly simulated data and a supplementary ecology-practical skill, not a claim that quadrat sampling is a separate official C3 objective.
 - **Project:** Added a 20-mark field investigation: compare plant distribution across habitat zones, use random/systematic quadrats or a transect, record raw replicates, calculate density or percentage cover, graph results, interpret cautiously and evaluate limitations. Four project-verification questions assess sampling design, calculation, raw-data retention and cautious inference.
-- **Quiz:** The lesson has 15 original bank items. Five items (`bio-hab-011`–`-015`) map to the two official C3 objectives and each has three option-specific distractor explanations. The ten legacy items (`bio-hab-001`–`-010`) remain intentionally unmapped because they assess prerequisite vocabulary, supporting concepts or field methods rather than either official C3 objective. They now also have three specific distractor explanations each. All 14 items therefore provide option-specific feedback, while only the five directly relevant items count as mapped C3 objective evidence.
+- **Quiz:** The lesson has 15 original bank items. Five items (`bio-hab-011`–`-015`) map to the two official C3 objectives and each has three option-specific distractor explanations. The ten legacy items (`bio-hab-001`–`-010`) remain intentionally unmapped because they assess prerequisite vocabulary, supporting concepts or field methods rather than either official C3 objective. They now also have three specific distractor explanations each. All 15 items provide option-specific feedback; only `bio-hab-011`–`-015` count as mapped C3 objective evidence.
 
 ## Outstanding work and verification boundary
 
@@ -38,7 +38,7 @@ The existing lesson is retained, not recreated: **3 instructional objectives, 9 
 4. Verify any WAEC extension against a current WAEC-issued syllabus; review external-resource rights and test on a physical device.
 5. Run Android CI against the exact current branch head and confirm the debug APK artifact.
 
-The new Context, Virtual Lab, Project and verification questions are implemented in source. Their exact-head CI is pending. C3 remains **IN DEVELOPMENT**; no independent academic certification or device acceptance is claimed.
+The new Context, Virtual Lab, Project and verification questions are implemented in source. Exact-head Android CI [48503811284](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48503811284) passed on `c8170292d58964804c46b699edd8c5906ae5e4bf`: unit tests, debug APK build and artifact upload succeeded (artifact `16381218884`, 20,956,054 bytes, SHA-256 `4ad4b7279a5b71121706d731c5eec8d144903e3c37078800f560aadee0d92c9a`). C3 remains **IN DEVELOPMENT** pending independent Biology review, WAEC primary-source verification for extensions, rights review and device acceptance.
 
 
 ## Physiological adaptation coverage update — 9 December 2026
@@ -50,3 +50,10 @@ The new Context, Virtual Lab, Project and verification questions are implemented
 
 
 **CI regression correction — 9 December 2026:** The first exact-head run after the physiological-adaptation extension (48405257448) compiled production and tests, then failed four stale count assertions expecting 13 checks / 39 explanations. Updated the regression suite to expect 14 checks / 42 explanations and objective distribution [4, 4, 6]. This is a test-maintenance correction for the intentionally added fourteenth check; it does not reduce or remove lesson content. Fresh exact-head CI/APK verification is pending.
+
+
+## Exact-head technical verification — 10 December 2026
+- CI [48503811284](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48503811284) passed on `c8170292d58964804c46b699edd8c5906ae5e4bf`.
+- Unit tests, debug APK build and artifact upload succeeded. Artifact `16381218884`; 20,956,054 bytes; SHA-256 `4ad4b7279a5b71121706d731c5eec8d144903e3c37078800f560aadee0d92c9a`.
+- Physiological adaptation is directly assessed by `bio-hab-015`, mapped to `jamb-bio-c3-o2`. Five items are mapped; ten supporting items remain unmapped.
+- Independent academic review, WAEC source verification for extensions, rights review and physical-device acceptance remain outstanding.
