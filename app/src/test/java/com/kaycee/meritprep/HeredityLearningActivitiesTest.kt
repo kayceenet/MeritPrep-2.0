@@ -363,3 +363,38 @@ class HeredityLearningActivitiesTest {
     }
 
 }
+
+
+    @Test
+    fun heredityContextCasesCoverEveryD2OutcomeWithValidReasoningOptions() {
+        val cases = heredityContextCases
+        assertEquals(12, cases.size)
+        assertEquals(cases.size, cases.map { it.id }.toSet().size)
+        assertEquals((1..11).map { "o$it" }.toSet(), cases.map { it.outcomeId }.toSet())
+        assertEquals(2, cases.count { it.outcomeId == "o8" })
+
+        cases.forEach { case ->
+            assertTrue(case.title.isNotBlank())
+            assertTrue(case.setting.isNotBlank())
+            assertTrue(case.question.isNotBlank())
+            assertEquals(3, case.options.size)
+            assertEquals(3, case.options.toSet().size)
+            assertTrue(case.answer in case.options.indices)
+            assertTrue(case.explanation.length >= 70)
+        }
+    }
+
+    @Test
+    fun heredityExamplesStageProvidesWorkedApplicationAndExamFocusForEveryTeachingPoint() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-heredity")
+        assertEquals(10, objectives.size)
+        assertEquals(22, objectives.sumOf { it.points.size })
+
+        objectives.forEachIndexed { objectiveIndex, objective ->
+            assertTrue("Objective ${objectiveIndex + 1} needs an outcome statement", objective.objective.isNotBlank())
+            objective.points.forEachIndexed { pointIndex, point ->
+                assertTrue("Objective ${objectiveIndex + 1}, point ${pointIndex + 1} needs a worked example", point.example.isNotBlank())
+                assertTrue("Objective ${objectiveIndex + 1}, point ${pointIndex + 1} needs examination focus", point.examFocus.isNotBlank())
+            }
+        }
+    }
