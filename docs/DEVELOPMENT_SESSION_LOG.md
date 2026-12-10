@@ -1146,3 +1146,5 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Added regression tests `heredityContextCasesCoverEveryD2OutcomeWithValidReasoningOptions` and `heredityExamplesStageProvidesWorkedApplicationAndExamFocusForEveryTeachingPoint`. The tests check all eleven outcome keys, unique case IDs/options, valid answer indices, complete distinct distractor explanations and example/exam-focus coverage across all 22 teaching points.
 - Source commit: `b7db55ba8cd8031ed05bfd7dc66087affa75e9b9`; test commits: `62b7116be660b4eeda293f3c9ba5161dcadb5460`, `58867bf605cdca34cf4132179251b5c05e1c173e`.
 - Documentation commits follow; exact-head CI is pending. D2 remains IN DEVELOPMENT pending independent Biology review, current WAEC primary-source verification, rights review and device acceptance.
+
+- **Test-structure correction:** The first test append placed the new methods outside the existing JUnit test class. This was caught by source inspection before claiming verification and corrected in commit `b9f44c9f5d507d956c6912d665e82e1c48e5aecd`; both tests now remain inside `HeredityLearningActivitiesTest`.
