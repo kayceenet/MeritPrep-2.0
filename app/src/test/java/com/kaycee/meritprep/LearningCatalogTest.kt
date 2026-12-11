@@ -72,6 +72,28 @@ class LearningCatalogTest {
     }
 
     @Test
+    fun growthCatalogueObjectivesFollowCanonicalDeepLessonAndB8Sequence() {
+        val lesson = LearningCatalog.topics.single { it.id == "bio-growth" }
+        assertEquals(
+            listOf(
+                "Define growth and distinguish it from development",
+                "Explain the conditions necessary for seed germination and relate them to seedling growth",
+                "Differentiate epigeal and hypogeal germination using cotyledon position and embryonic-axis growth",
+                "Explain the cell cycle, including G1, S and G2 phases, and describe the stages, products and significance of mitosis",
+                "Explain meiosis, homologous chromosome pairing, crossing over and chromosome reduction",
+                "Identify regions of growth in roots and shoots and explain how growth is measured",
+                "Explain the roles of plant growth regulators and tropic responses"
+            ),
+            lesson.objectives
+        )
+        val deepObjectives = JambBiologyGrowthContent.forTopic("bio-growth").map { it.objective }
+        assertTrue(deepObjectives[1].contains("conditions necessary for seed germination", ignoreCase = true))
+        assertTrue(deepObjectives[2].contains("epigeal and hypogeal germination", ignoreCase = true))
+        assertTrue(lesson.objectives[1].contains("seed germination", ignoreCase = true))
+        assertTrue(lesson.objectives[2].contains("epigeal and hypogeal", ignoreCase = true))
+    }
+
+    @Test
     fun growthLessonTeachesCellCycleMitosisAndMeiosis() {
         val lesson = LearningCatalog.topics.single { it.id == "bio-growth" }
         val sectionText = lesson.sections.joinToString(" ") { it.first + " " + it.second }.lowercase()
