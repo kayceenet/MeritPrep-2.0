@@ -1400,3 +1400,15 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Commits: source `30adece64211a0c9bdc3bd7395705b6885e0a54c`; test `70a6ba8188a71a7063f4e75d7a8dbfa7c680aeae`. Push CI [48775907509](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48775907509) is pending on the test commit; this documentation refresh requires a fresh exact-head run.
 - No Android build, APK artifact, independent academic review, WAEC primary-syllabus verification or physical-device acceptance is claimed for this batch.
 - Next action: verify exact-head CI, then audit the existing Examples, Virtual Lab and 26-mark Project stages without duplicating or rebuilding them.
+
+
+## 2026-12-11 — B8 lesson-sequence and stage audit
+
+- Task: `BIO-B8-GROWTH-STATEMENT-AND-ACADEMIC-REVIEW-001`; Biology / `bio-growth`.
+- Audited the learner-visible lesson objectives, canonical deep-content objective order, Examples placement, Virtual Lab activity registry/dispatcher and existing 26-mark controlled germination Project.
+- Found a traceability mismatch: `LearningCatalog` listed cell-cycle/mitosis and meiosis before germination, while the canonical deep lesson and B8 statement crosswalk define the order as growth; germination conditions; epigeal/hypogeal germination; then cell division and the remaining supporting/cross-topic objectives. Because `LearningCatalog.objectives` is shown under “What you will learn” and included in lesson audio, the mismatch was learner-visible. Reordered only the seven objective strings to match the canonical sequence; no teaching content or IDs were changed.
+- Added regression test `growthCatalogueObjectivesFollowCanonicalDeepLessonAndB8Sequence` to assert the exact learner-visible order and direct B8 positions.
+- Stage audit findings: Examples retains the seed-condition model and cell-division overview/check; the point-level deep content retains worked examples and exam-focus notes. Virtual Lab retains eight distinct activity IDs, including seed-condition inquiry, germination-type comparison and the WAEC seed practical; the placement test confirms no overlap with the Examples IDs and prevents the interactive dispatcher from being rendered twice. The existing Project retains a fair-test design, controls, replicates, radicle-based germination criterion, percentage calculations, graphing, evaluation, safety and its 26-mark rubric. No duplicate activity or additional stage gap was found.
+- Commits: objective-order source `58a00a5cc984c07302903ed18bbb4fdf7ca0f197`; regression test `9ef0984a1fcf0f613c54976d42935fea2a5e5cb7`. Exact-head CI is pending; the prior CI run does not verify these later changes.
+- No Android build, APK artifact, independent academic review, WAEC primary-syllabus verification or physical-device acceptance is claimed for this batch.
+- Next action: verify exact-head CI for the B8 feedback and objective-order corrections, then proceed to independent Biology review and outstanding external acceptance gates.
