@@ -19,9 +19,9 @@
 - Structured project report and percentage calculator: `BiologyGrowthProjectWorkspace.kt`, included in the Growth project brief and saved locally through `MeritDatabase`.
 - WAEC objective practice: `GrowthWaecObjectivePractice.kt`.
 - WAEC structured theory practice: `GrowthWaecTheoryPractice.kt`.
-- Main tests: `JambBiologyDeepContentTest.kt`, `BiologyGrowthProjectTest.kt`, `BiologyGrowthProjectRecordTest.kt`, `GrowthWaecObjectivePracticeTest.kt`, `GrowthWaecTheoryPracticeTest.kt`, `SeedGerminationModelTest.kt`, and `WaecBiologyActivityRoutesTest.kt`. The 11 December B8 audit added `growthEpigealAndHypogealChecksExplainEachDistractorSpecifically` to enforce separate, concept-specific feedback for all incorrect options in checks `bio-growth-07`–`-09`.
+- Main tests: `JambBiologyDeepContentTest.kt`, `BiologyGrowthProjectTest.kt`, `BiologyGrowthProjectRecordTest.kt`, `GrowthWaecObjectivePracticeTest.kt`, `GrowthWaecTheoryPracticeTest.kt`, `SeedGerminationModelTest.kt`, `WaecBiologyActivityRoutesTest.kt` and `LearningCatalogTest.kt`. The 11 December B8 audit added `growthEpigealAndHypogealChecksExplainEachDistractorSpecifically` to enforce separate, concept-specific feedback for all incorrect options in checks `bio-growth-07`–`-09`, and `growthCatalogueObjectivesFollowCanonicalDeepLessonAndB8Sequence` to keep the visible objective order aligned with the canonical deep lesson.
 
-The stable lesson ID `bio-growth` and existing concept-check IDs are retained. The project uses the existing project-stage route; no second Growth lesson or duplicate project route is introduced.
+The stable lesson ID `bio-growth` and existing concept-check IDs are retained. On 11 December, the seven student-visible catalogue objectives were reordered to match the canonical deep lesson sequence: growth definition; germination conditions; epigeal/hypogeal germination; cell cycle/mitosis; meiosis; growth regions/measurement; plant regulators/tropisms. This resolves the previous mismatch in which the catalogue listed cell division before the two direct B8 germination objectives. Regression test `growthCatalogueObjectivesFollowCanonicalDeepLessonAndB8Sequence` protects the order. The project uses the existing project-stage route; no second Growth lesson or duplicate project route is introduced.
 
 ## 2. Syllabus source and scope boundaries
 
