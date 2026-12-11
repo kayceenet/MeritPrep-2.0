@@ -16,6 +16,7 @@ The lesson has **eight local teaching blocks**, not eight official JAMB syllabus
 - 30 immediate concept checks.
 - 11 separately identified official JAMB candidate outcomes.
 - 41 original JAMB-style questions, with 123 option-specific distractor explanations.
+- 12 separate original WAEC Section A reproduction objective items, with four options and three option-specific distractor explanations each; this is a focused topic drill, not a full Paper 1 mock.
 - 14 separate WAEC structured-theory tasks, with saved responses and marking-point guidance, now routed into the B7 Quiz stage.
 - 9 selectable Context cases mapped across all 11 official outcomes, with 18 targeted wrong-option explanations.
 - Existing five-task Project retained. The Examples pillar now presents all 28 worked applications separately from Concepts. The Virtual Lab has distinct flower-reproduction sequence, flower-dissection/pollination, fertilisation/development and WAEC pollen-tube/specimen practical activities.
