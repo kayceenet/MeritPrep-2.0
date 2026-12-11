@@ -1157,3 +1157,18 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - The verified batch is `BIO-D2-EXAMPLES-CONTEXT-001`: twelve existing Context cases retain their stable IDs and all eleven local D2 outcome mappings; each incorrect option now receives its own explanation. The 22 worked Examples and their exam-focus notes remain covered by regression tests.
 - This confirms technical CI only. Independent Biology review, current WAEC-issued syllabus verification, external-resource rights review and physical-device acceptance remain open. D2 stays IN DEVELOPMENT.
 - Next action: perform a source-to-crosswalk statement-level reconciliation for D2, then select one documented gap from the evidence.
+
+
+## 2026-12-11 — B9 sense-organ objective-practice expansion
+
+- Repository / branch: `kayceenet/MeritPrep-2.0` / `content/jamb-syllabus-depth-phase-1`.
+- Task: `BIO-B9-SENSE-ORGAN-QUIZ-DEPTH-001`; Biology / `bio-coordination`, JAMB B9 Objective 4.
+- Classification: PARTIALLY IMPLEMENTED → IMPLEMENTED; exact-head CI pending.
+- Audit evidence: `bio-coordination.md`, B9 section of `JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`, `JambBiologyCoordinationContent.kt`, `BiologyQuestionBank.kt`, `BiologyQuestionBankTest.kt` and `LearningCatalogTest.kt`.
+- Existing work preserved: nine lesson objectives, 34 teaching points, 43 concept checks, all prior question IDs, WAEC practical/theory extensions, Context, Virtual Lab, Project and strict lesson mastery route.
+- Gap addressed: B9 Objective 4 had limited direct practice beyond isolated sense-organ items. Added four original questions: skin thermoreceptors/nociceptors (`bio-coord-022`), olfactory epithelium (`-023`), taste papillae (`-024`) and semicircular-canal vestibular balance (`-025`). Each maps to `jamb-bio-b9-o4` and includes a correct explanation plus three option-specific distractor explanations.
+- Tests: B9 inventory 21→25; unique IDs; all Objective 4 mappings; four new concept-specific explanations; complete objective mapping/distractor feedback; global Biology bank 347→351; answer-position balance 88/88/88/88. Updated catalogue aggregate count.
+- Commits: source `a1841dd7abef5a81736693ea856dbf204b1b66b8`; test `38aea4a97822a21fe7ae4ec30907e5e296aa4e44`; catalogue-count correction `2c548511e4af8d70d72ee1585c6c7be98687cb6d`; scientific-wording refinement `4fb35801387449eb0a86e5d1f102a4d6e955f4b2`.
+- Exact-head CI: pending at handover; no APK or CI pass claimed for this B9 batch.
+- Remaining: exact-head CI, independent Biology review, current WAEC primary-source verification, resource-rights review and physical-device acceptance.
+- Next task: verify CI, then continue the P0 statement-level Biology JAMB audit with the next genuinely unaudited syllabus topic.
