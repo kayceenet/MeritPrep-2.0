@@ -79,7 +79,7 @@ Regression tests assert the eight teaching-block / 28-point / 28-Example / 29-ch
 
 ## 5. Verification and release boundaries
 
-The B7 bank contains 37 questions and 111 option-specific distractor explanations. Nine Context cases cover all eleven official JAMB outcomes and contain 18 targeted distractor explanations. The global Biology bank contains 372 questions with 93 correct answers in each option position. Exact-head Android CI for the expanded question bank, Examples/Virtual Lab routing and automatic WAEC theory dispatch is pending; do not claim that batch passed until unit tests, debug APK build and artifact upload succeed.
+The B7 bank contains 37 questions and 111 option-specific distractor explanations. Nine Context cases cover all eleven official JAMB outcomes and contain 18 targeted distractor explanations. The global Biology bank contains 372 questions with 93 correct answers in each option position. Exact-head Android CI passed on `6b06055f9fccc5421933cf262158d55147a00124` in [run 48708301516](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48708301516): unit-test stage passed, debug APK build succeeded and artifact upload completed. Artifact `MeritPrep-debug-apk` ID `16484987376`, size 21,013,492 bytes, SHA-256 `0f3f513bf1a28b664246d0a3a3c5b5c83e3841492e2d222b41f8533bc4d52a5b`. This verifies the tested source head only; device acceptance remains open.
 
 This is implementation traceability, not a claim that every syllabus requirement has been independently certified. Full academic review, WAEC primary-source verification, resource-rights review and phone/tablet acceptance remain open. The question bank is not a mastery or syllabus-completion claim.
 
