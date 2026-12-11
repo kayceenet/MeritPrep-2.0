@@ -12,11 +12,12 @@ The lesson has **eight local teaching blocks**, not eight official JAMB syllabus
 
 - 8 local teaching blocks.
 - 28 teaching points.
+- 28 worked Examples, each surfaced in the dedicated Examples pillar with an examination-focus note.
 - 29 immediate concept checks.
 - 11 separately identified official JAMB candidate outcomes.
 - 37 original JAMB-style questions, with 111 option-specific distractor explanations.
 - 9 selectable Context cases mapped across all 11 official outcomes, with 18 targeted wrong-option explanations.
-- Existing five-task Project, flower/pollination investigation, gated pollen-tube Virtual Lab, fertilisation/development sequence activity and WAEC specimen/practical preparation retained.
+- Existing five-task Project retained. The Examples pillar now presents all 28 worked applications separately from Concepts. The Virtual Lab has distinct flower-reproduction sequence, flower-dissection/pollination, fertilisation/development and WAEC pollen-tube/specimen practical activities.
 
 The question bank and concept checks are separate assessment sets. The 37-item bank does not replace the 29 immediate concept checks or constitute a complete B7 examination assessment.
 
@@ -66,17 +67,17 @@ Current question counts by official outcome: o1=4, o2=3, o3=3, o4=3, o5=2, o6=3,
 
 The existing implementation already has distinct reproduction learning assets in the classroom flow:
 
-- **Examples / visual learning:** flower structure, pollination, pollen-tube growth and fertilisation/development sequence visuals are provided through the reproduction visualisation route.
-- **Virtual Lab:** the WAEC pollen-tube investigation separates pollen deposition, pollen germination, tube growth, ovule entry and double fertilisation. Its progression logic blocks later stages when prerequisite observations are absent. The flower-structure/pollination lab is a separate activity.
+- **Examples:** `JambBiologyReproductionExamplesStage()` now displays every one of the 28 teaching-point applications with its exam-focus note. This is separate from the Concepts panel; the flower sequence explorer is reserved for the Virtual Lab rather than repeated in Examples.
+- **Virtual Lab:** the interactive route contains a five-stage flower-reproduction sequence explorer, a flower-dissection/pollination practical, and a six-stage fertilisation-to-fetal-development sequence model. The WAEC pollen-tube investigation separately gates pollen deposition, germination, tube growth, ovule entry and double fertilisation. The WAEC specimen/practical set is dispatched once by the lesson's Lab stage; its duplicate invocation inside `LessonVirtualLabWorkspace` has been removed.
 - **Project:** `ReproductionProjectBrief` requires five evidence tasks: a labelled flower observation, a controlled cross-pollination plan, comparison of propagation methods, double-fertilisation sequence/ploidy and reproductive-health comparison. The project requires all five tasks and at least 180 characters of saved notes before its verification state can pass.
 - **Project reasoning checks:** four further checks assess controlled pollination, double-fertilisation products, vegetative planting materials and contraception/STI prevention.
 - **WAEC practical preparation:** specimen practice includes catfish eggs, domestic fowl egg, uterus/foetus and flowering-plant ovary comparisons, plus specimen classification, egg structures and habitat interpretation. Other tested practical resources cover reproductive organs, bird-egg structures, placenta, flower pollination, pollen germination, embryo development, fruit structure and dispersal.
 
-Regression tests assert the eight teaching-block / 28-point / 29-check inventory, the eleven-outcome official syllabus map, immediate concept-check linkage for every teaching point, unique check IDs, valid answers and distractor feedback; project checklist and reasoning requirements; pollen-tube lab stage order and prerequisite gating; WAEC reproductive specimen/practical data coverage; and nine Context cases covering all eleven official outcomes with 18 targeted distractor explanations.
+Regression tests assert the eight teaching-block / 28-point / 28-Example / 29-check inventory, the eleven-outcome official syllabus map, immediate concept-check linkage for every teaching point, unique check IDs, valid answers and distractor feedback; project checklist and reasoning requirements; pollen-tube lab stage order and prerequisite gating; WAEC reproductive specimen/practical data coverage; and nine Context cases covering all eleven official outcomes with 18 targeted distractor explanations; the 28 worked Examples and exam-focus notes; the Virtual Lab-only placement of the flower explorer; and the single WAEC supplemental dispatch from the lesson Lab stage.
 
 ## 5. Verification and release boundaries
 
-The B7 bank contains 37 questions and 111 option-specific distractor explanations. Nine Context cases cover all eleven official JAMB outcomes and contain 18 targeted distractor explanations. The global Biology bank contains 372 questions with 93 correct answers in each option position. Exact-head Android CI for the corrected B7 source/test batch is pending; do not claim that batch passed until unit tests, debug APK build and artifact upload succeed.
+The B7 bank contains 37 questions and 111 option-specific distractor explanations. Nine Context cases cover all eleven official JAMB outcomes and contain 18 targeted distractor explanations. The global Biology bank contains 372 questions with 93 correct answers in each option position. Exact-head Android CI for the expanded question bank and the new Examples/Virtual Lab routing corrections is pending; do not claim that batch passed until unit tests, debug APK build and artifact upload succeed.
 
 This is implementation traceability, not a claim that every syllabus requirement has been independently certified. Full academic review, WAEC primary-source verification, resource-rights review and phone/tablet acceptance remain open. The question bank is not a mastery or syllabus-completion claim.
 
@@ -85,7 +86,7 @@ This is implementation traceability, not a claim that every syllabus requirement
 1. Review whether o5 (cross-pollination advantages) needs a further direct application item; current bank has two questions for this outcome.
 2. Audit every teaching point and concept check against the eleven official statement rows above; keep WAEC-only extensions separate.
 3. Review all 37 questions for scientific precision, distractor plausibility and authentic JAMB difficulty.
-4. Confirm that plant and mammalian reproductive practicals have distinct, purposeful Virtual Lab activities and are not duplicated across lesson stages.
+4. Confirm the plant and mammalian Virtual Lab activities remain distinct, purposeful and gated; check that no WAEC supplemental block is dispatched twice.
 5. Verify exact-head CI and install the resulting APK on a phone and tablet before considering technical acceptance.
 
 **Status remains IN DEVELOPMENT.** Neither the question-bank migration nor the current content inventory establishes complete B7 syllabus coverage or release readiness.
