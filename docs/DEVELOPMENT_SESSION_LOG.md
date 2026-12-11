@@ -1148,3 +1148,12 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Documentation commits follow; exact-head CI is pending. D2 remains IN DEVELOPMENT pending independent Biology review, current WAEC primary-source verification, rights review and device acceptance.
 
 - **Test-structure correction:** The first test append placed the new methods outside the existing JUnit test class. This was caught by source inspection before claiming verification and corrected in commit `b9f44c9f5d507d956c6912d665e82e1c48e5aecd`; both tests now remain inside `HeredityLearningActivitiesTest`.
+
+
+## 2026-12-11 — D2 Heredity Examples/Context exact-head verification
+
+- Verified GitHub Actions run [48606870801](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48606870801) on commit `95688db05f48b4c2bdc748374ee1bf1e18a9bd4b`.
+- All steps completed successfully: Android SDK setup, platform/build-tools installation, Gradle setup, unit tests, debug APK build and APK artifact upload.
+- The verified batch is `BIO-D2-EXAMPLES-CONTEXT-001`: twelve existing Context cases retain their stable IDs and all eleven local D2 outcome mappings; each incorrect option now receives its own explanation. The 22 worked Examples and their exam-focus notes remain covered by regression tests.
+- This confirms technical CI only. Independent Biology review, current WAEC-issued syllabus verification, external-resource rights review and physical-device acceptance remain open. D2 stays IN DEVELOPMENT.
+- Next action: perform a source-to-crosswalk statement-level reconciliation for D2, then select one documented gap from the evidence.
