@@ -28,7 +28,7 @@ import com.kaycee.meritprep.data.AssessmentEngine
 import com.kaycee.meritprep.data.AssessmentQuestion
 
 /**
- * Objective-focused revision using only questions with explicit syllabus-objective mappings.
+ * Objective-focused revision using only questions with explicit learning-outcome mappings.
  * This practice is deliberately separate from the full-topic mastery quiz:
  * selecting one objective must never reduce the questions used for lesson unlocking.
  */
@@ -59,8 +59,12 @@ internal fun ObjectivePracticePanel(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 objectiveIds.forEach { objectiveId ->
-                    val number = objectiveId.substringAfterLast("-o", missingDelimiterValue = objectiveId)
-                    val label = if (objectiveId.startsWith("jamb-bio-")) "JAMB • Objective $number" else "Objective $number"
+                    val number = if (objectiveId.startsWith("jamb-bio-")) objectiveId.substringAfterLast("-o") else objectiveId.substringAfterLast("-")
+                    val label = when {
+                        objectiveId.startsWith("jamb-bio-") -> "JAMB • Objective $number"
+                        objectiveId.startsWith("waec-bio-a-") -> "WAEC • Strand $number"
+                        else -> "Objective $number"
+                    }
                     FilterChip(
                         selected = selectedObjectiveId == objectiveId,
                         onClick = { selectedObjectiveId = objectiveId },
