@@ -102,7 +102,13 @@ internal object TopicScenarioLibrary {
                 "Transfer pollen to the ovary before the flower opens and leave the stigma uncovered."
             ),
             0,
-            "The correct sequence is emasculation, bagging, controlled pollination, rebagging and tagging. Emasculation removes the recipient flower's anthers before dehiscence; bagging prevents foreign pollen from reaching the stigma. When the receptive stigma is ready to receive pollen, pollen from the selected donor is applied, then the flower is rebagged, tagged and labelled. Pollination is pollen transfer, not fertilisation: compatible pollen must still germinate, form a pollen tube and deliver male gametes to the ovule. A suitable control flower can be left unpollinated or allowed to self-pollinate, depending on the investigation."
+            "The correct sequence is emasculation, bagging, controlled pollination, rebagging and tagging. Emasculation removes the recipient flower's anthers before dehiscence; bagging prevents foreign pollen from reaching the stigma. When the receptive stigma is ready to receive pollen, pollen from the selected donor is applied, then the flower is rebagged, tagged and labelled. Pollination is pollen transfer, not fertilisation: compatible pollen must still germinate, form a pollen tube and deliver male gametes to the ovule. A suitable control flower can be left unpollinated or allowed to self-pollinate, depending on the investigation.",
+            title = "Controlled cross-pollination",
+            syllabusObjectiveIds = listOf("jamb-bio-b7-o5", "jamb-bio-b7-o6"),
+            distractorExplanations = mapOf(
+                1 to "Removing the stigma prevents pollen reception, while leaving the anthers in place allows self-pollination. Water cannot replace controlled transfer of viable pollen to a receptive stigma.",
+                2 to "Pollen is deposited on the stigma, not directly into the ovary. Pollination occurs before pollen germination and pollen-tube growth; fertilisation takes place later inside the ovule."
+            )
         )
         "bio-heredity" -> TopicScenario(
             "Two heterozygous tall pea plants (Tt) are crossed. Tallness is dominant over shortness in this simplified single-gene model.",
@@ -238,6 +244,128 @@ internal object TopicScenarioLibrary {
 
     fun findAll(id: String): List<TopicScenario> {
         val first = find(id) ?: return emptyList()
+        if (id == "bio-reproduction") return listOf(
+            first,
+            TopicScenario(
+                "A student compares two laboratory cultures. In culture P, one Paramecium cell divides across its transverse axis into two similar-sized cells. In culture Q, a small outgrowth develops on a yeast cell and later separates.",
+                "Which interpretation correctly identifies the two reproductive processes?",
+                listOf(
+                    "P is transverse binary fission; Q is budding, and neither requires gamete fusion.",
+                    "P is budding; Q is binary fission, and both require fertilisation.",
+                    "Both are forms of sexual reproduction because each produces two cells."
+                ),
+                0,
+                "Paramecium commonly reproduces asexually by transverse binary fission: its cell divides into two broadly similar daughter individuals. Yeast commonly reproduces asexually by budding: a smaller outgrowth receives a daughter nucleus and grows before it detaches. The key distinction is the pattern of division, not merely the number of resulting cells. Neither process involves fusion of male and female gametes.",
+                title = "Fission and budding under the microscope",
+                syllabusObjectiveIds = listOf("jamb-bio-b7-o2"),
+                distractorExplanations = mapOf(
+                    1 to "The processes have been reversed. Paramecium divides transversely by binary fission, while yeast forms a smaller bud. Neither process requires fertilisation.",
+                    2 to "The appearance of two cells does not make a process sexual. Sexual reproduction is defined by gamete fusion; these examples are asexual cell-division processes."
+                )
+            ),
+            TopicScenario(
+                "A farmer wants to multiply a selected potato variety. The planting material is cut into pieces, and each piece is checked for a visible eye before planting.",
+                "Why must each planted piece contain a healthy eye?",
+                listOf(
+                    "The eye is a bud on a modified stem and can grow into a new shoot.",
+                    "The eye is a root hair that absorbs extra mineral salts.",
+                    "The eye is a seed containing a fertilised embryo."
+                ),
+                0,
+                "A potato tuber is a modified underground stem. Its eyes are buds, usually associated with nodes, and a viable bud can produce a new shoot. A tuber piece without a viable eye may fail to establish a shoot. This is natural vegetative propagation, so offspring are usually genetically similar to the parent variety and can also inherit pathogens carried in the planting material.",
+                title = "Selecting potato tuber planting pieces",
+                syllabusObjectiveIds = listOf("jamb-bio-b7-o3"),
+                distractorExplanations = mapOf(
+                    1 to "Root hairs are microscopic extensions of root epidermal cells. Potato eyes are visible buds on the tuber, which is a modified stem.",
+                    2 to "A potato tuber is not a seed. It is a storage stem bearing buds; a seed develops from a fertilised ovule after sexual reproduction."
+                )
+            ),
+            TopicScenario(
+                "A citrus grower joins a shoot from a high-quality fruiting tree to a rooted citrus plant selected for tolerance of local soil conditions. The grower makes matching cuts and ties the parts firmly.",
+                "Which condition is most important for the graft union to establish successfully?",
+                listOf(
+                    "Close alignment and contact between the cambial regions of compatible scion and rootstock.",
+                    "Fusion of pollen from the scion with an ovule in the rootstock.",
+                    "Removal of all vascular tissue from both parts before tying them together."
+                ),
+                0,
+                "The scion is the shoot piece from the desired variety; the rootstock is the rooted plant that may contribute vigour, soil tolerance or disease resistance. The cambial regions must be brought into close contact so that new vascular tissues can bridge the graft union. Grafting is artificial vegetative propagation, not sexual reproduction: no gametes fuse and no hybrid embryo forms.",
+                title = "Grafting a citrus scion onto a selected rootstock",
+                syllabusObjectiveIds = listOf("jamb-bio-b7-o4"),
+                distractorExplanations = mapOf(
+                    1 to "Pollen and ovule fusion is fertilisation in sexual reproduction. Grafting joins vegetative tissues and depends on tissue compatibility and cambial contact.",
+                    2 to "Xylem and phloem continuity must eventually be re-established across the union. Removing all vascular tissue would prevent the joined parts from functioning as one plant."
+                )
+            ),
+            TopicScenario(
+                "A learner observes a flower with a sticky stigma, a style leading to the ovary, and ovules enclosed inside the ovary. A compatible pollen grain lands on the stigma.",
+                "Which sequence correctly describes the events leading to fertilisation?",
+                listOf(
+                    "The pollen grain germinates on the stigma; a pollen tube grows through the style towards an ovule, where male gametes are delivered.",
+                    "The pollen grain enters the ovary first, then grows a tube outwards to the stigma.",
+                    "The pollen grain itself becomes the embryo and the ovule becomes the fruit."
+                ),
+                0,
+                "Pollination is the transfer of pollen to a receptive stigma. A compatible pollen grain hydrates and germinates, forming a pollen tube that grows through the style towards the ovary and an ovule. The tube delivers two male gametes into the embryo sac. In angiosperms, one male gamete fuses with the egg to form a diploid zygote, while the other fuses with the polar nuclei or secondary nucleus to form the usually triploid primary endosperm nucleus. The ovule later develops into a seed and the ovary commonly develops into a fruit.",
+                title = "From pollination to double fertilisation",
+                syllabusObjectiveIds = listOf("jamb-bio-b7-o5"),
+                distractorExplanations = mapOf(
+                    1 to "The normal route is from stigma through the style towards the ovary and ovule. Pollen does not enter the ovary before germinating on the stigma.",
+                    2 to "The embryo develops from the zygote formed by fusion of a male gamete and the egg. The ovule develops into a seed; the ovary commonly develops into the fruit."
+                )
+            ),
+            TopicScenario(
+                "A biology class cuts across a tomato ovary and observes several ovules attached to a central column within a compound ovary. After fertilisation, the ovules develop while the ovary enlarges.",
+                "Which statement correctly links the placentation observed with the later structures?",
+                listOf(
+                    "Axile placentation is present; fertilised ovules develop into seeds and the ovary develops into the fruit.",
+                    "Basal placentation is present; the ovules develop into petals and the ovary becomes a root.",
+                    "Parietal placentation is present; the ovary develops into pollen grains."
+                ),
+                0,
+                "In axile placentation, ovules are attached to a central axis in a multilocular ovary, as in tomato. After fertilisation, each ovule generally develops into a seed, while the ovary wall contributes to the fruit wall (pericarp). Fruit classification also depends on floral origin and tissue participation: a simple fruit develops from one ovary of one flower, an aggregate fruit from several free carpels of one flower, and a multiple fruit from the ovaries of an inflorescence. Pineapple is a familiar multiple fruit.",
+                title = "Placentation and the fate of the ovary",
+                syllabusObjectiveIds = listOf("jamb-bio-b7-o6"),
+                distractorExplanations = mapOf(
+                    1 to "Basal placentation has ovules attached near the base of the ovary, not to a central axis. Ovules do not become petals; fertilised ovules develop into seeds.",
+                    2 to "Parietal placentation has ovules attached to the inner ovary wall. Pollen grains form in anthers; the ovary does not produce pollen."
+                )
+            ),
+            TopicScenario(
+                "A mammalian reproductive-system model shows a pair of testes in the scrotum, ducts leading towards the urethra, and glands opening into the reproductive tract.",
+                "Which description correctly matches the testes with their functions?",
+                listOf(
+                    "They produce sperm in seminiferous tubules and secrete testosterone, which supports male reproductive development and function.",
+                    "They store urine and release oestrogen to trigger ovulation.",
+                    "They receive the embryo after implantation and secrete progesterone throughout pregnancy."
+                ),
+                0,
+                "The testes contain seminiferous tubules where sperm are produced by spermatogenesis. Interstitial (Leydig) cells between the tubules secrete testosterone. Testosterone supports development and maintenance of male reproductive organs and secondary sexual characteristics, and contributes to sperm production. The scrotum helps maintain the testes below core body temperature, which is important for normal spermatogenesis.",
+                title = "Testes: sperm production and testosterone",
+                syllabusObjectiveIds = listOf("jamb-bio-b7-o7"),
+                distractorExplanations = mapOf(
+                    1 to "The urinary bladder stores urine. Oestrogen is produced mainly by ovarian follicles and does not describe the principal endocrine role of the testes.",
+                    2 to "The uterus receives an embryo for implantation and supports pregnancy. The testes are male gonads and produce sperm and testosterone."
+                )
+            ),
+            TopicScenario(
+                "A pregnant woman attends antenatal care, takes a prescribed folic-acid supplement before and during early pregnancy, avoids alcohol and seeks prompt treatment for an infection. A couple later asks a clinician about IVF after difficulty conceiving.",
+                "Which statement best explains the value and limits of these measures?",
+                listOf(
+                    "Folate supports early neural-tube development, antenatal care helps identify risks, and IVF involves fertilisation outside the body followed by embryo transfer; none guarantees a complication-free pregnancy.",
+                    "Folate prevents every congenital condition, antenatal care replaces all medical treatment, and IVF develops a foetus entirely outside the uterus.",
+                    "Alcohol is harmless before the pregnancy is visible, and IVF is simply artificial insemination inside the uterus."
+                ),
+                0,
+                "Folate is needed for DNA synthesis and normal cell division; adequate folic-acid intake before conception and in early pregnancy reduces the risk of neural-tube defects, although it does not prevent every congenital condition. Antenatal care monitors maternal and foetal health, supports appropriate screening and identifies conditions needing treatment. Avoiding alcohol reduces the risk of foetal alcohol spectrum disorders, and infections or harmful drugs may affect embryonic and foetal development. In IVF, eggs are collected and fertilised with sperm in a laboratory; an embryo is cultured briefly and transferred to the uterus. Development then continues in the maternal uterus. IVF does not guarantee pregnancy or a healthy birth.",
+                title = "Maternal health and assisted reproduction",
+                syllabusObjectiveIds = listOf("jamb-bio-b7-o8"),
+                distractorExplanations = mapOf(
+                    1 to "Folate reduces a specific risk but cannot prevent all congenital conditions. Antenatal care complements, rather than replaces, treatment. IVF embryos are transferred to the uterus; gestation does not normally take place entirely in a laboratory.",
+                    2 to "Alcohol can affect development before pregnancy is recognised. IVF involves fertilisation outside the body, whereas artificial insemination places sperm into the reproductive tract and does not itself involve laboratory fertilisation."
+                )
+            )
+        )
         if (id != "bio-support") return listOf(first)
         return listOf(
             first,
