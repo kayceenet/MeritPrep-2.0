@@ -221,6 +221,7 @@ private fun QuickStudyLauncherSheet(onChoose: (String) -> Unit) {
         Triple("Study plan", "Organise your weekly learning", "study-plan"),
         Triple("Recall cards", "Review concepts due for retrieval", "review"),
         Triple("Notebook", "Saved notes, lessons and mistakes", "notebook"),
+        Triple("WAEC Biology Section A", "12-question reproduction objective topic drill", "waec-objective"),
         Triple("WAEC Biology Paper 2", "Structured theory practice", "waec-theory"),
         Triple("WAEC Chemistry Paper 2", "Structured theory practice", "chemistry-waec-theory"),
         Triple("WAEC Physics Paper 2", "Structured theory practice", "physics-waec-theory"),
