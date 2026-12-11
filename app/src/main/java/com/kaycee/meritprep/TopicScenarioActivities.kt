@@ -349,37 +349,37 @@ internal object TopicScenarioLibrary {
                 )
             ),
             TopicScenario(
-                "A mammalian reproductive-system model shows a pair of testes in the scrotum, ducts leading towards the urethra, and glands opening into the reproductive tract.",
-                "Which description correctly matches the testes with their functions?",
+                "A mammalian reproductive-system model labels the testes, seminiferous tubules, ovaries, oviducts and uterus. A learner is asked to match each organ with its main reproductive function.",
+                "Which set of organ-function matches is correct?",
                 listOf(
-                    "They produce sperm in seminiferous tubules and secrete testosterone, which supports male reproductive development and function.",
-                    "They store urine and release oestrogen to trigger ovulation.",
-                    "They receive the embryo after implantation and secrete progesterone throughout pregnancy."
+                    "Testes produce sperm and testosterone; ovaries produce ova and ovarian hormones; the oviduct is the usual site of fertilisation; the uterus supports implantation and development.",
+                    "Testes produce ova; ovaries store urine; fertilisation normally occurs in the vagina; the uterus produces sperm.",
+                    "Testes produce sperm; ovaries produce sperm; the uterus is the usual site of fertilisation; the oviduct supports implantation."
                 ),
                 0,
-                "The testes contain seminiferous tubules where sperm are produced by spermatogenesis. Interstitial (Leydig) cells between the tubules secrete testosterone. Testosterone supports development and maintenance of male reproductive organs and secondary sexual characteristics, and contributes to sperm production. The scrotum helps maintain the testes below core body temperature, which is important for normal spermatogenesis.",
+                "The testes contain seminiferous tubules where sperm are produced by spermatogenesis, while Leydig cells secrete testosterone. Ovarian follicles support oocyte development and secrete oestrogens; the corpus luteum secretes progesterone after ovulation. Fertilisation normally occurs in the oviduct, commonly its ampullary region. The blastocyst later implants in the endometrium of the uterus, where embryonic and fetal development proceeds. The scrotum helps maintain the testes below core body temperature, supporting normal spermatogenesis.",
                 title = "Testes: sperm production and testosterone",
                 syllabusObjectiveIds = listOf("jamb-bio-b7-o7"),
                 distractorExplanations = mapOf(
-                    1 to "The urinary bladder stores urine. Oestrogen is produced mainly by ovarian follicles and does not describe the principal endocrine role of the testes.",
-                    2 to "The uterus receives an embryo for implantation and supports pregnancy. The testes are male gonads and produce sperm and testosterone."
+                    1 to "The testes do not produce ova, and the ovaries do not store urine. Fertilisation normally occurs in the oviduct, not the vagina; sperm are produced in the testes.",
+                    2 to "The uterus is the usual site of implantation and development, not fertilisation. Ovaries do not produce sperm; the oviduct is the usual site where sperm and oocyte meet."
                 )
             ),
             TopicScenario(
-                "A pregnant woman attends antenatal care, takes a prescribed folic-acid supplement before and during early pregnancy, avoids alcohol and seeks prompt treatment for an infection. A couple later asks a clinician about IVF after difficulty conceiving.",
-                "Which statement best explains the value and limits of these measures?",
+                "A couple discusses pregnancy planning with a clinician. They ask about folic acid and antenatal care, avoiding alcohol and unsafe drug exposure, IVF after infertility, and contraception after completing their family.",
+                "Which statement correctly combines the purposes and limits of these reproductive-health measures?",
                 listOf(
-                    "Folate supports early neural-tube development, antenatal care helps identify risks, and IVF involves fertilisation outside the body followed by embryo transfer; none guarantees a complication-free pregnancy.",
-                    "Folate prevents every congenital condition, antenatal care replaces all medical treatment, and IVF develops a foetus entirely outside the uterus.",
-                    "Alcohol is harmless before the pregnancy is visible, and IVF is simply artificial insemination inside the uterus."
+                    "Folate reduces the risk of neural-tube defects; antenatal care monitors maternal and fetal health; IVF involves laboratory fertilisation followed by embryo transfer; condoms can reduce STI transmission while contraception helps prevent pregnancy.",
+                    "Folate prevents every congenital condition; IVF means the fetus develops entirely in a laboratory; and antenatal care is unnecessary after a positive pregnancy test.",
+                    "Alcohol is harmless before pregnancy is visible; IVF is the same as placing sperm in the uterus; and contraception has no role after childbirth."
                 ),
                 0,
-                "Folate is needed for DNA synthesis and normal cell division; adequate folic-acid intake before conception and in early pregnancy reduces the risk of neural-tube defects, although it does not prevent every congenital condition. Antenatal care monitors maternal and foetal health, supports appropriate screening and identifies conditions needing treatment. Avoiding alcohol reduces the risk of foetal alcohol spectrum disorders, and infections or harmful drugs may affect embryonic and foetal development. In IVF, eggs are collected and fertilised with sperm in a laboratory; an embryo is cultured briefly and transferred to the uterus. Development then continues in the maternal uterus. IVF does not guarantee pregnancy or a healthy birth.",
+                "Folate is needed for DNA synthesis and normal cell division; adequate folic-acid intake before conception and in early pregnancy reduces the risk of neural-tube defects, although it does not prevent every congenital condition. Antenatal care monitors maternal and fetal health, supports appropriate screening and identifies conditions needing treatment. Avoiding alcohol reduces the risk of fetal alcohol spectrum disorders, and infections or harmful drugs may affect embryonic and fetal development. In IVF, eggs are collected and fertilised with sperm in a laboratory; an embryo is cultured briefly and transferred to the uterus, where development continues. Contraceptive methods work in different ways: condoms form a barrier and also reduce transmission of many STIs, while hormonal methods may suppress ovulation or alter cervical mucus. No method except abstinence is completely effective, and IVF does not guarantee pregnancy or a healthy birth.",
                 title = "Maternal health and assisted reproduction",
                 syllabusObjectiveIds = listOf("jamb-bio-b7-o8"),
                 distractorExplanations = mapOf(
-                    1 to "Folate reduces a specific risk but cannot prevent all congenital conditions. Antenatal care complements, rather than replaces, treatment. IVF embryos are transferred to the uterus; gestation does not normally take place entirely in a laboratory.",
-                    2 to "Alcohol can affect development before pregnancy is recognised. IVF involves fertilisation outside the body, whereas artificial insemination places sperm into the reproductive tract and does not itself involve laboratory fertilisation."
+                    1 to "Folate reduces a specific risk but cannot prevent all congenital conditions. IVF embryos are transferred to the uterus; gestation does not normally take place entirely in a laboratory, and antenatal care remains useful throughout pregnancy.",
+                    2 to "Alcohol can affect development before pregnancy is recognised. IVF involves fertilisation outside the body, whereas artificial insemination places sperm into the reproductive tract. Contraception can still be relevant after childbirth when pregnancy is not desired."
                 )
             )
         )
