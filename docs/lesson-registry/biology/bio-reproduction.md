@@ -14,11 +14,11 @@ The lesson has **eight local teaching blocks**, not eight official JAMB syllabus
 - 28 teaching points.
 - 29 immediate concept checks.
 - 11 separately identified official JAMB candidate outcomes.
-- 33 original JAMB-style questions, with 99 option-specific distractor explanations.
+- 37 original JAMB-style questions, with 111 option-specific distractor explanations.
 - 9 selectable Context cases mapped across all 11 official outcomes, with 18 targeted wrong-option explanations.
 - Existing five-task Project, flower/pollination investigation, gated pollen-tube Virtual Lab, fertilisation/development sequence activity and WAEC specimen/practical preparation retained.
 
-The question bank and concept checks are separate assessment sets. The 33-item bank does not replace the 29 immediate concept checks or constitute a complete B7 examination assessment.
+The question bank and concept checks are separate assessment sets. The 37-item bank does not replace the 29 immediate concept checks or constitute a complete B7 examination assessment.
 
 ## 2. Official JAMB statement-to-lesson crosswalk
 
@@ -34,9 +34,9 @@ Primary syllabus reference: [JAMB IBASS Biology syllabus](https://ibass.jamb.gov
 | `jamb-bio-b7-o6` | Deduce the different types of placentation that develop into simple, aggregate, multiple and succulent fruits. | 6: placentation and fruit classification | `bio-repro-17`–`18` | `bio-rep-016`, `-017`, `-021` | Tomato ovary/axile placentation and fruit development |
 | `jamb-bio-b7-o7` | Differentiate between male and female reproductive organs. | 7: male and female mammalian systems | `bio-repro-19`–`21` | `bio-rep-026`, `-030`, `-031` | Mammalian reproductive-organ model |
 | `jamb-bio-b7-o8` | Relate their structure and function to the production of offspring. | 7: reproductive ducts, gonads and hormonal control | `bio-repro-19`–`21` | `bio-rep-009`, `-023`, `-027`, `-032`, `-033` | Mammalian organ-function and transport case |
-| `jamb-bio-b7-o9` | Describe the fusion of gametes as a process of fertilisation. | 5 and 8: flower fertilisation; mammalian fertilisation | `bio-repro-15`, `-22` | `bio-rep-007`, `-008` | Pollen-tube growth and double fertilisation |
+| `jamb-bio-b7-o9` | Describe the fusion of gametes as a process of fertilisation. | 5 and 8: flower fertilisation; mammalian fertilisation | `bio-repro-15`, `-22` | `bio-rep-007`, `-008`, `-034`, `-035` | Pollen-tube growth, double-fertilisation products and restoration of diploidy in humans |
 | `jamb-bio-b7-o10` | Relate the effects of mother's health, nutrition and indiscriminate use of drugs on developmental stages of the embryo up to birth. | 8: embryonic/fetal development, maternal health and antenatal care | `bio-repro-23`, `-27`–`-29` | `bio-rep-010`, `-024`, `-025` | Maternal nutrition, harmful exposures and fetal development |
-| `jamb-bio-b7-o11` | Explain modern methods of regulating reproduction, e.g. IVF and birth control. | 8: IVF and birth-control methods | `bio-repro-24`, `-25` | `bio-rep-028`, `-029` | IVF, contraception and condom/STI distinction |
+| `jamb-bio-b7-o11` | Explain modern methods of regulating reproduction, e.g. IVF and birth control. | 8: IVF and birth-control methods | `bio-repro-24`, `-25` | `bio-rep-028`, `-029`, `-036`, `-037` | IVF application to tubal obstruction; contraceptive mechanisms and STI protection |
 
 This corrects the previous register error: eight combined teaching blocks must not be reported as eight official JAMB outcomes. Several official outcomes share a teaching block, but each now has its own ID and separate assessment mapping.
 
@@ -44,7 +44,7 @@ Keep these distinctions explicit: sexual reproduction is defined by gamete fusio
 
 ## 3. Question-bank mapping and assessment depth
 
-The 33 questions are original MeritPrep practice items, not reproduced official JAMB past questions. Each item has one official outcome ID and three explanations for its incorrect options. Regression tests assert the exact IDs, all eleven outcome IDs, item-to-outcome assignments and complete distractor-feedback keys.
+The 37 questions are original MeritPrep practice items, not reproduced official JAMB past questions. Each item has one official outcome ID and three explanations for its incorrect options. Regression tests assert the exact IDs, all eleven outcome IDs, item-to-outcome assignments and complete distractor-feedback keys.
 
 | Question IDs | Assessed concept | Official outcome ID |
 |---|---|---|
@@ -60,7 +60,7 @@ The 33 questions are original MeritPrep practice items, not reproduced official 
 | `bio-rep-010`, `-024`, `-025` | Placental exchange, folate timing and harmful exposures | o10 |
 | `bio-rep-028`, `-029` | IVF and contraception/STI prevention | o11 |
 
-Current question counts by official outcome: o1=4, o2=3, o3=3, o4=3, o5=2, o6=3, o7=3, o8=5, o9=2, o10=3, o11=2. Outcomes o7, o9 and o11 still need more direct question depth; objective-ID representation is not proof of complete assessment coverage.
+Current question counts by official outcome: o1=4, o2=3, o3=3, o4=3, o5=2, o6=3, o7=3, o8=5, o9=4, o10=3, o11=4. Every official outcome now has at least two direct practice items. Mapping still does not establish full syllabus depth or independent academic approval.
 
 ## 4. Lesson-stage and practical evidence
 
@@ -76,7 +76,7 @@ Regression tests assert the eight teaching-block / 28-point / 29-check inventory
 
 ## 5. Verification and release boundaries
 
-The B7 bank contains 33 questions and 99 option-specific distractor explanations. Nine Context cases cover all eleven official JAMB outcomes and contain 18 targeted distractor explanations. The global Biology bank contains 368 questions with 92 correct answers in each option position. Exact-head Android CI for the corrected B7 source/test batch is pending; do not claim that batch passed until unit tests, debug APK build and artifact upload succeed.
+The B7 bank contains 37 questions and 111 option-specific distractor explanations. Nine Context cases cover all eleven official JAMB outcomes and contain 18 targeted distractor explanations. The global Biology bank contains 372 questions with 93 correct answers in each option position. Exact-head Android CI for the corrected B7 source/test batch is pending; do not claim that batch passed until unit tests, debug APK build and artifact upload succeed.
 
 This is implementation traceability, not a claim that every syllabus requirement has been independently certified. Full academic review, WAEC primary-source verification, resource-rights review and phone/tablet acceptance remain open. The question bank is not a mastery or syllabus-completion claim.
 
@@ -84,7 +84,7 @@ This is implementation traceability, not a claim that every syllabus requirement
 
 1. Add more demanding assessment items for o5 (cross-pollination advantages), o9 (gamete fusion and fertilisation) and o11 (IVF and birth-control methods).
 2. Audit every teaching point and concept check against the eleven official statement rows above; keep WAEC-only extensions separate.
-3. Review all 33 questions for scientific precision, distractor plausibility and authentic JAMB difficulty.
+3. Review all 37 questions for scientific precision, distractor plausibility and authentic JAMB difficulty.
 4. Confirm that plant and mammalian reproductive practicals have distinct, purposeful Virtual Lab activities and are not duplicated across lesson stages.
 5. Verify exact-head CI and install the resulting APK on a phone and tablet before considering technical acceptance.
 
