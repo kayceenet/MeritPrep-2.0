@@ -95,7 +95,8 @@ class JambBiologyReproductionContentTest {
         val checks = JambBiologyReproductionContent.forTopic("bio-reproduction").flatMap { it.checks }.associateBy { it.id }
         assertEquals(1, checks.getValue("bio-repro-32").pointIndex)
         assertEquals(2, checks.getValue("bio-repro-33").pointIndex)
-        assertTrue(checks.getValue("bio-repro-32").explanation.contains("not an absolute barrier"))
+        assertTrue(checks.getValue("bio-repro-32").explanation.contains("selective exchange organ"))
+        assertTrue(checks.getValue("bio-repro-32").explanation.contains("can cross it"))
         assertTrue(checks.getValue("bio-repro-33").explanation.contains("qualified advice"))
         assertEquals(1, checks.getValue("bio-repro-34").pointIndex)
         assertEquals(2, checks.getValue("bio-repro-35").pointIndex)
