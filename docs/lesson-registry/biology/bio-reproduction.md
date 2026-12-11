@@ -105,12 +105,17 @@ Exact-head CI [48710828039](https://github.com/kayceenet/MeritPrep-2.0/actions/r
 
 This is implementation traceability, not a claim that every syllabus requirement has been independently certified. Full academic review, WAEC primary-source verification, resource-rights review and phone/tablet acceptance remain open. The question bank is not a mastery or syllabus-completion claim.
 
+
+
+Exact-head Android CI [48758970623](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48758970623) passed on `70873224ae1bc7907ab6dc25fe78e34a1b4ec515`: 738 unit tests, debug APK build and artifact upload. Artifact `MeritPrep-debug-apk`, ID `16509400637`, 21,047,124 bytes, SHA-256 `54a336aad00df4a1b8f9584dc74cb177a082d580203a9c16378786dcc2bef01d`. This verifies the B7 source, Project, tests and then-current documentation head; the next documentation refresh requires its own exact-head CI.
+
 ## 6. Next work
 
-1. **Completed implementation audit:** o5, o6, o9 and o10 now have explicit six-pillar traceability in the matrix above. All five placentation patterns and the separate fruit-origin/texture categories have direct checks.
-2. Complete the academic audit of all 41 JAMB questions and 123 option-specific distractor explanations for scientific precision, distractor plausibility and authentic JAMB difficulty. The question stems, options, answer keys and correct-answer explanations have been reviewed; the distractor-level academic review remains open.
-3. Verify lesson-stage gating and that the flower, pollen-tube, embryo-development, fruit-classification and WAEC practical activities remain distinct, accessible and dispatched once.
-4. Confirm current WAEC Nigeria syllabus requirements against a primary WAEC-issued source; retain provisional labels where primary confirmation is unavailable.
-5. Verify exact-head CI and install the resulting APK on a phone and tablet before considering technical acceptance. Independent Biology review, rights review and device acceptance remain open.
+1. Internal implementation audit is complete: o5, o6, o9 and o10 have six-pillar traceability; all 41 JAMB questions and 123 distractor explanations have been reviewed; global lesson progression, concept-check completion, strict >80% mastery, pollen-tube prerequisites, activity placement and single WAEC Lab dispatch have regression coverage.
+2. Keep B7 in IN DEVELOPMENT until an independent Biology/public-health review is recorded.
+3. Confirm current WAEC Nigeria syllabus requirements against a primary WAEC-issued source; keep WAEC-only content provisional where primary confirmation is unavailable.
+4. Complete external-resource rights validation and practical-method review.
+5. Install the exact verified APK on a phone and tablet; inspect narrow-width layouts and large system-font behavior before technical acceptance.
+6. Continue course development with the active B8 Growth statement-and-academic review task; do not interpret B7's CI pass as full syllabus or release certification.
 
 **Status remains IN DEVELOPMENT.** Neither the question-bank migration nor the current content inventory establishes complete B7 syllabus coverage or release readiness.

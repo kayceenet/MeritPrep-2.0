@@ -4,6 +4,7 @@
 **Subject:** Biology  
 **Status:** IN DEVELOPMENT  
 **Audit date:** 7 December 2026  
+**Current continuation task:** `BIO-B8-GROWTH-STATEMENT-AND-ACADEMIC-REVIEW-001` (11 December 2026)  
 **Canonical deep-content source:** `app/src/main/java/com/kaycee/meritprep/JambBiologyGrowthContent.kt`
 
 ## 1. Identity and implementation ownership
