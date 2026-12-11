@@ -35,7 +35,7 @@ fun BiologySupplementalLessonActivity(topicId: String) {
         "bio-plant-anatomy" -> TranspirationExplorer()
         "bio-respiration" -> RespirationExplorer()
         "bio-excretion" -> NephronExplorer()
-        "bio-support" -> MovementLeverExplorer()
+        "bio-support" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { HydrostaticSkeletonExplorer(); MovementLeverExplorer() }
         "bio-reproduction" -> FlowerReproductionExplorer()
         "bio-coordination" -> { ReflexArcExplorer(); CoordinationPracticalRecord() }
         "bio-ecology-factors" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -217,6 +217,63 @@ private fun NephronExplorer() {
         Text(if (filtered) "Model result: can enter the filtrate" else if (pressure < 30f) "Model result: insufficient filtration-driving pressure" else "Model result: normally retained in blood", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
         Text("Small molecules such as water, glucose, ions and urea are filtered. Blood cells and most plasma proteins are retained by the filtration barrier.")
         Text("Next step: selective reabsorption returns useful substances and much of the water to the blood; tubular secretion adds selected substances to the filtrate.")
+    }
+}
+
+internal enum class HydrostaticMuscleAction { CIRCULAR, LONGITUDINAL }
+
+internal data class HydrostaticSegmentAssessment(
+    val lengthResponse: String,
+    val diameterResponse: String,
+    val explanation: String
+)
+
+internal object HydrostaticSkeletonModel {
+    fun assess(action: HydrostaticMuscleAction): HydrostaticSegmentAssessment = when (action) {
+        HydrostaticMuscleAction.CIRCULAR -> HydrostaticSegmentAssessment(
+            lengthResponse = "The segment lengthens.",
+            diameterResponse = "The segment becomes narrower.",
+            explanation = "Circular muscles contract around the segment while longitudinal muscles relax. The nearly incompressible coelomic fluid resists compression, so the segment lengthens and narrows. Setae can anchor parts of the body against the soil while adjacent segments extend."
+        )
+        HydrostaticMuscleAction.LONGITUDINAL -> HydrostaticSegmentAssessment(
+            lengthResponse = "The segment shortens.",
+            diameterResponse = "The segment becomes wider.",
+            explanation = "Longitudinal muscles contract along the segment while circular muscles relax. The coelomic fluid transmits pressure, so the segment shortens and widens. Alternating muscle contractions and anchoring by setae contribute to earthworm peristaltic movement."
+        )
+    }
+}
+
+@Composable
+private fun HydrostaticSkeletonExplorer() {
+    var action by remember { mutableStateOf(HydrostaticMuscleAction.CIRCULAR) }
+    val result = remember(action) { HydrostaticSkeletonModel.assess(action) }
+    BiologyModelCard(
+        "Hydrostatic skeleton simulation",
+        "Select a muscle layer and predict how an earthworm segment changes shape when its fluid-filled coelom resists compression.",
+        "This is a simplified segment model. Real locomotion uses coordinated waves of circular and longitudinal muscle activity, body-wall mechanics and setae; the model does not calculate forces or speed."
+    ) {
+        Text("Which muscle layer contracts?", fontWeight = FontWeight.SemiBold)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            FilterChip(
+                selected = action == HydrostaticMuscleAction.CIRCULAR,
+                onClick = { action = HydrostaticMuscleAction.CIRCULAR },
+                label = { Text("Circular muscle") }
+            )
+            FilterChip(
+                selected = action == HydrostaticMuscleAction.LONGITUDINAL,
+                onClick = { action = HydrostaticMuscleAction.LONGITUDINAL },
+                label = { Text("Longitudinal muscle") }
+            )
+        }
+        Text("Predicted segment response", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Text(result.lengthResponse, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+        Text(result.diameterResponse, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+        Text(result.explanation)
+        Text(
+            "Key principle: the fluid-filled coelom acts as a hydrostatic skeleton. It provides internal support and resistance against which the body-wall muscles work.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 
