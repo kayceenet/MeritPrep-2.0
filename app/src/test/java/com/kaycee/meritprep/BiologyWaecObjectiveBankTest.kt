@@ -16,8 +16,8 @@ class BiologyWaecObjectiveBankTest {
         assertEquals(mapOf(0 to 3, 1 to 3, 2 to 3, 3 to 3), questions.groupingBy { it.correctOptionIndex }.eachCount())
         assertTrue(questions.all { it.topicId == "bio-reproduction" })
         assertTrue(questions.all { it.id.startsWith("waec-bio-rep-") })
-        assertTrue(questions.all { !it.isOfficialPastQuestion })
-        assertTrue(questions.all { it.sourceLabel.contains("original WAEC-style") })
+        assertTrue(questions.all { !it.isVerified })
+        assertTrue(questions.all { it.source.contains("original WAEC-style") })
         questions.forEach { question ->
             assertEquals(4, question.options.size)
             assertTrue(question.correctOptionIndex in question.options.indices)
