@@ -82,4 +82,10 @@ class BiologyWaecObjectiveBankTest {
         assertTrue(mode.title.contains("Reproduction"))
         assertTrue(mode.subtitle.contains("not a full-syllabus WAEC Paper 1 mock"))
     }
+    @Test
+    fun objectivePracticeLabelsWaecStrandsWithoutPresentingThemAsOfficialCodes() {
+        assertEquals("WAEC • Strand 01", objectivePracticeChipLabel("waec-bio-a-reproduction-01"))
+        assertEquals("JAMB • Objective 5", objectivePracticeChipLabel("jamb-bio-b7-o5"))
+    }
+
 }
