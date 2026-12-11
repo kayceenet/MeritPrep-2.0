@@ -1,5 +1,7 @@
 package com.kaycee.meritprep
 
+import com.kaycee.meritprep.data.AssessmentEngine
+import kotlin.random.Random
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -48,7 +50,22 @@ class BiologyWaecObjectiveBankTest {
 
 
     @Test
-    fun reproductionWaecObjectivePracticeIsAvailableInQuizAndQuickStudyOnly() {
+    fun answerShufflingPreservesWaecCorrectAnswersAndEveryDistractorExplanation() {
+        BiologyWaecObjectiveBank.all.forEach { question ->
+            val presented = AssessmentEngine.present(question, Random(41))
+            assertEquals(question.id, presented.questionId)
+            assertEquals(question.topicId, presented.topicId)
+            assertEquals(question.options[question.correctOptionIndex], presented.options[presented.correctPresentedIndex])
+            assertEquals(
+                presented.options.indices.filter { it != presented.correctPresentedIndex }.toSet(),
+                presented.distractorExplanations.keys
+            )
+            assertTrue(presented.distractorExplanations.values.all { it.isNotBlank() })
+        }
+    }
+
+    @Test
+    fun reproductionWaecObjectivePracticeIsMappedOnlyToItsLessonQuiz() {
         assertTrue(BiologyWaecObjectiveRoutes.hasObjectivePractice("bio-reproduction"))
         assertFalse(BiologyWaecObjectiveRoutes.hasObjectivePractice("bio-growth"))
         assertFalse(BiologyWaecObjectiveRoutes.hasObjectivePractice("bio-heredity"))
