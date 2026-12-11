@@ -102,9 +102,9 @@ internal object TopicScenarioLibrary {
                 "Transfer pollen to the ovary before the flower opens and leave the stigma uncovered."
             ),
             0,
-            "The correct sequence is emasculation, bagging, controlled pollination, rebagging and tagging. Emasculation removes the recipient flower's anthers before dehiscence; bagging prevents foreign pollen from reaching the stigma. When the receptive stigma is ready to receive pollen, pollen from the selected donor is applied, then the flower is rebagged, tagged and labelled. Pollination is pollen transfer, not fertilisation: compatible pollen must still germinate, form a pollen tube and deliver male gametes to the ovule. A suitable control flower can be left unpollinated or allowed to self-pollinate, depending on the investigation.",
+            "The correct sequence is emasculation, bagging, controlled pollination, rebagging and tagging. Emasculation removes the recipient flower's anthers before dehiscence; bagging prevents foreign pollen from reaching the stigma. When the receptive stigma is ready to receive pollen, pollen from the selected donor is applied, then the flower is rebagged, tagged and labelled. Pollination is pollen transfer, not fertilisation: compatible pollen must still germinate, form a pollen tube and deliver male gametes to the ovule. Cross-pollination between plants of the same species can increase genetic variation and may reduce inbreeding, although it does not guarantee that every offspring is superior. A suitable control flower can be left unpollinated or allowed to self-pollinate, depending on the investigation.",
             title = "Controlled cross-pollination",
-            syllabusObjectiveIds = listOf("jamb-bio-b7-o5", "jamb-bio-b7-o6"),
+                syllabusObjectiveIds = listOf("jamb-bio-b7-o4", "jamb-bio-b7-o5"),
             distractorExplanations = mapOf(
                 1 to "Removing the stigma prevents pollen reception, while leaving the anthers in place allows self-pollination. Water cannot replace controlled transfer of viable pollen to a receptive stigma.",
                 2 to "Pollen is deposited on the stigma, not directly into the ovary. Pollination occurs before pollen germination and pollen-tube growth; fertilisation takes place later inside the ovule."
@@ -274,7 +274,7 @@ internal object TopicScenarioLibrary {
                 0,
                 "Paramecium commonly reproduces asexually by transverse binary fission: its cell divides into two broadly similar daughter individuals. Yeast commonly reproduces asexually by budding: a smaller outgrowth receives a daughter nucleus and grows before it detaches. The key distinction is the pattern of division, not merely the number of resulting cells. Neither process involves fusion of male and female gametes.",
                 title = "Fission and budding under the microscope",
-                syllabusObjectiveIds = listOf("jamb-bio-b7-o2"),
+                syllabusObjectiveIds = listOf("jamb-bio-b7-o1"),
                 distractorExplanations = mapOf(
                     1 to "The processes have been reversed. Paramecium divides transversely by binary fission, while yeast forms a smaller bud. Neither process requires fertilisation.",
                     2 to "The appearance of two cells does not make a process sexual. Sexual reproduction is defined by gamete fusion; these examples are asexual cell-division processes."
@@ -291,7 +291,7 @@ internal object TopicScenarioLibrary {
                 0,
                 "A potato tuber is a modified underground stem. Its eyes are buds, usually associated with nodes, and a viable bud can produce a new shoot. A tuber piece without a viable eye may fail to establish a shoot. This is natural vegetative propagation, so offspring are usually genetically similar to the parent variety and can also inherit pathogens carried in the planting material.",
                 title = "Selecting potato tuber planting pieces",
-                syllabusObjectiveIds = listOf("jamb-bio-b7-o3"),
+                syllabusObjectiveIds = listOf("jamb-bio-b7-o2"),
                 distractorExplanations = mapOf(
                     1 to "Root hairs are microscopic extensions of root epidermal cells. Potato eyes are visible buds on the tuber, which is a modified stem.",
                     2 to "A potato tuber is not a seed. It is a storage stem bearing buds; a seed develops from a fertilised ovule after sexual reproduction."
@@ -308,7 +308,7 @@ internal object TopicScenarioLibrary {
                 0,
                 "The scion is the shoot piece from the desired variety; the rootstock is the rooted plant that may contribute vigour, soil tolerance or disease resistance. The cambial regions must be brought into close contact so that new vascular tissues can bridge the graft union. Grafting is artificial vegetative propagation, not sexual reproduction: no gametes fuse and no hybrid embryo forms.",
                 title = "Grafting a citrus scion onto a selected rootstock",
-                syllabusObjectiveIds = listOf("jamb-bio-b7-o4"),
+                syllabusObjectiveIds = listOf("jamb-bio-b7-o3"),
                 distractorExplanations = mapOf(
                     1 to "Pollen and ovule fusion is fertilisation in sexual reproduction. Grafting joins vegetative tissues and depends on tissue compatibility and cambial contact.",
                     2 to "Xylem and phloem continuity must eventually be re-established across the union. Removing all vascular tissue would prevent the joined parts from functioning as one plant."
@@ -325,7 +325,7 @@ internal object TopicScenarioLibrary {
                 0,
                 "Pollination is the transfer of pollen to a receptive stigma. A compatible pollen grain hydrates and germinates, forming a pollen tube that grows through the style towards the ovary and an ovule. The tube delivers two male gametes into the embryo sac. In angiosperms, one male gamete fuses with the egg to form a diploid zygote, while the other fuses with the polar nuclei or secondary nucleus to form the usually triploid primary endosperm nucleus. The ovule later develops into a seed and the ovary commonly develops into a fruit.",
                 title = "From pollination to double fertilisation",
-                syllabusObjectiveIds = listOf("jamb-bio-b7-o5"),
+                syllabusObjectiveIds = listOf("jamb-bio-b7-o4", "jamb-bio-b7-o9"),
                 distractorExplanations = mapOf(
                     1 to "The normal route is from stigma through the style towards the ovary and ovule. Pollen does not enter the ovary before germinating on the stigma.",
                     2 to "The embryo develops from the zygote formed by fusion of a male gamete and the egg. The ovule develops into a seed; the ovary commonly develops into the fruit."
@@ -359,7 +359,7 @@ internal object TopicScenarioLibrary {
                 0,
                 "The testes contain seminiferous tubules where sperm are produced by spermatogenesis, while Leydig cells secrete testosterone. Ovarian follicles support oocyte development and secrete oestrogens; the corpus luteum secretes progesterone after ovulation. Fertilisation normally occurs in the oviduct, commonly its ampullary region. The blastocyst later implants in the endometrium of the uterus, where embryonic and fetal development proceeds. The scrotum helps maintain the testes below core body temperature, supporting normal spermatogenesis.",
                 title = "Testes: sperm production and testosterone",
-                syllabusObjectiveIds = listOf("jamb-bio-b7-o7"),
+                syllabusObjectiveIds = listOf("jamb-bio-b7-o7", "jamb-bio-b7-o8"),
                 distractorExplanations = mapOf(
                     1 to "The testes do not produce ova, and the ovaries do not store urine. Fertilisation normally occurs in the oviduct, not the vagina; sperm are produced in the testes.",
                     2 to "The uterus is the usual site of implantation and development, not fertilisation. Ovaries do not produce sperm; the oviduct is the usual site where sperm and oocyte meet."
@@ -376,7 +376,7 @@ internal object TopicScenarioLibrary {
                 0,
                 "Folate is needed for DNA synthesis and normal cell division; adequate folic-acid intake before conception and in early pregnancy reduces the risk of neural-tube defects, although it does not prevent every congenital condition. Antenatal care monitors maternal and fetal health, supports appropriate screening and identifies conditions needing treatment. Avoiding alcohol reduces the risk of fetal alcohol spectrum disorders, and infections or harmful drugs may affect embryonic and fetal development. In IVF, eggs are collected and fertilised with sperm in a laboratory; an embryo is cultured briefly and transferred to the uterus, where development continues. Contraceptive methods work in different ways: condoms form a barrier and also reduce transmission of many STIs, while hormonal methods may suppress ovulation or alter cervical mucus. No method except abstinence is completely effective, and IVF does not guarantee pregnancy or a healthy birth.",
                 title = "Maternal health and assisted reproduction",
-                syllabusObjectiveIds = listOf("jamb-bio-b7-o8"),
+                syllabusObjectiveIds = listOf("jamb-bio-b7-o10", "jamb-bio-b7-o11"),
                 distractorExplanations = mapOf(
                     1 to "Folate reduces a specific risk but cannot prevent all congenital conditions. IVF embryos are transferred to the uterus; gestation does not normally take place entirely in a laboratory, and antenatal care remains useful throughout pregnancy.",
                     2 to "Alcohol can affect development before pregnancy is recognised. IVF involves fertilisation outside the body, whereas artificial insemination places sperm into the reproductive tract. Contraception can still be relevant after childbirth when pregnancy is not desired."
