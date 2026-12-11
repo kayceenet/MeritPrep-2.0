@@ -42,7 +42,7 @@ class BiologyWaecObjectiveBankTest {
             "binary fission", "budding", "paramecium", "spirogyra", "conjugation",
             "gametogenesis", "spermatocyte", "oogenesis", "meiosis", "homologous chromosomes",
             "sister chromatids", "fertilisation", "double fertilisation", "zygote",
-            "endosperm", "ovule", "ovary", "bacterium", "virus", "fungus", "moss", "vegetative propagation", "suitable temperature", "nutrients", "host cell", "chlamydomonas", "zoospores", "zygospore", "migratory pronucleus", "protoplast"
+            "endosperm", "ovule", "ovary", "bacterium", "virus", "fungi", "moss", "vegetative propagation", "suitable temperature", "nutrients", "host cell", "chlamydomonas", "zoospores", "zygospore", "migratory pronucleus", "protoplast"
         ).forEach { term ->
             assertTrue("Missing WAEC Section A reproduction evidence: $term", content.contains(term))
         }
