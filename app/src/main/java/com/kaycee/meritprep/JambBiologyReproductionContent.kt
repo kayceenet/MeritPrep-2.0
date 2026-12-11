@@ -21,12 +21,12 @@ internal object JambBiologyReproductionSyllabusMap {
         JambB7SyllabusStatement("jamb-bio-b7-o3", "Apply grafting, budding and layering in agricultural practices.", setOf(3)),
         JambB7SyllabusStatement("jamb-bio-b7-o4", "Relate parts of a flower to their functions and reproductive process.", setOf(4)),
         JambB7SyllabusStatement("jamb-bio-b7-o5", "Deduce the advantages of cross-pollination.", setOf(5)),
-        JambB7SyllabusStatement("jamb-bio-b7-o6", "Deduce the types of placentation associated with simple, aggregate, multiple and succulent fruits.", setOf(5)),
+        JambB7SyllabusStatement("jamb-bio-b7-o6", "Deduce the different types of placentation that develop into simple, aggregate, multiple and succulent fruits.", setOf(5)),
         JambB7SyllabusStatement("jamb-bio-b7-o7", "Differentiate between male and female reproductive organs.", setOf(6)),
-        JambB7SyllabusStatement("jamb-bio-b7-o8", "Relate reproductive-organ structure and function to the production of offspring.", setOf(6)),
-        JambB7SyllabusStatement("jamb-bio-b7-o9", "Describe fusion of gametes as the process of fertilisation.", setOf(4, 7)),
-        JambB7SyllabusStatement("jamb-bio-b7-o10", "Relate maternal health, nutrition and indiscriminate drug use to embryonic development up to birth.", setOf(7)),
-        JambB7SyllabusStatement("jamb-bio-b7-o11", "Explain modern methods of regulating reproduction, including IVF and birth control.", setOf(7))
+        JambB7SyllabusStatement("jamb-bio-b7-o8", "Relate their structure and function to the production of offspring.", setOf(6)),
+        JambB7SyllabusStatement("jamb-bio-b7-o9", "Describe the fusion of gametes as a process of fertilisation.", setOf(4, 7)),
+        JambB7SyllabusStatement("jamb-bio-b7-o10", "Relate the effects of mother's health, nutrition and indiscriminate use of drugs on developmental stages of the embryo up to birth.", setOf(7)),
+        JambB7SyllabusStatement("jamb-bio-b7-o11", "Explain modern methods of regulating reproduction, e.g. IVF and birth control.", setOf(7))
     )
 }
 
