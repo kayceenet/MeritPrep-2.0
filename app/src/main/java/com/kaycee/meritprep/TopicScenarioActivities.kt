@@ -1,11 +1,14 @@
 package com.kaycee.meritprep
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -25,7 +28,10 @@ internal data class TopicScenario(
     val question: String,
     val options: List<String>,
     val answer: Int,
-    val explanation: String
+    val explanation: String,
+    val title: String = "Applied science scenario",
+    val syllabusObjectiveIds: List<String> = emptyList(),
+    val distractorExplanations: Map<Int, String> = emptyMap()
 )
 
 internal object TopicScenarioLibrary {
@@ -78,7 +84,13 @@ internal object TopicScenarioLibrary {
                 "The whole seedling moves by positive taxis, as a motile animal would."
             ),
             0,
-            "Gravity is the stimulus. The root grows towards gravity and shows positive gravitropism; the shoot grows away from gravity and shows negative gravitropism. These are tropisms because they involve directional growth of plant organs. Taxis is directional locomotion of a whole motile cell or organism. The dark box removes directional light as the explanation for the bending."
+            "Gravity is the stimulus. Auxin becomes redistributed towards the lower side of each horizontal organ. In shoots, auxin generally promotes cell elongation, so the lower side grows faster and the shoot bends upwards (negative gravitropism). Roots are more sensitive to auxin: the higher concentration on the lower side inhibits elongation there, so the upper side grows faster and the root bends downwards (positive gravitropism). The apical meristems supply dividing cells; the elongation zones lengthen the organs. These are directional growth responses, not taxis. The dark box removes directional light as the explanation. The model is a simplified account; species, organ age and auxin concentration affect the response.",
+            title = "Root and shoot gravitropism",
+            syllabusObjectiveIds = listOf("jamb-bio-b6-o4", "jamb-bio-b6-o5"),
+            distractorExplanations = mapOf(
+                1 to "Gravity is not a form of light. Phototropism is a directional growth response to light, whereas the seedling in this dark box is responding to gravity.",
+                2 to "Taxis is directional locomotion of a whole motile cell or organism. A rooted seedling does not swim or move bodily from place to place; its organs bend through differential growth."
+            )
         )
         "bio-reproduction" -> TopicScenario(
             "A horticulture student is crossing two hibiscus plants to combine a desirable flower colour from one parent with disease tolerance from another. The selected recipient flower is bisexual and has not yet shed its pollen.",
@@ -224,14 +236,156 @@ internal object TopicScenarioLibrary {
     }
 }
 
+    fun findAll(id: String): List<TopicScenario> {
+        val first = find(id) ?: return emptyList()
+        if (id != "bio-support") return listOf(first)
+        return listOf(
+            first,
+            TopicScenario(
+                "A farmer compares a young green okra petiole that bends without snapping with a mature woody stem that resists bending. Microscopy shows different supporting tissues in the two samples.",
+                "Which tissue is most closely associated with flexible support in the young, still-growing petiole?",
+                listOf("Collenchyma with unevenly thickened primary walls", "Sclerenchyma with heavily lignified secondary walls", "Phloem sieve tubes specialised for translocation"),
+                0,
+                "Collenchyma is made of living cells with unevenly thickened primary walls, commonly rich in cellulose and pectin. It supports young stems and petioles while allowing continued growth. Sclerenchyma provides more rigid support through thick lignified secondary walls; sieve tubes transport assimilates.",
+                title = "Flexible support in young plants",
+                syllabusObjectiveIds = listOf("jamb-bio-b6-o2"),
+                distractorExplanations = mapOf(
+                    1 to "Sclerenchyma is usually rigid because its cells develop thick, lignified secondary walls. It is important in strengthening mature parts, but it is not the best answer for flexible support in a growing petiole.",
+                    2 to "Phloem sieve tubes are conducting cells that transport organic assimilates. Phloem fibres can provide support, but sieve tubes themselves are not the flexible supporting tissue described."
+                )
+            ),
+            TopicScenario(
+                "A learner compares transverse sections of a young dicot stem, a typical dicot root and a dorsiventral leaf before labelling the vascular and supporting tissues.",
+                "Which combination best matches the usual distribution of these tissues?",
+                listOf(
+                    "Collenchyma may lie beneath the stem epidermis; dicot-root xylem is central; leaf xylem is generally towards the upper surface.",
+                    "Root xylem is in the epidermis; leaf xylem is towards the lower surface; stem collenchyma forms the root cap.",
+                    "Dicot-root vascular bundles are scattered; leaf phloem is always above xylem; collenchyma occurs only in the pith."
+                ),
+                0,
+                "In many young dicot stems, subepidermal collenchyma resists bending. A typical dicot root has a central stele with central, often star-shaped xylem and phloem between its arms. In a typical dorsiventral leaf, xylem is on the adaxial (upper) side of the vascular bundle and phloem is generally towards the abaxial (lower) side. These are typical patterns; plant group and organ anatomy must be considered.",
+                title = "Where supporting tissues occur",
+                syllabusObjectiveIds = listOf("jamb-bio-b6-o3"),
+                distractorExplanations = mapOf(
+                    1 to "The root epidermis does not contain the central xylem, and the root cap is a protective structure at the root tip. In a typical leaf, xylem is usually on the upper, not lower, side of the vascular bundle.",
+                    2 to "Scattered vascular bundles are characteristic of many monocot stems, not a typical dicot root. In a dorsiventral leaf, xylem is usually above phloem; collenchyma is not restricted to the pith."
+                )
+            ),
+            TopicScenario(
+                "A climbing plant's tendril touches a thin support and coils around it. Nearby, a Mimosa leaflet folds after being touched by a hand.",
+                "Which statement best distinguishes the two plant responses?",
+                listOf(
+                    "Tendril coiling is directional growth (thigmotropism); Mimosa folding is a nastic response (thigmonasty).",
+                    "Both are taxis because the whole plant moves from one place to another.",
+                    "Both are phototropism because touch changes the direction of incoming light."
+                ),
+                0,
+                "A tendril's growth response is influenced by the direction of contact: differential growth causes it to curve around the support, so it is thigmotropism. Mimosa leaflet folding is a rapid nastic movement whose direction is not determined by the direction of touch; it is commonly described as thigmonasty. Neither response is taxis, which is locomotion of a whole motile organism or cell.",
+                title = "Plant responses to touch",
+                syllabusObjectiveIds = listOf("jamb-bio-b6-o4"),
+                distractorExplanations = mapOf(
+                    1 to "Taxis describes directional locomotion by a motile cell or organism. The rooted plant does not move bodily from place to place; its tendril grows around the support and its leaflets change position.",
+                    2 to "Phototropism is a growth response to light. The stimulus in this observation is contact, so the responses are thigmotropism and thigmonasty, not phototropism."
+                )
+            ),
+            TopicScenario(
+                "A student compares a crab's outer covering, the smooth tissue covering the ends of bones in a knee, and a human femur in a labelled specimen set.",
+                "Which sequence correctly matches each structure with its main supporting material?",
+                listOf(
+                    "Crab cuticle — chitin; knee joint surface — cartilage; femur — mineralised bone matrix.",
+                    "Crab cuticle — cellulose; knee joint surface — chitin; femur — keratin.",
+                    "Crab cuticle — bone; knee joint surface — sclerenchyma; femur — cartilage."
+                ),
+                0,
+                "Arthropod cuticle contains chitin, a tough structural polysaccharide. Articular cartilage contains chondrocytes in an extracellular matrix and provides a smooth, compressible surface at the ends of bones. Bone is a living connective tissue whose collagen-rich matrix is mineralised mainly with calcium-phosphate salts, giving it rigidity.",
+                title = "Chitin, cartilage and bone",
+                syllabusObjectiveIds = listOf("jamb-bio-b6-o6"),
+                distractorExplanations = mapOf(
+                    1 to "Cellulose is the principal structural polysaccharide in plant cell walls, not crab cuticle. Articular cartilage is not chitin, and keratin is a protein found in structures such as hair and nails rather than the main matrix of a femur.",
+                    2 to "A crab has a chitin-containing exoskeleton, not a bony skeleton. Cartilage is animal connective tissue, not plant sclerenchyma, and a femur is bone rather than cartilage."
+                )
+            ),
+            TopicScenario(
+                "During a school practical, a learner labels a mammalian skeleton: skull, vertebral column, ribs, sternum, pectoral girdle, pelvic girdle, humerus and femur.",
+                "Which description correctly explains the organisation of the axial and appendicular skeletons?",
+                listOf(
+                    "The skull, vertebral column and thoracic cage are axial; the girdles and limb bones are appendicular.",
+                    "The pectoral and pelvic girdles are axial, while the ribs and vertebral column are appendicular.",
+                    "The femur and humerus are axial bones because they attach to the trunk."
+                ),
+                0,
+                "The axial skeleton forms the central axis and includes the skull, vertebral column and thoracic cage. The appendicular skeleton consists of the pectoral and pelvic girdles and the bones of the limbs. The girdles attach the limbs to the axial skeleton; the pelvic girdle also transfers much of the trunk's weight to the lower limbs.",
+                title = "Mammalian skeleton layout",
+                syllabusObjectiveIds = listOf("jamb-bio-b6-o7"),
+                distractorExplanations = mapOf(
+                    1 to "The ribs and vertebral column belong to the axial skeleton because they form the body's central supporting axis and protect vital structures. The pectoral and pelvic girdles belong to the appendicular skeleton.",
+                    2 to "The humerus and femur are limb bones and therefore part of the appendicular skeleton. Their attachment to the trunk does not make them axial bones."
+                )
+            ),
+            TopicScenario(
+                "A learner compares bending the elbow, turning the head from side to side, and moving the arm in a wide circle while examining a skeleton model.",
+                "Which classification correctly matches each movement with its joint?",
+                listOf(
+                    "Elbow — hinge; atlas-axis — pivot; shoulder — ball-and-socket.",
+                    "Elbow — pivot; atlas-axis — ball-and-socket; shoulder — hinge.",
+                    "Elbow — fibrous; atlas-axis — cartilaginous; shoulder — gliding."
+                ),
+                0,
+                "The elbow is a synovial hinge joint that mainly permits flexion and extension. The atlanto-axial joint between the atlas and axis is a pivot joint that permits rotation of the head. The shoulder is a ball-and-socket joint, allowing movement in several planes and a wide range of directions.",
+                title = "Joint types and movement",
+                syllabusObjectiveIds = listOf("jamb-bio-b6-o8"),
+                distractorExplanations = mapOf(
+                    1 to "The elbow mainly flexes and extends, which is characteristic of a hinge joint. The atlas-axis joint permits rotation, not the multi-directional movement of a ball-and-socket joint; the shoulder is not a hinge joint.",
+                    2 to "The elbow and shoulder are freely movable synovial joints, not fibrous or cartilaginous joints. The atlas-axis joint is synovial pivot, not cartilaginous."
+                )
+            ),
+            TopicScenario(
+                "During a breathing practical, a learner observes the ribs moving upwards and outwards as the thorax expands. The teacher explains that the thoracic cage also protects the heart and lungs.",
+                "Which explanation links skeletal movement to the increase in thoracic volume during inspiration?",
+                listOf(
+                    "External intercostal action elevates the ribs, increasing thoracic volume and helping air enter the lungs.",
+                    "The rib cage contracts the lungs directly and forces air into the alveoli.",
+                    "The skull and vertebral column move downwards to enlarge the thoracic cavity."
+                ),
+                0,
+                "During quiet inspiration, the diaphragm contracts and external intercostal muscles help elevate the ribs and sternum. The thoracic cavity expands, intrapulmonary pressure falls below atmospheric pressure, and air flows into the lungs. The rib cage therefore contributes to respiration while also protecting the heart and lungs. The lungs themselves do not actively contract to draw air in.",
+                title = "Skeleton and breathing",
+                syllabusObjectiveIds = listOf("jamb-bio-b6-o9"),
+                distractorExplanations = mapOf(
+                    1 to "The lungs do not actively contract to pull air in. Thoracic expansion changes pressure, and air enters because intrapulmonary pressure becomes lower than atmospheric pressure.",
+                    2 to "The skull and most of the vertebral column do not move downwards to expand the thorax. Rib and sternum movement, together with diaphragm contraction, changes thoracic volume during inspiration."
+                )
+            )
+        )
+    }
+
 @Composable
 fun TopicScenarioActivity(topicId: String): Boolean {
-    val scenario = remember(topicId) { TopicScenarioLibrary.find(topicId) } ?: return false
-    var selected by remember(topicId) { mutableIntStateOf(-1) }
-    var revealed by remember(topicId) { mutableStateOf(false) }
+    val scenarios = remember(topicId) { TopicScenarioLibrary.findAll(topicId) }
+    if (scenarios.isEmpty()) return false
+    var scenarioIndex by remember(topicId) { mutableIntStateOf(0) }
+    val scenario = scenarios[scenarioIndex]
+    var selected by remember(topicId, scenarioIndex) { mutableIntStateOf(-1) }
+    var revealed by remember(topicId, scenarioIndex) { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
             Text("Applied science scenario", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            if (scenarios.size > 1) {
+                Text("Choose a case linked to a syllabus objective", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Row(
+                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    scenarios.forEachIndexed { index, item ->
+                        FilterChip(
+                            selected = scenarioIndex == index,
+                            onClick = { scenarioIndex = index },
+                            label = { Text(item.title) }
+                        )
+                    }
+                }
+                Text("Case ${scenarioIndex + 1} of ${scenarios.size}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             Text(scenario.setting, style = MaterialTheme.typography.bodyLarge)
             Text(scenario.question, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             scenario.options.forEachIndexed { index, option ->
@@ -242,7 +396,18 @@ fun TopicScenarioActivity(topicId: String): Boolean {
                 ) { ScientificText(('A' + index) + ".  " + option, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyMedium) }
             }
             if (revealed) {
-                Text(if (selected == scenario.answer) "Sound scientific decision" else "Revisit the principle", color = if (selected == scenario.answer) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+                Text(
+                    if (selected == scenario.answer) "Sound scientific decision" else "Revisit the principle",
+                    color = if (selected == scenario.answer) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                    fontWeight = FontWeight.Bold
+                )
+                if (selected != scenario.answer) {
+                    scenario.distractorExplanations[selected]?.let { feedback ->
+                        Text("Why your selected option is incorrect", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        ScientificText(feedback, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+                Text("Best answer: ${scenario.options[scenario.answer]}", fontWeight = FontWeight.SemiBold)
                 ScientificText(scenario.explanation, style = MaterialTheme.typography.bodyMedium)
                 Button(onClick = { selected = -1; revealed = false }, modifier = Modifier.fillMaxWidth()) { Text("Try the scenario again") }
             } else {
