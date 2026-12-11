@@ -20,7 +20,7 @@ The lesson has **eight local teaching blocks**, not eight official JAMB syllabus
 - 9 selectable Context cases mapped across all 11 official outcomes, with 18 targeted wrong-option explanations.
 - Existing five-task Project retained. The Examples pillar now presents all 28 worked applications separately from Concepts. The Virtual Lab has distinct flower-reproduction sequence, flower-dissection/pollination, fertilisation/development and WAEC pollen-tube/specimen practical activities.
 
-The JAMB objective bank, WAEC structured-theory bank and immediate concept checks are separate assessment sets. The 41-item JAMB bank does not replace the 29 immediate concept checks or the 13 WAEC theory tasks, and none alone constitutes a complete B7 examination assessment.
+The JAMB objective bank, WAEC structured-theory bank and immediate concept checks are separate assessment sets. The 41-item JAMB bank does not replace the 30 immediate concept checks or the 13 WAEC theory tasks, and none alone constitutes a complete B7 examination assessment.
 
 ## 2. Official JAMB statement-to-lesson crosswalk
 
@@ -32,7 +32,7 @@ Primary syllabus reference: [JAMB IBASS Biology syllabus](https://ibass.jamb.gov
 | `jamb-bio-b7-o2` | Apply natural vegetative propagation in crop production and multiplication. | 3: natural vegetative propagation | `bio-repro-07`–`09` | `bio-rep-011`, `-014`, `-018` | Potato tuber eyes |
 | `jamb-bio-b7-o3` | Apply grafting, budding and layering in agricultural practices. | 4: artificial vegetative propagation | `bio-repro-10`–`12` | `bio-rep-012`, `-015`, `-019` | Citrus scion/rootstock graft |
 | `jamb-bio-b7-o4` | Relate parts of a flower to their functions and reproductive process. | 5: flower structure, pollination and fertilisation | `bio-repro-13`–`15` | `bio-rep-004`–`006` | Controlled pollination; pollen-tube sequence |
-| `jamb-bio-b7-o5` | Deduce the advantages of cross-pollination. | 6: cross-pollination advantages | `bio-repro-16` | `bio-rep-013`, `-020`, `-038` | Cross-pollination definition, genetic advantage, and protandry/dichogamy |
+| `jamb-bio-b7-o5` | Deduce the advantages of cross-pollination. | 6: cross-pollination advantages | `bio-repro-16`, `bio-repro-30` | `bio-rep-013`, `-020`, `-038` | Cross-pollination definition, genetic advantage, and protandry/dichogamy |
 | `jamb-bio-b7-o6` | Deduce the different types of placentation that develop into simple, aggregate, multiple and succulent fruits. | 6: placentation and fruit classification | `bio-repro-17`–`18` | `bio-rep-016`, `-017`, `-021`, `-039` | Tomato ovary/axile placentation and fruit development |
 | `jamb-bio-b7-o7` | Differentiate between male and female reproductive organs. | 7: male and female mammalian systems | `bio-repro-19`–`21` | `bio-rep-026`, `-030`, `-031` | Mammalian reproductive-organ model |
 | `jamb-bio-b7-o8` | Relate their structure and function to the production of offspring. | 7: reproductive ducts, gonads and hormonal control | `bio-repro-19`–`21` | `bio-rep-009`, `-023`, `-027`, `-032`, `-033` | Mammalian organ-function and transport case |
@@ -80,7 +80,7 @@ Regression tests assert the eight teaching-block / 28-point / 28-Example / 30-ch
 
 ## 5. Verification and release boundaries
 
-The B7 bank contains 41 questions and 123 option-specific distractor explanations. Nine Context cases cover all eleven official JAMB outcomes and contain 18 targeted distractor explanations. The global Biology bank contains 376 questions with 94 correct answers in each option position. Exact-head Android CI passed on `6b06055f9fccc5421933cf262158d55147a00124` in [run 48708301516](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48708301516): unit-test stage passed, debug APK build succeeded and artifact upload completed. Artifact `MeritPrep-debug-apk` ID `16484987376`, size 21,013,492 bytes, SHA-256 `0f3f513bf1a28b664246d0a3a3c5b5c83e3841492e2d222b41f8533bc4d52a5b`. This verifies the tested source head only; device acceptance remains open.
+The B7 bank contains 41 questions and 123 option-specific distractor explanations. Nine Context cases cover all eleven official JAMB outcomes and contain 18 targeted distractor explanations. The global Biology bank contains 376 questions with 94 correct answers in each option position. The previous source head `6b06055f9fccc5421933cf262158d55147a00124` passed [CI run 48708301516](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48708301516), including unit tests, debug APK build and artifact upload. The subsequent `bio-rep-038`–`041` questions and `bio-repro-30` concept check are newer than that verified head; exact-head CI is pending for these additions. Artifact `MeritPrep-debug-apk` ID `16484987376`, size 21,013,492 bytes, SHA-256 `0f3f513bf1a28b664246d0a3a3c5b5c83e3841492e2d222b41f8533bc4d52a5b`. This verifies the tested source head only; device acceptance remains open.
 
 This is implementation traceability, not a claim that every syllabus requirement has been independently certified. Full academic review, WAEC primary-source verification, resource-rights review and phone/tablet acceptance remain open. The question bank is not a mastery or syllabus-completion claim.
 
