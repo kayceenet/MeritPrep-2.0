@@ -93,6 +93,23 @@ internal object TopicScenarioLibrary {
                 2 to "Taxis is directional locomotion of a whole motile cell or organism. A rooted seedling does not swim or move bodily from place to place; its organs bend through differential growth."
             )
         )
+        "bio-growth" -> TopicScenario(
+            "At a school nursery, two groups of 40 viable bean seeds are kept at the same suitable temperature. Group A is in moist, aerated soil; Group B is in waterlogged soil. After five days, 34 of Group A and 6 of Group B show radicle emergence. In a separate matched-seedling comparison, watering raises fresh mass, but dry mass measured after matched samples are dried to constant mass is unchanged. In another tray, bean cotyledons are lifted above the soil by hypocotyl elongation, while maize cotyledons remain below the soil as the epicotyl elongates.",
+            "Which interpretation is most scientifically defensible?",
+            listOf(
+                "Group A had 85% germination and Group B 15%; waterlogging restricts oxygen diffusion; bean is epigeal and maize is hypogeal; water uptake alone does not establish biological growth when dry mass is unchanged.",
+                "Group A had 15% germination and Group B 85%; waterlogging supplies extra oxygen; bean is hypogeal and maize is epigeal; increased fresh mass alone proves growth.",
+                "Both groups germinated equally; radicle emergence is fertilisation; cotyledon position is unrelated to the elongating embryonic axis."
+            ),
+            0,
+            "Group A germinated 34/40 = 85%; Group B germinated 6/40 = 15%. Water fills soil air spaces and slows oxygen diffusion to the seed, limiting aerobic respiration. Bean is epigeal because hypocotyl elongation carries its cotyledons above the soil; maize is hypogeal because epicotyl elongation leaves its cotyledons below the soil. Water uptake can raise fresh mass without increasing dry mass or accumulated cell material, so a temporary hydration change alone is not evidence of biological growth.",
+            title = "Seed germination and early growth investigation",
+            syllabusObjectiveIds = listOf("jamb-bio-b8-o1", "jamb-bio-b8-o2", "jamb-bio-b8-o3", "jamb-bio-b8-o4"),
+            distractorExplanations = mapOf(
+                1 to "The counts are reversed: 34/40 is 85% and 6/40 is 15%. Waterlogging restricts rather than supplies oxygen; bean is epigeal and maize is hypogeal. Fresh mass can rise through water uptake without a corresponding increase in dry matter.",
+                2 to "The germination counts are different. Radicle emergence marks the beginning of germination, not fertilisation, which is fusion of gametes. Cotyledon position and the elongating hypocotyl or epicotyl distinguish epigeal from hypogeal germination."
+            )
+        )
         "bio-reproduction" -> TopicScenario(
             "A horticulture student is crossing two hibiscus plants to combine a desirable flower colour from one parent with disease tolerance from another. The selected recipient flower is bisexual and has not yet shed its pollen.",
             "Which sequence best prevents unwanted self-pollination and helps ensure that pollen from the chosen donor is used?",

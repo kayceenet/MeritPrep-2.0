@@ -9,7 +9,7 @@
 ## Current work item
 
 - **Task ID:** BIO-B8-GROWTH-STATEMENT-AND-ACADEMIC-REVIEW-001
-- **Status:** Continue from the existing Growth lesson; do not rebuild or recount its completed assets. Audit the four direct JAMB B8 statements against the seven direct concept checks, five mapped JAMB questions, Examples, Context, Virtual Lab and 26-mark Project. Keep the 19 supporting/cross-topic Quiz items separate from direct B8 coverage.
+- **Status:** Continue from the existing Growth lesson; do not rebuild or recount its completed assets. A missing Context-stage case was identified and added: one data-based nursery investigation now maps to all four direct B8 objectives and tests germination percentages, oxygen limitation, epigeal/hypogeal mechanisms and dry-mass reasoning. The remaining B8 audit is to validate this case alongside the seven direct checks, five mapped JAMB questions, Examples, Virtual Lab and 26-mark Project. Keep the 19 supporting/cross-topic Quiz items separate from direct B8 coverage.
 - **Subject / lesson:** Biology / `bio-growth` (JAMB B8 Growth and Development).
 - **First action:** inspect the existing B8 statement matrix and exact official JAMB wording, then audit the direct checks and five question mappings for scientific accuracy and adequate application. Preserve the existing 39-check inventory and stable IDs unless a documented content gap is found.
 - **External blockers:** current WAEC Nigeria primary-syllabus confirmation, independent Biology review, rights validation and physical phone/tablet acceptance remain open for B7 and B8.

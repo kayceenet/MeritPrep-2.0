@@ -79,6 +79,10 @@ Important distinctions taught include growth versus development; fresh mass vers
 
 The deep lesson contains beginner-oriented explanations, worked examples, topic-specific exam focus and misconception traps. Its test suite checks a minimum teaching depth, required biological distinctions, objective-to-point/check mapping and answer-feedback structure. The full 39-check inventory is not evidence that every check is a direct JAMB B8 item; see the scope boundaries above.
 
+### Context
+
+`TopicScenarioLibrary.findAll("bio-growth")` now provides one integrated nursery investigation mapped to all four direct JAMB B8 objective IDs. Students interpret germination counts (34/40 = 85% in moist, aerated soil; 6/40 = 15% in waterlogged soil), explain oxygen limitation, distinguish bean epigeal from maize hypogeal germination using the elongating axis, and separate a temporary fresh-mass increase caused by water uptake from evidence of accumulated dry matter. The case includes specific explanations for both incorrect interpretations. Regression test: `growthContextIntegratesAllFourDirectJambB8ObjectivesWithDataAndSpecificFeedback`.
+
 ### Examples
 
 `TopicVisualisationGallery("bio-growth")` keeps the concise seed-condition model (`SeedGerminationInvestigationLab()`) and the explanatory cell-division lesson/knowledge check. The seed-condition model is a qualitative illustration of the role of water, oxygen, viability and suitable temperature; it does not generate experimental measurements.
@@ -160,6 +164,7 @@ Growth-specific tests currently require:
 - Project report save/restore and percentage-germination boundary validation.
 - 24 unique Growth topic-bank items, with a regression test for the five direct JAMB B8 question IDs and the global 289-item Biology bank total.
 - Five direct B8 items carry their exact objective IDs and explanations for every incorrect option; the other 19 cross-topic/supporting/provisional items remain unmapped in the runtime. Regression test: `growthBankMapsOnlyDirectJambB8QuestionsAndExplainsEveryDistractor`.
+- One integrated Context case mapped to all four direct JAMB B8 objectives, with data interpretation and specific wrong-option feedback.
 - 13 unique WAEC objective questions with complete feedback.
 - WAEC theory-task structure and marking-point totals.
 - Growth inclusion in the WAEC supplemental activity route.
@@ -189,7 +194,7 @@ The latest JAMB question-bank changes (two new questions, Growth bank count 24, 
 
 **Status remains IN DEVELOPMENT.** The lesson has substantial teaching, activity, project and assessment content, but it is not syllabus-verified, independently reviewed or release-approved.
 
-1. Obtain independent Biology review of the JAMB B8 statement matrix, seven direct concept-check IDs and five direct question-bank IDs; retain supporting and cross-topic checks/questions separately from B8 coverage. Extend the runtime question model and shared quiz renderer with objective-level syllabus IDs and per-option distractor feedback, then migrate question banks incrementally.
+1. Obtain independent Biology review of the JAMB B8 statement matrix, seven direct concept-check IDs, five direct question-bank IDs and the new four-objective Context case. The five direct B8 questions already carry runtime objective IDs and per-option distractor feedback; retain the other 19 Growth topic-bank questions as supporting, JAMB cross-topic or provisional WAEC material rather than migrating them as direct B8 items.
 2. Complete the statement-level WAEC Growth mapping using a current WAEC-issued primary syllabus; retain the third-party syllabus copy as provisional only.
 3. Audit the full WAEC practical scope: root/shoot-tip microscopy, observation of division/elongation/differentiation/maturation regions, castor-seed structure and food-reserve tests, tropism investigations, and primary/secondary growth evidence.
 4. Confirm every related Growth activity is routed in the correct six-stage lesson section and does not duplicate another stage.

@@ -179,6 +179,29 @@ class TopicScenarioActivitiesTest {
 
 
     @Test
+    fun growthContextIntegratesAllFourDirectJambB8ObjectivesWithDataAndSpecificFeedback() {
+        val scenarios = TopicScenarioLibrary.findAll("bio-growth")
+        assertEquals(1, scenarios.size)
+        val scenario = scenarios.single()
+
+        assertEquals("Seed germination and early growth investigation", scenario.title)
+        assertEquals(0, scenario.answer)
+        assertEquals(3, scenario.options.size)
+        assertEquals(
+            setOf("jamb-bio-b8-o1", "jamb-bio-b8-o2", "jamb-bio-b8-o3", "jamb-bio-b8-o4"),
+            scenario.syllabusObjectiveIds.toSet()
+        )
+        listOf("34", "40", "waterlogged", "fresh mass", "dry mass", "hypocotyl", "epicotyl").forEach { term ->
+            assertTrue("Growth context setting is missing: $term", scenario.setting.contains(term, ignoreCase = true))
+        }
+        listOf("85%", "15%", "oxygen", "epigeal", "hypogeal", "dry mass").forEach { term ->
+            assertTrue("Growth context explanation is missing: $term", scenario.explanation.contains(term, ignoreCase = true))
+        }
+        assertEquals(setOf(1, 2), scenario.distractorExplanations.keys)
+        assertTrue(scenario.distractorExplanations.values.all { it.length >= 70 })
+    }
+
+    @Test
     fun reproductionContextCoversAllElevenOfficialJambOutcomesWithSpecificOptionFeedback() {
         val scenarios = TopicScenarioLibrary.findAll("bio-reproduction")
         val expectedObjectives = (1..11).map { "jamb-bio-b7-o$it" }.toSet()
