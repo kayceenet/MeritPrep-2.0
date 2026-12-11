@@ -130,4 +130,51 @@ class TopicScenarioActivitiesTest {
         assertTrue(scenario.setting.contains("five", ignoreCase = true))
     }
 
+    @Test
+    fun supportContextCoversAllNineJambObjectivesWithSpecificOptionFeedback() {
+        val scenarios = TopicScenarioLibrary.findAll("bio-support")
+        assertEquals(9, scenarios.size)
+        assertEquals(scenarios.size, scenarios.map { it.title }.toSet().size)
+        assertEquals(scenarios.size, scenarios.map { it.question }.toSet().size)
+        val expectedObjectives = (1..9).map { "jamb-bio-b6-o$it" }.toSet()
+        assertEquals(expectedObjectives, scenarios.flatMap { it.syllabusObjectiveIds }.toSet())
+
+        scenarios.forEach { scenario ->
+            assertTrue(scenario.setting.isNotBlank())
+            assertEquals(3, scenario.options.size)
+            assertEquals(3, scenario.options.toSet().size)
+            assertTrue(scenario.answer in scenario.options.indices)
+            assertTrue(scenario.explanation.length >= 150)
+            assertEquals(
+                scenario.options.indices.filter { it != scenario.answer }.toSet(),
+                scenario.distractorExplanations.keys
+            )
+            assertEquals(2, scenario.distractorExplanations.values.toSet().size)
+            assertTrue(scenario.distractorExplanations.values.all { it.length >= 70 })
+        }
+
+        val objectiveCases = scenarios.flatMap { scenario ->
+            scenario.syllabusObjectiveIds.map { objectiveId -> objectiveId to scenario }
+        }.groupBy({ it.first }, { it.second })
+        val requiredTerms = mapOf(
+            "jamb-bio-b6-o1" to "hydrostatic skeleton",
+            "jamb-bio-b6-o2" to "collenchyma",
+            "jamb-bio-b6-o3" to "dicot root",
+            "jamb-bio-b6-o4" to "thigmotropism",
+            "jamb-bio-b6-o5" to "auxin",
+            "jamb-bio-b6-o6" to "chitin",
+            "jamb-bio-b6-o7" to "appendicular",
+            "jamb-bio-b6-o8" to "pivot",
+            "jamb-bio-b6-o9" to "thoracic volume"
+        )
+        requiredTerms.forEach { (objectiveId, term) ->
+            assertTrue(
+                "Context coverage missing for $objectiveId",
+                objectiveCases.getValue(objectiveId).any { case ->
+                    (case.explanation + " " + case.setting + " " + case.question).contains(term, ignoreCase = true)
+                }
+            )
+        }
+    }
+
 }
