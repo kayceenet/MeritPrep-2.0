@@ -27,6 +27,15 @@ import androidx.compose.ui.unit.dp
 import com.kaycee.meritprep.data.AssessmentEngine
 import com.kaycee.meritprep.data.AssessmentQuestion
 
+internal fun objectivePracticeChipLabel(objectiveId: String): String {
+    val number = if (objectiveId.startsWith("jamb-bio-")) objectiveId.substringAfterLast("-o") else objectiveId.substringAfterLast("-")
+    return when {
+        objectiveId.startsWith("jamb-bio-") -> "JAMB • Objective $number"
+        objectiveId.startsWith("waec-bio-a-") -> "WAEC • Strand $number"
+        else -> "Objective $number"
+    }
+}
+
 /**
  * Objective-focused revision using only questions with explicit learning-outcome mappings.
  * This practice is deliberately separate from the full-topic mastery quiz:
@@ -41,6 +50,9 @@ internal fun ObjectivePracticePanel(
 
     val objectiveIds = remember(questions) { AssessmentEngine.objectiveIds(questions) }
     if (objectiveIds.isEmpty()) return
+    val isWaecSectionA = remember(questions) {
+        questions.any { question -> question.syllabusObjectiveIds.any { it.startsWith("waec-bio-a-") } }
+    }
 
     var selectedObjectiveId by remember(topicId) { mutableStateOf(objectiveIds.first()) }
     Card(Modifier.fillMaxWidth()) {
@@ -48,9 +60,9 @@ internal fun ObjectivePracticePanel(
             Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Text("Practise by syllabus objective", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(if (isWaecSectionA) "Practise by WAEC Section A content strand" else "Practise by syllabus objective", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text(
-                "Only questions with explicit syllabus-objective mappings appear here; unmapped questions remain in the full-topic mastery quiz. This focused practice does not unlock the next lesson.",
+                if (isWaecSectionA) "These short labels organise a focused WAEC Section A reproduction drill; they are internal content-strand keys, not official WAEC syllabus codes. This drill does not unlock the next lesson." else "Only questions with explicit syllabus-objective mappings appear here; unmapped questions remain in the full-topic mastery quiz. This focused practice does not unlock the next lesson.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -59,12 +71,7 @@ internal fun ObjectivePracticePanel(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 objectiveIds.forEach { objectiveId ->
-                    val number = if (objectiveId.startsWith("jamb-bio-")) objectiveId.substringAfterLast("-o") else objectiveId.substringAfterLast("-")
-                    val label = when {
-                        objectiveId.startsWith("jamb-bio-") -> "JAMB • Objective $number"
-                        objectiveId.startsWith("waec-bio-a-") -> "WAEC • Strand $number"
-                        else -> "Objective $number"
-                    }
+                    val label = objectivePracticeChipLabel(objectiveId)
                     FilterChip(
                         selected = selectedObjectiveId == objectiveId,
                         onClick = { selectedObjectiveId = objectiveId },
