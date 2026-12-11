@@ -9,10 +9,10 @@
 ## Current work item
 
 - **Task ID:** BIO-B8-GROWTH-STATEMENT-AND-ACADEMIC-REVIEW-001
-- **Status:** Existing lesson and counts preserved. The B8 matrix and official JAMB wording were checked against the repository's cited IBASS source. Audited all seven direct checks and five mapped JAMB items, plus the integrated Context case. Found three weak/repetitive distractor-feedback sets in `bio-growth-07`, `-08` and `-09`; replaced them with separate explanations addressing each incorrect option and added a targeted regression test. No IDs, question counts, objective mappings, activities or project records were changed. Exact-head CI is pending.
+- **Status:** Existing lesson inventory and stable IDs preserved. Audited all seven direct B8 checks, five mapped JAMB items and the integrated Context case. Rewrote nine repetitive distractor explanations in `bio-growth-07`–`-09` and added a targeted regression test. A separate stage audit found that the student-visible `LearningCatalog` objective list placed cell division/meiosis before germination, contrary to the canonical deep lesson and B8 crosswalk; reordered the seven catalogue objectives to match the canonical sequence and added a regression test. Examples, Virtual Lab routing and the 26-mark Project were inspected; no duplicate route or additional content gap was found. Exact-head CI is pending.
 - **Subject / lesson:** Biology / `bio-growth` (JAMB B8 Growth and Development).
 - **Completed in this batch:** `bio-growth-01`, `-04`, `-05`, `-28`, `-07`, `-08`, `-09`; `bio-grow-001`, `-004`, `-006`, `-023`, `-024`; the all-four-objective nursery Context case.
-- **Next action:** verify the exact-head CI for the feedback correction and documentation refresh. Then complete the stage-level audit of Examples, Virtual Lab and the 26-mark Project, preserving the 39-check inventory and keeping the 19 supporting/cross-topic Quiz items separate from direct B8 coverage.
+- **Next action:** verify exact-head CI for both B8 corrections and this handover update. If tests/build pass, retain the current implementation and move to independent Biology review; current WAEC primary-syllabus confirmation, rights validation and physical-device acceptance remain external release gates.
 - **External blockers:** current WAEC Nigeria primary-syllabus confirmation, independent Biology review, rights validation and physical phone/tablet acceptance remain open for B7 and B8.
 
 ## Last completed implementation batch — B7 Reproduction
