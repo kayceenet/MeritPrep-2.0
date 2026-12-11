@@ -613,6 +613,19 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
+    fun reproductionExamplesStageProvidesWorkedApplicationAndExamFocusForEveryTeachingPoint() {
+        val objectives = JambBiologyDeepContent.forTopic("bio-reproduction")
+
+        assertEquals(8, objectives.size)
+        assertEquals(28, objectives.sumOf { it.points.size })
+        assertTrue(objectives.all { objective ->
+            objective.points.all { point ->
+                point.example.isNotBlank() && point.examFocus.isNotBlank()
+            }
+        })
+    }
+
+    @Test
     fun reproductionContentRetainsEveryPrimaryJambTopicSevenClause() {
         val objectives = JambBiologyDeepContent.forTopic("bio-reproduction")
         val teaching = objectives.flatMap { it.points }.joinToString(" ") {
