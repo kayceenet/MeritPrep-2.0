@@ -339,10 +339,12 @@ class BiologyQuestionBankTest {
     @Test
     fun coordinationBankCoversSkinNoseTongueEarAndVisionDefects() {
         val questions = BiologyQuestionBank.coordination.associateBy { it.id }
-        val senseOrganIds = (15..25).map { "bio-coord-" + it.toString().padStart(3, '0') }
+        val senseOrganIds = listOf("bio-coord-005") + (15..25).map { "bio-coord-" + it.toString().padStart(3, '0') }
         assertTrue(questions.keys.containsAll(senseOrganIds))
+        assertEquals(12, senseOrganIds.size)
         val senseItems = senseOrganIds.map { questions.getValue(it) }
         assertTrue(senseItems.all { it.syllabusObjectiveIds == listOf("jamb-bio-b9-o4") })
+        assertTrue(questions.getValue("bio-coord-005").explanation.contains("retina", ignoreCase = true))
         assertTrue(questions.getValue("bio-coord-015").prompt.contains("skin", ignoreCase = true))
         assertTrue(questions.getValue("bio-coord-016").prompt.contains("smell", ignoreCase = true))
         assertTrue(questions.getValue("bio-coord-017").prompt.contains("Taste", ignoreCase = true))
