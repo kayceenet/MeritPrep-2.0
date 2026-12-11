@@ -176,7 +176,7 @@ class BiologyTheoryBankTest {
     @Test
     fun reproductionTheoryBankCoversMammalianAnatomyPollinationGerminationAndWaecNigeriaContent() {
         val tasks = BiologyTheoryBank.all.filter { it.topicId == "bio-reproduction" }
-        assertEquals(13, tasks.size)
+        assertEquals(14, tasks.size)
         val insectTask = tasks.single { it.id == "theory-reproduction-17" }
         assertEquals(10, insectTask.marks)
         assertTrue(insectTask.modelAnswer.contains("ootheca"))
