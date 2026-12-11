@@ -1611,6 +1611,37 @@ class JambBiologyDeepContentTest {
         assertTrue(dryMass.distractorExplanations.getValue(3).contains("cannot resume", ignoreCase = true))
     }
     @Test
+    fun growthEpigealAndHypogealChecksExplainEachDistractorSpecifically() {
+        val checks = JambBiologyGrowthContent.forTopic("bio-growth")
+            .flatMap { it.checks }
+            .filter { it.id in setOf("bio-growth-07", "bio-growth-08", "bio-growth-09") }
+            .associateBy { it.id }
+
+        assertEquals(setOf("bio-growth-07", "bio-growth-08", "bio-growth-09"), checks.keys)
+        val expectedTerms = mapOf(
+            "bio-growth-07" to listOf("radicle", "epicotyl", "coleorhiza"),
+            "bio-growth-08" to listOf("bean", "castor", "cotton"),
+            "bio-growth-09" to listOf("radicle", "plumule", "imbibition")
+        )
+        expectedTerms.forEach { (id, terms) ->
+            val check = checks.getValue(id)
+            assertEquals(3, check.distractorExplanations.size)
+            assertEquals(3, check.distractorExplanations.values.distinct().size)
+            check.distractorExplanations.forEach { (optionIndex, feedback) ->
+                assertTrue("Feedback too short for $id option $optionIndex", feedback.length >= 70)
+                assertFalse("Generic feedback remains for $id", feedback.contains("is not correct", ignoreCase = true))
+                assertFalse("Feedback repeats the answer for $id", feedback.trim().equals(check.explanation.trim(), ignoreCase = true))
+            }
+            terms.forEachIndexed { index, term ->
+                assertTrue(
+                    "Feedback for $id distractor $index does not address $term",
+                    check.distractorExplanations.values.elementAt(index).contains(term, ignoreCase = true)
+                )
+            }
+        }
+    }
+
+    @Test
     fun growthDefinitionDistinguishesDryMassFromLivingProtoplasmAndWaterUptake() {
         val firstPoint = JambBiologyGrowthContent.forTopic("bio-growth").first().points.first()
         val teaching = firstPoint.teaching.lowercase()
