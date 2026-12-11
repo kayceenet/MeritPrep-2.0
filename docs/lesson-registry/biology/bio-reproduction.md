@@ -20,7 +20,7 @@ The lesson has **eight local teaching blocks**, not eight official JAMB syllabus
 - 9 selectable Context cases mapped across all 11 official outcomes, with 18 targeted wrong-option explanations.
 - Existing five-task Project retained. The Examples pillar now presents all 28 worked applications separately from Concepts. The Virtual Lab has distinct flower-reproduction sequence, flower-dissection/pollination, fertilisation/development and WAEC pollen-tube/specimen practical activities.
 
-The JAMB objective bank, WAEC Section A objective drill, WAEC structured-theory bank and immediate concept checks are separate assessment sets. The 41-item JAMB bank does not replace the 30 immediate concept checks or the 14 WAEC theory tasks, and none alone constitutes a complete B7 examination assessment.
+The JAMB objective bank, WAEC Section A objective drill, WAEC structured-theory bank and immediate concept checks are separate assessment sets. The 41-item JAMB bank does not replace the 30 immediate concept checks, the separate 12-item WAEC Section A topic drill or the 14 WAEC structured-theory tasks. None alone constitutes a complete B7 examination assessment.
 
 ## 2. Official JAMB statement-to-lesson crosswalk
 
@@ -46,7 +46,7 @@ Keep these distinctions explicit: sexual reproduction is defined by gamete fusio
 
 ## 3. Question-bank mapping and assessment depth
 
-The 41 questions are original MeritPrep practice items, not reproduced official JAMB past questions. Each item has one official outcome ID and three explanations for its incorrect options. Regression tests assert the exact IDs, all eleven outcome IDs, item-to-outcome assignments and complete distractor-feedback keys.
+The 41 questions are original MeritPrep JAMB-style practice items, not reproduced official JAMB past questions. Each item has one official JAMB outcome ID and three explanations for its incorrect options. Regression tests assert the exact IDs, all eleven outcome IDs, item-to-outcome assignments and complete distractor-feedback keys.
 
 | Question IDs | Assessed concept | Official outcome ID |
 |---|---|---|
@@ -54,15 +54,20 @@ The 41 questions are original MeritPrep practice items, not reproduced official 
 | `bio-rep-011`, `-014`, `-018` | Runners, potato eyes and ginger rhizomes | o2 |
 | `bio-rep-012`, `-015`, `-019` | Grafting, air layering and cutting versus layering | o3 |
 | `bio-rep-004`–`006` | Flower parts, pollination and ovule/seed development | o4 |
-| `bio-rep-013`, `-020` | Cross-pollination and genetic variation | o5 |
-| `bio-rep-016`, `-017`, `-021` | Axile placentation; multiple and aggregate fruits | o6 |
+| `bio-rep-013`, `-020`, `-038` | Cross-pollination definition, genetic variation and protandry/dichogamy | o5 |
+| `bio-rep-016`, `-017`, `-021`, `-039` | Axile and parietal placentation; multiple and aggregate fruits | o6 |
 | `bio-rep-026`, `-030`, `-031` | Ovarian/testicular function, gonad comparison and sperm-duct pathway | o7 |
 | `bio-rep-009`, `-023`, `-027`, `-032`, `-033` | Hormonal control, reproductive-tract function, tubal obstruction and implantation | o8 |
 | `bio-rep-007`, `-008`, `-034`, `-035` | Double fertilisation, ploidy products and human pronuclear fusion | o9 |
-| `bio-rep-010`, `-024`, `-025` | Placental exchange, folate timing and harmful exposures | o10 |
-| `bio-rep-028`, `-029`, `-036`, `-037` | IVF application, contraception mechanisms and STI prevention | o11 |
+| `bio-rep-010`, `-024`, `-025`, `-040` | Placental exchange, folate timing, harmful exposures and antenatal risk reduction | o10 |
+| `bio-rep-028`, `-029`, `-036`, `-037`, `-041` | IVF, artificial insemination, contraception mechanisms and STI prevention | o11 |
 
 Current question counts by official outcome: o1=4, o2=3, o3=3, o4=3, o5=3, o6=4, o7=3, o8=5, o9=4, o10=4, o11=5. Every official outcome now has at least two direct practice items. Mapping still does not establish full syllabus depth or independent academic approval.
+### Separate WAEC Section A objective topic drill
+
+`BiologyWaecObjectiveBank` holds 12 additional original WAEC-style objective items (`waec-bio-rep-001`–`012`). They cover Paramecium binary fission and conjugation, yeast budding, Spirogyra conjugation, sexual reproduction, gametogenesis, meiosis I/II, and flowering-plant fertilisation. The items have four options, a correct-answer explanation and three option-specific distractor explanations. Their `waec-bio-a-reproduction-*` values are internal content-strand keys, not official WAEC syllabus codes. This is a focused reproduction drill, not a full WAEC Paper 1 mock; WAEC syllabus crosswalk and independent review remain open. The bank is separate from the 41-item JAMB bank and is not counted in the 376-item global JAMB/topic-bank total.
+
+The 12-item drill is reachable from the B7 Quiz stage and the Quick Study launcher (`WAEC Biology Section A`). The dedicated CBT route uses a 12-minute topic-drill timer and a separate session ID; it does not replace the JAMB CBT or alter the lesson's >80% mastery-unlock rule.
 
 ## 4. Lesson-stage and practical evidence
 
@@ -74,13 +79,13 @@ The existing implementation already has distinct reproduction learning assets in
 - **Project reasoning checks:** four further checks assess controlled pollination, double-fertilisation products, vegetative planting materials and contraception/STI prevention.
 - **WAEC practical preparation:** specimen practice includes catfish eggs, domestic fowl egg, uterus/foetus and flowering-plant ovary comparisons, plus specimen classification, egg structures and habitat interpretation. Other practical resources cover reproductive organs, bird-egg structures, placenta, flower pollination, pollen germination, embryo development, fruit structure and dispersal.
 - **WAEC primary examination evidence:** the WAEC-hosted [2023 WASSCE School Candidates Biology Paper 3, Question 1](https://waeconline.org.ng/e-Learning/Biology/Bio340mq1.html) supplied mature catfish eggs, a fresh domestic fowl egg, a uterus/foetus model or chart and a longitudinal section of a Pride of Barbados ovary. Its tasks include observable egg comparison, internal/external fertilisation and oviparity/viviparity classification, phylum/class identification, egg-feature functions and specific habitats. The app's `WaecBiologySpecimenAssessment` tasks mirror those skill demands with original practice prompts; they are not represented as the actual past paper. Regression checks now assert observable contrast examples (cluster/number, shell, size, texture), egg-function explanations, classification and ovule-to-seed/ovary-to-fruit relationships.
-- **Quiz:** the JAMB objective bank remains separate from the 14 WAEC structured-theory tasks in `BiologyTheoryBank`. The Quiz stage routes the separate 12-question WAEC Section A drill and calls `BiologyTheoryTopicPractice(topicId)` for mapped WAEC theory tasks that do not already have a dedicated topic-specific theory panel. The exclusion set prevents duplicate panels for Growth, Heredity, Coordination, Interactions, Evolution Evidence and Biomes.
+- **Quiz:** three assessment paths remain distinct: the 41-item JAMB objective bank, the 12-item WAEC Section A reproduction drill, and 14 WAEC structured-theory tasks in `BiologyTheoryBank`. The WAEC objective drill is available in the B7 Quiz stage, from Quick Study, and as a separate CBT topic drill; the theory stage calls `BiologyTheoryTopicPractice(topicId)` only where a dedicated topic-specific theory panel does not already exist. The exclusion set prevents duplicate panels for Growth, Heredity, Coordination, Interactions, Evolution Evidence and Biomes.
 
 Regression tests assert the eight teaching-block / 28-point / 28-Example / 30-check inventory, the eleven-outcome official syllabus map, immediate concept-check linkage for every teaching point, unique check IDs, valid answers and distractor feedback; project checklist and reasoning requirements; pollen-tube lab stage order and prerequisite gating; WAEC reproductive specimen/practical data coverage; and nine Context cases covering all eleven official outcomes with 18 targeted distractor explanations; the 28 worked Examples and exam-focus notes; the Virtual Lab-only placement of the flower explorer; the single WAEC supplemental dispatch from the lesson Lab stage; and the availability of the 14 B7 WAEC theory tasks through the Quiz route without duplicating dedicated WAEC theory panels in other lessons.
 
 ## 5. Verification and release boundaries
 
-The B7 JAMB bank contains 41 questions and 123 option-specific distractor explanations. A separate 12-question WAEC Section A reproduction topic drill is implemented in `BiologyWaecObjectiveBank`; its `waec-bio-a-reproduction-*` IDs are internal content-strand keys, not official WAEC syllabus codes. Nine Context cases cover all eleven official JAMB outcomes and contain 18 targeted distractor explanations. The global Biology bank contains 376 JAMB/topic-bank questions with 94 correct answers in each option position; the separate WAEC Section A bank is not counted in that total. The previous source head `6b06055f9fccc5421933cf262158d55147a00124` passed [CI run 48708301516](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48708301516), including unit tests, debug APK build and artifact upload. The subsequent `bio-rep-038`–`041` questions and `bio-repro-30` concept check are newer than that verified head; exact-head CI is pending for these additions. Artifact `MeritPrep-debug-apk` ID `16484987376`, size 21,013,492 bytes, SHA-256 `0f3f513bf1a28b664246d0a3a3c5b5c83e3841492e2d222b41f8533bc4d52a5b`. This verifies the tested source head only; device acceptance remains open.
+The B7 JAMB bank contains 41 questions and 123 option-specific distractor explanations. A separate 12-question WAEC Section A reproduction topic drill is implemented in `BiologyWaecObjectiveBank`; its `waec-bio-a-reproduction-*` IDs are internal content-strand keys, not official WAEC syllabus codes. Nine Context cases cover all eleven official JAMB outcomes and contain 18 targeted distractor explanations. The global Biology bank contains 376 JAMB/topic-bank questions with 94 correct answers in each option position; the separate WAEC Section A bank is not counted in that total. The previous source head `6b06055f9fccc5421933cf262158d55147a00124` passed [CI run 48708301516](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48708301516), including unit tests, debug APK build and artifact upload. The subsequent `bio-rep-038`–`041` questions, `bio-repro-30` concept check, separate 12-item WAEC Section A bank, Quiz/Quick Study/CBT routes, 14th theory task and strengthened WAEC practical assertions are newer than that verified head; exact-head CI is pending. Artifact `MeritPrep-debug-apk` ID `16484987376`, size 21,013,492 bytes, SHA-256 `0f3f513bf1a28b664246d0a3a3c5b5c83e3841492e2d222b41f8533bc4d52a5b`. This verifies the tested source head only; device acceptance remains open.
 
 This is implementation traceability, not a claim that every syllabus requirement has been independently certified. Full academic review, WAEC primary-source verification, resource-rights review and phone/tablet acceptance remain open. The question bank is not a mastery or syllabus-completion claim.
 
