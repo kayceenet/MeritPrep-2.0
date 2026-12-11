@@ -11,7 +11,7 @@ class JambBiologyReproductionContentTest {
 
         assertEquals(8, objectives.size)
         assertEquals(28, objectives.sumOf { it.points.size })
-        assertEquals(33, objectives.sumOf { it.checks.size })
+        assertEquals(35, objectives.sumOf { it.checks.size })
 
         objectives.forEach { objective ->
             assertTrue(objective.points.isNotEmpty())
@@ -97,6 +97,10 @@ class JambBiologyReproductionContentTest {
         assertEquals(2, checks.getValue("bio-repro-33").pointIndex)
         assertTrue(checks.getValue("bio-repro-32").explanation.contains("not an absolute barrier"))
         assertTrue(checks.getValue("bio-repro-33").explanation.contains("qualified advice"))
+        assertEquals(1, checks.getValue("bio-repro-34").pointIndex)
+        assertEquals(2, checks.getValue("bio-repro-35").pointIndex)
+        assertTrue(checks.getValue("bio-repro-34").explanation.contains("Parietal placentation"))
+        assertTrue(checks.getValue("bio-repro-35").explanation.contains("Aggregate fruits"))
     }
 
 }
