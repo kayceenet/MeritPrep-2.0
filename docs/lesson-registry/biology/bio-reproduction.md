@@ -15,12 +15,12 @@ The lesson has **eight local teaching blocks**, not eight official JAMB syllabus
 - 28 worked Examples, each surfaced in the dedicated Examples pillar with an examination-focus note.
 - 30 immediate concept checks.
 - 11 separately identified official JAMB candidate outcomes.
-- 38 original JAMB-style questions, with 114 option-specific distractor explanations.
+- 41 original JAMB-style questions, with 123 option-specific distractor explanations.
 - 13 separate WAEC structured-theory tasks, with saved responses and marking-point guidance, now routed into the B7 Quiz stage.
 - 9 selectable Context cases mapped across all 11 official outcomes, with 18 targeted wrong-option explanations.
 - Existing five-task Project retained. The Examples pillar now presents all 28 worked applications separately from Concepts. The Virtual Lab has distinct flower-reproduction sequence, flower-dissection/pollination, fertilisation/development and WAEC pollen-tube/specimen practical activities.
 
-The JAMB objective bank, WAEC structured-theory bank and immediate concept checks are separate assessment sets. The 38-item JAMB bank does not replace the 29 immediate concept checks or the 13 WAEC theory tasks, and none alone constitutes a complete B7 examination assessment.
+The JAMB objective bank, WAEC structured-theory bank and immediate concept checks are separate assessment sets. The 41-item JAMB bank does not replace the 29 immediate concept checks or the 13 WAEC theory tasks, and none alone constitutes a complete B7 examination assessment.
 
 ## 2. Official JAMB statement-to-lesson crosswalk
 
@@ -33,12 +33,12 @@ Primary syllabus reference: [JAMB IBASS Biology syllabus](https://ibass.jamb.gov
 | `jamb-bio-b7-o3` | Apply grafting, budding and layering in agricultural practices. | 4: artificial vegetative propagation | `bio-repro-10`–`12` | `bio-rep-012`, `-015`, `-019` | Citrus scion/rootstock graft |
 | `jamb-bio-b7-o4` | Relate parts of a flower to their functions and reproductive process. | 5: flower structure, pollination and fertilisation | `bio-repro-13`–`15` | `bio-rep-004`–`006` | Controlled pollination; pollen-tube sequence |
 | `jamb-bio-b7-o5` | Deduce the advantages of cross-pollination. | 6: cross-pollination advantages | `bio-repro-16` | `bio-rep-013`, `-020`, `-038` | Cross-pollination definition, genetic advantage, and protandry/dichogamy |
-| `jamb-bio-b7-o6` | Deduce the different types of placentation that develop into simple, aggregate, multiple and succulent fruits. | 6: placentation and fruit classification | `bio-repro-17`–`18` | `bio-rep-016`, `-017`, `-021` | Tomato ovary/axile placentation and fruit development |
+| `jamb-bio-b7-o6` | Deduce the different types of placentation that develop into simple, aggregate, multiple and succulent fruits. | 6: placentation and fruit classification | `bio-repro-17`–`18` | `bio-rep-016`, `-017`, `-021`, `-039` | Tomato ovary/axile placentation and fruit development |
 | `jamb-bio-b7-o7` | Differentiate between male and female reproductive organs. | 7: male and female mammalian systems | `bio-repro-19`–`21` | `bio-rep-026`, `-030`, `-031` | Mammalian reproductive-organ model |
 | `jamb-bio-b7-o8` | Relate their structure and function to the production of offspring. | 7: reproductive ducts, gonads and hormonal control | `bio-repro-19`–`21` | `bio-rep-009`, `-023`, `-027`, `-032`, `-033` | Mammalian organ-function and transport case |
 | `jamb-bio-b7-o9` | Describe the fusion of gametes as a process of fertilisation. | 5 and 8: flower fertilisation; mammalian fertilisation | `bio-repro-15`, `-22` | `bio-rep-007`, `-008`, `-034`, `-035` | Pollen-tube growth, double-fertilisation products and restoration of diploidy in humans |
-| `jamb-bio-b7-o10` | Relate the effects of mother's health, nutrition and indiscriminate use of drugs on developmental stages of the embryo up to birth. | 8: embryonic/fetal development, maternal health and antenatal care | `bio-repro-23`, `-27`–`-29` | `bio-rep-010`, `-024`, `-025` | Maternal nutrition, harmful exposures and fetal development |
-| `jamb-bio-b7-o11` | Explain modern methods of regulating reproduction, e.g. IVF and birth control. | 8: IVF and birth-control methods | `bio-repro-24`, `-25` | `bio-rep-028`, `-029`, `-036`, `-037` | IVF application to tubal obstruction; contraceptive mechanisms and STI protection |
+| `jamb-bio-b7-o10` | Relate the effects of mother's health, nutrition and indiscriminate use of drugs on developmental stages of the embryo up to birth. | 8: embryonic/fetal development, maternal health and antenatal care | `bio-repro-23`, `-27`–`-29` | `bio-rep-010`, `-024`, `-025`, `-040` | Maternal nutrition, harmful exposures and fetal development |
+| `jamb-bio-b7-o11` | Explain modern methods of regulating reproduction, e.g. IVF and birth control. | 8: IVF and birth-control methods | `bio-repro-24`, `-25` | `bio-rep-028`, `-029`, `-036`, `-037`, `-041` | IVF application to tubal obstruction; contraceptive mechanisms and STI protection |
 
 This corrects the previous register error: eight combined teaching blocks must not be reported as eight official JAMB outcomes. Several official outcomes share a teaching block, but each now has its own ID and separate assessment mapping.
 
@@ -62,7 +62,7 @@ The 38 questions are original MeritPrep practice items, not reproduced official 
 | `bio-rep-010`, `-024`, `-025` | Placental exchange, folate timing and harmful exposures | o10 |
 | `bio-rep-028`, `-029`, `-036`, `-037` | IVF application, contraception mechanisms and STI prevention | o11 |
 
-Current question counts by official outcome: o1=4, o2=3, o3=3, o4=3, o5=3, o6=3, o7=3, o8=5, o9=4, o10=3, o11=4. Every official outcome now has at least two direct practice items. Mapping still does not establish full syllabus depth or independent academic approval.
+Current question counts by official outcome: o1=4, o2=3, o3=3, o4=3, o5=3, o6=4, o7=3, o8=5, o9=4, o10=4, o11=5. Every official outcome now has at least two direct practice items. Mapping still does not establish full syllabus depth or independent academic approval.
 
 ## 4. Lesson-stage and practical evidence
 
@@ -80,15 +80,15 @@ Regression tests assert the eight teaching-block / 28-point / 28-Example / 30-ch
 
 ## 5. Verification and release boundaries
 
-The B7 bank contains 37 questions and 111 option-specific distractor explanations. Nine Context cases cover all eleven official JAMB outcomes and contain 18 targeted distractor explanations. The global Biology bank contains 376 questions with 94 correct answers in each option position. Exact-head Android CI passed on `6b06055f9fccc5421933cf262158d55147a00124` in [run 48708301516](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48708301516): unit-test stage passed, debug APK build succeeded and artifact upload completed. Artifact `MeritPrep-debug-apk` ID `16484987376`, size 21,013,492 bytes, SHA-256 `0f3f513bf1a28b664246d0a3a3c5b5c83e3841492e2d222b41f8533bc4d52a5b`. This verifies the tested source head only; device acceptance remains open.
+The B7 bank contains 41 questions and 123 option-specific distractor explanations. Nine Context cases cover all eleven official JAMB outcomes and contain 18 targeted distractor explanations. The global Biology bank contains 376 questions with 94 correct answers in each option position. Exact-head Android CI passed on `6b06055f9fccc5421933cf262158d55147a00124` in [run 48708301516](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48708301516): unit-test stage passed, debug APK build succeeded and artifact upload completed. Artifact `MeritPrep-debug-apk` ID `16484987376`, size 21,013,492 bytes, SHA-256 `0f3f513bf1a28b664246d0a3a3c5b5c83e3841492e2d222b41f8533bc4d52a5b`. This verifies the tested source head only; device acceptance remains open.
 
 This is implementation traceability, not a claim that every syllabus requirement has been independently certified. Full academic review, WAEC primary-source verification, resource-rights review and phone/tablet acceptance remain open. The question bank is not a mastery or syllabus-completion claim.
 
 ## 6. Next work
 
-1. Review whether o5 (cross-pollination advantages) needs a further direct application item; current bank has two questions for this outcome.
+1. Review whether o5 (cross-pollination advantages) needs a further direct application item; current bank has three questions, including a protandry/dichogamy application.
 2. Audit every teaching point and concept check against the eleven official statement rows above; keep WAEC-only extensions separate.
-3. Review all 37 questions for scientific precision, distractor plausibility and authentic JAMB difficulty.
+3. Review all 41 questions for scientific precision, distractor plausibility and authentic JAMB difficulty.
 4. Confirm the plant and mammalian Virtual Lab activities remain distinct, purposeful and gated; check that no WAEC supplemental block is dispatched twice.
 5. Verify exact-head CI and install the resulting APK on a phone and tablet before considering technical acceptance.
 
