@@ -30,7 +30,7 @@ WAEC practical/theory extensions are kept separate. A current WAEC Nigeria prima
 | Teaching points | 34 |
 | Concept checks | 43 |
 | Distractor explanations | 129 |
-| JAMB practice bank | 25 original objective questions, including twelve sense-organ and vision-function items |
+| JAMB practice bank | 26 original objective questions, including thirteen sense-organ and vision-function items |
 | WAEC theory practice | 5 original structured tasks, 41 marks |
 | WAEC practical activity | Sense-organ identification and observation activity |
 | Interactive examples | Reflex-arc investigation, endocrine-feedback investigation and sense-organ defect model |
@@ -45,14 +45,14 @@ The 43 checks include ten WAEC/extension checks. Do not count all 43 as direct J
 | Central nervous system structure and coordinating functions | Objective 1 | `bio-coord-01` to `-03`, `-28` | `bio-coord-002` |
 | Peripheral nervous system and impulse transmission | Objective 2 | `bio-coord-04` to `-06` | `bio-coord-003` |
 | Reflex action; reflex, voluntary and conditioned responses | Objective 3 | `bio-coord-07` to `-09` | `bio-coord-004` |
-| Sense organs, stimuli, functions and selected defects | Objective 4 | `bio-coord-10` to `-12`, `-25` to `-27`, `-30`, `-31` | `bio-coord-005`, `bio-coord-015` to `-025` |
+| Sense organs, stimuli, functions and selected defects | Objective 4 | `bio-coord-10` to `-12`, `-25` to `-27`, `-30`, `-31` | `bio-coord-005`, `bio-coord-015` to `-026` |
 | Endocrine glands, hormones and functions | Objective 5 | `bio-coord-13` to `-15` | `bio-coord-006` to `-008` |
 | Effects of auxins, gibberellins, cytokinins and ethylene | Objective 6 | `bio-coord-16` to `-18`, `-41` to `-43` | `bio-coord-011` to `-014` |
 | Hormonal homeostasis, blood glucose and water balance | Objectives 7 and 8 | `bio-coord-19` to `-24` | `bio-coord-001`, `-009`, `-010` |
 
 Stable runtime IDs map directly to the eight JAMB objectives: `jamb-bio-b9-o1` (central nervous system), `o2` (peripheral nervous system and impulse transmission), `o3` (reflex actions), `o4` (sense organs), `o5` (animal endocrine glands), `o6` (plant phytohormones), `o7` (temperature and blood-glucose homeostasis), and `o8` (salt/water balance). The WAEC practical extension is intentionally not assigned a JAMB objective ID.
 
-The 25 question IDs are stored in `BiologyQuestionBank.kt`. Each now carries runtime `syllabusObjectiveIds` using the stable IDs `jamb-bio-b9-o1` through `jamb-bio-b9-o8`, plus a specific explanation for each of its three incorrect options. `AssessmentQuestion` retains backward compatibility through default-empty metadata fields; `AssessmentEngine.present()` preserves objective IDs and remaps distractor feedback when it shuffles answer options. The shared lesson quiz displays all supplied distractor explanations after an answer is checked. `ObjectivePracticePanel.kt` now provides a separate focused-revision session for each mapped B9 objective, using `AssessmentEngine.objectiveIds()` and `forObjective()`. It is explicitly separate from the full-topic mastery quiz; selecting a single objective cannot reduce the question set used for the strict above-80% lesson-unlock gate. The B9 objective-selection helper tests cover filtering, multi-objective questions, distinct/sorted IDs and blank-ID rejection. Other subject banks have not yet been migrated.
+The 26 question IDs are stored in `BiologyQuestionBank.kt`. Each now carries runtime `syllabusObjectiveIds` using the stable IDs `jamb-bio-b9-o1` through `jamb-bio-b9-o8`, plus a specific explanation for each of its three incorrect options. `AssessmentQuestion` retains backward compatibility through default-empty metadata fields; `AssessmentEngine.present()` preserves objective IDs and remaps distractor feedback when it shuffles answer options. The shared lesson quiz displays all supplied distractor explanations after an answer is checked. `ObjectivePracticePanel.kt` now provides a separate focused-revision session for each mapped B9 objective, using `AssessmentEngine.objectiveIds()` and `forObjective()`. It is explicitly separate from the full-topic mastery quiz; selecting a single objective cannot reduce the question set used for the strict above-80% lesson-unlock gate. The B9 objective-selection helper tests cover filtering, multi-objective questions, distinct/sorted IDs and blank-ID rejection. Other subject banks have not yet been migrated.
 
 ## 4. Plant-hormone assessment correction
 
@@ -100,7 +100,7 @@ The WAEC practical activity `WaecSenseOrgansActivity()` provides a guided compar
 - **Context:** `TopicScenarioLibrary` now includes a B9 dehydration scenario. It asks students to explain how increased blood osmolarity after sweating triggers ADH release and water reabsorption; `TopicScenarioActivitiesTest` verifies the explanation.
 - **Virtual Lab:** `LessonVirtualLabWorkspace` invokes `BiologySupplementalLessonActivity` and `WaecBiologyNigeriaSupplementalActivity`; the former contains `ReflexArcExplorer` and `CoordinationPracticalRecord`, while the latter contains the WAEC sense-organ activity.
 - **Project:** `CoordinationHomeostasisProject()` is routed into the Project stage. It investigates evaporative cooling under still-air and airflow conditions as a model for sweating, includes variables, repeatable method, safety, raw-data recording, temperature-drop/cooling-rate calculations, graphing, interpretation and an ADH extension. The 20-mark rubric is visible, and the report is saved locally.
-- **Quiz:** The JAMB objective bank has 25 questions; five WAEC structured theory tasks totalling 41 marks are connected to the Quiz stage.
+- **Quiz:** The JAMB objective bank has 26 questions; five WAEC structured theory tasks totalling 41 marks are connected to the Quiz stage.
 
 ### Duplicate supplemental routing correction
 
@@ -109,7 +109,7 @@ The same `BiologySupplementalLessonActivity("bio-coordination")` block was previ
 ## 7. Regression tests
 
 - `JambBiologyDeepContentTest`: nine objectives, 34 teaching points, 43 unique checks, 129 distractor explanations and semantic plant-hormone point mapping.
-- `BiologyQuestionBankTest`: 25 unique B9 questions, all mapped to stable JAMB objective IDs, each with complete per-option distractor explanations; direct assessment of all four named plant hormones, expanded sense-organ coverage and the 351-question global Biology bank total.
+- `BiologyQuestionBankTest`: 26 unique B9 questions, all mapped to stable JAMB objective IDs, each with complete per-option distractor explanations; direct assessment of all four named plant hormones, expanded sense-organ coverage and the 352-question global Biology bank total.
 - `AssessmentEngineTest`: verifies objective IDs survive presentation, distractor explanations remain attached to the correct options after shuffling, and objective selection returns only mapped questions with stable distinct IDs.
 - `ObjectivePracticePanel.kt`: focused B9 objective revision; does not replace or weaken the full-topic mastery quiz.
 - `CoordinationWaecTheoryPracticeTest`: five theory tasks, 41 total marks and exact marking-point totals.
@@ -145,6 +145,6 @@ No lesson/check/question IDs were added, removed or renamed. The Coordination le
 
 ## 10. Sense-organ objective-practice expansion — 11 December 2026
 
-The JAMB B9 bank previously had limited depth for the five named sense organs. Four original items were added without changing the eight JAMB objective IDs: `bio-coord-022` assesses free-nerve-ending thermoreceptors and nociceptors in skin; `-023` assesses the location and role of the olfactory epithelium; `-024` assesses taste buds in lingual papillae and distinguishes filiform papillae; `-025` assesses semicircular canals, endolymph displacement and dynamic balance. All four map to `jamb-bio-b9-o4` and have three option-specific distractor explanations. Existing items `-015`–`-021` remain unchanged. The B9 bank now contains 25 items, with twelve directly focused on the sense-organ objective (`bio-coord-005` and `-015`–`-025`).
+The JAMB B9 bank previously had limited depth for the five named sense organs. Four original items were added without changing the eight JAMB objective IDs: `bio-coord-022` assesses free-nerve-ending thermoreceptors and nociceptors in skin; `-023` assesses the location and role of the olfactory epithelium; `-024` assesses taste buds in lingual papillae and distinguishes filiform papillae; `-025` assesses semicircular canals, endolymph displacement and dynamic balance. All four map to `jamb-bio-b9-o4` and have three option-specific distractor explanations. Existing items `-015`–`-021` remain unchanged. The B9 bank now contains 26 items, with thirteen directly focused on the sense-organ objective (`bio-coord-005` and `-015`–`-026`).
 
-Regression coverage updates `coordinationBankHasUniqueIdsAndValidKeys`, `coordinationBankCoversSkinNoseTongueEarAndVisionDefects` and `coordinationBankMapsEachQuestionToJambObjectivesAndExplainsEveryDistractor`. The global Biology question bank increases from 347 to 351; the four new correct answers occupy positions A, B, C and D once each, preserving a balanced total of 88 per position. Exact-head CI is pending; the lesson remains IN DEVELOPMENT pending independent Biology review, WAEC primary-source verification, resource-rights review and physical-device acceptance.
+Regression coverage updates `coordinationBankHasUniqueIdsAndValidKeys`, `coordinationBankCoversSkinNoseTongueEarAndVisionDefects` and `coordinationBankMapsEachQuestionToJambObjectivesAndExplainsEveryDistractor`. The global Biology question bank increases from 347 to 352; the five new correct answers occupy positions A, B, C, D and C, bringing the full bank to an exactly balanced 88 correct answers per position. Exact-head CI is pending; the lesson remains IN DEVELOPMENT pending independent Biology review, WAEC primary-source verification, resource-rights review and physical-device acceptance.
