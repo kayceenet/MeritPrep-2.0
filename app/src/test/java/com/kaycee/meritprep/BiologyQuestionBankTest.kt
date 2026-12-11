@@ -9,9 +9,9 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(360, questions.size)
+        assertEquals(364, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 90, 1 to 90, 2 to 90, 3 to 90), distribution)
+        assertEquals(mapOf(0 to 91, 1 to 91, 2 to 91, 3 to 91), distribution)
     }
 
     @Test
@@ -220,7 +220,7 @@ class BiologyQuestionBankTest {
         }
     }
     @Test
-    fun reproductionBankMapsAllEightDirectB7ObjectivesAndExplainsEveryDistractor() {
+    fun reproductionBankMapsAllElevenOfficialB7OutcomesAndExplainsEveryDistractor() {
         val expectedObjectives = mapOf(
             "bio-rep-001" to "jamb-bio-b7-o1",
             "bio-rep-002" to "jamb-bio-b7-o2",
@@ -246,11 +246,15 @@ class BiologyQuestionBankTest {
             "bio-rep-022" to "jamb-bio-b7-o2",
             "bio-rep-023" to "jamb-bio-b7-o7",
             "bio-rep-024" to "jamb-bio-b7-o8",
-            "bio-rep-025" to "jamb-bio-b7-o8"
+            "bio-rep-025" to "jamb-bio-b7-o10",
+            "bio-rep-026" to "jamb-bio-b7-o7",
+            "bio-rep-027" to "jamb-bio-b7-o8",
+            "bio-rep-028" to "jamb-bio-b7-o11",
+            "bio-rep-029" to "jamb-bio-b7-o11"
         )
         val questions = BiologyQuestionBank.reproduction.associateBy { it.id }
         assertEquals(expectedObjectives.keys, questions.keys)
-        assertEquals((1..8).map { "jamb-bio-b7-o$it" }.toSet(), expectedObjectives.values.toSet())
+        assertEquals((1..11).map { "jamb-bio-b7-o$it" }.toSet(), expectedObjectives.values.toSet())
         expectedObjectives.forEach { (id, objectiveId) ->
             val question = questions.getValue(id)
             assertEquals(listOf(objectiveId), question.syllabusObjectiveIds)
