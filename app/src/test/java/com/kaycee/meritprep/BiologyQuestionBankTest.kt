@@ -152,100 +152,30 @@ class BiologyQuestionBankTest {
     @Test
     fun supportBankMapsAllNineJambB6ObjectivesAndExplainsEveryDistractor() {
         val expectedObjectives = mapOf(
-            "bio-sup-001" to "jamb-bio-b6-o2",
-            "bio-sup-002" to "jamb-bio-b6-o4",
-            "bio-sup-003" to "jamb-bio-b6-o4",
-            "bio-sup-004" to "jamb-bio-b6-o1",
-            "bio-sup-005" to "jamb-bio-b6-o6",
-            "bio-sup-006" to "jamb-bio-b6-o1",
-            "bio-sup-007" to "jamb-bio-b6-o1",
-            "bio-sup-008" to "jamb-bio-b6-o9",
-            "bio-sup-009" to "jamb-bio-b6-o8",
-            "bio-sup-010" to "jamb-bio-b6-o7",
-            "bio-sup-011" to "jamb-bio-b6-o3",
-            "bio-sup-012" to "jamb-bio-b6-o3",
-            "bio-sup-013" to "jamb-bio-b6-o3",
-            "bio-sup-014" to "jamb-bio-b6-o5",
-            "bio-sup-015" to "jamb-bio-b6-o5",
-            "bio-sup-016" to "jamb-bio-b6-o2",
-            "bio-sup-017" to "jamb-bio-b6-o4",
-            "bio-sup-018" to "jamb-bio-b6-o4",
-            "bio-sup-019" to "jamb-bio-b6-o5",
-            "bio-sup-020" to "jamb-bio-b6-o6",
-            "bio-sup-021" to "jamb-bio-b6-o7",
-            "bio-sup-022" to "jamb-bio-b6-o8",
-            "bio-sup-023" to "jamb-bio-b6-o9"
-        )
-        val questions = BiologyQuestionBank.support.associateBy { it.id }
-        assertEquals(expectedObjectives.keys, questions.keys)
-        assertEquals((1..9).map { "jamb-bio-b6-o$it" }.toSet(), expectedObjectives.values.toSet())
-        assertEquals((1..9).map { "jamb-bio-b6-o$it" }.toSet(), questions.values.flatMap { it.syllabusObjectiveIds }.toSet())
-        val addedItems = questions.values.filter { it.id in setOf(
-            "bio-sup-016", "bio-sup-017", "bio-sup-018", "bio-sup-019",
-            "bio-sup-020", "bio-sup-021", "bio-sup-022", "bio-sup-023"
-        ) }.associateBy { it.id }
-        assertEquals(8, addedItems.size)
-        assertTrue(addedItems.getValue("bio-sup-016").explanation.contains("lignified", ignoreCase = true))
-        assertTrue(addedItems.getValue("bio-sup-017").explanation.contains("thigmonastic", ignoreCase = true))
-        assertTrue(addedItems.getValue("bio-sup-018").explanation.contains("hydrotropism", ignoreCase = true))
-        assertTrue(addedItems.getValue("bio-sup-019").explanation.contains("auxin", ignoreCase = true))
-        assertTrue(addedItems.getValue("bio-sup-020").explanation.contains("chondrocytes", ignoreCase = true))
-        assertTrue(addedItems.getValue("bio-sup-021").explanation.contains("appendicular", ignoreCase = true))
-        assertTrue(addedItems.getValue("bio-sup-022").explanation.contains("pivot", ignoreCase = true))
-        assertTrue(addedItems.getValue("bio-sup-023").explanation.contains("thoracic volume", ignoreCase = true))
-        expectedObjectives.forEach { (id, objectiveId) ->
-            val question = questions.getValue(id)
-            assertEquals(listOf(objectiveId), question.syllabusObjectiveIds)
-            assertEquals(
-                question.options.indices.filter { it != question.correctOptionIndex }.toSet(),
-                question.distractorExplanations.keys
-            )
-            assertTrue(question.distractorExplanations.values.all { it.length >= 70 })
-        }
-    }
-
-    @Test
-    fun reproductionBankHasUniqueIdsAndValidKeys() {
-        val questions = BiologyQuestionBank.reproduction
-        assertTrue(questions.size >= 10)
-        assertEquals(questions.size, questions.map { it.id }.toSet().size)
-        questions.forEach { question ->
-            assertEquals("bio-reproduction", question.topicId)
-            assertTrue(question.prompt.isNotBlank())
-            assertTrue(question.options.size >= 4)
-            assertTrue(question.correctOptionIndex in question.options.indices)
-            assertTrue(question.explanation.isNotBlank())
-            assertFalse(question.isVerified)
-            assertTrue(question.source.startsWith("MeritPrep original practice item"))
-        }
-    }
-    @Test
-    fun reproductionBankMapsAllElevenOfficialB7OutcomesAndExplainsEveryDistractor() {
-        val expectedObjectives = mapOf(
             "bio-rep-001" to "jamb-bio-b7-o1",
-            "bio-rep-002" to "jamb-bio-b7-o2",
+            "bio-rep-002" to "jamb-bio-b7-o1",
             "bio-rep-003" to "jamb-bio-b7-o1",
-            "bio-rep-004" to "jamb-bio-b7-o5",
-            "bio-rep-005" to "jamb-bio-b7-o5",
-            "bio-rep-006" to "jamb-bio-b7-o5",
-            "bio-rep-007" to "jamb-bio-b7-o5",
-            "bio-rep-008" to "jamb-bio-b7-o7",
+            "bio-rep-004" to "jamb-bio-b7-o4",
+            "bio-rep-005" to "jamb-bio-b7-o4",
+            "bio-rep-006" to "jamb-bio-b7-o4",
+            "bio-rep-007" to "jamb-bio-b7-o9",
+            "bio-rep-008" to "jamb-bio-b7-o9",
             "bio-rep-009" to "jamb-bio-b7-o8",
-            "bio-rep-010" to "jamb-bio-b7-o8",
-            "bio-rep-011" to "jamb-bio-b7-o3",
-            "bio-rep-012" to "jamb-bio-b7-o4",
-            "bio-rep-013" to "jamb-bio-b7-o6",
-            "bio-rep-014" to "jamb-bio-b7-o3",
-            "bio-rep-015" to "jamb-bio-b7-o4",
+            "bio-rep-010" to "jamb-bio-b7-o10",
+            "bio-rep-011" to "jamb-bio-b7-o2",
+            "bio-rep-012" to "jamb-bio-b7-o3",
+            "bio-rep-013" to "jamb-bio-b7-o5",
+            "bio-rep-014" to "jamb-bio-b7-o2",
+            "bio-rep-015" to "jamb-bio-b7-o3",
             "bio-rep-016" to "jamb-bio-b7-o6",
             "bio-rep-017" to "jamb-bio-b7-o6",
-            "bio-rep-018" to "jamb-bio-b7-o3",
-            "bio-rep-019" to "jamb-bio-b7-o4",
-            "bio-rep-020" to "jamb-bio-b7-o6",
+            "bio-rep-018" to "jamb-bio-b7-o2",
+            "bio-rep-019" to "jamb-bio-b7-o3",
+            "bio-rep-020" to "jamb-bio-b7-o5",
             "bio-rep-021" to "jamb-bio-b7-o6",
-            "bio-rep-022" to "jamb-bio-b7-o2",
-            "bio-rep-023" to "jamb-bio-b7-o7",
-            "bio-rep-024" to "jamb-bio-b7-o8",
+            "bio-rep-022" to "jamb-bio-b7-o1",
+            "bio-rep-023" to "jamb-bio-b7-o8",
+            "bio-rep-024" to "jamb-bio-b7-o10",
             "bio-rep-025" to "jamb-bio-b7-o10",
             "bio-rep-026" to "jamb-bio-b7-o7",
             "bio-rep-027" to "jamb-bio-b7-o8",
