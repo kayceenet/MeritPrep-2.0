@@ -1880,6 +1880,11 @@ fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Un
                             populationEcologyProjectFeedback(index, answers[index] ?: -1),
                             style = MaterialTheme.typography.bodySmall
                         )
+                    } else if (topicId == "bio-reproduction") {
+                        Text(
+                            reproductionProjectFeedback(index, answers[index] ?: -1),
+                            style = MaterialTheme.typography.bodySmall
+                        )
                     }
                 }
             }
