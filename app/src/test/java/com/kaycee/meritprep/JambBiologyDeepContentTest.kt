@@ -568,10 +568,28 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
-    fun reproductionUnitCoversEightObjectivesAndIndependentConceptChecks() {
+    fun reproductionTeachingBlocksMapToElevenOfficialJambOutcomesAndIndependentConceptChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-reproduction")
 
         assertEquals(8, objectives.size)
+        val statements = JambBiologyReproductionSyllabusMap.statements
+        assertEquals(11, statements.size)
+        assertEquals((1..11).map { "jamb-bio-b7-o$it" }.toSet(), statements.map { it.id }.toSet())
+        val expectedTeachingBlocks = mapOf(
+            "jamb-bio-b7-o1" to setOf(0, 1),
+            "jamb-bio-b7-o2" to setOf(2),
+            "jamb-bio-b7-o3" to setOf(3),
+            "jamb-bio-b7-o4" to setOf(4),
+            "jamb-bio-b7-o5" to setOf(5),
+            "jamb-bio-b7-o6" to setOf(5),
+            "jamb-bio-b7-o7" to setOf(6),
+            "jamb-bio-b7-o8" to setOf(6),
+            "jamb-bio-b7-o9" to setOf(4, 7),
+            "jamb-bio-b7-o10" to setOf(7),
+            "jamb-bio-b7-o11" to setOf(7)
+        )
+        assertEquals(expectedTeachingBlocks, statements.associate { it.id to it.teachingObjectiveIndices })
+        assertEquals(objectives.indices.toSet(), statements.flatMap { it.teachingObjectiveIndices }.toSet())
         assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.size >= 3 })
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
