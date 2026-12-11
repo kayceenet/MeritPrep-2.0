@@ -10,12 +10,12 @@ import org.junit.Test
 
 class BiologyWaecObjectiveBankTest {
     @Test
-    fun reproductionSectionABankContainsTwelveOriginalBalancedObjectiveItems() {
+    fun reproductionSectionABankContainsSixteenOriginalBalancedObjectiveItems() {
         val questions = BiologyWaecObjectiveBank.all
 
-        assertEquals(12, questions.size)
+        assertEquals(16, questions.size)
         assertEquals(questions.size, questions.map { it.id }.toSet().size)
-        assertEquals(mapOf(0 to 3, 1 to 3, 2 to 3, 3 to 3), questions.groupingBy { it.correctOptionIndex }.eachCount())
+        assertEquals(mapOf(0 to 4, 1 to 4, 2 to 4, 3 to 4), questions.groupingBy { it.correctOptionIndex }.eachCount())
         assertTrue(questions.all { it.topicId == "bio-reproduction" })
         assertTrue(questions.all { it.id.startsWith("waec-bio-rep-") })
         assertTrue(questions.all { !it.isVerified })
@@ -42,7 +42,7 @@ class BiologyWaecObjectiveBankTest {
             "binary fission", "budding", "paramecium", "spirogyra", "conjugation",
             "gametogenesis", "spermatocyte", "oogenesis", "meiosis", "homologous chromosomes",
             "sister chromatids", "fertilisation", "double fertilisation", "zygote",
-            "endosperm", "ovule", "ovary"
+            "endosperm", "ovule", "ovary", "bacterium", "virus", "fungus", "moss", "vegetative propagation", "suitable temperature", "nutrients", "host cell"
         ).forEach { term ->
             assertTrue("Missing WAEC Section A reproduction evidence: $term", content.contains(term))
         }
@@ -78,7 +78,7 @@ class BiologyWaecObjectiveBankTest {
 
         assertEquals("BIO_WAEC_REPRODUCTION", mode.sessionSubjectId)
         assertEquals(BiologyWaecObjectiveBank.all.size, mode.questionCount)
-        assertEquals(12 * 60, mode.durationSeconds)
+        assertEquals(16 * 60, mode.durationSeconds)
         assertTrue(mode.title.contains("Reproduction"))
         assertTrue(mode.subtitle.contains("not a full-syllabus WAEC Paper 1 mock"))
     }
