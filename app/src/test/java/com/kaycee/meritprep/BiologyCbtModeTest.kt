@@ -10,8 +10,8 @@ class CbtModeTest {
         assertEquals(30 * 60, CbtMode.JAMB_UTME.durationSeconds)
         assertEquals("BIO", CbtMode.JAMB_UTME.sessionSubjectId)
 
-        assertEquals(16, CbtMode.WAEC_OBJECTIVE.questionCount)
-        assertEquals(16 * 60, CbtMode.WAEC_OBJECTIVE.durationSeconds)
+        assertEquals(20, CbtMode.WAEC_OBJECTIVE.questionCount)
+        assertEquals(20 * 60, CbtMode.WAEC_OBJECTIVE.durationSeconds)
         assertEquals("BIO_WAEC_REPRODUCTION", CbtMode.WAEC_OBJECTIVE.sessionSubjectId)
         assertNotEquals(CbtMode.JAMB_UTME.sessionSubjectId, CbtMode.WAEC_OBJECTIVE.sessionSubjectId)
     }
