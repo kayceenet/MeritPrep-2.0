@@ -1274,3 +1274,10 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Expanded `BiologyTheoryBankTest.reproductionWaecTheoryTasksAreAvailableThroughTheLessonQuizRoute` to assert the B7 and Support generic routes remain available and the dedicated-topic routes are excluded. This preserves the 13 Reproduction theory tasks without creating duplicate lesson content.
 - Guard commit `69e7746f0db95ac8add36bc53efc832ad44f6fa6`; regression update `13f85124f613c069906af2351a4adfb966866713`; audit `b21e9e166cb3642a7910d7efbcc571f07f5ee514`; live state `c0da1accdfd9f9c1f72b176366fa5c672f6615aa`; master register `7aef6d7b705393ee28a67aade4430b142adb60be`.
 - The previous exact-head CI run [48708093918](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48708093918) started before this routing refinement and must not certify the latest head. A new exact-head CI is required.
+## 2026-12-11 — B7 source-head CI verification
+
+- Exact-head CI [48708301516](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48708301516) passed on source commit `6b06055f9fccc5421933cf262158d55147a00124`.
+- Unit-test task passed; debug APK build completed successfully (`BUILD SUCCESSFUL`); artifact upload completed successfully. The workflow job finished with success.
+- Artifact: `MeritPrep-debug-apk`, ID `16484987376`, size 21,013,492 bytes; uploaded ZIP SHA-256 `0f3f513bf1a28b664246d0a3a3c5b5c83e3841492e2d222b41f8533bc4d52a5b`; expiry 25 December 2026.
+- The passing source head includes 37 B7 JAMB objective items, 111 distractor explanations, 9 Context cases for 11 official outcomes, 28 dedicated worked Examples, 13 WAEC structured-theory tasks routed to Quiz, B7 Virtual Lab activities and duplicate-dispatch prevention. The final test suite also includes the corrected 372-item bank count and 93/93/93/93 answer-position balance.
+- This verifies source compilation, unit tests, debug APK packaging and artifact upload only. It does not certify syllabus completeness, independent Biology accuracy, WAEC primary-source alignment, third-party resource rights, accessibility or physical-device behaviour. B7 remains IN DEVELOPMENT.
