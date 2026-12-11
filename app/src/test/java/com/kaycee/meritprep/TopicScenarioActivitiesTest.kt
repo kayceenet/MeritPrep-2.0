@@ -177,4 +177,54 @@ class TopicScenarioActivitiesTest {
         }
     }
 
+
+    @Test
+    fun reproductionContextCoversAllEightJambObjectivesWithSpecificOptionFeedback() {
+        val scenarios = TopicScenarioLibrary.findAll("bio-reproduction")
+        val expectedObjectives = (1..8).map { "jamb-bio-b7-o$it" }.toSet()
+
+        assertEquals(8, scenarios.size)
+        assertEquals(8, scenarios.map { it.title }.toSet().size)
+        assertEquals(expectedObjectives, scenarios.flatMap { it.syllabusObjectiveIds }.toSet())
+
+        scenarios.forEach { scenario ->
+            assertTrue(scenario.setting.isNotBlank())
+            assertTrue(scenario.question.isNotBlank())
+            assertEquals(3, scenario.options.size)
+            assertEquals(3, scenario.options.toSet().size)
+            assertTrue(scenario.answer in scenario.options.indices)
+            assertTrue(scenario.explanation.length >= 150)
+            assertEquals(
+                scenario.options.indices.filter { it != scenario.answer }.toSet(),
+                scenario.distractorExplanations.keys
+            )
+            assertEquals(2, scenario.distractorExplanations.values.toSet().size)
+            assertTrue(scenario.distractorExplanations.values.all { it.length >= 70 })
+        }
+
+        val casesByObjective = scenarios.flatMap { scenario ->
+            scenario.syllabusObjectiveIds.map { it to scenario }
+        }.groupBy({ it.first }, { it.second })
+        val requiredEvidence = mapOf(
+            "jamb-bio-b7-o1" to listOf("gamete", "sexual"),
+            "jamb-bio-b7-o2" to listOf("Paramecium", "yeast"),
+            "jamb-bio-b7-o3" to listOf("potato", "bud"),
+            "jamb-bio-b7-o4" to listOf("scion", "rootstock", "cambial"),
+            "jamb-bio-b7-o5" to listOf("stigma", "pollen tube", "ovule"),
+            "jamb-bio-b7-o6" to listOf("placentation", "seed", "fruit"),
+            "jamb-bio-b7-o7" to listOf("testes", "sperm", "testosterone"),
+            "jamb-bio-b7-o8" to listOf("folate", "antenatal", "IVF")
+        )
+        requiredEvidence.forEach { (objectiveId, terms) ->
+            assertTrue("No Context case for $objectiveId", casesByObjective.containsKey(objectiveId))
+            assertTrue(
+                "Context evidence for $objectiveId is incomplete",
+                casesByObjective.getValue(objectiveId).any { scenario ->
+                    val evidence = scenario.setting + " " + scenario.question + " " + scenario.explanation
+                    terms.all { evidence.contains(it, ignoreCase = true) }
+                }
+            )
+        }
+    }
+
 }
