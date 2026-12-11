@@ -50,7 +50,6 @@ fun LessonVirtualLabWorkspace(topicId: String, subjectCode: String) {
                         BiologyInteractiveLessonActivity(topicId)
                         BiologySupplementalLessonActivity(topicId)
                         if (topicId == "bio-support") PlantSupportTropismInvestigation()
-                        WaecBiologyNigeriaSupplementalActivity(topicId)
                     }
                     "CHEM" -> {
                         ChemistryInteractiveLessonActivity(topicId)
