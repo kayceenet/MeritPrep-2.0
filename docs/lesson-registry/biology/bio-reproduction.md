@@ -21,7 +21,7 @@ The lesson has **eight local teaching blocks**, not eight official JAMB syllabus
 - 9 selectable Context cases mapped across all 11 official outcomes, with 18 targeted wrong-option explanations.
 - Existing five-task Project retained. The Examples pillar now presents all 28 worked applications separately from Concepts. The Virtual Lab has distinct flower-reproduction sequence, flower-dissection/pollination, fertilisation/development and WAEC pollen-tube/specimen practical activities.
 
-The JAMB objective bank, WAEC Section A objective drill, WAEC structured-theory bank and immediate concept checks are separate assessment sets. The 41-item JAMB bank does not replace the 35 immediate concept checks, the separate 20-item WAEC Section A topic drill or the 14 WAEC structured-theory tasks. None alone constitutes a complete B7 examination assessment.
+The JAMB objective bank, WAEC Section A objective drill, WAEC structured-theory bank and immediate concept checks are separate assessment sets. The 41-item JAMB bank does not replace the 38 immediate concept checks, the separate 20-item WAEC Section A topic drill or the 14 WAEC structured-theory tasks. None alone constitutes a complete B7 examination assessment.
 
 ## 2. Official JAMB statement-to-lesson crosswalk
 
