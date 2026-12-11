@@ -11,7 +11,7 @@ class JambBiologyReproductionContentTest {
 
         assertEquals(8, objectives.size)
         assertEquals(28, objectives.sumOf { it.points.size })
-        assertEquals(31, objectives.sumOf { it.checks.size })
+        assertEquals(33, objectives.sumOf { it.checks.size })
 
         objectives.forEach { objective ->
             assertTrue(objective.points.isNotEmpty())
@@ -91,6 +91,12 @@ class JambBiologyReproductionContentTest {
         assertEquals(0, mechanismCheck.pointIndex)
         assertEquals(0, mechanismCheck.answer)
         assertTrue(mechanismCheck.explanation.contains("complete meiosis II"))
+
+        val checks = JambBiologyReproductionContent.forTopic("bio-reproduction").flatMap { it.checks }.associateBy { it.id }
+        assertEquals(1, checks.getValue("bio-repro-32").pointIndex)
+        assertEquals(2, checks.getValue("bio-repro-33").pointIndex)
+        assertTrue(checks.getValue("bio-repro-32").explanation.contains("not an absolute barrier"))
+        assertTrue(checks.getValue("bio-repro-33").explanation.contains("qualified advice"))
     }
 
 }
