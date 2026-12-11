@@ -10,6 +10,7 @@ class WaecBiologyActivityRoutesTest {
             "Reproduction must expose its WAEC practical and specimen activities",
             "bio-reproduction" in WaecBiologyActivityRoutes.supportedTopicIds
         )
+        assertTrue("WAEC conjugation observation must be registered", "conjugation-observation" in WaecBiologyActivityRoutes.reproductionPracticalActivityIds)
     }
 
     @Test
