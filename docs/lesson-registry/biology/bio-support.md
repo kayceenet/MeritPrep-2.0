@@ -105,7 +105,7 @@ The shared `AssessmentEngine` already preserves objective IDs and remaps distrac
 | Relate the response of plants to the stimuli of light, water, gravity and touch. | `jamb-bio-b6-o4` | Objective 4, points 1–3; `bio-supp-10`–`-12` | `bio-sup-002`, `-003`, `-017`, `-018` | Root/shoot gravitropism; plant responses to touch |
 | Identify the regions of growth in roots and shoots and the roles of auxins in tropism. | `jamb-bio-b6-o5` | Objective 5, points 1–3; `bio-supp-13`–`-15` | `bio-sup-014`, `-015`, `-019` | Root/shoot gravitropism with auxin redistribution and differential elongation |
 | Relate the location of chitin, cartilage and bone to their supporting function. | `jamb-bio-b6-o6` | Objective 6, points 1–3; `bio-supp-16`–`-18` | `bio-sup-005`, `-020` | Chitin, cartilage and bone |
-| Relate the structure and general layout of the mammalian skeleton to its supportive, locomotive and respiratory function. | `jamb-bio-b6-o7` | Objective 7, points 1–3; `bio-supp-19`–`-21` | `bio-sup-010`, `-021` | Mammalian skeleton layout |
+| Relate the structure and the general layout of the mammalian skeleton to their supportive, locomotive and respiratory function. | `jamb-bio-b6-o7` | Objective 7, points 1–3; `bio-supp-19`–`-21` | `bio-sup-010`, `-021` | Mammalian skeleton layout |
 | Differentiate types of joints using appropriate examples. | `jamb-bio-b6-o8` | Objective 8, points 1–3; `bio-supp-22`–`-24` | `bio-sup-009`, `-022` | Joint types and movement |
 | Apply the protective, supportive, locomotive and respiratory functions of the skeleton to the well being of the animal. | `jamb-bio-b6-o9` | Objective 9, points 1–3; `bio-supp-25`–`-27` | `bio-sup-008`, `-023` | Skeleton and breathing |
 
