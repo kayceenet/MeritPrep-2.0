@@ -13,14 +13,14 @@ The lesson has **eight local teaching blocks**, not eight official JAMB syllabus
 - 8 local teaching blocks.
 - 28 teaching points.
 - 28 worked Examples, each surfaced in the dedicated Examples pillar with an examination-focus note.
-- 29 immediate concept checks.
+- 30 immediate concept checks.
 - 11 separately identified official JAMB candidate outcomes.
-- 37 original JAMB-style questions, with 111 option-specific distractor explanations.
+- 38 original JAMB-style questions, with 114 option-specific distractor explanations.
 - 13 separate WAEC structured-theory tasks, with saved responses and marking-point guidance, now routed into the B7 Quiz stage.
 - 9 selectable Context cases mapped across all 11 official outcomes, with 18 targeted wrong-option explanations.
 - Existing five-task Project retained. The Examples pillar now presents all 28 worked applications separately from Concepts. The Virtual Lab has distinct flower-reproduction sequence, flower-dissection/pollination, fertilisation/development and WAEC pollen-tube/specimen practical activities.
 
-The JAMB objective bank, WAEC structured-theory bank and immediate concept checks are separate assessment sets. The 37-item JAMB bank does not replace the 29 immediate concept checks or the 13 WAEC theory tasks, and none alone constitutes a complete B7 examination assessment.
+The JAMB objective bank, WAEC structured-theory bank and immediate concept checks are separate assessment sets. The 38-item JAMB bank does not replace the 29 immediate concept checks or the 13 WAEC theory tasks, and none alone constitutes a complete B7 examination assessment.
 
 ## 2. Official JAMB statement-to-lesson crosswalk
 
@@ -32,7 +32,7 @@ Primary syllabus reference: [JAMB IBASS Biology syllabus](https://ibass.jamb.gov
 | `jamb-bio-b7-o2` | Apply natural vegetative propagation in crop production and multiplication. | 3: natural vegetative propagation | `bio-repro-07`–`09` | `bio-rep-011`, `-014`, `-018` | Potato tuber eyes |
 | `jamb-bio-b7-o3` | Apply grafting, budding and layering in agricultural practices. | 4: artificial vegetative propagation | `bio-repro-10`–`12` | `bio-rep-012`, `-015`, `-019` | Citrus scion/rootstock graft |
 | `jamb-bio-b7-o4` | Relate parts of a flower to their functions and reproductive process. | 5: flower structure, pollination and fertilisation | `bio-repro-13`–`15` | `bio-rep-004`–`006` | Controlled pollination; pollen-tube sequence |
-| `jamb-bio-b7-o5` | Deduce the advantages of cross-pollination. | 6: cross-pollination advantages | `bio-repro-16` | `bio-rep-013`, `-020` | Controlled cross-pollination and genetic variation |
+| `jamb-bio-b7-o5` | Deduce the advantages of cross-pollination. | 6: cross-pollination advantages | `bio-repro-16` | `bio-rep-013`, `-020`, `-038` | Cross-pollination definition, genetic advantage, and protandry/dichogamy |
 | `jamb-bio-b7-o6` | Deduce the different types of placentation that develop into simple, aggregate, multiple and succulent fruits. | 6: placentation and fruit classification | `bio-repro-17`–`18` | `bio-rep-016`, `-017`, `-021` | Tomato ovary/axile placentation and fruit development |
 | `jamb-bio-b7-o7` | Differentiate between male and female reproductive organs. | 7: male and female mammalian systems | `bio-repro-19`–`21` | `bio-rep-026`, `-030`, `-031` | Mammalian reproductive-organ model |
 | `jamb-bio-b7-o8` | Relate their structure and function to the production of offspring. | 7: reproductive ducts, gonads and hormonal control | `bio-repro-19`–`21` | `bio-rep-009`, `-023`, `-027`, `-032`, `-033` | Mammalian organ-function and transport case |
@@ -46,7 +46,7 @@ Keep these distinctions explicit: sexual reproduction is defined by gamete fusio
 
 ## 3. Question-bank mapping and assessment depth
 
-The 37 questions are original MeritPrep practice items, not reproduced official JAMB past questions. Each item has one official outcome ID and three explanations for its incorrect options. Regression tests assert the exact IDs, all eleven outcome IDs, item-to-outcome assignments and complete distractor-feedback keys.
+The 38 questions are original MeritPrep practice items, not reproduced official JAMB past questions. Each item has one official outcome ID and three explanations for its incorrect options. Regression tests assert the exact IDs, all eleven outcome IDs, item-to-outcome assignments and complete distractor-feedback keys.
 
 | Question IDs | Assessed concept | Official outcome ID |
 |---|---|---|
@@ -62,7 +62,7 @@ The 37 questions are original MeritPrep practice items, not reproduced official 
 | `bio-rep-010`, `-024`, `-025` | Placental exchange, folate timing and harmful exposures | o10 |
 | `bio-rep-028`, `-029`, `-036`, `-037` | IVF application, contraception mechanisms and STI prevention | o11 |
 
-Current question counts by official outcome: o1=4, o2=3, o3=3, o4=3, o5=2, o6=3, o7=3, o8=5, o9=4, o10=3, o11=4. Every official outcome now has at least two direct practice items. Mapping still does not establish full syllabus depth or independent academic approval.
+Current question counts by official outcome: o1=4, o2=3, o3=3, o4=3, o5=3, o6=3, o7=3, o8=5, o9=4, o10=3, o11=4. Every official outcome now has at least two direct practice items. Mapping still does not establish full syllabus depth or independent academic approval.
 
 ## 4. Lesson-stage and practical evidence
 
@@ -75,11 +75,11 @@ The existing implementation already has distinct reproduction learning assets in
 - **WAEC practical preparation:** specimen practice includes catfish eggs, domestic fowl egg, uterus/foetus and flowering-plant ovary comparisons, plus specimen classification, egg structures and habitat interpretation. Other practical resources cover reproductive organs, bird-egg structures, placenta, flower pollination, pollen germination, embryo development, fruit structure and dispersal.
 - **Quiz:** the JAMB objective bank remains separate from the 13 WAEC structured-theory tasks in `BiologyTheoryBank`. The Quiz stage now calls `BiologyTheoryTopicPractice(topicId)` for mapped WAEC theory tasks that do not already have a dedicated topic-specific theory panel. The exclusion set prevents duplicate panels for Growth, Heredity, Coordination, Interactions, Evolution Evidence and Biomes.
 
-Regression tests assert the eight teaching-block / 28-point / 28-Example / 29-check inventory, the eleven-outcome official syllabus map, immediate concept-check linkage for every teaching point, unique check IDs, valid answers and distractor feedback; project checklist and reasoning requirements; pollen-tube lab stage order and prerequisite gating; WAEC reproductive specimen/practical data coverage; and nine Context cases covering all eleven official outcomes with 18 targeted distractor explanations; the 28 worked Examples and exam-focus notes; the Virtual Lab-only placement of the flower explorer; the single WAEC supplemental dispatch from the lesson Lab stage; and the availability of the 13 B7 WAEC theory tasks through the Quiz route without duplicating dedicated WAEC theory panels in other lessons.
+Regression tests assert the eight teaching-block / 28-point / 28-Example / 30-check inventory, the eleven-outcome official syllabus map, immediate concept-check linkage for every teaching point, unique check IDs, valid answers and distractor feedback; project checklist and reasoning requirements; pollen-tube lab stage order and prerequisite gating; WAEC reproductive specimen/practical data coverage; and nine Context cases covering all eleven official outcomes with 18 targeted distractor explanations; the 28 worked Examples and exam-focus notes; the Virtual Lab-only placement of the flower explorer; the single WAEC supplemental dispatch from the lesson Lab stage; and the availability of the 13 B7 WAEC theory tasks through the Quiz route without duplicating dedicated WAEC theory panels in other lessons.
 
 ## 5. Verification and release boundaries
 
-The B7 bank contains 37 questions and 111 option-specific distractor explanations. Nine Context cases cover all eleven official JAMB outcomes and contain 18 targeted distractor explanations. The global Biology bank contains 372 questions with 93 correct answers in each option position. Exact-head Android CI passed on `6b06055f9fccc5421933cf262158d55147a00124` in [run 48708301516](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48708301516): unit-test stage passed, debug APK build succeeded and artifact upload completed. Artifact `MeritPrep-debug-apk` ID `16484987376`, size 21,013,492 bytes, SHA-256 `0f3f513bf1a28b664246d0a3a3c5b5c83e3841492e2d222b41f8533bc4d52a5b`. This verifies the tested source head only; device acceptance remains open.
+The B7 bank contains 37 questions and 111 option-specific distractor explanations. Nine Context cases cover all eleven official JAMB outcomes and contain 18 targeted distractor explanations. The global Biology bank contains 376 questions with 94 correct answers in each option position. Exact-head Android CI passed on `6b06055f9fccc5421933cf262158d55147a00124` in [run 48708301516](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48708301516): unit-test stage passed, debug APK build succeeded and artifact upload completed. Artifact `MeritPrep-debug-apk` ID `16484987376`, size 21,013,492 bytes, SHA-256 `0f3f513bf1a28b664246d0a3a3c5b5c83e3841492e2d222b41f8533bc4d52a5b`. This verifies the tested source head only; device acceptance remains open.
 
 This is implementation traceability, not a claim that every syllabus requirement has been independently certified. Full academic review, WAEC primary-source verification, resource-rights review and phone/tablet acceptance remain open. The question bank is not a mastery or syllabus-completion claim.
 
