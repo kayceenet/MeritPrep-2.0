@@ -234,7 +234,6 @@ internal object TopicScenarioLibrary {
         )
         else -> null
     }
-}
 
     fun findAll(id: String): List<TopicScenario> {
         val first = find(id) ?: return emptyList()
@@ -358,6 +357,8 @@ internal object TopicScenarioLibrary {
             )
         )
     }
+}
+
 
 @Composable
 fun TopicScenarioActivity(topicId: String): Boolean {
