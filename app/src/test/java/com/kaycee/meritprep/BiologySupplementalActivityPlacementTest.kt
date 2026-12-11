@@ -15,6 +15,11 @@ class BiologySupplementalActivityPlacementTest {
     }
 
     @Test
+    fun reproductionFlowerExplorerIsReservedForTheVirtualLab() {
+        assertFalse(BiologySupplementalActivityPlacement.showInExamples("bio-reproduction"))
+    }
+
+    @Test
     fun otherSupplementalActivitiesRemainAvailableInExamples() {
         assertTrue(BiologySupplementalActivityPlacement.showInExamples("bio-nutrition"))
         assertTrue(BiologySupplementalActivityPlacement.showInExamples("bio-growth"))
