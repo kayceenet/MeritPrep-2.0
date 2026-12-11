@@ -4,14 +4,15 @@
 
 **Repository:** kayceenet/MeritPrep-2.0  
 **Working branch:** content/jamb-syllabus-depth-phase-1  
-**Last successful exact-head CI:** run [48758970623](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48758970623) passed on `70873224ae1bc7907ab6dc25fe78e34a1b4ec515`: 738 unit tests, debug APK build and artifact upload. Artifact `MeritPrep-debug-apk`, ID `16509400637`, 21,047,124 bytes, SHA-256 `54a336aad00df4a1b8f9584dc74cb177a082d580203a9c16378786dcc2bef01d`. The documentation refresh below changes the branch head and requires another exact-head CI run. **Current task:** `BIO-B8-GROWTH-STATEMENT-AND-ACADEMIC-REVIEW-001`.
+**Last successful exact-head CI:** run [48758970623](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48758970623) passed on `70873224ae1bc7907ab6dc25fe78e34a1b4ec515`: 738 unit tests, debug APK build and artifact upload. Artifact `MeritPrep-debug-apk`, ID `16509400637`, 21,047,124 bytes, SHA-256 `54a336aad00df4a1b8f9584dc74cb177a082d580203a9c16378786dcc2bef01d`. Later B8 source and regression-test commits are not covered by that run. Push CI [48775907509](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48775907509) is pending on test commit `70a6ba8188a71a7063f4e75d7a8dbfa7c680aeae`; this documentation refresh will require exact-head CI again. **Current task:** `BIO-B8-GROWTH-STATEMENT-AND-ACADEMIC-REVIEW-001`.
 
 ## Current work item
 
 - **Task ID:** BIO-B8-GROWTH-STATEMENT-AND-ACADEMIC-REVIEW-001
-- **Status:** Continue from the existing Growth lesson; do not rebuild or recount its completed assets. A missing Context-stage case was identified and added: one data-based nursery investigation now maps to all four direct B8 objectives and tests germination percentages, oxygen limitation, epigeal/hypogeal mechanisms and dry-mass reasoning. The remaining B8 audit is to validate this case alongside the seven direct checks, five mapped JAMB questions, Examples, Virtual Lab and 26-mark Project. Keep the 19 supporting/cross-topic Quiz items separate from direct B8 coverage.
+- **Status:** Existing lesson and counts preserved. The B8 matrix and official JAMB wording were checked against the repository's cited IBASS source. Audited all seven direct checks and five mapped JAMB items, plus the integrated Context case. Found three weak/repetitive distractor-feedback sets in `bio-growth-07`, `-08` and `-09`; replaced them with separate explanations addressing each incorrect option and added a targeted regression test. No IDs, question counts, objective mappings, activities or project records were changed. Exact-head CI is pending.
 - **Subject / lesson:** Biology / `bio-growth` (JAMB B8 Growth and Development).
-- **First action:** inspect the existing B8 statement matrix and exact official JAMB wording, then audit the direct checks and five question mappings for scientific accuracy and adequate application. Preserve the existing 39-check inventory and stable IDs unless a documented content gap is found.
+- **Completed in this batch:** `bio-growth-01`, `-04`, `-05`, `-28`, `-07`, `-08`, `-09`; `bio-grow-001`, `-004`, `-006`, `-023`, `-024`; the all-four-objective nursery Context case.
+- **Next action:** verify the exact-head CI for the feedback correction and documentation refresh. Then complete the stage-level audit of Examples, Virtual Lab and the 26-mark Project, preserving the 39-check inventory and keeping the 19 supporting/cross-topic Quiz items separate from direct B8 coverage.
 - **External blockers:** current WAEC Nigeria primary-syllabus confirmation, independent Biology review, rights validation and physical phone/tablet acceptance remain open for B7 and B8.
 
 ## Last completed implementation batch — B7 Reproduction
