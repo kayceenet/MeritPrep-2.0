@@ -1207,6 +1207,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     if (topicId == "bio-biomes") NigerianBiomesDataInterpretationAssessment()
                     if (topicId == "bio-biomes") NigerianBiomesWaecTheoryPractice()
                     if (topicId == "bio-biomes") NigerianBiomesWaecFieldPractical()
+                    if (BiologyWaecObjectiveRoutes.hasObjectivePractice(topicId)) BiologyWaecObjectivePractice()
                     val objectivePracticeQuestions = topicQuestionBank.filter { it.syllabusObjectiveIds.isNotEmpty() }
                     if (objectivePracticeQuestions.isNotEmpty()) {
                         ObjectivePracticePanel(topic.id, objectivePracticeQuestions)
