@@ -46,6 +46,15 @@ class BiologyWaecObjectiveBankTest {
         }
     }
 
+
+    @Test
+    fun reproductionWaecObjectivePracticeIsAvailableInQuizAndQuickStudyOnly() {
+        assertTrue(BiologyWaecObjectiveRoutes.hasObjectivePractice("bio-reproduction"))
+        assertFalse(BiologyWaecObjectiveRoutes.hasObjectivePractice("bio-growth"))
+        assertFalse(BiologyWaecObjectiveRoutes.hasObjectivePractice("bio-heredity"))
+        assertFalse(BiologyWaecObjectiveRoutes.hasObjectivePractice("chem-reactions"))
+    }
+
     @Test
     fun globalWaecObjectiveModeUsesATopicDrillAndDoesNotClaimToBeAFullMock() {
         val mode = CbtMode.WAEC_OBJECTIVE
