@@ -1,6 +1,8 @@
 package com.kaycee.meritprep
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
@@ -14,6 +16,7 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -209,12 +212,11 @@ object LearningCatalog {
             "bio-excretion", "Excretion and osmoregulation", "BIO",
             "Cells produce waste products as they carry out metabolism. If these substances accumulate, they can damage cells or disturb the internal environment. Organisms therefore remove metabolic wastes and regulate water and ion balance. This lesson separates excretion from egestion and compares the excretory structures of different organisms.",
             listOf(
-                "Define excretion and distinguish it from egestion",
-                "Identify major metabolic waste products",
-                "Compare excretory structures in selected organisms",
-                "Describe the main parts of a mammalian kidney and nephron",
-                "Explain ultrafiltration and selective reabsorption",
-                "Explain the role of the kidney in water and salt balance"
+                "Define excretion, explain its significance and distinguish it from egestion and secretion",
+                "Identify excretory structures in selected organisms and relate their structures to functions",
+                "Relate kidney and nephron structure to ultrafiltration, selective reabsorption and osmoregulation",
+                "Identify the excretory products and functions of the lungs and skin",
+                "Explain the biological and economic importance of plant excretory products"
             ),
             listOf(
                 "Excretion is not egestion" to "Excretion is the removal of metabolic waste products made by cells, such as carbon dioxide, urea and excess salts. Egestion is the removal of undigested material from the alimentary canal as faeces. Defaecation is not the same as excretion because faeces are not primarily metabolic waste. The lungs excrete carbon dioxide and water vapour; the kidneys excrete urea, excess water and salts; the skin can excrete small amounts of water, salts and urea in sweat.",
@@ -234,12 +236,15 @@ object LearningCatalog {
             "bio-support", "Support and movement", "BIO",
             "A young plant bends towards a window, a grasshopper jumps, and a human arm lifts a bag. These movements depend on structures that support the body and systems that generate force. Plants use cell walls, tissues and growth responses; animals use skeletons, joints and muscles.",
             listOf(
-                "Explain how plants support their bodies",
-                "Describe tropic responses in plants",
-                "Compare hydrostatic skeletons, exoskeletons and endoskeletons",
-                "Identify major parts of the mammalian skeleton",
-                "Explain the roles of joints, tendons, ligaments and cartilage",
-                "Describe how antagonistic muscles produce movement"
+                "Explain why organisms need support and movement",
+                "Identify collenchyma, sclerenchyma, xylem fibres and phloem fibres as plant supporting tissues",
+                "Describe the distribution of supporting tissues in roots, stems and leaves",
+                "Distinguish tropic, tactic, nastic and sleep movements and relate responses to light, water, gravity and touch",
+                "Identify growth regions in roots and shoots and explain the role of auxins in tropism",
+                "Relate the locations and properties of chitin, cartilage and bone to support",
+                "Relate the mammalian skeleton to support, locomotion and respiration",
+                "Differentiate joint types using anatomical examples",
+                "Apply protective, supportive, locomotive and respiratory functions of the skeleton"
             ),
             listOf(
                 "Support in plants" to "Plants do not have bones. Their support comes from cell walls, turgor pressure and specialised tissues. Parenchyma cells can provide support when turgid; collenchyma provides flexible support in growing regions; sclerenchyma has thick, often lignified walls and provides strength; xylem also contributes support. When a plant wilts, loss of turgor reduces support and leaves or stems may droop.",
@@ -258,12 +263,14 @@ object LearningCatalog {
             "bio-reproduction", "Reproduction in plants and animals", "BIO",
             "Living organisms produce offspring, allowing their species to continue. Some organisms reproduce asexually from one parent; others reproduce sexually through the fusion of gametes. Flowering plants and mammals use different structures and processes, but both involve the transfer of genetic information to the next generation.",
             listOf(
-                "Distinguish sexual and asexual reproduction",
-                "Compare common methods of asexual reproduction",
-                "Identify the main parts of a flower and their functions",
-                "Explain pollination, fertilisation and seed formation",
-                "Describe the main organs of the mammalian reproductive systems",
-                "Explain fertilisation, implantation and early development in mammals"
+                "Differentiate asexual and sexual reproduction",
+                "Explain fission in Paramecium and budding in yeast",
+                "Apply natural vegetative propagation in crop production",
+                "Apply grafting, budding and layering in artificial propagation",
+                "Relate floral parts to their functions, pollination and fertilisation",
+                "Explain cross-pollination, placentation and fruit development",
+                "Differentiate male and female mammalian reproductive organs",
+                "Explain fertilisation, development, maternal influences, IVF and birth control"
             ),
             listOf(
                 "Why organisms reproduce" to "Reproduction is the biological process by which organisms produce offspring. It is not required for an individual organism to stay alive, but it is essential for the continuation of a species. Asexual reproduction usually involves one parent and no fusion of gametes; offspring are genetically very similar to the parent, apart from mutations. Sexual reproduction involves the fusion of male and female gametes and produces genetically varied offspring.",
@@ -283,14 +290,13 @@ object LearningCatalog {
             "bio-growth", "Growth and development", "BIO",
             "A seed becomes a seedling, a child becomes an adult, and a young shoot grows towards light. Growth increases size or dry mass; development involves changes in form and function as an organism matures. This lesson explains how cells divide, enlarge and specialise, and how seeds begin a new plant.",
             listOf(
-                "Distinguish growth from development",
-                "Identify the main processes responsible for growth",
-                "Describe the regions of growth in a plant root and shoot",
-                "Explain the conditions needed for seed germination",
-                "Compare epigeal and hypogeal germination",
-                "Describe selected roles of plant growth regulators",
-                "Describe the cell cycle and the stages of mitosis",
-                "Compare mitosis and meiosis, including chromosome behaviour and chromosome number"
+                "Define growth and distinguish it from development",
+                "Explain the conditions necessary for seed germination and relate them to seedling growth",
+                "Differentiate epigeal and hypogeal germination using cotyledon position and embryonic-axis growth",
+                "Explain the cell cycle, including G1, S and G2 phases, and describe the stages, products and significance of mitosis",
+                "Explain meiosis, homologous chromosome pairing, crossing over and chromosome reduction",
+                "Identify regions of growth in roots and shoots and explain how growth is measured",
+                "Explain the roles of plant growth regulators and tropic responses"
             ),
             listOf(
                 "Growth and development are related but different" to "Growth is a relatively permanent increase in size, dry mass or cell number. Development includes the changes in structure and function that occur as an organism matures, including differentiation and the formation of specialised tissues. An organism can develop without a large increase in size at every moment. Dry mass is often a better measure of growth than fresh mass because fresh mass changes with water content.",
@@ -311,13 +317,14 @@ object LearningCatalog {
             "bio-coordination", "Coordination, control and homeostasis", "BIO",
             "When a ball moves towards your face, you blink and move your head before you have time to think about it. When your body becomes hot, sweating helps cool you. These responses depend on coordination: detecting changes, processing information and activating effectors. This lesson introduces the nervous and endocrine systems and explains how the body keeps internal conditions within suitable limits.",
             listOf(
-                "Explain the meaning of coordination and homeostasis",
-                "Identify the main parts of the nervous system",
-                "Describe a reflex arc",
-                "Relate sense organs to the stimuli they detect",
-                "Compare nervous and hormonal coordination",
-                "Explain selected roles of endocrine glands and hormones",
-                "Describe how the body regulates temperature and water balance"
+                "Explain the structure and functions of the central nervous system",
+                "Identify the components and functions of the peripheral nervous system and explain nerve impulse transmission",
+                "Illustrate reflex arcs and distinguish reflex, voluntary and conditioned responses",
+                "Relate the skin, nose, tongue, eye and ear to the stimuli they detect and selected defects",
+                "Locate the major endocrine glands and relate their hormones to functions",
+                "Explain the effects of auxins, gibberellins, cytokinins and ethylene",
+                "Explain hormonal feedback in blood glucose and water balance",
+                "Explain thermoregulation and salt-water homeostasis"
             ),
             listOf(
                 "Coordination and homeostasis" to "Coordination is the organised control of activities in an organism. Receptors detect stimuli; coordination centres process information; effectors such as muscles or glands produce responses. Homeostasis is the regulation of internal conditions within suitable limits despite external or internal changes. Examples include regulation of body temperature, blood glucose and water balance. Homeostasis involves monitoring and negative feedback, not keeping every value perfectly constant.",
@@ -337,11 +344,10 @@ object LearningCatalog {
             "bio-ecology-factors", "Factors affecting the distribution of organisms", "BIO",
             "A mangrove crab, a rainforest tree and a grassland ant do not occur everywhere. Their distribution depends on the conditions they can tolerate and the resources they need. Ecology studies how organisms interact with one another and with their environment. This lesson explains the physical and living factors that influence where organisms are found.",
             listOf(
-                "Define ecology, habitat, population, community and ecosystem",
-                "Distinguish abiotic from biotic environmental factors",
-                "Explain how selected environmental factors affect distribution",
-                "Identify instruments used to measure field conditions",
-                "Explain limiting factors and tolerance ranges"
+                "Explain how temperature, rainfall, humidity, wind and altitude affect organism distribution",
+                "Explain the effects of salinity, turbidity, pH and soil conditions",
+                "Select and use instruments to measure abiotic environmental factors",
+                "Explain how biotic interactions and human activities influence distribution"
             ),
             listOf(
                 "Ecology: organisms and their environment" to "Ecology is the study of interactions among organisms and between organisms and their physical environment. A habitat is the place where an organism lives. A population is a group of organisms of the same species living in an area at a particular time. A community consists of populations of different species in an area. An ecosystem includes the community and the non-living environment interacting as a system.",
@@ -605,11 +611,12 @@ object LearningCatalog {
             "bio-evolution-evidence", "Evidence and trends in evolution", "BIO",
             "Scientists do not rely on one observation to explain evolution. Fossils, comparative anatomy, embryology, DNA and the geographical distribution of organisms provide different kinds of evidence. When several independent lines of evidence support the same explanation, confidence in common ancestry and evolutionary change becomes stronger.",
             listOf(
-                "Explain how fossils provide evidence of past life and change",
-                "Distinguish homologous, analogous and vestigial structures",
-                "Describe evidence from embryology and molecular biology",
-                "Explain how geographical distribution supports evolutionary explanations",
-                "Identify broad evolutionary trends without treating evolution as a ladder of progress"
+                "Explain how fossil records provide evidence of past life, extinction and evolutionary change",
+                "Use comparative anatomy to distinguish homologous, analogous and vestigial structures",
+                "Explain how comparative physiology and functional similarities contribute to evidence of evolution",
+                "Describe embryological evidence and interpret similarities in early development accurately",
+                "Explain genetic and molecular evidence for evolutionary relationships, including mutation",
+                "Trace broad evolutionary trends in plants and animals and integrate independent evidence"
             ),
             listOf(
                 "The fossil record" to "Fossils are preserved remains, impressions or traces of organisms from the past. They occur in sedimentary rocks and other materials such as amber or ice. Fossils show that organisms have changed through geological time, that some species became extinct and that different forms existed in different periods. The fossil record is incomplete because fossilisation is uncommon and many fossils have been destroyed, altered or not yet discovered. Rock layers and radiometric dating help scientists estimate the ages of fossils and surrounding rocks.",
@@ -701,13 +708,20 @@ internal enum class LessonStage(val label: String, val subtitle: String, val sho
     QUIZ("Mastery Quiz", "Demonstrate understanding and correct misconceptions", "Quiz")
 }
 
-/**
- * Lesson pillars are open for exploration and revision. Completion evidence is
- * still recorded independently; project verification and mastery assessment
- * remain the gates for their own outcomes, not for accessing learning content.
- */
-@Suppress("UNUSED_PARAMETER")
-internal fun isLessonStageUnlocked(target: LessonStage, completed: Set<LessonStage>): Boolean = true
+/** A pillar is available only after every preceding pillar has been completed. */
+internal fun isLessonStageUnlocked(target: LessonStage, completed: Set<LessonStage>): Boolean {
+    val targetIndex = LessonStage.entries.indexOf(target)
+    return LessonStage.entries.take(targetIndex).all { it in completed }
+}
+internal fun hasPassedLessonMastery(scorePercent: Int): Boolean = scorePercent > 80
+internal fun arePreviousCourseLessonsComplete(index: Int, completedTopicIds: Set<String>, orderedTopicIds: List<String>): Boolean =
+    index in orderedTopicIds.indices && orderedTopicIds.take(index).all { it in completedTopicIds }
+internal fun isCourseTopicUnlocked(topicId: String, completedTopicIds: Set<String>, orderedTopicIds: List<String>): Boolean {
+    val index = orderedTopicIds.indexOf(topicId)
+    return index >= 0 && (topicId in completedTopicIds || arePreviousCourseLessonsComplete(index, completedTopicIds, orderedTopicIds))
+}
+internal fun isDeepObjectiveComplete(checkIds: List<String>, completedCheckIds: Set<String>): Boolean =
+    checkIds.isNotEmpty() && checkIds.all { it in completedCheckIds }
 
 @Composable
 fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: () -> Unit = {}) {
@@ -720,11 +734,19 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
     var noteText by remember(topicId) { mutableStateOf(runCatching { database.getNoteBody(noteId).orEmpty() }.getOrDefault("")) }
     var noteSaved by remember(topicId) { mutableStateOf(false) }
     var noteEditorOpen by remember(topicId) { mutableStateOf(false) }
+    var headerActionsExpanded by remember(topicId) { mutableStateOf(false) }
+    var lessonModesExpanded by remember(topicId) { mutableStateOf(false) }
+    val lessonBodyScroll = rememberScrollState()
     var exerciseIndex by remember(topicId) { mutableIntStateOf(0) }
     var exerciseSelections by remember(topicId) { mutableStateOf<Map<String, Int>>(emptyMap()) }
     var exerciseChecked by remember(topicId) { mutableStateOf(false) }
     var exerciseComplete by remember(topicId) { mutableStateOf(false) }
     var projectChecksPassed by remember(topicId) { mutableStateOf(false) }
+    var projectReasoningPassed by remember(topicId) { mutableStateOf(false) }
+    var topicSpecificProjectPassed by remember(topicId) { mutableStateOf(topicId != "bio-support" && topicId != "bio-reproduction" && topicId != "bio-populations") }
+    LaunchedEffect(projectReasoningPassed, topicSpecificProjectPassed) {
+        projectChecksPassed = projectReasoningPassed && topicSpecificProjectPassed
+    }
     var stage by remember(topicId) {
         mutableStateOf(
             runCatching {
@@ -777,6 +799,37 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
         return
     }
 
+    val orderedCourseTopicIds = remember(topic.subjectCode) {
+        if (topic.subjectCode == "BIO") {
+            BiologyCurriculum.units.mapNotNull { it.lessonId }
+        } else {
+            LearningCatalog.forSubject(topic.subjectCode).filterNot { it.isSyllabusOutline }.map { it.id }
+        }
+    }
+    val completedCourseTopicIds = remember(topic.subjectCode, topicId) {
+        orderedCourseTopicIds.filter { id -> runCatching { database.isLessonCompleted(id) }.getOrDefault(false) }.toSet()
+    }
+    val courseTopicUnlocked = isCourseTopicUnlocked(topicId, completedCourseTopicIds, orderedCourseTopicIds)
+    if (!courseTopicUnlocked) {
+        val nextRequiredTopic = orderedCourseTopicIds.firstOrNull { it !in completedCourseTopicIds }
+        Column(
+            Modifier.fillMaxSize().padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = androidx.compose.ui.Alignment.Start
+        ) {
+            Text("LOCKED", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+            Text("Lesson locked", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text("Complete the earlier lessons in this subject before opening this lesson. This keeps the course sequence intact, including when a lesson is opened from Search, bookmarks, notes or another shortcut.")
+            nextRequiredTopic?.let { requiredId ->
+                LearningCatalog.find(requiredId)?.let { required ->
+                    Text("Next lesson to complete: ${required.title}", fontWeight = FontWeight.SemiBold)
+                }
+            }
+            Button(onClick = onBack) { Text("Return to course") }
+        }
+        return
+    }
+
     val stages = LessonStage.entries
     val stageIndex = stages.indexOf(stage)
     val progressNoteId = "lesson-pillar-progress-" + topicId
@@ -784,33 +837,48 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
         runCatching { JSONObject(database.getNoteBody(progressNoteId) ?: "{}") }.getOrElse { JSONObject() }
     }
     var completedStages by remember(topicId) {
-        mutableStateOf(
-            buildSet {
+        mutableStateOf(buildSet {
+            if (completed) addAll(LessonStage.entries) else {
                 val saved = restoredPillars.optJSONArray("completedStages")
-                if (completed) addAll(LessonStage.entries) else if (saved != null) for (index in 0 until saved.length()) {
-                    runCatching { LessonStage.valueOf(saved.optString(index)) }.getOrNull()?.let { add(it) }
+                val savedSet = buildSet {
+                    if (saved != null) for (index in 0 until saved.length()) {
+                        runCatching { LessonStage.valueOf(saved.optString(index)) }.getOrNull()?.let { add(it) }
+                    }
                 }
+                addAll(LessonStage.entries.takeWhile { it in savedSet })
             }
-        )
+        })
     }
-    LaunchedEffect(topicId, stage, completedStages) {
-        val saved = JSONArray()
-        stages.filter { it in completedStages }.forEach { saved.put(it.name) }
+    var completedConceptCheckIds by remember(topicId) {
+        mutableStateOf(buildSet {
+            val saved = restoredPillars.optJSONArray("completedConceptCheckIds")
+            if (saved != null) for (index in 0 until saved.length()) add(saved.optString(index))
+        })
+    }
+    var topicConceptCheckComplete by remember(topicId) { mutableStateOf(restoredPillars.optBoolean("topicConceptCheckComplete", false)) }
+    val deepObjectives = remember(topicId) { JambBiologyDeepContent.forTopic(topicId) }
+    val conceptsComplete = if (deepObjectives.isNotEmpty()) {
+        deepObjectives.all { objective -> isDeepObjectiveComplete(objective.checks.map { it.id }, completedConceptCheckIds) }
+    } else topicConceptCheckComplete
+
+    LaunchedEffect(topicId, stage, completedStages, completedConceptCheckIds, topicConceptCheckComplete) {
+        val savedStages = JSONArray()
+        stages.filter { it in completedStages }.forEach { savedStages.put(it.name) }
+        val savedChecks = JSONArray()
+        completedConceptCheckIds.sorted().forEach { savedChecks.put(it) }
         runCatching {
-            database.saveNote(
-                progressNoteId,
-                topicId,
-                topic.title + " classroom progress",
-                JSONObject().put("completedStages", saved).put("activeStage", stage.name).toString()
-            )
+            database.saveNote(progressNoteId, topicId, topic.title + " classroom progress",
+                JSONObject().put("completedStages", savedStages)
+                    .put("completedConceptCheckIds", savedChecks)
+                    .put("topicConceptCheckComplete", topicConceptCheckComplete)
+                    .put("activeStage", stage.name).toString())
         }
     }
     fun markStageComplete(target: LessonStage) {
-        val updated = completedStages + target
-        completedStages = updated
-        val saved = JSONArray()
-        stages.filter { it in updated }.forEach { saved.put(it.name) }
-        runCatching { database.saveNote(progressNoteId, topicId, topic.title + " classroom progress", JSONObject().put("completedStages", saved).toString()) }
+        if (!isLessonStageUnlocked(target, completedStages)) return
+        if (target == LessonStage.CONCEPT && !conceptsComplete) return
+        if (target == LessonStage.PROJECT && !projectChecksPassed) return
+        completedStages = completedStages + target
         if (stage == target) stage = stages.getOrNull(stages.indexOf(target) + 1) ?: target
     }
     LaunchedEffect(topicId, completedStages) {
@@ -854,31 +922,43 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
     val exercisePercent = if (practiceQuestions.isEmpty()) 0 else exerciseScore * 100 / practiceQuestions.size
     val completion = if (completed) 100 else completedStages.size * 100 / stages.size
 
+    val headerCompact = lessonBodyScroll.value > 56
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.fillMaxWidth().animateContentSize().padding(horizontal = 16.dp, vertical = if (headerCompact) 5.dp else 12.dp), verticalArrangement = Arrangement.spacedBy(if (headerCompact) 3.dp else 8.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = "Back to syllabus") }
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text(topic.subjectCode + "  •  JAMB / WAEC CLASSROOM", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-                    Text(topic.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 2)
-                    Text((stageIndex + 1).toString() + " / " + stages.size + " learning pillars", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    AnimatedVisibility(visible = !headerCompact) {
+                        Text(topic.subjectCode + "  •  JAMB / WAEC CLASSROOM", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                    }
+                    Text(topic.title, style = if (headerCompact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = if (headerCompact) 1 else 2)
+                    AnimatedVisibility(visible = !headerCompact) {
+                        Text((stageIndex + 1).toString() + " / " + stages.size + " learning pillars", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
-                IconButton(onClick = onOpenCalculators) { Icon(Icons.Default.Calculate, contentDescription = "Scientific calculator") }
-                IconButton(onClick = { noteEditorOpen = true }) {
-                    Icon(Icons.Default.Edit, contentDescription = "Save or edit lesson note")
+                Box {
+                    IconButton(onClick = { headerActionsExpanded = true }) { Icon(Icons.Default.MoreVert, contentDescription = "Lesson actions") }
+                    DropdownMenu(expanded = headerActionsExpanded, onDismissRequest = { headerActionsExpanded = false }) {
+                        DropdownMenuItem(text = { Text(if (lessonModesExpanded) "Compact lesson modes" else "Expand lesson modes") }, onClick = { headerActionsExpanded = false; lessonModesExpanded = !lessonModesExpanded })
+                        DropdownMenuItem(text = { Text("Scientific calculator") }, leadingIcon = { Icon(Icons.Default.Calculate, contentDescription = null) }, onClick = { headerActionsExpanded = false; onOpenCalculators() })
+                        DropdownMenuItem(text = { Text("Edit lesson note") }, leadingIcon = { Icon(Icons.Default.Edit, contentDescription = null) }, onClick = { headerActionsExpanded = false; noteEditorOpen = true })
+                        DropdownMenuItem(text = { Text(if (bookmarked) "Remove bookmark" else "Bookmark lesson") }, leadingIcon = { Icon(if (bookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder, contentDescription = null) }, onClick = {
+                            headerActionsExpanded = false
+                            val saved = runCatching { if (bookmarked) database.removeBookmark(topic.id) else database.bookmark(topic.id, "lesson") }.isSuccess
+                            if (saved) bookmarked = !bookmarked
+                        })
+                    }
                 }
-                IconButton(onClick = {
-                    val saved = runCatching {
-                        if (bookmarked) database.removeBookmark(topic.id) else database.bookmark(topic.id, "lesson")
-                    }.isSuccess
-                    if (saved) bookmarked = !bookmarked
-                }) { Icon(if (bookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder, contentDescription = if (bookmarked) "Remove bookmark" else "Save lesson") }
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(if (completed) "Lesson mastered" else completedStages.size.toString() + " of " + stages.size + " pillars completed", style = MaterialTheme.typography.labelMedium)
-                Text(completion.toString() + "%", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+            AnimatedVisibility(visible = !headerCompact) {
+                Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(if (completed) "Lesson mastered" else completedStages.size.toString() + " of " + stages.size + " pillars completed", style = MaterialTheme.typography.labelMedium)
+                        Text(completion.toString() + "%", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                    }
+                    LinearProgressIndicator(progress = { completion / 100f }, modifier = Modifier.fillMaxWidth())
+                }
             }
-            LinearProgressIndicator(progress = { completion / 100f }, modifier = Modifier.fillMaxWidth())
         }
 
         if (noteEditorOpen) {
@@ -910,7 +990,6 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
             )
         }
 
-        val lessonBodyScroll = rememberScrollState()
         LaunchedEffect(stage) {
             // Every pillar starts at its own heading rather than inheriting the
             // previous pillar's scroll offset.
@@ -920,7 +999,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
             val isTablet = maxWidth >= 720.dp
             val lessonContent: @Composable (Modifier) -> Unit = { contentModifier ->
             Column(
-                contentModifier.fillMaxWidth().verticalScroll(lessonBodyScroll).padding(horizontal = 16.dp, vertical = 14.dp),
+                contentModifier.fillMaxWidth().verticalScroll(lessonBodyScroll).padding(start = 16.dp, top = 14.dp, end = 16.dp, bottom = 112.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f))) {
@@ -931,8 +1010,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                 }
             }
 
-            AnimatedContent(targetState = stage, label = "lesson-pillar-transition") { activeStage ->
-                when (activeStage) {
+            when (stage) {
                 LessonStage.CONCEPT -> {
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -940,16 +1018,29 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                             ScientificContent(topic.introduction, style = MaterialTheme.typography.bodyLarge)
                         }
                     }
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Audio speed", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        listOf(0.6f, 0.8f, 1f, 1.2f, 1.5f).forEach { rate ->
-                            FilterChip(
-                                selected = speechRate == rate,
-                                onClick = { speechRate = rate; runCatching { speechEngine?.setSpeechRate(rate) } },
-                                label = { Text(rate.toString() + "×") }
-                            )
+                    Card(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("LESSON AUDIO", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                                Button(onClick = {
+                                    if (!speechReady) prepareLessonSpeech() else {
+                                        val narration = buildString {
+                                            append(topic.title).append(". ").append(topic.introduction).append(". ")
+                                            topic.objectives.forEach { append(it).append(". ") }
+                                            topic.sections.forEach { append(it.first).append(". ").append(it.second).append(". ") }
+                                        }
+                                        runCatching { speechEngine?.language = Locale.UK; speechEngine?.setSpeechRate(speechRate); speechEngine?.speak(narration, TextToSpeech.QUEUE_FLUSH, null, "lesson-" + topic.id) }
+                                    }
+                                }, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(if (speechReady) "Listen to lesson" else "Prepare audio") }
+                                OutlinedButton(onClick = { speechEngine?.stop() }, enabled = speechReady, modifier = Modifier.heightIn(min = 48.dp)) { Text("Stop") }
+                            }
+                            Text("Playback uses your device's installed text-to-speech voice.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                listOf(0.6f, 0.8f, 1f, 1.2f, 1.5f).forEach { rate -> FilterChip(selected = speechRate == rate, onClick = { speechRate = rate; runCatching { speechEngine?.setSpeechRate(rate) } }, label = { Text(rate.toString() + "×") }) }
+                            }
                         }
                     }
+
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
                             Text("What you will learn", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
@@ -963,62 +1054,52 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                             }
                         }
                     }
-                    topic.sections.forEachIndexed { index, section ->
-                        Card(Modifier.fillMaxWidth()) {
-                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text((index + 1).toString().padStart(2, '0'), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-                                Text(section.first, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                                ScientificContent(section.second, style = MaterialTheme.typography.bodyLarge)
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                                    TextButton(
-                                        onClick = {
-                                            if (!speechReady) {
-                                                prepareLessonSpeech()
-                                            } else {
-                                                runCatching {
-                                                    speechEngine?.setSpeechRate(speechRate)
-                                                    speechEngine?.speak(section.first + ". " + section.second, TextToSpeech.QUEUE_FLUSH, null, "section-" + topic.id + "-" + index)
+                    if (topicId == "bio-growth") GrowthSyllabusScopeCard()
+                    if (deepObjectives.isNotEmpty()) {
+                        JambBiologyDeepLessonPanel(topicId = topic.id, completedCheckIds = completedConceptCheckIds) { checkId ->
+                            completedConceptCheckIds = completedConceptCheckIds + checkId
+                        }
+                        } else {
+                        topic.sections.forEachIndexed { index, section ->
+                            Card(Modifier.fillMaxWidth()) {
+                                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Text((index + 1).toString().padStart(2, '0'), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                                    Text(section.first, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                                    ScientificContent(section.second, style = MaterialTheme.typography.bodyLarge)
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                                        TextButton(
+                                            onClick = {
+                                                if (!speechReady) {
+                                                    prepareLessonSpeech()
+                                                } else {
+                                                    runCatching {
+                                                        speechEngine?.setSpeechRate(speechRate)
+                                                        speechEngine?.speak(section.first + ". " + section.second, TextToSpeech.QUEUE_FLUSH, null, "section-" + topic.id + "-" + index)
+                                                    }
                                                 }
                                             }
-                                        }
-                                    ) { Text(if (speechReady) "Listen to this section" else "Prepare audio") }
+                                        ) { Text(if (speechReady) "Listen to this section" else "Prepare audio") }
+                                    }
+                                    if (index == 0) {
+                                        TopicEquationPanel(topicId)
+                                        TopicConceptQuickCheck(topic, topicConceptCheckComplete) { topicConceptCheckComplete = true }
+                                    }
+                                    TopicConceptInlineVisual(topicId, index, section.first)
                                 }
-                                if (index == 0) { TopicEquationPanel(topicId); TopicConceptQuickCheck(topic) }
-                                TopicConceptInlineVisual(topicId, index, section.first)
                             }
                         }
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(
-                            onClick = {
-                                if (!speechReady) {
-                                    prepareLessonSpeech()
-                                } else {
-                                    val narration = buildString {
-                                        append(topic.title).append(". ")
-                                        append(topic.introduction).append(". ")
-                                        topic.objectives.forEach { append(it).append(". ") }
-                                        topic.sections.forEach { append(it.first).append(". ").append(it.second).append(". ") }
-                                    }
-                                    runCatching {
-                                        speechEngine?.language = Locale.UK
-                                        speechEngine?.setSpeechRate(speechRate)
-                                        speechEngine?.speak(narration, TextToSpeech.QUEUE_FLUSH, null, "lesson-" + topic.id)
-                                    }
-                                }
-                            },
-                            modifier = Modifier.weight(1f)
-                        ) { Text(if (speechReady) "Listen to lesson" else "Prepare audio") }
-                        OutlinedButton(onClick = { speechEngine?.stop() }, enabled = speechReady) { Text("Stop") }
-                    }
-                    Text("Audio uses your device's text-to-speech voice. Offline playback depends on an installed voice.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
                 }
 
                 LessonStage.EXAMPLES -> {
+                    if (topicId == "bio-reproduction") JambBiologyReproductionExamplesStage()
+                    if (topicId == "bio-heredity") JambBiologyHeredityExamplesStage()
                     TopicWorkedExampleCard(topicId)
+                    if (topicId == "bio-biomes") NigerianBiomesWorkedExample()
                     TopicVisualisationGallery(topicId)
-                    BiologyInteractiveLessonActivity(topicId)
-                    BiologySupplementalLessonActivity(topicId)
+                    if (GrowthLessonActivityPlacement.showInteractiveDispatcherInExamples(topicId)) BiologyInteractiveLessonActivity(topicId)
+                    if (BiologySupplementalActivityPlacement.showInExamples(topicId)) BiologySupplementalLessonActivity(topicId)
                     ChemistryInteractiveLessonActivity(topicId)
                     ChemistrySupplementalLessonActivity(topicId)
                     PhysicsInteractiveLessonActivity(topicId)
@@ -1026,14 +1107,36 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                 }
 
                 LessonStage.APPLICATIONS -> {
-                    Text("Apply the idea to a realistic scientific situation. Decide what the evidence supports before revealing the explanation.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    val hasScenario = TopicScenarioActivity(topicId)
-                    if (!hasScenario) TopicScenarioReflectionCard(topicId, topic.title)
-                    ScienceMediaTopicSection(topicId)
+                    if (topicId == "bio-heredity") {
+                        HeredityContextCaseStage()
+                    } else {
+                        Text("Apply the idea to a realistic scientific situation. Decide what the evidence supports before revealing the explanation.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        val hasScenario = TopicScenarioActivity(topicId)
+                        if (!hasScenario) TopicScenarioReflectionCard(topicId, topic.title)
+                    }
+                    // Context is a case-based application. External media resources
+                    // belong only to the Virtual Lab's External Labs mode.
                 }
 
                 LessonStage.LAB -> {
+                    if (topicId == "bio-evolution-evidence") EvolutionEvidenceVirtualLab()
+                    if (topicId == "bio-cell") CellMicroscopyVirtualLab()
+                    if (topicId == "bio-biomes") NigerianBiomeInvestigationLab()
+                    if (topicId == "bio-habitats") NaturalHabitatQuadratLab()
+                    if (topicId == "bio-interactions") {
+                        EnergyTransferInvestigationLab()
+                        NutrientCyclePathwayLab()
+                    }
+                    if (topicId == "bio-environment") HumanHealthTransmissionVirtualLab()
+                     if (topicId == "bio-variation") VariationFrequencyVirtualLab()
+                    if (topicId in populationSamplingVirtualLabTopicIds) {
+                        if ("quadrat-sampling-simulation" in populationEcologyInteractiveActivityIds) PopulationSamplingSimulationCard()
+                        if ("percentage-cover-point-intercept" in populationEcologyInteractiveActivityIds) PercentageCoverPointInterceptLab()
+                        if ("mark-release-recapture" in populationEcologyInteractiveActivityIds) MarkReleaseRecaptureSimulationCard()
+                        if ("ecological-succession" in populationEcologyInteractiveActivityIds) EcologicalSuccessionCard()
+                    }
                     LessonVirtualLabWorkspace(topicId, topic.subjectCode)
+                    if (topicId.startsWith("bio-")) WaecBiologyNigeriaSupplementalActivity(topicId)
                 }
 
                 LessonStage.PROJECT -> {
@@ -1056,14 +1159,64 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                             if (noteSaved) Text("Notes saved locally.", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodySmall)
                         }
                     }
-                    TopicMasteryProjectVerification(topicId, onVerified = { projectChecksPassed = it })
+                    if (topicId == "bio-soil") SoilConservationFieldProject()
+                    if (topicId == "bio-populations") PopulationEcologyFieldProject(
+                        initialRecord = runCatching { database.getNoteBody("lesson-project-" + topicId).orEmpty() }.getOrDefault(""),
+                        onSave = { content ->
+                            runCatching {
+                                database.saveNote("lesson-project-" + topicId, topic.id, "Population ecology field project", content)
+                            }.isSuccess
+                        },
+                        onVerified = { topicSpecificProjectPassed = it }
+                    )
+                    if (topicId == "bio-environment") CommunityEnvironmentalHealthProject()
+                     if (topicId == "bio-variation") VariationPopulationProject()
+                    if (topicId == "bio-heredity") {
+                        HeredityBreedingProject()
+                        RecombinantMedicalProductCaseStudyProject()
+                        GmoBiosafetyCaseStudyProject()
+                        GeneTherapyCaseStudyProject()
+                        GeneticCounsellingCaseStudyProject()
+                    }
+                    if (topicId == "bio-biotechnology") BiotechnologyIndustryProject()
+                    if (topicId == "bio-evolution-theory") EvolutionSelectionProject()
+                    if (topicId == "bio-evolution-evidence") EvolutionEvidenceSynthesisProject()
+                    if (topicId == "bio-cell" || topicId == "bio-growth") BiologyTopicProjectBrief(topicId)
+                    if (topicId == "bio-biomes") NigerianBiomesProjectBrief()
+                    if (topicId == "bio-ecology-factors") EcologyFactorsFieldStudyProject()
+                    if (topicId == "bio-habitats") NaturalHabitatFieldStudyProject()
+                    if (topicId == "bio-interactions") EcologicalInteractionsProjectBrief()
+                    if (topicId == "bio-support") {
+                        SupportMovementProjectBrief(noteText, noteSaved) { topicSpecificProjectPassed = it }
+                    }
+                    if (topicId == "bio-coordination") CoordinationHomeostasisProject()
+                    if (topicId == "bio-reproduction") {
+                        ReproductionProjectBrief(noteText, noteSaved) { topicSpecificProjectPassed = it }
+                    }
+                    TopicMasteryProjectVerification(topicId, onVerified = { projectReasoningPassed = it })
                 }
 
                 LessonStage.QUIZ -> {
+                    if (GrowthWaecAssessmentRoutes.hasObjectivePractice(topicId)) GrowthWaecObjectivePractice()
+                    if (topicId == "bio-growth") GrowthWaecTheoryPractice()
+                    if (topicId == "bio-heredity") HeredityWaecTheoryPractice()
+                    if (topicId == "bio-coordination") CoordinationWaecTheoryPractice()
+                    if (topicId == "bio-evolution-evidence") EvolutionEvidenceWaecTheoryPractice()
+                    if (topicId == "bio-ecology-factors") EcologyFactorsWaecPracticalAssessment()
+                    if (topicId == "bio-interactions") EcologicalInteractionsWaecTheoryPractice()
+                    if (topicId == "bio-biomes") NigerianBiomesDataInterpretationAssessment()
+                    if (topicId == "bio-biomes") NigerianBiomesWaecTheoryPractice()
+                    if (topicId == "bio-biomes") NigerianBiomesWaecFieldPractical()
+                    if (BiologyWaecObjectiveRoutes.hasObjectivePractice(topicId)) BiologyWaecObjectivePractice()
+                    val objectivePracticeQuestions = topicQuestionBank.filter { it.syllabusObjectiveIds.isNotEmpty() }
+                    if (objectivePracticeQuestions.isNotEmpty()) {
+                        ObjectivePracticePanel(topic.id, objectivePracticeQuestions)
+                    }
+                    if (hasBiologyTheoryPractice(topicId)) BiologyTheoryTopicPractice(topicId)
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text("Topic assessment", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                            Text("MeritPrep original practice • " + practiceQuestions.size + " questions • aim for at least 80%", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("MeritPrep original practice • " + practiceQuestions.size + " questions • score above 80% to unlock the next lesson", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 quizQuestionOptions.forEach { count ->
                                     FilterChip(
@@ -1105,6 +1258,19 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                                     val correct = selectedIndex == question.correctPresentedIndex
                                     Text(if (correct) "Correct" else "Review this explanation", color = if (correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
                                     ScientificContent(question.explanation, style = MaterialTheme.typography.bodyMedium)
+                                    if (question.distractorExplanations.isNotEmpty()) {
+                                        Text("Why the other options are incorrect", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                                        question.distractorExplanations.toSortedMap().forEach { (optionIndex, feedback) ->
+                                            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                                Text(
+                                                    (('A' + optionIndex) + ". " + question.options[optionIndex]),
+                                                    style = MaterialTheme.typography.labelLarge,
+                                                    fontWeight = FontWeight.SemiBold
+                                                )
+                                                ScientificContent(feedback, style = MaterialTheme.typography.bodySmall)
+                                            }
+                                        }
+                                    }
                                     Button(
                                         onClick = {
                                             if (exerciseIndex < practiceQuestions.lastIndex) {
@@ -1112,7 +1278,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                                                 exerciseChecked = false
                                             } else {
                                                 exerciseComplete = true
-                                                if (exercisePercent >= 80) markStageComplete(LessonStage.QUIZ)
+                                                if (hasPassedLessonMastery(exercisePercent)) markStageComplete(LessonStage.QUIZ)
                                             }
                                         },
                                         modifier = Modifier.fillMaxWidth()
@@ -1122,9 +1288,9 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                                 }
                             } else {
                                 Text("Assessment result", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                                Text(exerciseScore.toString() + " / " + practiceQuestions.size + " correct", style = MaterialTheme.typography.headlineMedium, color = if (exercisePercent >= 80) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
+                                Text(exerciseScore.toString() + " / " + practiceQuestions.size + " correct", style = MaterialTheme.typography.headlineMedium, color = if (hasPassedLessonMastery(exercisePercent)) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
                                 Text("Score: " + exercisePercent + "%")
-                                Text(if (exercisePercent >= 80) "You have met the lesson practice threshold. Review any missed explanations before moving on." else "You are not at the mastery threshold yet. Revisit the concept and repeat the assessment.")
+                                Text(if (hasPassedLessonMastery(exercisePercent)) "You have scored above 80% and met the lesson mastery threshold." else "You need a score above 80% to unlock the next lesson. Review the explanations and retake the assessment.")
                                 OutlinedButton(onClick = {
                                     exerciseIndex = 0
                                     exerciseSelections = emptyMap()
@@ -1139,10 +1305,10 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                             markStageComplete(LessonStage.QUIZ)
                             completed = runCatching { database.markLessonCompleted(topic.id) }.isSuccess
                         },
-                        enabled = !topic.isSyllabusOutline && !completed && exerciseComplete && exercisePercent >= 80,
+                        enabled = !topic.isSyllabusOutline && !completed && exerciseComplete && hasPassedLessonMastery(exercisePercent),
                         modifier = Modifier.fillMaxWidth()
                     ) { Text(if (topic.isSyllabusOutline) "Full lesson in development" else if (completed) "Lesson completed" else "Complete lesson") }
-                    if (!completed) Text("Complete the topic assessment with at least 80% to mark this lesson complete.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (!completed) Text("Score above 80% in the topic assessment to unlock the next lesson.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
                         when {
                             topic.isSyllabusOutline -> "Academic status: syllabus outline only. It cannot be marked as a completed lesson."
@@ -1154,18 +1320,17 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                }
             }
         }
             }
             if (isTablet) {
                 Row(Modifier.fillMaxSize()) {
-                    ClassroomPillarNavigation(stage, completedStages, lessonBodyScroll, true, onSelect = { stage = it })
+                    ClassroomPillarNavigation(stage, completedStages, lessonBodyScroll, true, forceExpanded = lessonModesExpanded, onSelect = { if (isLessonStageUnlocked(it, completedStages)) stage = it })
                     lessonContent(Modifier.weight(1f).fillMaxHeight())
                 }
             } else {
                 Column(Modifier.fillMaxSize()) {
-                    ClassroomPillarNavigation(stage, completedStages, lessonBodyScroll, false, onSelect = { stage = it })
+                    ClassroomPillarNavigation(stage, completedStages, lessonBodyScroll, false, forceExpanded = lessonModesExpanded, onSelect = { if (isLessonStageUnlocked(it, completedStages)) stage = it })
                     lessonContent(Modifier.weight(1f).fillMaxWidth())
                 }
             }
@@ -1187,19 +1352,19 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                         enabled = stageIndex > 0,
                         modifier = Modifier.weight(0.9f).heightIn(min = 48.dp),
                         contentPadding = PaddingValues(horizontal = 8.dp)
-                    ) { Text("← Prev", maxLines = 1) }
+                    ) { Text("Back", maxLines = 1) }
                     Button(
                         onClick = { markStageComplete(stage) },
-                        enabled = stage !in completedStages && (stage != LessonStage.PROJECT || projectChecksPassed),
+                        enabled = stage !in completedStages && (stage != LessonStage.CONCEPT || conceptsComplete) && (stage != LessonStage.PROJECT || projectChecksPassed),
                         modifier = Modifier.weight(1.35f).heightIn(min = 48.dp),
                         contentPadding = PaddingValues(horizontal = 8.dp)
                     ) {
                         Text(
                             when {
-                                stage in completedStages -> "✓ Verified"
-                                stage == LessonStage.PROJECT && !projectChecksPassed -> "Pass project checks"
-                                stage == LessonStage.PROJECT -> "Verify project"
-                                else -> "Complete section"
+                                stage in completedStages -> "Verified"
+                                stage == LessonStage.PROJECT && !projectChecksPassed -> "Check project"
+                                stage == LessonStage.PROJECT -> "Verify"
+                                else -> "Complete"
                             },
                             maxLines = 1
                         )
@@ -1210,7 +1375,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                         enabled = nextStage != null && isLessonStageUnlocked(nextStage, completedStages),
                         modifier = Modifier.weight(0.9f).heightIn(min = 48.dp),
                         contentPadding = PaddingValues(horizontal = 8.dp)
-                    ) { Text(if (nextStage == null) "Next →" else "Next →", maxLines = 1) }
+                    ) { Text("Next", maxLines = 1) }
                 }
             }
         } else {
@@ -1223,9 +1388,15 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
 
 
 @Composable
-private fun TopicConceptQuickCheck(topic: LearningTopic) {
-    var selected by remember(topic.id) { mutableIntStateOf(-1) }
-    var checked by remember(topic.id) { mutableStateOf(false) }
+private fun TopicConceptQuickCheck(topic: LearningTopic, alreadyCompleted: Boolean, onCorrect: () -> Unit) {
+    var selected by remember(topic.id) { mutableIntStateOf(if (alreadyCompleted) topic.correctOption else -1) }
+    var checked by remember(topic.id) { mutableStateOf(alreadyCompleted) }
+    LaunchedEffect(alreadyCompleted) {
+        if (alreadyCompleted) {
+            selected = topic.correctOption
+            checked = true
+        }
+    }
     Card(
         Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.28f))
@@ -1250,22 +1421,426 @@ private fun TopicConceptQuickCheck(topic: LearningTopic) {
                     color = if (selected == topic.correctOption) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodyMedium
                 )
-                TextButton(onClick = { selected = -1; checked = false }) { Text("Try again") }
+                if (selected == topic.correctOption) {
+                    Text("Concept check completed and saved.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+                } else {
+                    TextButton(onClick = { selected = -1; checked = false }) { Text("Try again") }
+                }
             } else {
-                Button(onClick = { checked = true }, enabled = selected >= 0, modifier = Modifier.fillMaxWidth()) { Text("Check answer") }
+                Button(onClick = {
+                    checked = true
+                    if (selected == topic.correctOption) onCorrect()
+                }, enabled = selected >= 0, modifier = Modifier.fillMaxWidth()) { Text("Check answer") }
             }
         }
     }
 }
 
-@Composable
-private fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Unit) {
-    val questions = remember(topicId) {
+internal fun naturalHabitatProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple("Why should quadrats be placed randomly within the defined sampling area?", listOf("To reduce deliberate placement bias", "To guarantee identical plant counts", "To avoid recording the habitat boundary", "To remove the need for replication"), 0),
+    Triple("Five quadrats of 0.25 m² contain a mean of 11 target plants each. What is the estimated density?", listOf("2.75 plants m⁻²", "11 plants m⁻²", "44 plants m⁻²", "55 plants m⁻²"), 2),
+    Triple("Which result should be retained in a sound field report?", listOf("Only the mean, with raw observations discarded", "Each replicate count, sampling area, date and habitat conditions", "Only the highest quadrat count", "A graph without units or labels"), 1),
+    Triple("A survey finds more plants in moist plots than dry plots, but soil type and shade also differ. What is the best conclusion?", listOf("Moisture alone caused the difference", "The observation proves plants create moisture", "The pattern is an association; other variables may contribute", "The two habitats are identical"), 2)
+)
+
+internal fun soilConservationProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "A quadrat contains 25 equal cells. Vegetation covers more than half of 18 cells. What is the estimated vegetation cover?",
+        listOf("18%", "72%", "75%", "82%"),
+        1
+    ),
+    Triple(
+        "Which statement correctly distinguishes leaching from erosion?",
         listOf(
-            Triple("A scientific claim is strongest when it is:", listOf("Supported by a relevant principle and evidence", "Repeated several times", "Based only on personal opinion", "Presented without qualification"), 0),
-            Triple("To investigate the effect of one factor on a result, you should:", listOf("Change every factor together", "Change the independent variable and control relevant factors", "Ignore measurement units", "Record only expected outcomes"), 1),
-            Triple("A responsible conclusion should:", listOf("Hide conflicting observations", "Claim the model has no limitations", "Refer to evidence and state a limitation", "Avoid explaining uncertainty"), 2)
-        )
+            "Both describe wind transporting dry soil.",
+            "Leaching removes whole soil particles, while erosion only moves dissolved nutrients.",
+            "Leaching carries dissolved substances downward through soil; erosion detaches and transports soil particles.",
+            "Both terms describe the compression of soil pores."
+        ),
+        2
+    ),
+    Triple(
+        "Why should the same quadrat size and counting rule be used when monitoring a conservation site again?",
+        listOf(
+            "To make the soil texture identical at every sampling point.",
+            "To compare observations using a consistent method and reduce avoidable sampling differences.",
+            "To prove that the conservation measure caused every observed change.",
+            "To avoid recording the date, location and units."
+        ),
+        1
+    )
+)
+
+internal fun environmentHealthProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "An environmental audit finds uncovered water containers and standing water around a school. Which response most directly reduces a possible mosquito-borne risk?",
+        listOf(
+            "Give nearby residents antibiotics.",
+            "Arrange safe removal or covering of standing water and appropriate vector-control action with permission.",
+            "Rely only on boiling drinking water.",
+            "Use respiratory masks as the only control."
+        ),
+        1
+    ),
+    Triple(
+        "Which is the most responsible way to document a suspected environmental-health hazard?",
+        listOf(
+            "Record names and private diagnoses of nearby residents.",
+            "Handle the waste to identify its contents.",
+            "Record dated observable evidence and a plausible exposure route without personal identifiers or unsupported diagnosis.",
+            "Assume a disease is present because the site smells unpleasant."
+        ),
+        2
+    ),
+    Triple(
+        "Which follow-up indicator best evaluates a project intended to reduce mosquito breeding opportunities?",
+        listOf(
+            "Count uncovered water containers in the same defined area using the same method on the review date.",
+            "Record the private medical history of residents.",
+            "Count how many people heard about the project.",
+            "Take one undated photograph from a different location."
+        ),
+        0
+    )
+)
+
+
+
+
+
+
+internal fun cellAtlasProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "Why must a cell atlas distinguish direct microscope observations from information taken from supplied reference images?",
+        listOf(
+            "Because every cell structure can be seen clearly with a light microscope.",
+            "Because bacterial cells and some specialised cells may be represented by reference images rather than directly observed in the prepared slides.",
+            "Because reference images are always more accurate than microscope observations.",
+            "Because a labelled diagram removes the need to record the actual specimen."
+        ),
+        1
+    ),
+    Triple(
+        "A cell image measures 36 mm and the actual cell length is 0.18 mm. What is the magnification?",
+        listOf("20×","200×","2,000×","0.005×"),
+        1
+    ),
+    Triple(
+        "A mitochondrion is not visible in a light-microscope field. Which conclusion is most scientifically careful?",
+        listOf(
+            "The cell definitely has no mitochondria.",
+            "All mitochondria must have been destroyed during preparation.",
+            "The organelle may be too small, out of the focal plane or absent from that specialised cell; the observation alone does not prove absence.",
+            "The cell must be prokaryotic."
+        ),
+        2
+    )
+)
+
+
+internal fun evolutionTheoryProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "Which statement best explains natural selection in a population?",
+        listOf(
+            "Individuals develop inherited features because they need them.",
+            "Heritable variants associated with greater reproductive success can become more common over generations.",
+            "All mutations are beneficial and spread through every population.",
+            "Natural selection gives organisms traits that are required for future conditions."
+        ),
+        1
+    ),
+    Triple(
+        "How can antibiotic use lead to an increase in resistant bacteria?",
+        listOf(
+            "The antibiotic instructs every bacterium to create the same useful mutation.",
+            "Individual bacteria become resistant because they try harder to survive.",
+            "Resistant variants survive and reproduce more successfully when susceptible bacteria are removed.",
+            "Antibiotics cause bacteria to stop reproducing permanently."
+        ),
+        2
+    ),
+    Triple(
+        "Which statement best distinguishes genetic drift from natural selection?",
+        listOf(
+            "Genetic drift is random change in allele frequency, often strongest in small populations; selection is associated with differences in reproductive success.",
+            "Genetic drift always improves adaptation, while natural selection is random.",
+            "Both processes require organisms to develop traits because they need them.",
+            "Natural selection changes only non-heritable characteristics."
+        ),
+        0
+    )
+)
+
+internal fun evolutionEvidenceProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "The forelimbs of a human, bat and whale have corresponding bones but different functions. What does this most directly indicate?",
+        listOf(
+            "They are analogous structures that prove identical lifestyles.",
+            "They are homologous structures consistent with inheritance from a common ancestor and divergent modification.",
+            "They are vestigial structures with no function.",
+            "They prove that one living species is the direct ancestor of the others."
+        ),
+        1
+    ),
+    Triple(
+        "In an undisturbed sequence of sedimentary rocks, which statement follows the principle of superposition?",
+        listOf(
+            "The lower layer is generally older than the layer above it.",
+            "The upper layer is always older because it is exposed to air.",
+            "Every fossil in the lower layer must be a direct ancestor of the upper-layer fossils.",
+            "Superposition provides an exact numerical age for every fossil."
+        ),
+        0
+    ),
+    Triple(
+        "Two organisms have highly similar DNA sequences. What is the most scientifically careful interpretation?",
+        listOf(
+            "One living organism must be the direct ancestor of the other.",
+            "They cannot have evolved independently in any respect.",
+            "The similarity supports a close evolutionary relationship, but must be interpreted with other evidence and sequence context.",
+            "The similarity proves that they have identical physiology and ecological roles."
+        ),
+        2
+    )
+)
+
+
+internal fun biotechnologyIndustryProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "A plant tissue-culture batch repeatedly develops fungal growth. Which change most directly addresses the cause?",
+        listOf(
+            "Use aseptic technique and sterilise the explant, nutrient medium and instruments.",
+            "Add more unsterilised soil to every culture vessel.",
+            "Leave vessels open to increase exposure to airborne organisms.",
+            "Increase light intensity without changing handling procedures."
+        ),
+        0
+    ),
+    Triple(
+        "A microorganism has produced a therapeutic protein such as recombinant insulin. What must happen before the product can be used medically?",
+        listOf(
+            "The live production microorganism is administered directly to patients.",
+            "The product is harvested, purified and tested for identity, potency, quality and safety.",
+            "The culture broth is diluted until its colour becomes clear.",
+            "The product is assumed safe because the host cell grew successfully."
+        ),
+        1
+    ),
+    Triple(
+        "Which statement correctly distinguishes fermentation from pasteurisation in food processing?",
+        listOf(
+            "Both processes are identical forms of microbial respiration.",
+            "Pasteurisation uses selected microbes to produce acid, while fermentation uses heat to kill pathogens.",
+            "Fermentation uses microbial metabolism to transform a substrate; pasteurisation uses controlled heat to reduce harmful microorganisms.",
+            "Fermentation always sterilises food completely, so hygiene controls are unnecessary."
+        ),
+        2
+    )
+)
+
+
+internal fun heredityBreedingProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "Why can repeated inbreeding increase the chance that a harmful recessive condition is expressed?",
+        listOf(
+            "It increases homozygosity, making identical recessive alleles more likely to occur together.",
+            "It removes every recessive allele from the population.",
+            "It changes all recessive alleles into dominant alleles.",
+            "It guarantees that every offspring will be healthier."
+        ),
+        0
+    ),
+    Triple(
+        "What is a realistic outcome of crossing two genetically distinct crop lines?",
+        listOf(
+            "Every offspring must inherit all desirable traits from both parents.",
+            "Useful traits may be combined, but offspring vary and require selection and evaluation.",
+            "Genetic variation disappears in the first generation.",
+            "Environmental conditions no longer affect the crop."
+        ),
+        1
+    ),
+    Triple(
+        "An offspring sample differs from the expected Mendelian ratio. What should the breeder do first?",
+        listOf(
+            "Assume the inheritance model is false after one small sample.",
+            "Change the recorded values until they match the expected ratio.",
+            "Check sample size and method, repeat observations and compare results with the model's assumptions.",
+            "Conclude that environmental factors cannot influence the phenotype."
+        ),
+        2
+    ),
+    Triple(
+        "Why must a manufacturer choose an expression host for the specific recombinant protein?",
+        listOf(
+            "Different proteins may require different folding, processing or other host-cell capabilities.",
+            "Every host produces every human protein in exactly the same way.",
+            "The host's only purpose is to colour the final medicine.",
+            "The host is always administered to the patient with the product."
+        ),
+        0
+    ),
+    Triple(
+        "Which quality checks are relevant before a recombinant therapeutic protein is released?",
+        listOf(
+            "Colour and smell alone.",
+            "Identity, biological activity or potency, purity and safety tests appropriate to the product.",
+            "The speed at which the host cells divide only.",
+            "The number of plasmids remaining in the production tank only."
+        ),
+        1
+    ),
+    Triple(
+        "What is the intended therapeutic product in recombinant insulin manufacture?",
+        listOf(
+            "The unprocessed culture broth containing live production cells.",
+            "The plasmid vector by itself.",
+            "The correctly processed and purified insulin product that meets required quality standards.",
+            "The host microorganism administered directly to the patient."
+        ),
+        2
+    ),
+    Triple(
+        "A GMO crop case file contains no post-release monitoring results. Which conclusion is scientifically justified?",
+        listOf(
+            "The crop is proven safe because no harm has been reported.",
+            "The crop is proven harmful because monitoring data are missing.",
+            "Monitoring is unnecessary once a crop has been approved.",
+            "The evidence is incomplete; monitoring and site-specific observations are needed before drawing a conclusion."
+        ),
+        3
+    ),
+    Triple(
+        "Which concern most clearly distinguishes germline gene editing from somatic gene therapy?",
+        listOf(
+            "A germline change may be inherited by descendants, raising intergenerational safety and consent concerns.",
+            "Somatic therapy always changes every cell in the body and is inherited by all children.",
+            "Germline editing affects only the treated person's muscle cells and cannot enter reproductive cells.",
+            "Somatic therapy requires no evidence of benefit or monitoring because it is not inherited."
+        ),
+        0
+    ),
+    Triple(
+        "A couple has been told that their ABO blood groups are compatible. What does this establish about their haemoglobin genotypes?",
+        listOf(
+            "It proves that both partners are HbAA.",
+            "It establishes that neither partner carries HbS.",
+            "It does not establish either person's haemoglobin genotype; appropriate haemoglobin testing is separate.",
+            "It guarantees that their children cannot have an inherited haemoglobin condition."
+        ),
+        2
+    )
+)
+
+
+internal fun variationPopulationProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "Why should leaves be sampled from the same species and comparable developmental positions when comparing leaf length?",
+        listOf(
+            "To make every leaf genetically identical.",
+            "To reduce avoidable differences caused by species and developmental stage.",
+            "To ensure the sample contains only the largest leaves.",
+            "To remove the need for a consistent measuring instrument."
+        ),
+        1
+    ),
+    Triple(
+        "Which graph is most appropriate for leaf lengths grouped into continuous class intervals?",
+        listOf(
+            "A pie chart with one slice for each measurement.",
+            "A histogram with adjacent bars representing the intervals.",
+            "An organogram showing the sampling team.",
+            "A pedigree chart showing parentage."
+        ),
+        1
+    ),
+    Triple(
+        "Two plant groups have different mean leaf lengths, but they were grown under different light conditions. What is the strongest conclusion?",
+        listOf(
+            "The difference must be caused only by inherited genes.",
+            "The difference proves that the groups are different species.",
+            "The comparison is confounded; a controlled study is needed before separating genetic and environmental effects.",
+            "Light cannot influence leaf growth."
+        ),
+        2
+    )
+)
+
+internal fun populationEcologyProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "Why should a fieldworker use random quadrat positions when estimating the abundance of a plant species?",
+        listOf(
+            "To place every quadrat where the plants are easiest to count.",
+            "To reduce deliberate placement bias and give locations across the defined habitat a fair chance of selection.",
+            "To guarantee that every quadrat contains the same number of plants.",
+            "To remove the need to record the habitat boundary."
+        ),
+        1
+    ),
+    Triple(
+        "Ten quadrats, each covering 0.5 m², contain 50 plants in total. What is the estimated mean density?",
+        listOf("5 plants/m²", "10 plants/m²", "25 plants/m²", "100 plants/m²"),
+        1
+    ),
+    Triple(
+        "Which population is most suitable for quadrat sampling?",
+        listOf(
+            "A flock of birds flying over a field.",
+            "Fish moving freely through a large lake.",
+            "A rooted grass species growing in a defined meadow.",
+            "Migrating antelope moving between habitats."
+        ),
+        2
+    )
+)
+
+internal fun populationEcologyProjectFeedback(questionIndex: Int, selectedOption: Int): String {
+    return when (questionIndex) {
+        0 -> when (selectedOption) {
+            1 -> "Correct. Random coordinates reduce deliberate placement bias. They do not guarantee perfect representation, so use enough quadrats and a clearly defined sampling frame."
+            0 -> "Incorrect. Choosing the easiest or densest patches is convenience sampling and can bias the estimate."
+            2 -> "Incorrect. Natural populations are not evenly distributed; quadrats are expected to contain different counts."
+            else -> "Incorrect. The habitat boundary defines the population being estimated and must still be described."
+        }
+        1 -> when (selectedOption) {
+            1 -> "Correct. Sampled area = 10 × 0.5 = 5 m². Density = 50 ÷ 5 = 10 plants/m²."
+            0 -> "Incorrect. This divides 50 by 10 quadrats but does not convert the mean count to a per-square-metre density."
+            2 -> "Incorrect. The mean is 5 plants per quadrat, but each quadrat covers only 0.5 m²; density is 5 ÷ 0.5 = 10 plants/m²."
+            else -> "Incorrect. 100 plants/m² doubles the correct density; use total count divided by total sampled area."
+        }
+        2 -> when (selectedOption) {
+            2 -> "Correct. Quadrat sampling is suited to organisms that remain in place, such as rooted plants, or move so slowly that they can be counted reliably within a defined plot."
+            0 -> "Incorrect. Flying birds move in and out of the quadrat, so a snapshot count is unreliable for estimating their population."
+            1 -> "Incorrect. Freely moving fish are not reliably enclosed or counted by a land-style quadrat; other sampling methods are needed."
+            else -> "Incorrect. Migrating antelope move over large areas; direct quadrat counts are unsuitable."
+        }
+        else -> ""
+    }
+}
+
+@Composable
+fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Unit) {
+    val questions = remember(topicId) {
+        when (topicId) {
+            "bio-support" -> supportMovementProjectVerificationQuestions()
+            "bio-reproduction" -> reproductionProjectVerificationQuestions()
+            "bio-heredity" -> heredityBreedingProjectVerificationQuestions()
+            "bio-cell" -> cellAtlasProjectVerificationQuestions()
+            "bio-biotechnology" -> biotechnologyIndustryProjectVerificationQuestions()
+            "bio-evolution-theory" -> evolutionTheoryProjectVerificationQuestions()
+            "bio-evolution-evidence" -> evolutionEvidenceProjectVerificationQuestions()
+            "bio-soil" -> soilConservationProjectVerificationQuestions()
+            "bio-environment" -> environmentHealthProjectVerificationQuestions()
+            "bio-variation" -> variationPopulationProjectVerificationQuestions()
+            "bio-populations" -> populationEcologyProjectVerificationQuestions()
+            "bio-habitats" -> naturalHabitatProjectVerificationQuestions()
+            else ->
+            listOf(
+                Triple("A scientific claim is strongest when it is:", listOf("Supported by a relevant principle and evidence", "Repeated several times", "Based only on personal opinion", "Presented without qualification"), 0),
+                Triple("To investigate the effect of one factor on a result, you should:", listOf("Change every factor together", "Change the independent variable and control relevant factors", "Ignore measurement units", "Record only expected outcomes"), 1),
+                Triple("A responsible conclusion should:", listOf("Hide conflicting observations", "Claim the model has no limitations", "Refer to evidence and state a limitation", "Avoid explaining uncertainty"), 2)
+            )
+        }
     }
     var answers by remember(topicId) { mutableStateOf<Map<Int, Int>>(emptyMap()) }
     var submitted by remember(topicId) { mutableStateOf(false) }
@@ -1279,7 +1854,7 @@ private fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolea
                 Text("Project verification", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text(score.toString() + "/" + questions.size, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             }
-            Text("Answer all three checks correctly to verify the scientific reasoning in your project.")
+            Text("Answer all ${questions.size} checks correctly to verify the scientific reasoning in your project.")
             questions.forEachIndexed { index, question ->
                 Text((index + 1).toString() + ". " + question.first, fontWeight = FontWeight.SemiBold)
                 question.second.forEachIndexed { optionIndex, option ->
@@ -1300,6 +1875,17 @@ private fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolea
                         color = if (answers[index] == question.third) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.bodySmall
                     )
+                    if (topicId == "bio-populations") {
+                        Text(
+                            populationEcologyProjectFeedback(index, answers[index] ?: -1),
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    } else if (topicId == "bio-reproduction") {
+                        Text(
+                            reproductionProjectFeedback(index, answers[index] ?: -1),
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
                 }
             }
             if (!submitted) {
@@ -1449,19 +2035,27 @@ private fun TopicVisualisationGallery(topicId: String) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         TopicEquationPanel(topicId)
         when (topicId) {
-            "bio-adaptation" -> AdaptationTypesCard()
+            "bio-classification" -> EvolutionClassificationLab()
+            "bio-adaptation" -> { AdaptationTypesCard(); AdaptationScenarioLab() }
+            "bio-plant-anatomy" -> PlantMammalSectionLab()
+            "bio-nutrition" -> { PhotosynthesisFactorInvestigation(); PhotosynthesisFlowCard() }
+            "bio-transport" -> { OsmosisInvestigationLab(); PlantTransportCard(); DoubleCirculationCard() }
+            "bio-respiration" -> { VentilationMechanicsLab(); RespirationComparisonCard() }
+            "bio-excretion" -> { NephronOsmoregulationLab(); NephronFlowCard() }
+            "bio-support" -> SkeletonJointMovementLab()
+            "bio-reproduction" -> { FlowerStructureAndPollinationLab(); FertilisationAndDevelopmentSequenceLab(); FlowerReproductionCard() }
             "bio-cell" -> CellDiagramCard()
-            "bio-nutrition" -> PhotosynthesisFlowCard()
-            "bio-respiration" -> RespirationComparisonCard()
             "bio-interactions" -> FoodChainDiagramCard()
-            "bio-populations" -> { BiologyPopulationSamplingCard(); EcologicalSuccessionCard() }
-            "bio-heredity" -> PunnettSquareCard()
-            "bio-transport" -> { PlantTransportCard(); DoubleCirculationCard() }
-            "bio-excretion" -> NephronFlowCard()
+                        "bio-heredity" -> PunnettSquareCard()
             "bio-soil" -> SoilWaterInvestigationCard()
-            "bio-reproduction" -> FlowerReproductionCard()
             "bio-evolution-theory" -> NaturalSelectionCard()
-            "bio-growth" -> { CellDivisionLessonCard(); CellDivisionKnowledgeCheckCard() }
+            "bio-growth" -> {
+                if ("seed-germination-condition-model" in GrowthLessonActivityPlacement.examplesStageActivityIds) SeedGerminationInvestigationLab()
+                if ("cell-division-overview" in GrowthLessonActivityPlacement.examplesStageActivityIds) CellDivisionLessonCard()
+                if ("cell-division-knowledge-check" in GrowthLessonActivityPlacement.examplesStageActivityIds) CellDivisionKnowledgeCheckCard()
+            }
+            "bio-coordination" -> { ReflexArcInvestigation(); EndocrineFeedbackInvestigation(); SenseOrganDefectLab() }
+            "bio-ecology-factors" -> { HabitatDistributionInvestigation(); EcologyInstrumentSelectionLab() }
         }
         when (topicId) {
             "phy-projectile", "phy-motion" -> ProjectileMotionAnimation(speed = 25f, angleDegrees = 45f)

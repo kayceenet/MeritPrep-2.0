@@ -16,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
 import com.kaycee.meritprep.data.AssessmentQuestion
+import com.kaycee.meritprep.data.CbtTimerPolicy
 import com.kaycee.meritprep.data.AssessmentEngine
 import com.kaycee.meritprep.data.CbtResult
 import com.kaycee.meritprep.data.CbtSessionEngine
@@ -46,9 +47,9 @@ enum class CbtMode(
         40, 30 * 60, "30-minute countdown", "Biology JAMB-style practice result"
     ),
     WAEC_OBJECTIVE(
-        "BIO_WAEC", "WAEC Biology Objective Practice",
-        "A timed objective practice session built from MeritPrep's original Biology question bank.",
-        50, 60 * 60, "60-minute MeritPrep practice timer", "Biology WAEC-style objective result"
+        "BIO_WAEC_REPRODUCTION", "WAEC Biology Objective — Reproduction (Section A topic drill)",
+        "20 original MeritPrep WAEC-style questions on the shared Section A reproduction content. This is a topic drill, not a full-syllabus WAEC Paper 1 mock.",
+        20, 20 * 60, "20-minute topic-practice timer", "WAEC Biology Reproduction objective result"
     ),
     PHYSICS_UTME(
         "PHY", "Timed Physics CBT",
@@ -109,7 +110,13 @@ fun CbtScreen(mode: CbtMode = CbtMode.JAMB_UTME, questionPool: List<AssessmentQu
                 sessionId = snapshot.sessionId
                 currentIndex = snapshot.currentIndex.coerceIn(0, restoredQuestions.lastIndex)
                 endsAtMillis = snapshot.endsAt
-                remainingSeconds = ((snapshot.endsAt - System.currentTimeMillis()) / 1000L).toInt().coerceAtLeast(0)
+                paused = snapshot.status == "PAUSED"
+                remainingSeconds = CbtTimerPolicy.restoredRemainingSeconds(
+                    status = snapshot.status,
+                    persistedRemainingSeconds = snapshot.remainingSeconds,
+                    endsAtMillis = snapshot.endsAt,
+                    nowMillis = System.currentTimeMillis()
+                )
                 started = true
             } else {
                 database.abandonCbtSession(snapshot.sessionId)
@@ -305,11 +312,15 @@ fun CbtScreen(mode: CbtMode = CbtMode.JAMB_UTME, questionPool: List<AssessmentQu
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
                     onClick = {
+                        val activeSessionId = sessionId
                         if (paused) {
-                            endsAtMillis = System.currentTimeMillis() + remainingSeconds * 1000L
+                            val now = System.currentTimeMillis()
+                            endsAtMillis = now + remainingSeconds * 1000L
+                            activeSessionId?.let { database.resumeCbtSession(it, now, remainingSeconds) }
                             paused = false
                         } else {
                             remainingSeconds = ((endsAtMillis - System.currentTimeMillis()) / 1000L).toInt().coerceAtLeast(0)
+                            activeSessionId?.let { database.pauseCbtSession(it, remainingSeconds) }
                             paused = true
                         }
                     },

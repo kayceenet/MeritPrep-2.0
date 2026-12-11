@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.navigation.NavHostController
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.*
 import com.kaycee.meritprep.data.MeritDatabase
 
@@ -40,6 +41,7 @@ private data class Subject(val name:String,val description:String,val code:Strin
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        CrashReporter.install(applicationContext)
         setContent { MeritPrepApp() }
     }
 }
@@ -61,7 +63,13 @@ private fun MeritPrepApp() {
                 if (!inLesson && !isTablet) {
                     StudioDockedBottomBar(
                         selectedRoute = route,
-                        onNavigate = { destination -> nav.navigate(destination) { launchSingleTop = true } },
+                        onNavigate = { destination ->
+                            nav.navigate(destination) {
+                                popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
                         onOpenLauncher = { launcherOpen = true }
                     )
                 }
@@ -79,7 +87,13 @@ private fun MeritPrepApp() {
                         ).forEach { (label, destination, icon) ->
                             NavigationRailItem(
                                 selected = route == destination,
-                                onClick = { nav.navigate(destination) { launchSingleTop = true } },
+                                onClick = {
+                                    nav.navigate(destination) {
+                                        popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                },
                                 icon = { Icon(icon, contentDescription = label) },
                                 label = { Text(label) }
                             )
@@ -119,7 +133,7 @@ private fun MeritPrepApp() {
                     composable("placement") { PlacementAssessmentScreen(onOpenLesson = { nav.navigate("lesson/$it") }) }
                     composable("cbt") { CbtScreen(CbtMode.JAMB_UTME, onOpenCalculator = { nav.navigate("calculators") }) }
                     composable("utme-science-combo") { CbtScreen(CbtMode.UTME_SCIENCE_COMBO, UtmeComboQuestionBank.all, onOpenCalculator = { nav.navigate("calculators") }) }
-                    composable("waec-objective") { CbtScreen(CbtMode.WAEC_OBJECTIVE, onOpenCalculator = { nav.navigate("calculators") }) }
+                    composable("waec-objective") { CbtScreen(CbtMode.WAEC_OBJECTIVE, questionPool = BiologyWaecObjectiveBank.all, onOpenCalculator = { nav.navigate("calculators") }) }
                     composable("physics-cbt") { CbtScreen(CbtMode.PHYSICS_UTME, PhysicsQuestionBank.all, onOpenCalculator = { nav.navigate("calculators") }) }
                     composable("waec-theory") { BiologyTheoryScreen() }
                     composable("review") { RevisionScreen() }
@@ -140,11 +154,16 @@ private fun MeritPrepApp() {
                 QuickStudyLauncherSheet(
                     onChoose = { destination ->
                         launcherOpen = false
-                        nav.navigate(destination) { launchSingleTop = true }
+                        nav.navigate(destination) {
+                            popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     }
                 )
             }
         }
+        CrashReportPrompt()
     }
 }
 
@@ -202,6 +221,7 @@ private fun QuickStudyLauncherSheet(onChoose: (String) -> Unit) {
         Triple("Study plan", "Organise your weekly learning", "study-plan"),
         Triple("Recall cards", "Review concepts due for retrieval", "review"),
         Triple("Notebook", "Saved notes, lessons and mistakes", "notebook"),
+        Triple("WAEC Biology Section A", "20-question reproduction objective topic drill", "waec-objective"),
         Triple("WAEC Biology Paper 2", "Structured theory practice", "waec-theory"),
         Triple("WAEC Chemistry Paper 2", "Structured theory practice", "chemistry-waec-theory"),
         Triple("WAEC Physics Paper 2", "Structured theory practice", "physics-waec-theory"),
@@ -575,6 +595,12 @@ private fun SubjectCard(subject: Subject, onClick: () -> Unit) {
 @Composable
 private fun SubjectScreen(subject: Subject, nav: NavHostController) {
     val topics = LearningCatalog.forSubject(subject.code)
+    val context = LocalContext.current
+    val database = remember(context) { MeritDatabase(context) }
+    val completedTopicIds = topics.filter { topic ->
+        runCatching { database.isLessonCompleted(topic.id) }.getOrDefault(false)
+    }.map { it.id }.toSet()
+    val orderedTopicIds = topics.map { it.id }
     val objectiveCount = topics.sumOf { it.objectives.size }
     val summary = when (subject.code) {
         "BIO" -> "Start with cell foundations, build your understanding of living systems, then connect each topic to practical Biology and examination questions."
@@ -608,11 +634,9 @@ private fun SubjectScreen(subject: Subject, nav: NavHostController) {
             Triple("WAEC objective", "Objective practice", "waec-objective"),
             Triple("Virtual laboratories", "Practical investigations", "labs")
         )
-        else -> listOf(
-            Triple("JAMB practice", "Topic questions", "cbt"),
-            Triple("WAEC theory", "Structured responses", "waec-theory"),
-            Triple("WAEC objective", "Objective practice", "waec-objective")
-        )
+        // Do not send subjects without dedicated assessment banks into Biology routes.
+        // Their course content remains accessible while subject-specific assessments are prepared.
+        else -> emptyList()
     }
 
     LazyColumn(
@@ -652,6 +676,21 @@ private fun SubjectScreen(subject: Subject, nav: NavHostController) {
                 if (pair.size == 1) Spacer(Modifier.weight(1f))
             }
         }
+        if (actions.isEmpty()) {
+            item {
+                Card(
+                    Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                ) {
+                    Text(
+                        "Subject-specific JAMB and WAEC assessment tools are being prepared. You can study the available lessons above, but this subject will not open another subject's question bank.",
+                        Modifier.padding(16.dp),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text("Topic sequence", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
@@ -662,8 +701,11 @@ private fun SubjectScreen(subject: Subject, nav: NavHostController) {
             item { Text("Lessons are being prepared for this subject.") }
         } else {
             items(topics) { topic ->
+                val topicIndex = topics.indexOf(topic)
+                val unlocked = arePreviousCourseLessonsComplete(topicIndex, completedTopicIds, orderedTopicIds)
                 Card(
-                    onClick = { nav.navigate("lesson/" + topic.id) },
+                    onClick = { if (unlocked) nav.navigate("lesson/" + topic.id) },
+                    enabled = unlocked,
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
@@ -677,7 +719,10 @@ private fun SubjectScreen(subject: Subject, nav: NavHostController) {
                             Text(topic.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                             Text(topic.objectives.size.toString() + " learning objectives · " + topic.sections.size + " teaching sections", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        Icon(Icons.Default.ChevronRight, contentDescription = "Open lesson", tint = MaterialTheme.colorScheme.primary)
+                        Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Icon(if (unlocked) Icons.Default.ChevronRight else Icons.Default.Lock, contentDescription = if (unlocked) "Open lesson" else "Locked lesson", tint = MaterialTheme.colorScheme.primary)
+                            if (!unlocked) Text("Complete previous", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                 }
             }

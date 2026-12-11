@@ -8,7 +8,9 @@ data class PresentedQuestion(
     val prompt: String,
     val options: List<String>,
     val correctPresentedIndex: Int,
-    val explanation: String
+    val explanation: String,
+    val syllabusObjectiveIds: List<String> = emptyList(),
+    val distractorExplanations: Map<Int, String> = emptyMap()
 )
 
 data class AssessmentResult(
@@ -19,6 +21,17 @@ data class AssessmentResult(
 )
 
 object AssessmentEngine {
+    fun objectiveIds(questions: List<AssessmentQuestion>): List<String> =
+        questions.flatMap { it.syllabusObjectiveIds }.distinct().sorted()
+
+    fun forObjective(
+        questions: List<AssessmentQuestion>,
+        objectiveId: String
+    ): List<AssessmentQuestion> {
+        require(objectiveId.isNotBlank()) { "A syllabus objective ID is required." }
+        return questions.filter { objectiveId in it.syllabusObjectiveIds }
+    }
+
     fun present(question: AssessmentQuestion, random: Random = Random.Default): PresentedQuestion {
         val indexed = question.options.mapIndexed { index, value -> index to value }.shuffled(random)
         val correctIndex = indexed.indexOfFirst { it.first == question.correctOptionIndex }
@@ -28,7 +41,11 @@ object AssessmentEngine {
             prompt = question.prompt,
             options = indexed.map { it.second },
             correctPresentedIndex = correctIndex,
-            explanation = question.explanation
+            explanation = question.explanation,
+            syllabusObjectiveIds = question.syllabusObjectiveIds,
+            distractorExplanations = indexed.mapIndexedNotNull { presentedIndex, (originalIndex, _) ->
+                question.distractorExplanations[originalIndex]?.let { presentedIndex to it }
+            }.toMap()
         )
     }
 

@@ -12,32 +12,54 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.exp
 import kotlin.math.roundToInt
 
+internal object BiologySupplementalActivityPlacement {
+    private val virtualLabOnlyTopicIds = setOf("bio-soil", "bio-coordination", "bio-support", "bio-reproduction")
+
+    fun showInExamples(topicId: String): Boolean = topicId !in virtualLabOnlyTopicIds
+}
+
 internal val biologySupplementalActivityTopicIds = setOf(
     "bio-classification", "bio-adaptation", "bio-interactions", "bio-plant-anatomy", "bio-respiration", "bio-excretion", "bio-support",
     "bio-reproduction", "bio-coordination", "bio-ecology-factors",
     "bio-habitats", "bio-biomes", "bio-soil", "bio-environment",
-    "bio-variation", "bio-biotechnology", "bio-evolution-evidence"
+    "bio-variation", "bio-biotechnology", "bio-evolution-evidence", "bio-evolution-theory", "bio-nutrition"
 )
 
 @Composable
 fun BiologySupplementalLessonActivity(topicId: String) {
     when (topicId) {
         "bio-classification" -> ClassificationExplorer()
+        "bio-nutrition" -> NutritionFoodTestLab()
         "bio-adaptation" -> AdaptationExplorer()
         "bio-interactions" -> FoodWebExplorer()
         "bio-plant-anatomy" -> TranspirationExplorer()
         "bio-respiration" -> RespirationExplorer()
         "bio-excretion" -> NephronExplorer()
-        "bio-support" -> MovementLeverExplorer()
-        "bio-reproduction" -> FlowerReproductionExplorer()
-        "bio-coordination" -> ReflexArcExplorer()
-        "bio-ecology-factors" -> EcologicalToleranceExplorer()
+        "bio-support" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            HydrostaticSkeletonExplorer()
+            MovementLeverExplorer()
+        }
+        "bio-reproduction" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            FlowerReproductionExplorer()
+            FlowerStructureAndPollinationLab()
+            FertilisationAndDevelopmentSequenceLab()
+        }
+        "bio-coordination" -> { ReflexArcExplorer(); CoordinationPracticalRecord() }
+        "bio-ecology-factors" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            EcologicalToleranceExplorer()
+            HabitatDistributionInvestigation()
+            EcologyInstrumentSelectionLab()
+            EcologyQuadratSamplingLab()
+            EcologyFactorsFieldStudyProject()
+            EcologyFactorsWaecPracticalAssessment()
+        }
         "bio-habitats", "bio-biomes" -> HabitatExplorer(topicId)
-        "bio-soil" -> SoilExplorer()
+        "bio-soil" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { SoilWaterMovementLab(); SoilExplorer() }
         "bio-environment" -> PollutionExplorer()
         "bio-variation" -> VariationExplorer()
         "bio-biotechnology" -> FermentationExplorer()
         "bio-evolution-evidence" -> EvolutionEvidenceExplorer()
+        "bio-evolution-theory" -> NaturalSelectionLabUi()
     }
 }
 
@@ -205,6 +227,63 @@ private fun NephronExplorer() {
     }
 }
 
+internal enum class HydrostaticMuscleAction { CIRCULAR, LONGITUDINAL }
+
+internal data class HydrostaticSegmentAssessment(
+    val lengthResponse: String,
+    val diameterResponse: String,
+    val explanation: String
+)
+
+internal object HydrostaticSkeletonModel {
+    fun assess(action: HydrostaticMuscleAction): HydrostaticSegmentAssessment = when (action) {
+        HydrostaticMuscleAction.CIRCULAR -> HydrostaticSegmentAssessment(
+            lengthResponse = "The segment lengthens.",
+            diameterResponse = "The segment becomes narrower.",
+            explanation = "Circular muscles contract around the segment while longitudinal muscles relax. The nearly incompressible coelomic fluid resists compression, so the segment lengthens and narrows. Setae can anchor parts of the body against the soil while adjacent segments extend."
+        )
+        HydrostaticMuscleAction.LONGITUDINAL -> HydrostaticSegmentAssessment(
+            lengthResponse = "The segment shortens.",
+            diameterResponse = "The segment becomes wider.",
+            explanation = "Longitudinal muscles contract along the segment while circular muscles relax. The coelomic fluid transmits pressure, so the segment shortens and widens. Alternating muscle contractions and anchoring by setae contribute to earthworm peristaltic movement."
+        )
+    }
+}
+
+@Composable
+private fun HydrostaticSkeletonExplorer() {
+    var action by remember { mutableStateOf(HydrostaticMuscleAction.CIRCULAR) }
+    val result = remember(action) { HydrostaticSkeletonModel.assess(action) }
+    BiologyModelCard(
+        "Hydrostatic skeleton simulation",
+        "Select a muscle layer and predict how an earthworm segment changes shape when its fluid-filled coelom resists compression.",
+        "This is a simplified segment model. Real locomotion uses coordinated waves of circular and longitudinal muscle activity, body-wall mechanics and setae; the model does not calculate forces or speed."
+    ) {
+        Text("Which muscle layer contracts?", fontWeight = FontWeight.SemiBold)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            FilterChip(
+                selected = action == HydrostaticMuscleAction.CIRCULAR,
+                onClick = { action = HydrostaticMuscleAction.CIRCULAR },
+                label = { Text("Circular muscle") }
+            )
+            FilterChip(
+                selected = action == HydrostaticMuscleAction.LONGITUDINAL,
+                onClick = { action = HydrostaticMuscleAction.LONGITUDINAL },
+                label = { Text("Longitudinal muscle") }
+            )
+        }
+        Text("Predicted segment response", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Text(result.lengthResponse, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+        Text(result.diameterResponse, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+        Text(result.explanation)
+        Text(
+            "Key principle: the fluid-filled coelom acts as a hydrostatic skeleton. It provides internal support and resistance against which the body-wall muscles work.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
 @Composable
 private fun MovementLeverExplorer() {
     var effortArm by remember { mutableFloatStateOf(60f) }
@@ -270,6 +349,97 @@ private fun ReflexArcExplorer() {
 }
 
 @Composable
+private fun CoordinationPracticalRecord() {
+    var specimen by remember { mutableStateOf("Brain and spinal cord") }
+    var observed by remember(specimen) { mutableStateOf(emptySet<String>()) }
+    var notes by remember(specimen) { mutableStateOf("") }
+    var submitted by remember(specimen) { mutableStateOf(false) }
+    val requirements = when (specimen) {
+        "Brain and spinal cord" -> listOf(
+            "Identify cerebrum, cerebellum and medulla oblongata",
+            "Locate the spinal cord in the vertebral canal",
+            "Distinguish spinal cord from spinal nerves",
+            "Record relative positions and visible features"
+        )
+        "Neurone slide" -> listOf(
+            "Identify the cell body and nucleus where visible",
+            "Identify dendrites and axon where visible",
+            "Distinguish a neurone from a nerve bundle",
+            "Record magnification and visible limitations"
+        )
+        "Eye and ear" -> listOf(
+            "Identify cornea, iris, lens, retina and optic nerve on the eye specimen or model",
+            "Identify tympanic membrane, ossicles and cochlea on the ear specimen or model",
+            "Distinguish visual defects from hearing and balance structures",
+            "Record labels and visible features accurately"
+        )
+        "Mammalian skin" -> listOf(
+            "Distinguish epidermis from dermis",
+            "Identify hair follicle, sweat gland and blood vessels where visible",
+            "Relate sensory endings to touch, pressure, temperature or pain",
+            "Relate sweat and skin blood flow to temperature regulation"
+        )
+        else -> listOf(
+            "State the safe stimulus and obtain consent",
+            "Describe the observed response without exaggeration",
+            "Relate the response to receptor and effector pathways",
+            "Record a limitation or source of variation"
+        )
+    }
+    BiologyModelCard(
+        "WAEC practical observation record",
+        "Choose a specimen or demonstration, record only what you can observe, and complete each evidence item before checking your practical record.",
+        "This is a guided record, not a substitute for supervised specimen work. Never touch the cornea, use a flame or apply painful heat to provoke a reflex."
+    ) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            listOf("Brain and spinal cord", "Neurone slide", "Eye and ear", "Mammalian skin", "Reflex observation").forEach { item ->
+                FilterChip(
+                    selected = specimen == item,
+                    onClick = { specimen = item },
+                    label = { Text(item) }
+                )
+            }
+        }
+        Text("Observation checklist", fontWeight = FontWeight.Bold)
+        requirements.forEach { item ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Checkbox(
+                    checked = item in observed,
+                    onCheckedChange = { checked ->
+                        observed = if (checked) observed + item else observed - item
+                        submitted = false
+                    }
+                )
+                Text(item, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        OutlinedTextField(
+            value = notes,
+            onValueChange = { notes = it; submitted = false },
+            modifier = Modifier.fillMaxWidth(),
+            minLines = 3,
+            label = { Text("Evidence and observation notes") },
+            supportingText = { Text("Record visible features, specimen identity, magnification or response details. Avoid copying an expected answer without observation.") }
+        )
+        Text("Completed: ${observed.size} of ${requirements.size}", fontWeight = FontWeight.SemiBold)
+        Button(
+            onClick = { submitted = true },
+            enabled = observed.size == requirements.size && notes.trim().length >= 40,
+            modifier = Modifier.fillMaxWidth()
+        ) { Text("Check practical record") }
+        if (submitted) {
+            Text(
+                "Checklist complete. Review your labels and written evidence against the specimen or demonstration you actually observed.",
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.SemiBold
+            )
+        } else {
+            Text("Complete every observation item and write at least 40 characters of evidence before checking the record.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
 private fun EcologicalToleranceExplorer() {
     var factor by remember { mutableFloatStateOf(50f) }
     var optimum by remember { mutableFloatStateOf(55f) }
@@ -319,18 +489,54 @@ private fun HabitatExplorer(topicId: String) {
 @Composable
 private fun SoilExplorer() {
     var soil by remember { mutableStateOf("Loam") }
-    val properties = mapOf(
-        "Sand" to "Large particles; rapid drainage and aeration; low water and nutrient retention.",
-        "Clay" to "Very small particles; high water retention and capillarity, but slow drainage and poor aeration when compacted.",
-        "Loam" to "A balanced mixture of sand, silt and clay with useful drainage, aeration and water retention."
-    )
-    BiologyModelCard("Soil texture and water movement", "Select a soil type and compare its expected drainage, aeration and water-holding behaviour.", "Qualitative comparison only; real soil behaviour also depends on structure, organic matter, compaction and mineral composition.") {
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            properties.keys.forEach { item -> FilterChip(soil == item, { soil = item }, { Text(item) }) }
+    var fieldMoistMass by remember { mutableFloatStateOf(140f) }
+    var saturationWater by remember { mutableFloatStateOf(32f) }
+    var ashMass by remember { mutableFloatStateOf(95f) }
+    var capillaryRise by remember { mutableFloatStateOf(12f) }
+
+    fun loadProfile(type: String) {
+        soil = type
+        when (type) {
+            "Sand" -> { fieldMoistMass = 125f; saturationWater = 38f; ashMass = 98f; capillaryRise = 4f }
+            "Clay" -> { fieldMoistMass = 150f; saturationWater = 26f; ashMass = 92f; capillaryRise = 20f }
+            else -> { fieldMoistMass = 140f; saturationWater = 32f; ashMass = 95f; capillaryRise = 12f }
         }
-        Text(soil, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-        Text(properties[soil].orEmpty())
-        Text("Investigation prompt: use equal dry masses of soil, the same water volume and the same drainage time. Measure water retained and water collected; repeat before comparing means.")
+    }
+
+    val waterContent = SoilCompositionAnalysis.gravimetricWaterContentPercent(fieldMoistMass.toDouble(), 100.0)
+    val airVolume = SoilCompositionAnalysis.airFilledPoreVolumeEstimateMl(100.0, saturationWater.toDouble())
+    val organicMatter = SoilCompositionAnalysis.lossOnIgnitionOrganicMatterPercent(100.0, ashMass.toDouble())
+
+    BiologyModelCard(
+        "Soil composition and capillarity practical",
+        "Investigate how soil samples can be compared by particle size, water content, air-filled pore space, organic matter and capillary rise.",
+        "All adjustable starting values are illustrative practice data, not measured properties of every sand, loam or clay. Real results depend on sampling, structure, organic matter, compaction and moisture."
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf("Sand", "Loam", "Clay").forEach { item ->
+                FilterChip(soil == item, { loadProfile(item) }, { Text(item) })
+            }
+        }
+        Text("SIMULATED 100 g / 100 cm³ SAMPLE", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+        ModelSlider("Field-moist mass before oven drying", fieldMoistMass, 100f..160f, "g") { fieldMoistMass = it }
+        Text("Gravimetric water content: " + waterContent.roundToInt() + "% of oven-dry mass", fontWeight = FontWeight.SemiBold)
+        Text("Calculation: (field-moist mass − oven-dry mass) ÷ oven-dry mass × 100. Water content is not the same as water-holding capacity.")
+        HorizontalDivider()
+        ModelSlider("Water needed to saturate 100 cm³ of initially dry soil", saturationWater, 0f..60f, "mL") { saturationWater = it }
+        Text("Approximate air-filled pore volume: " + airVolume.roundToInt() + " mL", fontWeight = FontWeight.SemiBold)
+        Text("Under this simplified method, water entering the dry pore spaces estimates the air initially occupying them. Trapped air, incomplete saturation and wetting effects limit accuracy.")
+        HorizontalDivider()
+        ModelSlider("Ash mass after supervised ignition of 100 g oven-dry soil", ashMass, 80f..100f, "g") { ashMass = it }
+        Text("Estimated loss on ignition: " + organicMatter.roundToInt() + "% organic matter", fontWeight = FontWeight.SemiBold)
+        Text("This estimates organic matter, not pure humus. A trained teacher or technician must use suitable furnace equipment, heat protection and laboratory controls; never perform this procedure at home.")
+        HorizontalDivider()
+        ModelSlider("Wetting-front rise above water level after a fixed time", capillaryRise, 0f..30f, "cm") { capillaryRise = it }
+        Text("Recorded capillary rise: " + capillaryRise.roundToInt() + " cm", fontWeight = FontWeight.SemiBold)
+        Text("For a fair comparison, use identical narrow columns, equal dry soil masses, the same packing density, equal immersion depth and the same measurement time.")
+        HorizontalDivider()
+        Text("Particle-size method", fontWeight = FontWeight.Bold)
+        Text("Use a sieve series for coarse fractions. Disperse finer particles and compare sedimentation under controlled conditions; sand settles first, silt later and clay remains suspended longest. A settling jar is a qualitative demonstration unless the method is standardised.")
+        Text("Practical record: soil type, sample mass and volume, initial moisture, water added, water drained, drying masses, ash mass, capillary-rise height, units, repeats, mean and limitations.")
     }
 }
 

@@ -17,6 +17,7 @@ internal fun ClassroomPillarNavigation(
     bodyScroll: androidx.compose.foundation.ScrollState,
     isTablet: Boolean,
     onSelect: (LessonStage) -> Unit,
+    forceExpanded: Boolean = false,
     modifier: Modifier = Modifier
 ) {
         if (isTablet) {
@@ -30,35 +31,32 @@ internal fun ClassroomPillarNavigation(
                         label = {
                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(item.label, fontWeight = FontWeight.SemiBold)
-                                Text(if (item in completed) "Completed · available for review" else "Available to explore", style = MaterialTheme.typography.labelSmall)
+                                Text(when {
+                                    item in completed -> "Completed · available for review"
+                                    isLessonStageUnlocked(item, completed) -> "Available to explore"
+                                    else -> "Locked · complete previous section"
+                                }, style = MaterialTheme.typography.labelSmall)
                             }
                         },
                         selected = stage == item,
-                        onClick = { onSelect(item) },
+                        onClick = { if (isLessonStageUnlocked(item, completed)) onSelect(item) },
                         badge = {
-                            Text(if (item in completed) "✓" else "›")
+                            Text(if (item in completed) "✓" else if (isLessonStageUnlocked(item, completed)) "›" else "🔒")
                         },
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
             }
         } else {
-            var manualCompact by remember { mutableStateOf<Boolean?>(null) }
-            LaunchedEffect(bodyScroll.value) {
-                if (bodyScroll.value <= 56 && manualCompact == true) manualCompact = null
-            }
-            val compact = manualCompact ?: (bodyScroll.value > 56)
+            val compact = bodyScroll.value > 56 && !forceExpanded
             Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("LESSON MODES", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-                    TextButton(onClick = { manualCompact = !compact }) { Text(if (compact) "Expand modes" else "Compact modes") }
-                }
+                Text("LESSON MODES", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                 AnimatedVisibility(visible = !compact) {
                     Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
                         LessonStage.entries.chunked(3).forEach { rowItems ->
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                                 rowItems.forEach { item ->
-                                    val enabled = true
+                                    val enabled = isLessonStageUnlocked(item, completed)
                                     Card(
                                         onClick = { if (enabled) onSelect(item) },
                                         modifier = Modifier.weight(1f),
@@ -80,7 +78,7 @@ internal fun ClassroomPillarNavigation(
                 AnimatedVisibility(visible = compact) {
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                         LessonStage.entries.forEach { item ->
-                            val enabled = true
+                            val enabled = isLessonStageUnlocked(item, completed)
                             FilterChip(
                                 selected = stage == item,
                                 onClick = { if (enabled) onSelect(item) },

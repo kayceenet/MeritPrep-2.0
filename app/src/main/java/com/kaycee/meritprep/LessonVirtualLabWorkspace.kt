@@ -44,11 +44,12 @@ fun LessonVirtualLabWorkspace(topicId: String, subjectCode: String) {
             LessonLabMode.INTERACTIVE -> {
                 Text("TOPIC-MATCHED SCIENTIFIC MODELS", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                 Text("Work directly with the structures, processes, apparatus and variables taught in this topic. These are local activities and remain available offline.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (topicId == "bio-growth" && "growth-regions-microscopy" in GrowthLessonActivityPlacement.virtualLabActivityIds) GrowthRegionsMicroscopyLab()
                 when (subjectCode) {
                     "BIO" -> {
                         BiologyInteractiveLessonActivity(topicId)
                         BiologySupplementalLessonActivity(topicId)
-                        WaecBiologyNigeriaSupplementalActivity(topicId)
+                        if (topicId == "bio-support") PlantSupportTropismInvestigation()
                     }
                     "CHEM" -> {
                         ChemistryInteractiveLessonActivity(topicId)

@@ -318,3 +318,20 @@ A topic may not be labelled complete if any applicable critical item above is FA
 - [ ] Add score trend history, per-subject CBT attempt history, target-course goal editor and admission cut-off data with current authoritative sources.
 - [ ] Add a proper persisted XP/reward ledger before displaying gamification points.
 - [ ] Verify latest main-branch CI for the complete Exam Lab and virtual-lab workspace changes.
+
+### Biology Growth and Development implementation — 6 December 2026
+
+- [x] Correct the JAMB B8 crosswalk to its explicit scope: meaning of growth, seed germination and its conditions, application to plant growth, and epigeal/hypogeal germination. Do not count WAEC growth extensions or cross-topic concepts as direct JAMB B8 coverage.
+- [x] Add a learner-visible board-scope card that separates JAMB B8, WAEC Growth and Development, and cross-topic placement for meiosis, tropisms and phytohormones.
+- [x] Route the WAEC Nigeria seed-germination practical under `bio-growth`, removing the duplicate from the Reproduction route.
+- [x] Add an assessed seed-germination project with a controlled method, raw-data requirements, percentage calculation, graph, evaluation and 26-mark rubric; connect it to the Project pillar.
+- [x] Add four original WAEC-style structured theory tasks with mark-by-mark guides; connect them to the Growth Quiz pillar.
+- [x] Add root/shoot-tip microscopy exploration, calibrated measurement guidance and calculations from learner-entered observations to the Growth virtual-lab workspace.
+- [x] Expand primary/secondary growth and auxin teaching; add concept checks for vascular cambium, cork cambium, apical dominance and adventitious-root initiation.
+- [x] Add regression tests for project content, WAEC routing, theory mark allocation, microscopy measurements and Growth concept-check coverage.
+- [ ] Obtain and verify the current primary WAEC Biology syllabus PDF; the detailed WAEC crosswalk remains provisional.
+- [ ] Persist microscopy observation records and complete subject-specialist review of the practical, all explanations and WAEC marking points.
+- [ ] Add controlled practical investigations for auxin distribution and tropic responses; add further WAEC structured assessment for cambium mechanisms.
+- [ ] Complete phone/tablet visual QA and physical-device interaction checks; CI is not a substitute for device verification.
+
+**Verification:** GitHub Actions run [47581307651](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47581307651) passed unit tests, debug APK build and APK artifact upload on commit `0491de556a291e130ecec8993a756d6019b02d38`. Subsequent commits expanded secondary-growth/auxin teaching and added concept-check tests; their exact-head CI runs are still pending. This is implementation progress, not a topic-completion sign-off.
