@@ -117,7 +117,17 @@ class WaecBiologySpecimenAssessmentTest {
         assertTrue(catfish.contains("chordata"))
         assertTrue(catfish.contains("osteichthyes"))
         assertTrue(catfish.contains("pond"))
+        assertTrue(catfish.contains("more numerous and clustered"))
+        assertTrue(catfish.contains("hard calcareous shell"))
+        assertTrue(catfish.contains("small versus large"))
+        assertTrue(catfish.contains("soft versus hard"))
+        assertTrue(catfish.contains("actual specimen colour"))
         assertTrue(birdEgg.contains("albumen"))
+        assertTrue(birdEgg.contains("reduces water loss"))
+        assertTrue(birdEgg.contains("gaseous exchange"))
+        assertTrue(birdEgg.contains("supplies water and protein"))
+        assertTrue(birdEgg.contains("principal stored food reserve"))
+        assertTrue(birdEgg.contains("suspend and help keep the yolk"))
         assertTrue(birdEgg.contains("chalaza"))
         assertTrue(birdEgg.contains("vitelline membrane"))
         assertTrue(birdEgg.contains("shell membranes lie just inside the shell"))
@@ -128,6 +138,9 @@ class WaecBiologySpecimenAssessmentTest {
         assertTrue(uterus.contains("viviparity"))
         assertTrue(ovary.contains("angiospermophyta"))
         assertTrue(ovary.contains("magnoliopsida"))
+        assertTrue(ovary.contains("ovule normally develops into a seed"))
+        assertTrue(ovary.contains("ovary develops into the fruit"))
+        assertTrue(ovary.contains("marginal placentation"))
     }
 
     @Test
