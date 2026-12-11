@@ -36,7 +36,7 @@ internal fun BiologyWaecObjectivePractice() {
             fontWeight = FontWeight.Bold
         )
         Text(
-            "12 original MeritPrep WAEC-style questions on reproduction. These are a focused practice set, not a complete WAEC objective paper and not reproduced past questions.",
+            "16 original MeritPrep WAEC-style questions on reproduction. These are a focused practice set, not a complete WAEC objective paper and not reproduced past questions.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
