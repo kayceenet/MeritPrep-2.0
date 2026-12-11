@@ -189,7 +189,10 @@ class BiologyQuestionBankTest {
             "bio-rep-035" to "jamb-bio-b7-o9",
             "bio-rep-036" to "jamb-bio-b7-o11",
             "bio-rep-037" to "jamb-bio-b7-o11",
-            "bio-rep-038" to "jamb-bio-b7-o5"
+            "bio-rep-038" to "jamb-bio-b7-o5",
+            "bio-rep-039" to "jamb-bio-b7-o6",
+            "bio-rep-040" to "jamb-bio-b7-o10",
+            "bio-rep-041" to "jamb-bio-b7-o11"
         )
         val questions = BiologyQuestionBank.reproduction.associateBy { it.id }
         assertEquals(expectedObjectives.keys, questions.keys)
@@ -812,7 +815,7 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem() {
         val questions = BiologyQuestionBank.all
-        assertEquals(372, questions.size)
+        assertEquals(376, questions.size)
         assertEquals(questions.size, questions.map { it.prompt.trim().lowercase() }.toSet().size)
         questions.forEach { question ->
             assertTrue(question.options.all { it.isNotBlank() })
