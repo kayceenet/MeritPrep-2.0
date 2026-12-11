@@ -7,6 +7,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
+/** Official JAMB Topic 7 candidate outcomes. The lesson groups these into eight teaching blocks, but keeps all eleven outcomes separately traceable. */
+internal data class JambB7SyllabusStatement(
+    val id: String,
+    val statement: String,
+    val teachingObjectiveIndices: Set<Int>
+)
+
+internal object JambBiologyReproductionSyllabusMap {
+    val statements = listOf(
+        JambB7SyllabusStatement("jamb-bio-b7-o1", "Differentiate between asexual and sexual reproduction.", setOf(0, 1)),
+        JambB7SyllabusStatement("jamb-bio-b7-o2", "Apply natural vegetative propagation in crop production and multiplication.", setOf(2)),
+        JambB7SyllabusStatement("jamb-bio-b7-o3", "Apply grafting, budding and layering in agricultural practices.", setOf(3)),
+        JambB7SyllabusStatement("jamb-bio-b7-o4", "Relate parts of a flower to their functions and reproductive process.", setOf(4)),
+        JambB7SyllabusStatement("jamb-bio-b7-o5", "Deduce the advantages of cross-pollination.", setOf(5)),
+        JambB7SyllabusStatement("jamb-bio-b7-o6", "Deduce the types of placentation associated with simple, aggregate, multiple and succulent fruits.", setOf(5)),
+        JambB7SyllabusStatement("jamb-bio-b7-o7", "Differentiate between male and female reproductive organs.", setOf(6)),
+        JambB7SyllabusStatement("jamb-bio-b7-o8", "Relate reproductive-organ structure and function to the production of offspring.", setOf(6)),
+        JambB7SyllabusStatement("jamb-bio-b7-o9", "Describe fusion of gametes as the process of fertilisation.", setOf(4, 7)),
+        JambB7SyllabusStatement("jamb-bio-b7-o10", "Relate maternal health, nutrition and indiscriminate drug use to embryonic development up to birth.", setOf(7)),
+        JambB7SyllabusStatement("jamb-bio-b7-o11", "Explain modern methods of regulating reproduction, including IVF and birth control.", setOf(7))
+    )
+}
+
 /** JAMB Biology Topic 7: reproduction in unicellular organisms, plants and mammals. */
 internal object JambBiologyReproductionContent {
     private val objectives = listOf(
