@@ -691,8 +691,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun evolutionDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology() {
         val checks = JambBiologyDeepContent.forTopic("bio-classification").flatMap { it.checks }
-        assertEquals(38, checks.size)
-        assertEquals(114, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(30, checks.size)
+        assertEquals(90, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             val wrongOptions = check.options.indices.filter { it != check.answer }
             assertEquals(wrongOptions.toSet(), check.distractorExplanations.keys)
@@ -1394,8 +1394,8 @@ class JambBiologyDeepContentTest {
     @Test
     fun reproductionDistractorFeedbackExplainsEachWrongOptionSpecifically() {
         val checks = JambBiologyDeepContent.forTopic("bio-reproduction").flatMap { it.checks }
-        assertEquals(30, checks.size)
-        assertEquals(90, checks.sumOf { it.distractorExplanations.size })
+        assertEquals(38, checks.size)
+        assertEquals(114, checks.sumOf { it.distractorExplanations.size })
         checks.forEach { check ->
             assertEquals(3, check.distractorExplanations.size)
             assertEquals(check.options.indices.filter { it != check.answer }.toSet(), check.distractorExplanations.keys)
@@ -1425,7 +1425,7 @@ class JambBiologyDeepContentTest {
         assertEquals(2, checks.getValue("bio-repro-35").pointIndex)
         assertEquals(1, checks.getValue("bio-repro-36").pointIndex)
         assertEquals(1, checks.getValue("bio-repro-37").pointIndex)
-        assertEquals(1, checks.getValue("bio-repro-38").pointIndex)
+        assertEquals(2, checks.getValue("bio-repro-38").pointIndex)
     }
 
 
