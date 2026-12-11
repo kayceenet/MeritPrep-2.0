@@ -60,7 +60,7 @@ The expanded bank now represents every B6 objective with two to four questions. 
 - Presence of all nine stable B6 objective IDs.
 - Three distractor explanations for every question, attached only to incorrect option indices.
 - Minimum feedback length of 70 characters to reject empty or generic placeholders.
-- Global Biology question-bank total of 364 (91 correct answers in each option position).
+- Global Biology question-bank total of 368 (92 correct answers in each option position).
 - Balanced correct-answer positions: 88, 88, 88 and 88 for indices 0–3.
 
 The shared `AssessmentEngine` already preserves objective IDs and remaps distractor explanations when answer options are shuffled. The existing objective-practice route can therefore display only mapped questions without changing the full-topic quiz or the strict above-80% mastery/unlock gate.
