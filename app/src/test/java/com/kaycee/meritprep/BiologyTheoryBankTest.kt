@@ -144,7 +144,7 @@ class BiologyTheoryBankTest {
     fun reproductionWaecTheoryTasksAreAvailableThroughTheLessonQuizRoute() {
         val tasks = BiologyTheoryBank.forTopic("bio-reproduction")
 
-        assertEquals(13, tasks.size)
+        assertEquals(14, tasks.size)
         assertTrue(hasBiologyTheoryPractice("bio-reproduction"))
         assertTrue(hasBiologyTheoryPractice("bio-support"))
         assertFalse(hasBiologyTheoryPractice("bio-growth"))
@@ -155,6 +155,22 @@ class BiologyTheoryBankTest {
         assertFalse(hasBiologyTheoryPractice("bio-biomes"))
         assertFalse(hasBiologyTheoryPractice("unknown-topic"))
         assertTrue(tasks.all { it.marks > 0 && it.markingPoints.isNotEmpty() })
+    }
+
+    @Test
+    fun reproductionTheoryBankIncludesParameciumAndSpirogyraConjugation() {
+        val task = BiologyTheoryBank.all.single { it.id == "theory-reproduction-26" }
+
+        assertEquals("bio-reproduction", task.topicId)
+        assertEquals(10, task.marks)
+        assertEquals(task.marks, task.markingPoints.size)
+        val content = (task.title + " " + task.instruction + " " +
+            task.markingPoints.joinToString(" ") + " " + task.modelAnswer).lowercase()
+        listOf(
+            "paramecium", "spirogyra", "micronucleus", "pronuclei",
+            "conjugation tube", "protoplast", "zygospore", "meiosis",
+            "does not immediately increase"
+        ).forEach { term -> assertTrue("Missing conjugation evidence: $term", content.contains(term)) }
     }
 
     @Test
