@@ -35,7 +35,10 @@ fun BiologySupplementalLessonActivity(topicId: String) {
         "bio-plant-anatomy" -> TranspirationExplorer()
         "bio-respiration" -> RespirationExplorer()
         "bio-excretion" -> NephronExplorer()
-        "bio-support" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { HydrostaticSkeletonExplorer(); MovementLeverExplorer() }
+        "bio-support" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            HydrostaticSkeletonExplorer()
+            MovementLeverExplorer()
+        }
         "bio-reproduction" -> FlowerReproductionExplorer()
         "bio-coordination" -> { ReflexArcExplorer(); CoordinationPracticalRecord() }
         "bio-ecology-factors" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
