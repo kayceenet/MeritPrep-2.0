@@ -11,7 +11,7 @@ class JambBiologyReproductionContentTest {
 
         assertEquals(8, objectives.size)
         assertEquals(28, objectives.sumOf { it.points.size })
-        assertEquals(30, objectives.sumOf { it.checks.size })
+        assertEquals(31, objectives.sumOf { it.checks.size })
 
         objectives.forEach { objective ->
             assertTrue(objective.points.isNotEmpty())
@@ -84,6 +84,13 @@ class JambBiologyReproductionContentTest {
         assertTrue(teaching.contains("sperm entry triggers completion of meiosis ii"))
         assertTrue(teaching.contains("male and female pronuclei"))
         assertTrue(teaching.contains("restoring the diploid chromosome number"))
+
+        val mechanismCheck = JambBiologyReproductionContent.forTopic("bio-reproduction")
+            .flatMap { it.checks }
+            .single { it.id == "bio-repro-31" }
+        assertEquals(0, mechanismCheck.pointIndex)
+        assertEquals(0, mechanismCheck.answer)
+        assertTrue(mechanismCheck.explanation.contains("complete meiosis II"))
     }
 
 }
