@@ -54,11 +54,11 @@ The 37 questions are original MeritPrep practice items, not reproduced official 
 | `bio-rep-004`–`006` | Flower parts, pollination and ovule/seed development | o4 |
 | `bio-rep-013`, `-020` | Cross-pollination and genetic variation | o5 |
 | `bio-rep-016`, `-017`, `-021` | Axile placentation; multiple and aggregate fruits | o6 |
-| `bio-rep-026` | Ovarian function and female gonad | o7 |
-| `bio-rep-009`, `-023`, `-027` | Hormonal control, sperm transport and female organ function | o8 |
-| `bio-rep-007`, `-008` | Double fertilisation and human fertilisation | o9 |
+| `bio-rep-026`, `-030`, `-031` | Ovarian/testicular function, gonad comparison and sperm-duct pathway | o7 |
+| `bio-rep-009`, `-023`, `-027`, `-032`, `-033` | Hormonal control, reproductive-tract function, tubal obstruction and implantation | o8 |
+| `bio-rep-007`, `-008`, `-034`, `-035` | Double fertilisation, ploidy products and human pronuclear fusion | o9 |
 | `bio-rep-010`, `-024`, `-025` | Placental exchange, folate timing and harmful exposures | o10 |
-| `bio-rep-028`, `-029` | IVF and contraception/STI prevention | o11 |
+| `bio-rep-028`, `-029`, `-036`, `-037` | IVF application, contraception mechanisms and STI prevention | o11 |
 
 Current question counts by official outcome: o1=4, o2=3, o3=3, o4=3, o5=2, o6=3, o7=3, o8=5, o9=4, o10=3, o11=4. Every official outcome now has at least two direct practice items. Mapping still does not establish full syllabus depth or independent academic approval.
 
@@ -82,7 +82,7 @@ This is implementation traceability, not a claim that every syllabus requirement
 
 ## 6. Next work
 
-1. Add more demanding assessment items for o5 (cross-pollination advantages), o9 (gamete fusion and fertilisation) and o11 (IVF and birth-control methods).
+1. Review whether o5 (cross-pollination advantages) needs a further direct application item; current bank has two questions for this outcome.
 2. Audit every teaching point and concept check against the eleven official statement rows above; keep WAEC-only extensions separate.
 3. Review all 37 questions for scientific precision, distractor plausibility and authentic JAMB difficulty.
 4. Confirm that plant and mammalian reproductive practicals have distinct, purposeful Virtual Lab activities and are not duplicated across lesson stages.
