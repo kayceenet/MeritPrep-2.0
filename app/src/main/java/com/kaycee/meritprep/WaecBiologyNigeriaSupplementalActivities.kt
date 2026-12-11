@@ -15,6 +15,10 @@ internal object WaecBiologyActivityRoutes {
         "bio-populations", "bio-environment", "bio-variation", "bio-adaptation",
         "bio-soil", "bio-excretion", "bio-support", "bio-coordination", "bio-biomes", "bio-biotechnology", "bio-heredity"
     )
+    val reproductionPracticalActivityIds = setOf(
+        "conjugation-observation", "mammalian-reproductive-organs", "flower-pollination",
+        "pollen-tube-growth", "vertebrate-reproduction", "embryo-development", "fruit-dispersal"
+    )
 }
 
 @Composable
@@ -37,6 +41,7 @@ fun WaecBiologyNigeriaSupplementalActivity(topicId: String) {
         "bio-plant-anatomy" -> WaecPlantTissueActivity()
         "bio-growth" -> if ("waec-seed-germination-practical" in GrowthLessonActivityPlacement.virtualLabActivityIds) WaecSeedGerminationActivity()
         "bio-reproduction" -> {
+            if ("conjugation-observation" in WaecBiologyActivityRoutes.reproductionPracticalActivityIds) WaecConjugationObservationActivity()
             WaecReproductionExtensionActivity()
             WaecBiologySpecimenAssessmentActivity()
             Waec2023ReproductionSpecimenPracticeActivity()
@@ -1179,6 +1184,63 @@ private fun WaecBiotechnologyActivity() {
             Text(stages[step].second)
             Text("Other applications include recombinant interferons and industrial enzymes. Genetically modified organisms may improve useful traits, but require assessment of gene flow, ecological effects, resistance and food safety. Gene therapy aims to alter genetic material in target cells; somatic and germline interventions raise different ethical issues.", style = MaterialTheme.typography.bodySmall)
             Text("Biosafety and quality control: recombinant organisms are handled in approved containment systems; the final medicine must be purified and tested for identity, potency, purity and safety. Industrial insulin production may use different expression and processing routes.", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+
+@Composable
+private fun WaecConjugationObservationActivity() {
+    var organism by remember { mutableStateOf("Paramecium") }
+    var step by remember { mutableIntStateOf(0) }
+    val parameciumStages = listOf(
+        "Temporary pairing" to "Two compatible Paramecium individuals attach temporarily at their oral surfaces. The macronucleus degenerates; the micronucleus is retained for nuclear exchange.",
+        "Meiosis in the micronucleus" to "The micronucleus undergoes meiosis to form four haploid nuclei. Three usually degenerate; the remaining haploid nucleus divides mitotically.",
+        "Pronucleus formation" to "The mitotic products become a stationary pronucleus and a migratory pronucleus in each conjugant.",
+        "Exchange through the bridge" to "The migratory pronuclei pass through the cytoplasmic bridge and are exchanged between the two paired cells.",
+        "Fusion and separation" to "In each cell, the incoming migratory pronucleus fuses with the stationary pronucleus to form a diploid synkaryon. The partners then separate.",
+        "Reorganisation and later fission" to "Nuclear reorganisation follows. Conjugation changes genetic material but does not immediately increase cell number; later binary fission multiplies the cells."
+    )
+    val spirogyraStages = listOf(
+        "Filament alignment" to "Two compatible Spirogyra filaments lie parallel, bringing opposite cells into contact.",
+        "Conjugation-tube formation" to "Opposing cells form papillae that grow towards one another and develop into conjugation tubes.",
+        "Protoplast transfer" to "The protoplast of one cell rounds off and moves through the tube into the opposite cell.",
+        "Gamete fusion" to "The transferred protoplast acts as a gamete and fuses with the contents of the receiving cell to form a diploid zygote.",
+        "Zygospore formation" to "The zygote develops a thick resistant wall and becomes a zygospore, which may remain dormant during unfavourable conditions.",
+        "Germination and meiosis" to "When conditions become favourable, the zygospore germinates. Meiosis restores the haploid phase and a new haploid filament develops."
+    )
+    val stages = if (organism == "Paramecium") parameciumStages else spirogyraStages
+    if (step >= stages.size) step = 0
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("WAEC practical: observing conjugation", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Use prepared slides or approved photomicrographs. This guided model helps you identify the stages and interpret what is visible; it is not an instruction to culture unknown microorganisms.")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(organism == "Paramecium", { organism = "Paramecium"; step = 0 }, { Text("Paramecium") })
+                FilterChip(organism == "Spirogyra", { organism = "Spirogyra"; step = 0 }, { Text("Spirogyra") })
+            }
+            Text("Stage ${step + 1} of ${stages.size}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                stages.forEachIndexed { index, _ ->
+                    FilterChip(step == index, { step = index }, { Text((index + 1).toString()) })
+                }
+            }
+            Text(stages[step].first, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(stages[step].second)
+            HorizontalDivider()
+            Text("What to identify on a prepared slide", fontWeight = FontWeight.SemiBold)
+            val observations = if (organism == "Paramecium") {
+                "Paired cells; macronucleus; micronucleus; cytoplasmic bridge; migratory and stationary pronuclei."
+            } else {
+                "Parallel filaments; opposite cells; conjugation tube; transferred protoplast; zygote; thick-walled zygospore."
+            }
+            Text(observations)
+            Text("Practical interpretation: conjugation is a sexual process involving genetic exchange and nuclear fusion. It is distinct from binary fission, which directly increases cell number.", style = MaterialTheme.typography.bodySmall)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = { step = (step - 1).coerceAtLeast(0) }, enabled = step > 0) { Text("Previous") }
+                Button(onClick = { step = (step + 1).coerceAtMost(stages.lastIndex) }, enabled = step < stages.lastIndex) { Text("Next stage") }
+            }
+            Text("Safety: handle prepared slides carefully, use the microscope at low power before high power, and wash hands after practical work. Do not collect or culture unknown microorganisms.", style = MaterialTheme.typography.bodySmall)
         }
     }
 }
