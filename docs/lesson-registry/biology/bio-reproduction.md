@@ -60,6 +60,10 @@ Keep the following distinctions explicit in teaching and assessment: sexual repr
 | `bio-rep-019` | Cutting versus simple layering | `jamb-bio-b7-o4` |
 | `bio-rep-020` | Genetic variation and reduced inbreeding through cross-pollination | `jamb-bio-b7-o6` |
 | `bio-rep-021` | Aggregate fruit formation in strawberry | `jamb-bio-b7-o6` |
+| `bio-rep-022` | Yeast budding sequence and mitotic nuclear division | `jamb-bio-b7-o2` |
+| `bio-rep-023` | Vas-deferens blockage and sperm transport | `jamb-bio-b7-o7` |
+| `bio-rep-024` | Folate timing and early neural-tube development | `jamb-bio-b7-o8` |
+| `bio-rep-025` | Selective placental barrier and harmful exposure | `jamb-bio-b7-o8` |
 
 Each question includes a specific explanation for every incorrect option. Automated regression coverage checks the exact 25 IDs, all eight B7 objective IDs, their objective assignments, and complete distractor-feedback keys and minimum explanation length.
 
