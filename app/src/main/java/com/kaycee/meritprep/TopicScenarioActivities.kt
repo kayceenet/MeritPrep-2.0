@@ -247,6 +247,23 @@ internal object TopicScenarioLibrary {
         if (id == "bio-reproduction") return listOf(
             first,
             TopicScenario(
+                "A horticulture laboratory produces new banana plants from small pieces of tissue taken from one selected parent plant. The plantlets show very similar inherited characteristics, and no pollen or ovules are involved.",
+                "Why is this process classified as asexual reproduction?",
+                listOf(
+                    "New plants arise without fusion of male and female gametes.",
+                    "Two gametes fuse inside each tissue-culture vessel.",
+                    "The number of new plants determines whether reproduction is sexual."
+                ),
+                0,
+                "Asexual reproduction is defined by the absence of gamete fusion. In tissue culture, cells or small tissue pieces from a parent plant are grown under sterile, nutrient-controlled conditions to regenerate plantlets. The plantlets are usually genetically very similar to the source plant, although mutations or culture-related variation can occur. The defining criterion is the developmental origin without fertilisation, not the number of offspring or the use of laboratory equipment.",
+                title = "Clonal propagation and the definition of asexual reproduction",
+                syllabusObjectiveIds = listOf("jamb-bio-b7-o1"),
+                distractorExplanations = mapOf(
+                    1 to "Gamete fusion is the defining event of sexual reproduction. Tissue culture regenerates plants from somatic or meristematic cells without fertilisation.",
+                    2 to "The size of an offspring group does not define sexual or asexual reproduction. The decisive distinction is whether male and female gametes fuse."
+                )
+            ),
+            TopicScenario(
                 "A student compares two laboratory cultures. In culture P, one Paramecium cell divides across its transverse axis into two similar-sized cells. In culture Q, a small outgrowth develops on a yeast cell and later separates.",
                 "Which interpretation correctly identifies the two reproductive processes?",
                 listOf(
