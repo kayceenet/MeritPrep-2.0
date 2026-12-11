@@ -179,9 +179,9 @@ class TopicScenarioActivitiesTest {
 
 
     @Test
-    fun reproductionContextCoversAllEightJambObjectivesWithSpecificOptionFeedback() {
+    fun reproductionContextCoversAllElevenOfficialJambOutcomesWithSpecificOptionFeedback() {
         val scenarios = TopicScenarioLibrary.findAll("bio-reproduction")
-        val expectedObjectives = (1..8).map { "jamb-bio-b7-o$it" }.toSet()
+        val expectedObjectives = (1..11).map { "jamb-bio-b7-o$it" }.toSet()
 
         assertEquals(9, scenarios.size)
         assertEquals(9, scenarios.map { it.title }.toSet().size)
@@ -207,13 +207,16 @@ class TopicScenarioActivitiesTest {
         }.groupBy({ it.first }, { it.second })
         val requiredEvidence = mapOf(
             "jamb-bio-b7-o1" to listOf("gamete", "sexual"),
-            "jamb-bio-b7-o2" to listOf("Paramecium", "yeast"),
-            "jamb-bio-b7-o3" to listOf("potato", "bud"),
-            "jamb-bio-b7-o4" to listOf("scion", "rootstock", "cambial"),
-            "jamb-bio-b7-o5" to listOf("stigma", "pollen tube", "ovule"),
+            "jamb-bio-b7-o2" to listOf("potato", "bud"),
+            "jamb-bio-b7-o3" to listOf("scion", "rootstock", "cambial"),
+            "jamb-bio-b7-o4" to listOf("stigma", "pollen tube", "ovule"),
+            "jamb-bio-b7-o5" to listOf("cross-pollination", "genetic variation"),
             "jamb-bio-b7-o6" to listOf("placentation", "seed", "fruit"),
-            "jamb-bio-b7-o7" to listOf("testes", "sperm", "testosterone"),
-            "jamb-bio-b7-o8" to listOf("folate", "antenatal", "IVF")
+            "jamb-bio-b7-o7" to listOf("testes", "ovaries", "gonads"),
+            "jamb-bio-b7-o8" to listOf("sperm", "oocyte", "oviduct", "uterus"),
+            "jamb-bio-b7-o9" to listOf("fertilisation", "gamete", "zygote"),
+            "jamb-bio-b7-o10" to listOf("folate", "antenatal", "drug"),
+            "jamb-bio-b7-o11" to listOf("IVF", "contraception", "condom")
         )
         requiredEvidence.forEach { (objectiveId, terms) ->
             assertTrue("No Context case for $objectiveId", casesByObjective.containsKey(objectiveId))
