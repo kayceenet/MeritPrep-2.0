@@ -150,7 +150,7 @@ class BiologyQuestionBankTest {
         }
     }
     @Test
-    fun supportBankMapsAllNineJambB6ObjectivesAndExplainsEveryDistractor() {
+    fun reproductionBankMapsAllElevenOfficialB7OutcomesAndExplainsEveryDistractor() {
         val expectedObjectives = mapOf(
             "bio-rep-001" to "jamb-bio-b7-o1",
             "bio-rep-002" to "jamb-bio-b7-o1",
