@@ -146,6 +146,13 @@ class BiologyTheoryBankTest {
 
         assertEquals(13, tasks.size)
         assertTrue(hasBiologyTheoryPractice("bio-reproduction"))
+        assertTrue(hasBiologyTheoryPractice("bio-support"))
+        assertFalse(hasBiologyTheoryPractice("bio-growth"))
+        assertFalse(hasBiologyTheoryPractice("bio-heredity"))
+        assertFalse(hasBiologyTheoryPractice("bio-coordination"))
+        assertFalse(hasBiologyTheoryPractice("bio-interactions"))
+        assertFalse(hasBiologyTheoryPractice("bio-evolution-evidence"))
+        assertFalse(hasBiologyTheoryPractice("bio-biomes"))
         assertFalse(hasBiologyTheoryPractice("unknown-topic"))
         assertTrue(tasks.all { it.marks > 0 && it.markingPoints.isNotEmpty() })
     }
