@@ -183,8 +183,8 @@ class TopicScenarioActivitiesTest {
         val scenarios = TopicScenarioLibrary.findAll("bio-reproduction")
         val expectedObjectives = (1..8).map { "jamb-bio-b7-o$it" }.toSet()
 
-        assertEquals(8, scenarios.size)
-        assertEquals(8, scenarios.map { it.title }.toSet().size)
+        assertEquals(9, scenarios.size)
+        assertEquals(9, scenarios.map { it.title }.toSet().size)
         assertEquals(expectedObjectives, scenarios.flatMap { it.syllabusObjectiveIds }.toSet())
 
         scenarios.forEach { scenario ->
