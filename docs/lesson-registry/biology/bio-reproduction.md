@@ -13,9 +13,9 @@ The repository crosswalk and source currently identify:
 - 8 lesson objectives.
 - 28 teaching points.
 - 29 concept checks.
-- 21 original JAMB-style questions in the `bio-reproduction` topic bank.
-- All 21 bank questions now have one explicit B7 objective ID and three specific distractor explanations each (63 total).
-- The existing concept checks and the question bank are separate assessment sets. The 21-item bank is not a substitute for the 29 lesson concept checks or a full B7 examination assessment.
+- 25 original JAMB-style questions in the `bio-reproduction` topic bank.
+- All 25 bank questions have one explicit B7 objective ID and three specific distractor explanations each (75 total).
+- The existing concept checks and the question bank are separate assessment sets. The 25-item bank is not a substitute for the 29 lesson concept checks or a full B7 examination assessment.
 - Context now contains nine selectable cases covering all eight JAMB objective IDs. All nine cases have three distinct options, a correct rationale and two option-specific distractor explanations (18 total).
 
 The lesson source and runtime routing remain in the existing `bio-reproduction` lesson. No duplicate lesson ID or route was introduced.
@@ -61,9 +61,9 @@ Keep the following distinctions explicit in teaching and assessment: sexual repr
 | `bio-rep-020` | Genetic variation and reduced inbreeding through cross-pollination | `jamb-bio-b7-o6` |
 | `bio-rep-021` | Aggregate fruit formation in strawberry | `jamb-bio-b7-o6` |
 
-Each question includes a specific explanation for every incorrect option. Automated regression coverage checks the exact 17 IDs, all eight B7 objective IDs, their objective assignments, and complete distractor-feedback keys and minimum explanation length.
+Each question includes a specific explanation for every incorrect option. Automated regression coverage checks the exact 25 IDs, all eight B7 objective IDs, their objective assignments, and complete distractor-feedback keys and minimum explanation length.
 
-**Question-bank objective representation:** The 21 items represent all eight B7 objectives. The latest four additions deepen natural vegetative propagation (ginger rhizome, o3), distinguish cutting from layering (o4), assess genetic variation and reduced inbreeding through cross-pollination (o6), and distinguish aggregate from multiple fruit formation (o6). Current counts are o1=2, o2=1, o3=3, o4=3, o5=4, o6=5, o7=1 and o8=2. This is stronger topic representation, but o2, o7 and some o8 subtopics still have limited direct bank depth; objective-ID coverage is not proof of full syllabus assessment coverage.
+**Question-bank objective representation:** The 25 items represent all eight B7 objectives. The latest four additions deepen natural vegetative propagation (ginger rhizome, o3), distinguish cutting from layering (o4), assess genetic variation and reduced inbreeding through cross-pollination (o6), and distinguish aggregate from multiple fruit formation (o6). Current counts are o1=2, o2=2, o3=3, o4=3, o5=4, o6=5, o7=2 and o8=4. New questions strengthen the yeast budding mechanism (o2), vas-deferens transport and male reproductive anatomy (o7), folate timing before pregnancy recognition (o8), and the selective placental barrier and harmful exposures (o8). These additions improve direct application coverage; they do not prove complete syllabus assessment coverage.
 
 ## 4. Lesson-stage and practical evidence
 
@@ -81,9 +81,9 @@ This confirms that substantial stage-specific assets exist in source and tests. 
 
 ## 5. Verification and release boundaries
 
-The source-level question mapping now covers 21 questions, all eight objective IDs and 63 option-specific distractor explanations. Context covers all eight objectives in nine selectable cases with 18 targeted distractor explanations. Exact-head Android CI is running for this source/test batch; no passing result is claimed yet. The full academic review, syllabus statement-by-statement review, WAEC primary-source verification and phone/tablet acceptance remain open.
+The source-level question mapping now covers 25 questions, all eight objective IDs and 75 option-specific distractor explanations. Context covers all eight objectives in nine selectable cases with 18 targeted distractor explanations. Exact-head Android CI is running for this source/test batch; no passing result is claimed yet. The full academic review, syllabus statement-by-statement review, WAEC primary-source verification and phone/tablet acceptance remain open.
 
-The 21 questions are original MeritPrep practice items, not reproduced official JAMB past questions. Their mapping does not certify academic correctness or mastery.
+The 25 questions are original MeritPrep practice items, not reproduced official JAMB past questions. Their mapping does not certify academic correctness or mastery.
 
 ## 6. Next work
 
