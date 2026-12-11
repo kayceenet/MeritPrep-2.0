@@ -133,7 +133,7 @@ private fun MeritPrepApp() {
                     composable("placement") { PlacementAssessmentScreen(onOpenLesson = { nav.navigate("lesson/$it") }) }
                     composable("cbt") { CbtScreen(CbtMode.JAMB_UTME, onOpenCalculator = { nav.navigate("calculators") }) }
                     composable("utme-science-combo") { CbtScreen(CbtMode.UTME_SCIENCE_COMBO, UtmeComboQuestionBank.all, onOpenCalculator = { nav.navigate("calculators") }) }
-                    composable("waec-objective") { CbtScreen(CbtMode.WAEC_OBJECTIVE, onOpenCalculator = { nav.navigate("calculators") }) }
+                    composable("waec-objective") { CbtScreen(CbtMode.WAEC_OBJECTIVE, questionPool = BiologyWaecObjectiveBank.all, onOpenCalculator = { nav.navigate("calculators") }) }
                     composable("physics-cbt") { CbtScreen(CbtMode.PHYSICS_UTME, PhysicsQuestionBank.all, onOpenCalculator = { nav.navigate("calculators") }) }
                     composable("waec-theory") { BiologyTheoryScreen() }
                     composable("review") { RevisionScreen() }
