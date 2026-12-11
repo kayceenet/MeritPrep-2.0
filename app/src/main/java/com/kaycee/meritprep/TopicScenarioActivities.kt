@@ -242,6 +242,23 @@ internal object TopicScenarioLibrary {
         return listOf(
             first,
             TopicScenario(
+                "A learner observes an earthworm lengthening and shortening successive body segments as it moves through moist soil. The animal has no rigid internal skeleton.",
+                "Which structure provides the resistance against which the earthworm's body-wall muscles work?",
+                listOf(
+                    "Fluid-filled coelom acting as a hydrostatic skeleton",
+                    "Chitinous exoskeleton surrounding the body",
+                    "Mineralised bony endoskeleton"
+                ),
+                0,
+                "The coelomic fluid is nearly incompressible and acts as a hydrostatic skeleton. It provides internal support and resistance against which circular and longitudinal body-wall muscles act. Alternating contractions change segment length and diameter, while setae anchor parts of the body to the soil during movement.",
+                title = "Hydrostatic support in an earthworm",
+                syllabusObjectiveIds = listOf("jamb-bio-b6-o1"),
+                distractorExplanations = mapOf(
+                    1 to "A chitin-containing exoskeleton is characteristic of arthropods such as insects and crabs. An earthworm is an annelid and uses a fluid-filled coelom with its body-wall muscles for hydrostatic support.",
+                    2 to "A bony endoskeleton is characteristic of vertebrates. Earthworms do not have bones; their coelomic fluid provides the internal resistance needed for muscular movement."
+                )
+            ),
+            TopicScenario(
                 "A farmer compares a young green okra petiole that bends without snapping with a mature woody stem that resists bending. Microscopy shows different supporting tissues in the two samples.",
                 "Which tissue is most closely associated with flexible support in the young, still-growing petiole?",
                 listOf("Collenchyma with unevenly thickened primary walls", "Sclerenchyma with heavily lignified secondary walls", "Phloem sieve tubes specialised for translocation"),
