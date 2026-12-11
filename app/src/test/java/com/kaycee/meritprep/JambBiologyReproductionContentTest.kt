@@ -11,7 +11,7 @@ class JambBiologyReproductionContentTest {
 
         assertEquals(8, objectives.size)
         assertEquals(28, objectives.sumOf { it.points.size })
-        assertEquals(29, objectives.sumOf { it.checks.size })
+        assertEquals(30, objectives.sumOf { it.checks.size })
 
         objectives.forEach { objective ->
             assertTrue(objective.points.isNotEmpty())
