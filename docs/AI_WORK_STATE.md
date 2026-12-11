@@ -17,7 +17,7 @@
 - **Changed files:** `BiologyQuestionBank.kt`, `BiologyQuestionBankTest.kt`, `LearningCatalogTest.kt`, B9 lesson audit, JAMB Biology crosswalk, lesson registry, master register, this live state and session log.
 - **Commits:** source `a1841dd7abef5a81736693ea856dbf204b1b66b8`; tests `38aea4a97822a21fe7ae4ec30907e5e296aa4e44`; aggregate count `2c548511e4af8d70d72ee1585c6c7be98687cb6d`; explanation refinement `4fb35801387449eb0a86e5d1f102a4d6e955f4b2`.
 - **Next action:** verify exact-head CI, then continue the P0 Biology JAMB statement audit with the next topic whose official statement-to-teaching-to-assessment matrix is not yet complete.
-- **Next action:** reconcile the full D2 statement-level matrix against the canonical lesson source, concept checks, Quiz mappings and stage activities. Identify one evidenced gap before editing; do not duplicate the existing inventory.
+- **D2 status:** the statement-level implementation matrix is recorded as audited; the lesson remains IN DEVELOPMENT pending independent academic review, current WAEC primary-source verification, rights review and device acceptance.
 
 ## D2 Examples/Context exact-head verification — 11 December 2026\n\n- Run [48606870801](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48606870801) completed successfully on `95688db05f48b4c2bdc748374ee1bf1e18a9bd4b`.\n- All workflow steps passed: Android SDK/toolchain setup, Gradle setup, unit tests, debug APK build and APK upload.\n- This is technical verification only; no independent academic, rights or physical-device acceptance is implied.\n\n## Last completed verification
 
