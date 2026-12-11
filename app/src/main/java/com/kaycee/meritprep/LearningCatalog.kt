@@ -1093,6 +1093,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                 }
 
                 LessonStage.EXAMPLES -> {
+                    if (topicId == "bio-reproduction") JambBiologyReproductionExamplesStage()
                     if (topicId == "bio-heredity") JambBiologyHeredityExamplesStage()
                     TopicWorkedExampleCard(topicId)
                     if (topicId == "bio-biomes") NigerianBiomesWorkedExample()
