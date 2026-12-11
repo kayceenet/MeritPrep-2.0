@@ -4,19 +4,23 @@
 
 **Repository:** kayceenet/MeritPrep-2.0  
 **Working branch:** content/jamb-syllabus-depth-phase-1  
-**Latest verified batch:** D2 Heredity Examples/Context exact-head CI passed on `95688db05f48b4c2bdc748374ee1bf1e18a9bd4b` (run [48606870801](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48606870801)); final documentation-head CI [48700054561](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48700054561) passed on `ed4c88f917d71314d42529768b789880152a3afa`. Current task: `BIO-B9-SENSE-ORGAN-QUIZ-DEPTH-001`, adding four mapped B9 sense-organ items and regression tests. The latest content/test commits are recorded in the master register; exact-head CI is pending. Biology-wide JAMB statement audit remains P0; Chemistry/Physics audits and Mathematics/remaining subject inventories remain registered P1 work. Do not claim complete syllabus coverage.
+**Latest verified batch:** D2 Heredity Examples/Context exact-head CI passed on `95688db05f48b4c2bdc748374ee1bf1e18a9bd4b` (run [48606870801](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48606870801)); final documentation-head CI [48700054561](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48700054561) passed on `ed4c88f917d71314d42529768b789880152a3afa`. B9 and B6 implementation batches are now awaiting combined exact-head CI; do not claim either new batch verified until the final unit-test/APK/artifact run passes. Current task: `BIO-B6-STATEMENT-CONTEXT-COVERAGE-001`.
 
 ## Current work item
 
-- **Task ID:** BIO-B9-SENSE-ORGAN-QUIZ-DEPTH-001
-- **Status:** IMPLEMENTED / TESTS UPDATED; exact-head Android CI pending.
-- **Subject / lesson:** Biology / `bio-coordination` (JAMB B9).
-- **Scope:** Existing sense-organ outcome `jamb-bio-b9-o4`; preserve nine lesson objectives, 34 teaching points, 43 concept checks, all prior question IDs, six-stage route and WAEC extension.
-- **Change:** Added four original mapped questions `bio-coord-022`–`-025` on skin thermoreceptors/nociceptors, olfactory epithelium, taste papillae and semicircular-canal balance. B9 bank increases from 21 to 25; global Biology bank increases from 347 to 351 with answer keys balanced 88 per option.
-- **Regression tests:** `coordinationBankHasUniqueIdsAndValidKeys`; `coordinationBankCoversSkinNoseTongueEarAndVisionDefects`; `coordinationBankMapsEachQuestionToJambObjectivesAndExplainsEveryDistractor`; `completeBiologyBankMaintainsBalancedCorrectOptionPositions`; `LearningCatalogTest.originalBiologyQuestionsCoverEverySyllabusUnit`.
-- **Changed files:** `BiologyQuestionBank.kt`, `BiologyQuestionBankTest.kt`, `LearningCatalogTest.kt`, B9 lesson audit, JAMB Biology crosswalk, lesson registry, master register, this live state and session log.
-- **Commits:** source `a1841dd7abef5a81736693ea856dbf204b1b66b8`; tests `38aea4a97822a21fe7ae4ec30907e5e296aa4e44`; aggregate count `2c548511e4af8d70d72ee1585c6c7be98687cb6d`; explanation refinement `4fb35801387449eb0a86e5d1f102a4d6e955f4b2`.
-- **Next action:** verify exact-head CI, then continue the P0 Biology JAMB statement audit with the next topic whose official statement-to-teaching-to-assessment matrix is not yet complete.
+- **Task ID:** BIO-B6-STATEMENT-CONTEXT-COVERAGE-001
+- **Status:** IMPLEMENTED; exact-head Android CI pending.
+- **Subject / lesson:** Biology / `bio-support` (JAMB B6 Support and Movement).
+- **Official syllabus source:** JAMB IBASS Biology PDF, Section B Topic 6, printed page 32; checked 11 December 2026. The nine candidate statements are transcribed in the lesson audit and crosswalk.
+- **Statement traceability:** Nine official statements map to nine stable `jamb-bio-b6-o1`–`o9` IDs, nine lesson objectives, 27 teaching points, 27 immediate concept checks and 23 original JAMB practice items.
+- **Context:** Expanded one bean-seedling case to nine selectable cases covering all nine objective IDs; each case has three options, a correct rationale and two option-specific distractor explanations. Selection changes reset answer state.
+- **Virtual Lab:** Added hydrostatic-skeleton simulation for circular/longitudinal muscle contraction; retained the plant-tropism investigation, muscle-bone lever model and WAEC specimen-practical record.
+- **Existing work preserved:** Examples for all 27 teaching points; five-task evidence Project; 23 mapped JAMB items and 69 question-bank distractor explanations; original 10-mark WAEC-style theory task; existing IDs, stage routing and above-80% mastery gate.
+- **Regression tests:** `TopicScenarioActivitiesTest.supportContextCoversAllNineJambObjectivesWithSpecificOptionFeedback`; `SupportMovementProjectTest.hydrostaticSkeletonModelDistinguishesCircularAndLongitudinalContraction`; existing B6 deep-content, question-bank, tropism simulation, project and activity-placement tests.
+- **Changed files:** `TopicScenarioActivities.kt`, `TopicScenarioActivitiesTest.kt`, `BiologySupplementalActivities.kt`, `SupportMovementProjectTest.kt`, `docs/lesson-registry/biology/bio-support.md`, JAMB Biology crosswalk, lesson registry, master register, this live state and session log.
+- **Key commits:** Context implementation `ba2e7cf895addb9389acde929194045083c33423`; test `d632202e843689219529e08134f64e5885b2e0cd`; library-placement correction `9d0cdc3ce64289a0bebc070f1222aabc42717f20`; hydrostatic model `9bca84ce38e7333bc45aa3ef1a935484ae6bd8d5`; model test `dc7d6e277beca70ad0cb9eac6f644c9230992400`; current documentation head before this state update `85dc23133cbcc21c0e3d185f52e6e00fb1b1f39f`.
+- **B9 awaiting verification:** `BIO-B9-SENSE-ORGAN-QUIZ-DEPTH-001` adds `bio-coord-022`–`-025`, bringing B9 to 25 questions and 12 direct sense-organ items; global Biology bank 351 with 88 correct answers in each A–D position. Exact-head CI pending.
+- **Next action:** verify combined exact-head CI (unit tests, debug APK build and upload). Then continue the P0 Biology JAMB statement audit with the next topic whose official statement-to-teaching-to-assessment matrix is genuinely incomplete.
 - **D2 status:** the statement-level implementation matrix is recorded as audited; the lesson remains IN DEVELOPMENT pending independent academic review, current WAEC primary-source verification, rights review and device acceptance.
 
 ## D2 Examples/Context exact-head verification — 11 December 2026\n\n- Run [48606870801](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48606870801) completed successfully on `95688db05f48b4c2bdc748374ee1bf1e18a9bd4b`.\n- All workflow steps passed: Android SDK/toolchain setup, Gradle setup, unit tests, debug APK build and APK upload.\n- This is technical verification only; no independent academic, rights or physical-device acceptance is implied.\n\n## Last completed verification
