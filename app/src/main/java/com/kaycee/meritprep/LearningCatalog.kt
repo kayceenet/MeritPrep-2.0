@@ -1211,7 +1211,7 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
                     if (objectivePracticeQuestions.isNotEmpty()) {
                         ObjectivePracticePanel(topic.id, objectivePracticeQuestions)
                     }
-                    if (topicId == "bio-support") BiologyTheoryTopicPractice(topicId)
+                    if (hasBiologyTheoryPractice(topicId)) BiologyTheoryTopicPractice(topicId)
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text("Topic assessment", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
