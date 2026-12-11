@@ -26,4 +26,18 @@ class SupportMovementProjectTest {
         assertEquals(1, questions[1].third)
         assertEquals(2, questions[2].third)
     }
+    @Test
+    fun hydrostaticSkeletonModelDistinguishesCircularAndLongitudinalContraction() {
+        val circular = HydrostaticSkeletonModel.assess(HydrostaticMuscleAction.CIRCULAR)
+        assertTrue(circular.lengthResponse.contains("lengthens", ignoreCase = true))
+        assertTrue(circular.diameterResponse.contains("narrower", ignoreCase = true))
+        assertTrue(circular.explanation.contains("coelomic fluid", ignoreCase = true))
+        assertTrue(circular.explanation.contains("setae", ignoreCase = true))
+
+        val longitudinal = HydrostaticSkeletonModel.assess(HydrostaticMuscleAction.LONGITUDINAL)
+        assertTrue(longitudinal.lengthResponse.contains("shortens", ignoreCase = true))
+        assertTrue(longitudinal.diameterResponse.contains("wider", ignoreCase = true))
+        assertTrue(longitudinal.explanation.contains("peristaltic", ignoreCase = true))
+    }
+
 }
