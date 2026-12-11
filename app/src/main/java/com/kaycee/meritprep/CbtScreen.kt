@@ -47,9 +47,9 @@ enum class CbtMode(
         40, 30 * 60, "30-minute countdown", "Biology JAMB-style practice result"
     ),
     WAEC_OBJECTIVE(
-        "BIO_WAEC", "WAEC Biology Objective Practice",
-        "A timed objective practice session built from MeritPrep's original Biology question bank.",
-        50, 60 * 60, "60-minute MeritPrep practice timer", "Biology WAEC-style objective result"
+        "BIO_WAEC_REPRODUCTION", "WAEC Biology Objective — Reproduction (Section A topic drill)",
+        "12 original MeritPrep WAEC-style questions on the shared Section A reproduction content. This is a topic drill, not a full-syllabus WAEC Paper 1 mock.",
+        12, 12 * 60, "12-minute topic-practice timer", "WAEC Biology Reproduction objective result"
     ),
     PHYSICS_UTME(
         "PHY", "Timed Physics CBT",
