@@ -37,6 +37,8 @@ fun BiologyTheoryScreen() {
     BiologyTheoryPracticePanel(topicId = null, embedded = false)
 }
 
+internal fun hasBiologyTheoryPractice(topicId: String): Boolean = BiologyTheoryBank.forTopic(topicId).isNotEmpty()
+
 @Composable
 internal fun BiologyTheoryTopicPractice(topicId: String) {
     BiologyTheoryPracticePanel(topicId = topicId, embedded = true)
