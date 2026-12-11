@@ -212,7 +212,7 @@ class TopicScenarioActivitiesTest {
             "jamb-bio-b7-o4" to listOf("stigma", "pollen tube", "ovule"),
             "jamb-bio-b7-o5" to listOf("cross-pollination", "genetic variation"),
             "jamb-bio-b7-o6" to listOf("placentation", "seed", "fruit"),
-            "jamb-bio-b7-o7" to listOf("testes", "ovaries", "gonads"),
+            "jamb-bio-b7-o7" to listOf("testes", "ovaries", "ovarian follicles"),
             "jamb-bio-b7-o8" to listOf("sperm", "oocyte", "oviduct", "uterus"),
             "jamb-bio-b7-o9" to listOf("fertilisation", "gamete", "zygote"),
             "jamb-bio-b7-o10" to listOf("folate", "antenatal", "drug"),
