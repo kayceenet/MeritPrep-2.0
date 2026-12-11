@@ -37,7 +37,13 @@ fun BiologyTheoryScreen() {
     BiologyTheoryPracticePanel(topicId = null, embedded = false)
 }
 
-internal fun hasBiologyTheoryPractice(topicId: String): Boolean = BiologyTheoryBank.forTopic(topicId).isNotEmpty()
+private val dedicatedBiologyTheoryTopicIds = setOf(
+    "bio-growth", "bio-heredity", "bio-coordination", "bio-interactions",
+    "bio-evolution-evidence", "bio-biomes"
+)
+
+internal fun hasBiologyTheoryPractice(topicId: String): Boolean =
+    topicId !in dedicatedBiologyTheoryTopicIds && BiologyTheoryBank.forTopic(topicId).isNotEmpty()
 
 @Composable
 internal fun BiologyTheoryTopicPractice(topicId: String) {
