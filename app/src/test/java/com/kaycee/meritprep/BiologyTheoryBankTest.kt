@@ -141,6 +141,16 @@ class BiologyTheoryBankTest {
         }
     }
     @Test
+    fun reproductionWaecTheoryTasksAreAvailableThroughTheLessonQuizRoute() {
+        val tasks = BiologyTheoryBank.forTopic("bio-reproduction")
+
+        assertEquals(13, tasks.size)
+        assertTrue(hasBiologyTheoryPractice("bio-reproduction"))
+        assertFalse(hasBiologyTheoryPractice("unknown-topic"))
+        assertTrue(tasks.all { it.marks > 0 && it.markingPoints.isNotEmpty() })
+    }
+
+    @Test
     fun reproductionTheoryBankCoversMammalianAnatomyPollinationGerminationAndWaecNigeriaContent() {
         val tasks = BiologyTheoryBank.all.filter { it.topicId == "bio-reproduction" }
         assertEquals(13, tasks.size)
