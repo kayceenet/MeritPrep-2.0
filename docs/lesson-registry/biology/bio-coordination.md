@@ -30,7 +30,7 @@ WAEC practical/theory extensions are kept separate. A current WAEC Nigeria prima
 | Teaching points | 34 |
 | Concept checks | 43 |
 | Distractor explanations | 129 |
-| JAMB practice bank | 25 original objective questions, including eleven sense-organ and vision-function items |
+| JAMB practice bank | 25 original objective questions, including twelve sense-organ and vision-function items |
 | WAEC theory practice | 5 original structured tasks, 41 marks |
 | WAEC practical activity | Sense-organ identification and observation activity |
 | Interactive examples | Reflex-arc investigation, endocrine-feedback investigation and sense-organ defect model |
@@ -145,6 +145,6 @@ No lesson/check/question IDs were added, removed or renamed. The Coordination le
 
 ## 10. Sense-organ objective-practice expansion — 11 December 2026
 
-The JAMB B9 bank previously had limited depth for the five named sense organs. Four original items were added without changing the eight JAMB objective IDs: `bio-coord-022` assesses free-nerve-ending thermoreceptors and nociceptors in skin; `-023` assesses the location and role of the olfactory epithelium; `-024` assesses taste buds in lingual papillae and distinguishes filiform papillae; `-025` assesses semicircular canals, endolymph displacement and dynamic balance. All four map to `jamb-bio-b9-o4` and have three option-specific distractor explanations. Existing items `-015`–`-021` remain unchanged. The B9 bank now contains 25 items, with eleven directly focused on the sense-organ objective (`bio-coord-005` and `-015`–`-025`).
+The JAMB B9 bank previously had limited depth for the five named sense organs. Four original items were added without changing the eight JAMB objective IDs: `bio-coord-022` assesses free-nerve-ending thermoreceptors and nociceptors in skin; `-023` assesses the location and role of the olfactory epithelium; `-024` assesses taste buds in lingual papillae and distinguishes filiform papillae; `-025` assesses semicircular canals, endolymph displacement and dynamic balance. All four map to `jamb-bio-b9-o4` and have three option-specific distractor explanations. Existing items `-015`–`-021` remain unchanged. The B9 bank now contains 25 items, with twelve directly focused on the sense-organ objective (`bio-coord-005` and `-015`–`-025`).
 
 Regression coverage updates `coordinationBankHasUniqueIdsAndValidKeys`, `coordinationBankCoversSkinNoseTongueEarAndVisionDefects` and `coordinationBankMapsEachQuestionToJambObjectivesAndExplainsEveryDistractor`. The global Biology question bank increases from 347 to 351; the four new correct answers occupy positions A, B, C and D once each, preserving a balanced total of 88 per position. Exact-head CI is pending; the lesson remains IN DEVELOPMENT pending independent Biology review, WAEC primary-source verification, resource-rights review and physical-device acceptance.
