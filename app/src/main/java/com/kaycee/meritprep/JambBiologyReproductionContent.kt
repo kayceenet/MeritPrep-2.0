@@ -357,3 +357,40 @@ internal fun FertilisationAndDevelopmentSequenceLab() {
         }
     }
 }
+
+
+/** Dedicated Examples pillar: exposes every worked application and its exam focus outside the Concepts panel. */
+@Composable
+internal fun JambBiologyReproductionExamplesStage() {
+    val objectives = JambBiologyDeepContent.forTopic("bio-reproduction")
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("Worked examples across the B7 lesson", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text(
+            "Each example is linked to a teaching point. Study the application, then explain why the method or conclusion follows from the biological principle.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        objectives.forEachIndexed { objectiveIndex, objective ->
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        "TEACHING BLOCK " + (objectiveIndex + 1),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(objective.objective, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    objective.points.forEachIndexed { pointIndex, point ->
+                        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                            Text(point.heading, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                            Text("Worked application", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                            ScientificContent(point.example, style = MaterialTheme.typography.bodyLarge)
+                            Text("Examination focus: " + point.examFocus, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        if (pointIndex < objective.points.lastIndex) HorizontalDivider()
+                    }
+                }
+            }
+        }
+    }
+}
