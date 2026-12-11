@@ -9,9 +9,9 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(352, questions.size)
+        assertEquals(356, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 88, 1 to 88, 2 to 88, 3 to 88), distribution)
+        assertEquals(mapOf(0 to 89, 1 to 89, 2 to 89, 3 to 89), distribution)
     }
 
     @Test
@@ -238,7 +238,11 @@ class BiologyQuestionBankTest {
             "bio-rep-014" to "jamb-bio-b7-o3",
             "bio-rep-015" to "jamb-bio-b7-o4",
             "bio-rep-016" to "jamb-bio-b7-o6",
-            "bio-rep-017" to "jamb-bio-b7-o6"
+            "bio-rep-017" to "jamb-bio-b7-o6",
+            "bio-rep-018" to "jamb-bio-b7-o3",
+            "bio-rep-019" to "jamb-bio-b7-o4",
+            "bio-rep-020" to "jamb-bio-b7-o6",
+            "bio-rep-021" to "jamb-bio-b7-o6"
         )
         val questions = BiologyQuestionBank.reproduction.associateBy { it.id }
         assertEquals(expectedObjectives.keys, questions.keys)
