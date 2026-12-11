@@ -39,7 +39,11 @@ fun BiologySupplementalLessonActivity(topicId: String) {
             HydrostaticSkeletonExplorer()
             MovementLeverExplorer()
         }
-        "bio-reproduction" -> FlowerReproductionExplorer()
+        "bio-reproduction" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            FlowerReproductionExplorer()
+            FlowerStructureAndPollinationLab()
+            FertilisationAndDevelopmentSequenceLab()
+        }
         "bio-coordination" -> { ReflexArcExplorer(); CoordinationPracticalRecord() }
         "bio-ecology-factors" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             EcologicalToleranceExplorer()
