@@ -9,9 +9,9 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(356, questions.size)
+        assertEquals(360, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 89, 1 to 89, 2 to 89, 3 to 89), distribution)
+        assertEquals(mapOf(0 to 90, 1 to 90, 2 to 90, 3 to 90), distribution)
     }
 
     @Test
@@ -242,7 +242,11 @@ class BiologyQuestionBankTest {
             "bio-rep-018" to "jamb-bio-b7-o3",
             "bio-rep-019" to "jamb-bio-b7-o4",
             "bio-rep-020" to "jamb-bio-b7-o6",
-            "bio-rep-021" to "jamb-bio-b7-o6"
+            "bio-rep-021" to "jamb-bio-b7-o6",
+            "bio-rep-022" to "jamb-bio-b7-o2",
+            "bio-rep-023" to "jamb-bio-b7-o7",
+            "bio-rep-024" to "jamb-bio-b7-o8",
+            "bio-rep-025" to "jamb-bio-b7-o8"
         )
         val questions = BiologyQuestionBank.reproduction.associateBy { it.id }
         assertEquals(expectedObjectives.keys, questions.keys)
@@ -865,7 +869,7 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem() {
         val questions = BiologyQuestionBank.all
-        assertEquals(352, questions.size)
+        assertEquals(360, questions.size)
         assertEquals(questions.size, questions.map { it.prompt.trim().lowercase() }.toSet().size)
         questions.forEach { question ->
             assertTrue(question.options.all { it.isNotBlank() })
