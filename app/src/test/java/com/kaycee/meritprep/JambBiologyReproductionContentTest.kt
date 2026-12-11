@@ -108,7 +108,7 @@ class JambBiologyReproductionContentTest {
         assertEquals("Parietal", checks.getValue("bio-repro-34").options[checks.getValue("bio-repro-34").answer])
         assertEquals(1, checks.getValue("bio-repro-36").pointIndex)
         assertEquals(1, checks.getValue("bio-repro-37").pointIndex)
-        assertEquals(1, checks.getValue("bio-repro-38").pointIndex)
+        assertEquals(2, checks.getValue("bio-repro-38").pointIndex)
         assertEquals("Marginal", checks.getValue("bio-repro-36").options[checks.getValue("bio-repro-36").answer])
         assertEquals("Free-central placentation", checks.getValue("bio-repro-37").options[checks.getValue("bio-repro-37").answer])
         assertEquals("at the base of the ovary", checks.getValue("bio-repro-38").options[checks.getValue("bio-repro-38").answer])
