@@ -3,7 +3,7 @@
 **Lesson ID:** `bio-growth`  
 **Subject:** Biology  
 **Status:** IN DEVELOPMENT  
-**Audit date:** 7 December 2026  
+**Audit date:** 11 December 2026  
 **Current continuation task:** `BIO-B8-GROWTH-STATEMENT-AND-ACADEMIC-REVIEW-001` (11 December 2026)  
 **Canonical deep-content source:** `app/src/main/java/com/kaycee/meritprep/JambBiologyGrowthContent.kt`
 
@@ -19,7 +19,7 @@
 - Structured project report and percentage calculator: `BiologyGrowthProjectWorkspace.kt`, included in the Growth project brief and saved locally through `MeritDatabase`.
 - WAEC objective practice: `GrowthWaecObjectivePractice.kt`.
 - WAEC structured theory practice: `GrowthWaecTheoryPractice.kt`.
-- Main tests: `JambBiologyDeepContentTest.kt`, `BiologyGrowthProjectTest.kt`, `BiologyGrowthProjectRecordTest.kt`, `GrowthWaecObjectivePracticeTest.kt`, `GrowthWaecTheoryPracticeTest.kt`, `SeedGerminationModelTest.kt`, and `WaecBiologyActivityRoutesTest.kt`.
+- Main tests: `JambBiologyDeepContentTest.kt`, `BiologyGrowthProjectTest.kt`, `BiologyGrowthProjectRecordTest.kt`, `GrowthWaecObjectivePracticeTest.kt`, `GrowthWaecTheoryPracticeTest.kt`, `SeedGerminationModelTest.kt`, and `WaecBiologyActivityRoutesTest.kt`. The 11 December B8 audit added `growthEpigealAndHypogealChecksExplainEachDistractorSpecifically` to enforce separate, concept-specific feedback for all incorrect options in checks `bio-growth-07`–`-09`.
 
 The stable lesson ID `bio-growth` and existing concept-check IDs are retained. The project uses the existing project-stage route; no second Growth lesson or duplicate project route is introduced.
 
@@ -53,7 +53,7 @@ Current canonical source inspection and regression tests establish:
 - 7 objective-level lesson sections.
 - 22 teaching points.
 - 39 unique concept checks.
-- 117 mapped incorrect-option explanations (three per check).
+- 117 mapped incorrect-option explanations (three per check). The 11 December audit found that checks `bio-growth-07`, `-08` and `-09` used repetitive feedback that did not diagnose each selected misconception; all nine explanations were rewritten individually, with stable IDs and answer keys preserved. Regression test `growthEpigealAndHypogealChecksExplainEachDistractorSpecifically` now checks option-specific concepts, uniqueness and minimum explanation length.
 - Every teaching point has at least one linked check.
 - Each check has four distinct options, one valid answer index, a correct-answer explanation and explanations for all three distractors.
 - The Growth-specific feedback test requires each distractor explanation to be at least 70 characters and rejects generic/repeated feedback.
@@ -163,7 +163,7 @@ Growth-specific tests currently require:
 - The 26-mark controlled germination project, reproducible method, raw-results table, graph, radicle-based germination criterion, safety and scientific limitations.
 - Project report save/restore and percentage-germination boundary validation.
 - 24 unique Growth topic-bank items, with a regression test for the five direct JAMB B8 question IDs and the global 289-item Biology bank total.
-- Five direct B8 items carry their exact objective IDs and explanations for every incorrect option; the other 19 cross-topic/supporting/provisional items remain unmapped in the runtime. Regression test: `growthBankMapsOnlyDirectJambB8QuestionsAndExplainsEveryDistractor`.
+- Five direct B8 items carry their exact objective IDs and explanations for every incorrect option; the other 19 cross-topic/supporting/provisional items remain unmapped in the runtime. Regression test: `growthBankMapsOnlyDirectJambB8QuestionsAndExplainsEveryDistractor`. The five direct items were manually checked for scientific accuracy and application; no question text, key, mapping or inventory change was needed.
 - One integrated Context case mapped to all four direct JAMB B8 objectives, with data interpretation and specific wrong-option feedback.
 - 13 unique WAEC objective questions with complete feedback.
 - WAEC theory-task structure and marking-point totals.
