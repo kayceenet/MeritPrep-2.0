@@ -5,6 +5,14 @@ import org.junit.Test
 
 class WaecBiologyActivityRoutesTest {
     @Test
+    fun reproductionRoutesToWaecFlowerPollenTubeEmbryoAndSpecimenActivities() {
+        assertTrue(
+            "Reproduction must expose its WAEC practical and specimen activities",
+            "bio-reproduction" in WaecBiologyActivityRoutes.supportedTopicIds
+        )
+    }
+
+    @Test
     fun heredityRoutesToWaecMendelianLinkageAndChromosomePractical() {
         assertTrue(
             "Heredity must expose the WAEC Mendelian, linkage and chromosome practical",
