@@ -9,9 +9,9 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(376, questions.size)
+        assertEquals(380, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 94, 1 to 94, 2 to 94, 3 to 94), distribution)
+        assertEquals(mapOf(0 to 95, 1 to 95, 2 to 95, 3 to 95), distribution)
     }
 
     @Test
@@ -815,7 +815,7 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem() {
         val questions = BiologyQuestionBank.all
-        assertEquals(376, questions.size)
+        assertEquals(380, questions.size)
         assertEquals(questions.size, questions.map { it.prompt.trim().lowercase() }.toSet().size)
         questions.forEach { question ->
             assertTrue(question.options.all { it.isNotBlank() })
@@ -952,6 +952,38 @@ class BiologyQuestionBankTest {
 
         val scientificNames = BiologyQuestionBank.classification.first { it.id == "bio-class-009" }
         assertTrue(scientificNames.options.any { it.contains("specific epithet", ignoreCase = true) })
+    }
+
+    @Test
+    fun biotechnologyPracticeMapsOnlyDirectJambD3StatementsAndExplainsEveryDistractor() {
+        val questions = BiologyQuestionBank.biotechnology.associateBy { it.id }
+        val expected = mapOf(
+            "bio-bio-tech-001" to "jamb-bio-d3-o1",
+            "bio-bio-tech-011" to "jamb-bio-d3-o2",
+            "bio-bio-tech-012" to "jamb-bio-d3-o2",
+            "bio-bio-tech-013" to "jamb-bio-d3-o2",
+            "bio-bio-tech-014" to "jamb-bio-d3-o2"
+        )
+
+        assertEquals(expected.keys, questions.filterValues { it.syllabusObjectiveIds.isNotEmpty() }.keys)
+        expected.forEach { (id, objectiveId) ->
+            val question = questions.getValue(id)
+            assertEquals(listOf(objectiveId), question.syllabusObjectiveIds)
+            assertEquals((question.options.indices.filter { it != question.correctOptionIndex }).toSet(),
+                question.distractorExplanations.keys)
+            assertTrue(question.explanation.length >= 70)
+            assertTrue(question.distractorExplanations.values.all { it.length >= 60 })
+            assertFalse(question.isVerified)
+            assertTrue(question.source.startsWith("MeritPrep original practice item"))
+        }
+
+        val applicationItems = expected.keys - "bio-bio-tech-001"
+        assertEquals(4, applicationItems.size)
+        val applicationEvidence = applicationItems.map { questions.getValue(it).prompt + " " + questions.getValue(it).explanation }
+            .joinToString(" ").lowercase()
+        listOf("cassava", "polymerase chain reaction", "pharmaceutical", "lactase").forEach {
+            assertTrue("Missing direct D3 application evidence: $it", applicationEvidence.contains(it))
+        }
     }
 
 }
