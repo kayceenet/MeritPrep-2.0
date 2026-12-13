@@ -8,7 +8,7 @@
 
 ## 1. Identity and source ownership
 
-- Catalogue identity: `bio-biotechnology`, “Biotechnology”, in `LearningCatalog.kt`.
+- Catalogue identity: `bio-biotechnology`, “Biotechnology (Supplementary)”, in `LearningCatalog.kt`; the catalogue description explicitly states that this is not a separate current JAMB topic.
 - Canonical deep lesson content: `JambBiologyBiotechnologyContent.kt`, dispatched through `JambBiologyDeepContent.forTopic("bio-biotechnology")`.
 - Virtual Lab stage: `BiotechnologyFermentationInvestigation()` in `BiotechnologyLearningActivity.kt`.
 - Applied Project stage: `BiotechnologyIndustryProject()` in `BiotechnologyLearningActivity.kt`.
