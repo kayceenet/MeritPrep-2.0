@@ -595,8 +595,6 @@ private fun SubjectCard(subject: Subject, onClick: () -> Unit) {
 @Composable
 private fun SubjectScreen(subject: Subject, nav: NavHostController) {
     val topics = LearningCatalog.forSubject(subject.code)
-    val context = LocalContext.current
-    val database = remember(context) { MeritDatabase(context) }
     val orderedTopicIds = topics.map { it.id }
     val objectiveCount = topics.sumOf { it.objectives.size }
     val summary = when (subject.code) {
@@ -698,7 +696,7 @@ private fun SubjectScreen(subject: Subject, nav: NavHostController) {
             item { Text("Lessons are being prepared for this subject.") }
         } else {
             items(topics) { topic ->
-                val available = topic.id in orderedTopicIds
+                val available = isCourseTopicUnlocked(topic.id, orderedTopicIds)
                 Card(
                     onClick = { nav.navigate("lesson/" + topic.id) },
                     enabled = available,
