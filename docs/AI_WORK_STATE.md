@@ -4,8 +4,8 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest code/test head before documentation-only refreshes:** `3670948c618e4a52ff0203aa15ce3a68b7a2ef3c`  
-**CI for that code/test head:** Android CI run [49085818613](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49085818613), initially pending. It includes the current B4 and supplementary Biotechnology code/test corrections. Verify its final result before claiming technical verification. Later commits in this handover update are documentation-only.
+**Latest code/test head before this handover update:** `ad4c7eb7622682eacb45f414b8fcf5e7c4f60782`  
+**Last CI result:** Android CI run [49086056716](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49086056716) failed on parent code commit `ef939350532ce552e4bb6d4d2c6d6f0d2f8175b3`: 745 tests ran, five assertions failed, and APK build/upload were skipped. Five demonstrated causes have been repaired in code/tests through `ad4c7eb7622682eacb45f414b8fcf5e7c4f60782`. The documentation commits that follow this state update should trigger a fresh CI run; verify the exact final head before claiming success.
 
 **Previously verified application/content baseline:** B8 Growth feedback and objective-order corrections passed exact-head Android CI [48776267670](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48776267670) on `e74ce8daf58b36709dc1cfeb9a63c3ff977d5f7f`: unit tests, debug APK build and artifact upload. Artifact ID `16518042689`, 21,049,289 bytes, SHA-256 `a50bbd98b7dadc489938123799fa8c0dc09cd4d14e97a2e379db22f24901b8de`. This does not verify later Biotechnology or Respiration changes.
 
