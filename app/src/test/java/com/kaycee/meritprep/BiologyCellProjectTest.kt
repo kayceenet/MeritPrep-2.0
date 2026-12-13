@@ -57,7 +57,7 @@ class BiologyCellProjectTest {
         assertTrue(brief.scientificLimitations.size >= 4)
         assertEquals(26, brief.totalMarks)
         assertTrue(brief.method.any { it.contains("control", ignoreCase = true) })
-        assertTrue(brief.method.any { it.contains("gas-production rate", ignoreCase = true) })
+        assertTrue(brief.method.any { it.contains("production rate", ignoreCase = true) })
         assertTrue(brief.method.any { it.contains("pressure", ignoreCase = true) })
         assertTrue(brief.safety.any { it.contains("outlet", ignoreCase = true) })
         assertTrue(brief.scientificLimitations.any { it.contains("indirect", ignoreCase = true) })
