@@ -1166,7 +1166,7 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
-    fun biotechnologyUnitCoversJambDefinitionAndAllFourApplicationSectors() {
+    fun biotechnologyUnitCoversSupplementaryDefinitionAndAllFourApplicationSectors() {
         val objectives = JambBiologyDeepContent.forTopic("bio-biotechnology")
         assertEquals(6, objectives.size)
         assertEquals(12, objectives.sumOf { it.points.size })
