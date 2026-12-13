@@ -51,7 +51,7 @@
 1. Verify the current branch head and inspect the Android CI run triggered by the B5 code commit or the subsequent documentation commit.
 2. If CI fails, inspect the failing test/log and make only the demonstrated repair.
 3. If CI passes, audit the B5 teaching source against each of its five internal statement groups, inspect the 15 concept checks and verify the five Context cases and Project scientifically.
-4. Record whether a separate B5 objective-mapped JAMB question bank exists; do not mistake concept checks for a separate Quiz bank.
+4. Review the 14 mapped B5 Quiz questions and their 42 distractor explanations for scientific accuracy, option quality and coverage of all five requirement groups; the bank mapping is now implemented.
 5. Update this file, the B5 registry, master register and session log before continuing.
 
 ## Governing records
