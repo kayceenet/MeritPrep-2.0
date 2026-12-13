@@ -105,7 +105,7 @@ internal fun BiotechnologyIndustryProject() {
 }
 
 @Composable
-internal fun BiotechnologyFermentationInvestigation() {
+internal fun YeastFermentationInvestigation() {
     var initial by remember { mutableStateOf("0") }
     var final by remember { mutableStateOf("24") }
     var minutes by remember { mutableStateOf("20") }
@@ -117,7 +117,7 @@ internal fun BiotechnologyFermentationInvestigation() {
             Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Text("Food biotechnology: yeast fermentation investigation",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
+            Text("B4 respiration practical: yeast fermentation investigation",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
             Text("Use measured gas-volume readings from a supervised yeast-and-sugar investigation. Enter the initial and final carbon-dioxide volumes and the elapsed time. The model calculates the average gas-production rate; it does not invent a result for your experiment.")
             OutlinedTextField(value=initial,onValueChange={initial=it;result=null;error=null},modifier=Modifier.fillMaxWidth(),label={Text("Initial gas volume (mL)")})
             OutlinedTextField(value=final,onValueChange={final=it;result=null;error=null},modifier=Modifier.fillMaxWidth(),label={Text("Final gas volume (mL)")})
