@@ -53,11 +53,12 @@ class LearningCatalogTest {
     @Test
     fun originalBiologyQuestionsCoverEverySyllabusUnit() {
         val questions = BiologyQuestionBank.all
-        assertEquals(376, questions.size)
+        assertEquals(380, questions.size)
         assertEquals(questions.size, questions.map { it.id }.toSet().size)
         val syllabusIds = BiologyCurriculum.units.mapNotNull { it.lessonId }.toSet()
         assertEquals(syllabusIds, questions.map { it.topicId }.toSet())
-        assertTrue(questions.all { !it.isVerified && it.source.startsWith("MeritPrep original practice item") })
+        assertTrue(questions.all { !it.isVerified && (it.source.startsWith("MeritPrep original practice item") ||
+            it.source.startsWith("MeritPrep original supplementary practice")) })
     }
 
     @Test
