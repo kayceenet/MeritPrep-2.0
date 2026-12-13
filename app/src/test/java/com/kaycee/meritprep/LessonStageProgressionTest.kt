@@ -33,24 +33,12 @@ class LessonStageProgressionTest {
     }
 
     @Test
-    fun courseTopicsUnlockOnlyAfterEveryEarlierTopicIsCompleted() {
+    fun everyMappedCourseTopicIsAccessibleWithoutCompletingEarlierTopics() {
         val ids = listOf("first", "second", "third")
-        assertTrue(arePreviousCourseLessonsComplete(0, emptySet(), ids))
-        assertFalse(arePreviousCourseLessonsComplete(1, emptySet(), ids))
-        assertTrue(arePreviousCourseLessonsComplete(1, setOf("first"), ids))
-        assertFalse(arePreviousCourseLessonsComplete(2, setOf("first"), ids))
-        assertTrue(arePreviousCourseLessonsComplete(2, setOf("first", "second"), ids))
-    }
-
-    @Test
-    fun lessonRoutesCannotBypassSequentialCourseUnlocking() {
-        val ids = listOf("first", "second", "third")
-        assertTrue(isCourseTopicUnlocked("first", emptySet(), ids))
-        assertFalse(isCourseTopicUnlocked("second", emptySet(), ids))
-        assertFalse(isCourseTopicUnlocked("third", setOf("first"), ids))
-        assertTrue(isCourseTopicUnlocked("second", setOf("first"), ids))
-        assertTrue(isCourseTopicUnlocked("first", setOf("first"), ids))
-        assertFalse(isCourseTopicUnlocked("unknown", emptySet(), ids))
+        assertTrue(isCourseTopicUnlocked("first", ids))
+        assertTrue(isCourseTopicUnlocked("second", ids))
+        assertTrue(isCourseTopicUnlocked("third", ids))
+        assertFalse(isCourseTopicUnlocked("unknown", ids))
     }
 
     @Test
