@@ -58,6 +58,23 @@ internal object TopicScenarioLibrary {
             0,
             "A rate requires a change per unit time. Oxygen volume per unit time can be used as an indicator, although bubble counts alone are imprecise because bubble sizes vary."
         )
+        "bio-respiration" -> TopicScenario(
+            "A small bakery in Owerri prepares two dough mixtures with the same flour, sugar, water and temperature. One contains active baker’s yeast; the other contains boiled yeast. The active-yeast dough rises and releases gas, while the control shows little change.",
+            "Which explanation best accounts for the difference?",
+            listOf(
+                "Living yeast ferments sugar, releasing carbon dioxide that expands the dough; ethanol is also formed.",
+                "Yeast releases oxygen by photosynthesis, and the oxygen inflates the dough.",
+                "Boiled yeast produces starch that traps air between flour particles."
+            ),
+            0,
+            "Active yeast cells metabolise fermentable sugar. Under fermentation conditions, pyruvate is converted to ethanol and carbon dioxide, regenerating NAD so glycolysis can continue. Carbon dioxide bubbles expand the dough; ethanol is also produced and much of it evaporates during baking. Boiling inactivates the yeast, so the control shows little biological fermentation. The same principle is used in bakeries and beverage production.",
+            title = "Yeast fermentation in a Nigerian bakery",
+            syllabusObjectiveIds = listOf("jamb-bio-b4-o9", "jamb-bio-b4-o10"),
+            distractorExplanations = mapOf(
+                1 to "Yeast is a fungus and does not photosynthesise. The gas that expands dough is carbon dioxide released during fermentation, not oxygen produced by photosynthesis.",
+                2 to "Boiling inactivates yeast cells, and starch is not produced as the gas that raises dough. Living yeast ferments sugar to ethanol and carbon dioxide."
+            )
+        )
         "bio-populations" -> TopicScenario(
             "A class estimates the abundance of a grass species in a large field using quadrats.",
             "Which sampling approach best reduces deliberate placement bias?",
@@ -397,6 +414,77 @@ internal object TopicScenarioLibrary {
                 distractorExplanations = mapOf(
                     1 to "Folate reduces a specific risk but cannot prevent all congenital conditions. IVF embryos are transferred to the uterus; gestation does not normally take place entirely in a laboratory, and antenatal care remains useful throughout pregnancy.",
                     2 to "Alcohol can affect development before pregnancy is recognised. IVF involves fertilisation outside the body, whereas artificial insemination places sperm into the reproductive tract. Contraception can still be relevant after childbirth when pregnancy is not desired."
+                )
+            )
+        )
+        if (id == "bio-respiration") return listOf(
+            first,
+            TopicScenario(
+                "A student places germinating seeds in a respirometer chamber. Soda lime is kept separate from the seeds but inside the chamber. A capillary marker moves towards the seed chamber, while an equal-volume glass-bead control remains nearly stationary at constant temperature.",
+                "What does the marker movement most directly indicate in this arrangement?",
+                listOf(
+                    "Oxygen uptake by the seeds, because the carbon dioxide produced is absorbed by soda lime.",
+                    "Carbon dioxide release alone, because soda lime increases the gas volume.",
+                    "Heat production, because the marker is a thermometer."
+                ),
+                0,
+                "Germinating seeds use oxygen during aerobic respiration. Soda lime absorbs the carbon dioxide they produce, so the gas volume and pressure in the chamber fall and the marker moves towards the chamber. The inert-bead control helps identify movement caused by temperature or atmospheric-pressure changes. The inference is valid only if the apparatus is airtight and temperature is controlled.",
+                title = "Interpreting a seed respirometer",
+                syllabusObjectiveIds = listOf("jamb-bio-b4-o3", "jamb-bio-b4-o6"),
+                distractorExplanations = mapOf(
+                    1 to "Soda lime absorbs carbon dioxide rather than increasing gas volume. With carbon dioxide removed, the decrease in gas volume is mainly due to oxygen uptake.",
+                    2 to "A capillary marker in a respirometer indicates gas-volume or pressure change; it is not a thermometer and cannot directly measure heat production."
+                )
+            ),
+            TopicScenario(
+                "During a dry period, a crop leaf loses water. Abscisic-acid signalling increases, potassium ions leave the guard cells and water follows by osmosis. The guard cells become less turgid and the stomatal pore narrows.",
+                "Which mechanism explains the closure of the stomatal pore?",
+                listOf(
+                    "Solute loss raises guard-cell water potential, water leaves by osmosis and guard-cell turgor falls.",
+                    "Potassium uptake lowers guard-cell water potential, drawing in water and opening the pore.",
+                    "The stomatal pore closes because the epidermal cell walls become lignified within minutes."
+                ),
+                0,
+                "Guard cells regulate stomatal aperture by changing their solute content and turgor. During water stress, abscisic acid promotes ion efflux; water leaves by osmosis, the guard cells become flaccid and the pore closes. This reduces water loss but also restricts carbon-dioxide entry for photosynthesis. The mechanism is a reversible change in cell turgor, not rapid lignification.",
+                title = "Stomatal control during crop water stress",
+                syllabusObjectiveIds = listOf("jamb-bio-b4-o4", "jamb-bio-b4-o5", "jamb-bio-b4-o6"),
+                distractorExplanations = mapOf(
+                    1 to "Potassium uptake lowers guard-cell water potential and draws water in, making the cells turgid and tending to open the pore; it is the reverse of the drought response described.",
+                    2 to "Stomatal closure is controlled by ion movement and osmosis in guard cells. Rapid lignification of epidermal walls is not the normal mechanism."
+                )
+            ),
+            TopicScenario(
+                "A runner completes a short, intense sprint. The oxygen delivery to some working muscle fibres cannot meet their immediate ATP demand. Pyruvate is reduced to lactate, allowing NAD to be regenerated so glycolysis can continue.",
+                "Which statement best describes the pathway and its energy consequence?",
+                listOf(
+                    "Lactate formation allows glycolysis to continue, but the net ATP yield per glucose remains low.",
+                    "The muscle produces ethanol and carbon dioxide and gains the same ATP yield as aerobic respiration.",
+                    "Oxygen is produced as the final product and replaces ATP as the cell’s energy carrier."
+                ),
+                0,
+                "When oxygen delivery is insufficient for demand, skeletal muscle can reduce pyruvate to lactate. This regenerates NAD for glycolysis, which yields a net two ATP per glucose. It allows short-term ATP production but is much less efficient than aerobic respiration. Lactate can be transported and metabolised during recovery; it is not the same product as yeast alcoholic fermentation.",
+                title = "Oxygen limitation during a sprint",
+                syllabusObjectiveIds = listOf("jamb-bio-b4-o1", "jamb-bio-b4-o7", "jamb-bio-b4-o8"),
+                distractorExplanations = mapOf(
+                    1 to "Ethanol and carbon dioxide are products of alcoholic fermentation in yeast, not the usual anaerobic pathway in human skeletal muscle. Anaerobic glycolysis also yields far less ATP than aerobic respiration.",
+                    2 to "Oxygen is consumed as the final electron acceptor in aerobic respiration; it is not produced by muscle fermentation. ATP remains the immediate energy carrier."
+                )
+            ),
+            TopicScenario(
+                "A learner traces aerobic glucose breakdown in a muscle cell. The teacher asks the learner to locate glycolysis, the Krebs cycle and the stage where oxygen is used in ATP production.",
+                "Which summary is scientifically correct?",
+                listOf(
+                    "Glycolysis occurs in the cytosol; the Krebs cycle occurs in the mitochondrial matrix; oxygen accepts electrons at the end of the electron-transport chain.",
+                    "Glycolysis and the Krebs cycle both occur in the nucleus, where oxygen is converted directly into glucose.",
+                    "The Krebs cycle occurs in the cytosol and oxygen is used directly to split glucose during glycolysis."
+                ),
+                0,
+                "Glycolysis occurs in the cytosol and converts glucose to pyruvate, yielding a net two ATP. In eukaryotic cells, pyruvate is converted to acetyl-CoA and enters the Krebs cycle in the mitochondrial matrix, where carbon dioxide and reduced coenzymes are produced. Electrons pass through the electron-transport chain on the inner mitochondrial membrane; oxygen is the final electron acceptor and water is formed. The stages are linked but occur in different locations.",
+                title = "Tracing ATP production in aerobic respiration",
+                syllabusObjectiveIds = listOf("jamb-bio-b4-o1", "jamb-bio-b4-o2"),
+                distractorExplanations = mapOf(
+                    1 to "Glycolysis is cytosolic and the Krebs cycle is mitochondrial in eukaryotic cells. The nucleus is not the site of these pathways, and oxygen is not converted into glucose.",
+                    2 to "The Krebs cycle occurs in the mitochondrial matrix, not the cytosol. Glycolysis does not directly use oxygen; oxygen accepts electrons at the end of the electron-transport chain."
                 )
             )
         )
