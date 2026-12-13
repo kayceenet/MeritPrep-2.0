@@ -959,6 +959,10 @@ class BiologyQuestionBankTest {
         val questions = BiologyQuestionBank.biotechnology.associateBy { it.id }
         val expected = mapOf(
             "bio-bio-tech-001" to "jamb-bio-d3-o1",
+            "bio-bio-tech-002" to "jamb-bio-d3-o2",
+            "bio-bio-tech-003" to "jamb-bio-d3-o2",
+            "bio-bio-tech-005" to "jamb-bio-d3-o2",
+            "bio-bio-tech-006" to "jamb-bio-d3-o2",
             "bio-bio-tech-011" to "jamb-bio-d3-o2",
             "bio-bio-tech-012" to "jamb-bio-d3-o2",
             "bio-bio-tech-013" to "jamb-bio-d3-o2",
@@ -978,7 +982,7 @@ class BiologyQuestionBankTest {
         }
 
         val applicationItems = expected.keys - "bio-bio-tech-001"
-        assertEquals(4, applicationItems.size)
+        assertEquals(8, applicationItems.size)
         val applicationEvidence = applicationItems.map { questions.getValue(it).prompt + " " + questions.getValue(it).explanation }
             .joinToString(" ").lowercase()
         listOf("cassava", "polymerase chain reaction", "pharmaceutical", "lactase").forEach {
