@@ -42,7 +42,7 @@ class BiologyQuestionBankTest {
             assertTrue(question.correctOptionIndex in question.options.indices)
             assertTrue(question.explanation.isNotBlank())
             assertFalse(question.isVerified)
-            assertTrue(question.source.startsWith("MeritPrep original practice item") || question.source.startsWith("MeritPrep original supplementary practice"))
+            assertTrue(question.source.startsWith("MeritPrep original practice item"))
         }
     }
     @Test
@@ -794,7 +794,7 @@ class BiologyQuestionBankTest {
             assertTrue(question.correctOptionIndex in question.options.indices)
             assertTrue(question.explanation.isNotBlank())
             assertFalse(question.isVerified)
-            assertTrue(question.source.startsWith("MeritPrep original practice item"))
+            assertTrue(question.source.startsWith("MeritPrep original practice item") || question.source.startsWith("MeritPrep original supplementary practice"))
         }
     }
     @Test
