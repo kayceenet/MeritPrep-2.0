@@ -481,10 +481,27 @@ internal object TopicScenarioLibrary {
                 0,
                 "Glycolysis occurs in the cytosol and converts glucose to pyruvate, yielding a net two ATP. In eukaryotic cells, pyruvate is converted to acetyl-CoA and enters the Krebs cycle in the mitochondrial matrix, where carbon dioxide and reduced coenzymes are produced. Electrons pass through the electron-transport chain on the inner mitochondrial membrane; oxygen is the final electron acceptor and water is formed. The stages are linked but occur in different locations.",
                 title = "Tracing ATP production in aerobic respiration",
-                syllabusObjectiveIds = listOf("jamb-bio-b4-o1", "jamb-bio-b4-o2"),
+                syllabusObjectiveIds = listOf("jamb-bio-b4-o1", "jamb-bio-b4-o2", "jamb-bio-b4-o7"),
                 distractorExplanations = mapOf(
                     1 to "Glycolysis is cytosolic and the Krebs cycle is mitochondrial in eukaryotic cells. The nucleus is not the site of these pathways, and oxygen is not converted into glucose.",
                     2 to "The Krebs cycle occurs in the mitochondrial matrix, not the cytosol. Glycolysis does not directly use oxygen; oxygen accepts electrons at the end of the electron-transport chain."
+                )
+            ),
+            TopicScenario(
+                "Two insulated flasks are prepared with equal masses of germinating seeds and boiled, cooled seeds. Both begin at the same temperature and contain thermometers. After a period, the living-seed flask shows a greater temperature rise.",
+                "Which conclusion is best supported by the comparison?",
+                listOf(
+                    "Living germinating seeds release heat during respiration.",
+                    "Boiled seeds respire faster because their cells are dead.",
+                    "The temperature rise proves that photosynthesis is occurring in darkness."
+                ),
+                0,
+                "Respiration transfers chemical energy from substrates to ATP and releases some energy as heat. A greater temperature rise in the insulated flask containing living germinating seeds, compared with a suitable non-living control, supports heat release during respiration. Insulation reduces heat loss, while equal starting temperatures and comparable flask arrangements improve the comparison. Heat loss, unequal seed masses and differences in water content remain possible limitations.",
+                title = "Detecting heat released by germinating seeds",
+                syllabusObjectiveIds = listOf("jamb-bio-b4-o1", "jamb-bio-b4-o3"),
+                distractorExplanations = mapOf(
+                    1 to "Boiling inactivates the seeds; living, actively respiring seeds are expected to release metabolic heat. The control is included to compare against non-respiring material.",
+                    2 to "Photosynthesis requires light and is not the explanation for a temperature rise in this germination experiment. The result supports heat release during cellular respiration."
                 )
             )
         )
