@@ -38,7 +38,7 @@ Primary source: [JAMB IBASS Biology syllabus PDF](https://ibass.jamb.gov.ng/asse
 
 Working crosswalk: `docs/WAEC_BIOLOGY_NIGERIA_PROVISIONAL_CROSSWALK.md`.
 
-The lesson separately labels WAEC-focused material on microorganisms in cheese, yoghurt, kenkey, bread, butter and alcoholic drinks; organic-acid production; pharmaceutical applications; tanning; mining/bioleaching; biogas; bioethanol; and photobiological hydrogen generation. These extensions are not silently counted as direct JAMB D3 requirements.
+The lesson separately labels WAEC-focused material on microorganisms in cheese, yoghurt, kenkey, bread, butter and alcoholic drinks; organic-acid production; pharmaceutical applications; tanning; mining/bioleaching; biogas; bioethanol; and photobiological hydrogen generation. These are provisional WAEC-focused/supplementary strands, not verified current WAEC requirements or direct JAMB coverage.
 
 **Source limitation:** The WAEC crosswalk remains provisional because a current WAEC-issued Biology syllabus PDF has not been directly verified. Do not mark WAEC coverage VERIFIED from a third-party reproduction.
 
@@ -161,7 +161,7 @@ Relevant commits:
 
 ## 8. Outstanding work and release decision
 
-**Status remains IN DEVELOPMENT.** The lesson has direct JAMB D3 teaching, separately labelled WAEC applications, a working fermentation calculator and an assessed industry project, but it is not independently reviewed or release-approved.
+**Status remains IN DEVELOPMENT.** The lesson contains supplementary biotechnology teaching, separately labelled WAEC-focused applications, a working fermentation calculator and an assessed industry project. It is not a direct JAMB topic, its WAEC scope remains provisional, and it is not independently reviewed or release-approved.
 
 Remaining gates:
 
