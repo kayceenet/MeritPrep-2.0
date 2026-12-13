@@ -106,9 +106,9 @@ internal fun BiotechnologyIndustryProject() {
 
 @Composable
 internal fun YeastFermentationInvestigation() {
-    var initial by remember { mutableStateOf("0") }
-    var final by remember { mutableStateOf("24") }
-    var minutes by remember { mutableStateOf("20") }
+    var initial by remember { mutableStateOf("") }
+    var final by remember { mutableStateOf("") }
+    var minutes by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<FermentationRateResult?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
 
