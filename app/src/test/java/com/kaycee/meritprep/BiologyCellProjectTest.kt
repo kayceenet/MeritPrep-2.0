@@ -45,4 +45,22 @@ class BiologyCellProjectTest {
         assertEquals(4.5f, fieldAtHighPower * 1000f / assumedCellWidthMicrometres, 0.001f)
         assertTrue(fieldAtHighPower < fieldAtLowPower)
     }
+    @Test
+    fun yeastFermentationProjectHasControlledMethodSafetyAndTwentySixMarkRubric() {
+        val brief = BiologyProjectBriefLibrary.find("bio-respiration")
+        assertNotNull(brief)
+        requireNotNull(brief)
+        assertTrue(brief.materials.size >= 5)
+        assertTrue(brief.method.size >= 9)
+        assertTrue(brief.deliverables.size >= 6)
+        assertTrue(brief.safety.size >= 4)
+        assertTrue(brief.scientificLimitations.size >= 4)
+        assertEquals(26, brief.totalMarks)
+        assertTrue(brief.method.any { it.contains("control", ignoreCase = true) })
+        assertTrue(brief.method.any { it.contains("gas-production rate", ignoreCase = true) })
+        assertTrue(brief.method.any { it.contains("pressure", ignoreCase = true) })
+        assertTrue(brief.safety.any { it.contains("outlet", ignoreCase = true) })
+        assertTrue(brief.scientificLimitations.any { it.contains("indirect", ignoreCase = true) })
+    }
+
 }
