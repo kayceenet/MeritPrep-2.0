@@ -1,6 +1,6 @@
 package com.kaycee.meritprep
 
-/** Objective-led biotechnology course content aligned to the JAMB Biology syllabus. */
+/** Objective-led supplementary biotechnology course content; not a topic in the current JAMB IBASS Biology syllabus. */
 internal object JambBiologyBiotechnologyContent {
     private fun point(heading: String, teaching: String, example: String, examFocus: String) =
         JambDeepPoint(heading, teaching.trimIndent(), example, examFocus)
