@@ -20,13 +20,13 @@ The stable lesson ID and 24 concept-check IDs are preserved. The existing indust
 
 ## 2. Syllabus mapping
 
-### JAMB Biology — D3 Biotechnology
+### Supplementary biotechnology — not a direct JAMB topic
 
 Primary source: [JAMB IBASS Biology syllabus PDF](https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf).
 
-**Direct JAMB D3 scope:** define biotechnology and identify applications in agriculture, medicine, pharmaceuticals and food.
+**JAMB source finding:** The current official JAMB IBASS Biology PDF (https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf) does not contain a D3 Biotechnology heading or a biotechnology objective. It proceeds from Section D: Heredity and Variations (D1 Variation in Population and D2 Heredity) to Section E: Evolution. Therefore this lesson is retained as supplementary Biology learning; its objectives and questions must not be represented as direct JAMB coverage. The official B4 Respiration section does include using yeast cells and sugar solution to demonstrate fermentation and knowing the economic importance of yeasts. That specific B4 requirement is taught and assessed in the separate `bio-respiration` lesson; this supplementary lesson does not claim a separate D3 mapping.
 
-| JAMB D3 application sector | Lesson evidence |
+| Supplementary learning area | Lesson evidence |
 |---|---|
 | Definition and scope | Purposeful use of organisms, cells, cellular components and biological processes to provide useful products/services |
 | Agriculture | Plant tissue culture, micropropagation, Rhizobium biofertiliser and biological pest control |
@@ -111,20 +111,13 @@ The displayed rubric totals 26 marks:
 
 Three topic-specific verification questions assess aseptic technique in plant tissue culture, purification and quality testing of recombinant therapeutic proteins, and the difference between microbial fermentation and heat-based pasteurisation.
 
-## 5. Direct JAMB D3 objective assessment
+## 5. JAMB source boundary and supplementary question set
 
-The official D3 wording contains two candidate outcomes: define biotechnology; and identify applications in agriculture, medicine, pharmaceuticals and the food industry. The following repository IDs are traceability keys, not JAMB-published numbering.
+The current official JAMB IBASS Biology PDF has no D3 Biotechnology topic and no general biotechnology definition/application objective. Its Section D contains Variation in Population and Heredity, followed by Section E: Evolution. The B4 Respiration objective does explicitly include a yeast-and-sugar fermentation demonstration and the economic importance of yeasts. The direct B4 fermentation teaching and practical remain owned by `bio-respiration`; the wider biotechnology lesson must not be used to inflate JAMB coverage.
 
-| Internal objective ID | Direct original practice items | Evidence |
-|---|---|---|
-| `jamb-bio-d3-o1` | `bio-bio-tech-001` | Definition includes organisms, cells, components/processes and useful products or services. |
-| `jamb-bio-d3-o2` | `bio-bio-tech-002`, `-003`, `-005`, `-006`, `-011`, `-012`, `-013`, `-014` | Food fermentation; tissue culture and micropropagation; PCR-based medical diagnosis; pharmaceutical enzyme production, purification and quality testing; lactase use in lactose-reduced milk. |
+The Biotechnology question bank contains fourteen original MeritPrep items. None carries a JAMB syllabus objective ID. Nine items (`bio-bio-tech-001`, `-002`, `-003`, `-005`, `-006`, `-011`–`-014`) have a correct-answer explanation and three option-specific distractor explanations. The four new supplementary application questions address cassava micropropagation, PCR diagnosis, therapeutic-enzyme recovery/purification and quality testing, and lactase-treated milk. The other five legacy items remain supplementary or D2 cross-topic material.
 
-The four new application questions use distinct contexts: cassava micropropagation (agriculture), PCR diagnosis (medicine), recovery/purification and batch testing of a therapeutic enzyme (pharmaceuticals), and lactase treatment of milk (food). Existing bread/yoghurt and tissue-culture items were mapped to the same application outcome rather than duplicated.
-
-Nine of the fourteen Biotechnology topic-bank items are now mapped directly to D3. The five unmapped items remain supporting or cross-topic material: selective breeding and biosafety questions overlap with D2 heredity outcomes; recombinant-DNA/insulin items are retained as supporting medical-biotechnology depth rather than counted again as D3 evidence. Every directly mapped item has a stable ID, four options, one answer, a correct-answer explanation and three option-specific distractor explanations. These are original MeritPrep practice items, not reproduced official past questions.
-
-After the four additions, the complete Biology bank contains 380 items with correct-answer positions balanced at 95 each in A, B, C and D. This aggregate is source/test evidence, not a claim of full syllabus completion.
+All fourteen items remain labelled as original MeritPrep supplementary practice, not official JAMB or WAEC past questions. No `jamb-bio-d3-*` objective IDs are used. The complete Biology question bank contains 380 items with correct-answer positions balanced at 95 each in A, B, C and D. This is an aggregate source/test count, not evidence of JAMB syllabus completeness.
 
 ## 6. Regression and verification
 
@@ -141,8 +134,8 @@ Tests verify:
 
 Relevant test names:
 
-- `biotechnologyUnitCoversJambDefinitionAndAllFourApplicationSectors`
-- `biotechnologyDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology`
+- `biotechnologyUnitCoversSupplementaryDefinitionAndAllFourApplicationSectors`
+- `biotechnologyDistractorFeedbackExplainsEveryWrongOptionWithSpecificBiology, biotechnologyQuestionsRemainSupplementaryAndDoNotClaimAnAbsentJambD3Topic`
 - `fermentationRateUsesChangeInGasVolumeOverElapsedTime`
 - `fermentationRateRejectsInvalidReadingsAndTime`
 - `biotechnologyProjectRequiresSpecificEntriesForEveryProjectComponent`
@@ -172,8 +165,8 @@ Relevant commits:
 
 Remaining gates:
 
-1. Verify CI on the latest branch head, including unit tests, debug APK build and artifact upload.
-2. Review each JAMB D3 application statement against the primary syllabus and verify its assessment evidence.
+1. Verify exact-head CI for the supplementary question-bank additions and regression correction, including unit tests, debug APK build and artifact upload.
+2. Independently review the supplementary biotechnology teaching and practical content; do not assign direct JAMB mappings unless an exact official statement supports them.
 3. Verify the current WAEC-issued Biology syllabus and update the provisional crosswalk only from primary-source evidence.
 4. Obtain independent Biology/biotechnology review of microbial processes, recombinant products, biocontrol and biofuel explanations.
 5. Validate the fermentation practical with a teacher, including apparatus, gas measurement, pressure control, controls and safe disposal.
