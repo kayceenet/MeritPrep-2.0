@@ -84,13 +84,15 @@ The existing 15 concept checks remain in the Concepts mastery sequence. The sepa
 | Context scenarios | `app/src/main/java/com/kaycee/meritprep/TopicScenarioActivities.kt` |
 | Applied Project brief | `app/src/main/java/com/kaycee/meritprep/BiologyCellProject.kt` |
 | Project reasoning checks | `app/src/main/java/com/kaycee/meritprep/LearningCatalog.kt` (`excretionProjectVerificationQuestions`) |
+| Objective-mapped Quiz bank (14 items) | `app/src/main/java/com/kaycee/meritprep/BiologyQuestionBank.kt` (`BiologyQuestionBank.excretion`) |
+| Quiz bank mapping/feedback tests | `app/src/test/java/com/kaycee/meritprep/BiologyQuestionBankTest.kt` |
 | Deep-content tests | `app/src/test/java/com/kaycee/meritprep/JambBiologyDeepContentTest.kt` |
 | Context tests | `app/src/test/java/com/kaycee/meritprep/TopicScenarioActivitiesTest.kt` |
 | Project tests | `app/src/test/java/com/kaycee/meritprep/BiologyCellProjectTest.kt` |
 
 ## 5. Verification and outstanding gates
 
-**Automated tests added in this batch** assert five unique Context cases, coverage of all five internal IDs, three distinct options, valid answer indices, complete two-option distractor feedback, evidence terms for each group, a complete Project brief, 26-mark rubric, non-destructive method, percentage calculation, traceable references, safety limitations and five valid Project reasoning questions.
+**Automated tests added in this batch** assert five unique Context cases, coverage of all five internal IDs, three distinct options, valid answer indices, complete two-option distractor feedback, evidence terms for each group, a complete Project brief, 26-mark rubric, non-destructive method, percentage calculation, traceable references, safety limitations and five valid Project reasoning questions. Question-bank tests assert 14 unique B5 Quiz items, exact mapping of each item to one of the five internal IDs, coverage of all five IDs, all three distractor explanations per item (42 total), and the new lung/skin and plant-product coverage. Aggregate tests assert 392 total Biology questions with a balanced distribution of 98 correct answers at each option index.
 
 **Exact-head CI:** Pending for the B5 implementation commit `4b833012c6e01e99579c72d8d98d0e7b2253e9b5` and the final documentation head. Do not claim tests/build/upload passed until the exact final head is confirmed.
 
