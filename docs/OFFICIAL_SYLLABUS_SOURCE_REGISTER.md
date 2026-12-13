@@ -1,6 +1,6 @@
 # Official syllabus source register
 
-**Last checked:** 7 December 2026  
+**Last checked:** 13 December 2026  
 **Purpose:** Keep syllabus mapping tied to primary examination-board sources. This register is a source record, not a claim that every statement has already been mapped or taught.
 
 ## JAMB UTME
@@ -16,6 +16,8 @@ The JAMB Integrated Brochure and Syllabus System (IBASS) is the official syllabu
 The Chemistry PDF was opened and its detailed syllabus headings and objectives were reviewed. It contains 18 numbered syllabus topics, from separation of mixtures through astronomical chemistry. The course currently has 18 corresponding topic entries. This is a topic-count comparison only; it does not establish statement-level completeness.
 
 The Biology PDF begins with the detailed syllabus section on variety of organisms and specifies learning objectives for living organisms, cell structure, levels of organisation and organism diversity. Biology's current repository map has 24 learning units. These units still require an explicit statement-by-statement crosswalk to the current PDF.
+
+A direct-source review on 13 December 2026 checked Section B, Topic 4 (Respiration) against the official IBASS Biology PDF. The section specifies respiratory organs/surfaces, gaseous exchange, aerobic and anaerobic respiration and ten candidate outcomes, including experimental interpretation of gases/heat, stomatal movement, yeast fermentation and the economic importance of yeasts. The current B4 statement-to-teaching-to-assessment record is `docs/lesson-registry/biology/bio-respiration.md`; this confirms the source wording, not independent academic or WAEC review.
 
 A further direct-source check on 7 December 2026 confirmed the Biology PDF remains accessible at the official IBASS URL. Section B, Topic 8 (printed page 33) specifies the meaning of growth and seed germination/conditions; its candidate objectives are to apply germination conditions to plant growth and differentiate epigeal and hypogeal germination. The Growth crosswalk now records these statements separately from B6 root/shoot growth-region and tropism objectives, B9 phytohormone objectives and D2 meiosis objectives. See `JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`.
 
