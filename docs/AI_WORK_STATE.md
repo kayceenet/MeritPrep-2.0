@@ -4,8 +4,8 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest code and documentation head before this handover refresh:** `9bcaf6c2b24b6e7bd503e57e858dac213a25bfdb`  
-**Latest CI on that head:** Android CI run [49083582992](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49083582992) is in progress. Earlier runs [49083467200](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49083467200) and [49083534094](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49083534094) were cancelled after subsequent pushes. No unit-test, debug-APK or artifact-upload success is yet verified for this batch. This state refresh is documentation-only; verify the resulting branch tip and any newer CI before relying on this status.
+**Latest code and documentation head before this handover refresh:** `1eaee287d0bb9b9c27b223d20b8410be55987c39`  
+**Latest CI on that head:** Android CI run [49083626697](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49083626697) is in progress. Earlier runs [49083467200](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49083467200), [49083534094](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49083534094) and [49083582992](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49083582992) were cancelled after subsequent pushes. No unit-test, debug-APK or artifact-upload success is yet verified for this batch. This state refresh is documentation-only; verify the resulting branch tip and any newer CI before relying on this status.
 
 **Previously verified batch:** B8 Growth feedback and objective-order corrections passed exact-head CI [48776267670](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48776267670) on `e74ce8daf58b36709dc1cfeb9a63c3ff977d5f7f`: unit tests, debug APK build and artifact upload. Artifact ID `16518042689`, 21,049,289 bytes, SHA-256 `a50bbd98b7dadc489938123799fa8c0dc09cd4d14e97a2e379db22f24901b8de`. This verifies the B8 batch only, not later Biotechnology changes.
 
