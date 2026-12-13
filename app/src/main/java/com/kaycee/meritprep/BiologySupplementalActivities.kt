@@ -13,7 +13,7 @@ import kotlin.math.exp
 import kotlin.math.roundToInt
 
 internal object BiologySupplementalActivityPlacement {
-    private val virtualLabOnlyTopicIds = setOf("bio-soil", "bio-coordination", "bio-support", "bio-reproduction")
+    private val virtualLabOnlyTopicIds = setOf("bio-soil", "bio-coordination", "bio-support", "bio-reproduction", "bio-respiration")
 
     fun showInExamples(topicId: String): Boolean = topicId !in virtualLabOnlyTopicIds
 }
