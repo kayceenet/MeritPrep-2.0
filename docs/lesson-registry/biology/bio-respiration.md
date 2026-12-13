@@ -3,7 +3,7 @@
 **Lesson ID:** `bio-respiration`  
 **Learner-facing title:** Respiration and gaseous exchange  
 **Task ID:** `BIO-B4-RESPIRATION-OBJECTIVE-DEPTH-001`  
-**Status:** IN DEVELOPMENT — source implementation expanded; exact-head CI, independent academic review and WAEC mapping remain open.  
+**Status:** IN DEVELOPMENT — source implementation expanded; five exact-head test failures were diagnosed and corrected in the latest source/test commits; fresh exact-head CI is required. Independent academic review and WAEC mapping remain open.  
 **Primary JAMB source:** [JAMB IBASS Biology syllabus](https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf), Section B, Topic 4: Respiration. Checked 13 December 2026.  
 **Current code branch:** `content/jamb-syllabus-depth-phase-1`
 
@@ -67,6 +67,8 @@ The practical activity requires learners to use real measured values. It include
 6. Revalidate external links and licensing, then complete phone/tablet, offline and physical-device acceptance.
 7. Do not mark the lesson complete until every B4 statement is verified through source-to-teaching-to-assessment traceability and the release checklist.
 
-## 6. Next development step
+## 6. Latest CI triage and next development step
+
+Run `49086056716` on `ef939350532ce552e4bb6d4d2c6d6f0d2f8175b3` executed 745 unit tests and failed five assertions. Repairs were made for: a stale Biotechnology provenance assertion; a stale Nutrition expected check count (the current lesson contains 18 checks, not 27); the missing `pointIndex` link for `bio-resp-27`; a 68-character soda-lime distractor explanation; and the bakery Context case not explicitly using the word “bread”. These are corrected in the latest source/test commits. A fresh exact-head CI run is still required; do not claim APK or test success until it passes.
 
 After exact-head CI passes, independently review the full B4 crosswalk, six Context cases, virtual activities, Project and Quiz feedback. Preserve the nine objective groups, 27 concept checks, 19 mapped quiz items, six Context cases, respiration explorer and fermentation practical. Do not duplicate the Biotechnology fermentation-rate activity or invent WAEC requirements.
