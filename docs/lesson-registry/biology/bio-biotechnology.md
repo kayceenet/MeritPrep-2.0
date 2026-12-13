@@ -111,7 +111,22 @@ The displayed rubric totals 26 marks:
 
 Three topic-specific verification questions assess aseptic technique in plant tissue culture, purification and quality testing of recombinant therapeutic proteins, and the difference between microbial fermentation and heat-based pasteurisation.
 
-## 5. Regression and verification
+## 5. Direct JAMB D3 objective assessment
+
+The official D3 wording contains two candidate outcomes: define biotechnology; and identify applications in agriculture, medicine, pharmaceuticals and the food industry. The following repository IDs are traceability keys, not JAMB-published numbering.
+
+| Internal objective ID | Direct original practice items | Evidence |
+|---|---|---|
+| `jamb-bio-d3-o1` | `bio-bio-tech-001` | Definition includes organisms, cells, components/processes and useful products or services. |
+| `jamb-bio-d3-o2` | `bio-bio-tech-002`, `-003`, `-005`, `-006`, `-011`, `-012`, `-013`, `-014` | Food fermentation; tissue culture and micropropagation; PCR-based medical diagnosis; pharmaceutical enzyme production, purification and quality testing; lactase use in lactose-reduced milk. |
+
+The four new application questions use distinct contexts: cassava micropropagation (agriculture), PCR diagnosis (medicine), recovery/purification and batch testing of a therapeutic enzyme (pharmaceuticals), and lactase treatment of milk (food). Existing bread/yoghurt and tissue-culture items were mapped to the same application outcome rather than duplicated.
+
+Nine of the fourteen Biotechnology topic-bank items are now mapped directly to D3. The five unmapped items remain supporting or cross-topic material: selective breeding and biosafety questions overlap with D2 heredity outcomes; recombinant-DNA/insulin items are retained as supporting medical-biotechnology depth rather than counted again as D3 evidence. Every directly mapped item has a stable ID, four options, one answer, a correct-answer explanation and three option-specific distractor explanations. These are original MeritPrep practice items, not reproduced official past questions.
+
+After the four additions, the complete Biology bank contains 380 items with correct-answer positions balanced at 95 each in A, B, C and D. This aggregate is source/test evidence, not a claim of full syllabus completion.
+
+## 6. Regression and verification
 
 Tests verify:
 
@@ -136,7 +151,7 @@ Relevant test names:
 
 The rubric and verification extension passed unit tests, debug APK build and artifact upload in [47731690778](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/47731690778). No physical-device or independent subject-review result is claimed for this batch.
 
-## 6. Change-control and duplicate prevention
+## 7. Change-control and duplicate prevention
 
 - Retained `bio-biotechnology` and all 24 concept-check IDs.
 - Reused the existing `BiotechnologyIndustryProject()` route and added its rubric to that workspace.
@@ -151,7 +166,7 @@ Relevant commits:
 - Rubric test: `84d3ec9d1dc7fc718d43d9d6ba952a4b2d009c88`.
 - Verification test: `e0433147c2a1c262be8d686265eb6f0f0dd4d8d1`.
 
-## 7. Outstanding work and release decision
+## 8. Outstanding work and release decision
 
 **Status remains IN DEVELOPMENT.** The lesson has direct JAMB D3 teaching, separately labelled WAEC applications, a working fermentation calculator and an assessed industry project, but it is not independently reviewed or release-approved.
 
