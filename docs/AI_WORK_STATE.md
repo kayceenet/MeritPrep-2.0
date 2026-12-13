@@ -20,7 +20,7 @@
 - **New implementation:** Added five selectable Context cases mapped to internal B5 traceability IDs `jamb-bio-b5-o1`–`o5`; added a 26-mark non-destructive plant-product survey Project with evidence, calculations, graph, safety and limitations; added five topic-specific Project verification questions. Expanded the existing Excretion Quiz bank from ten unmapped items to 14 mapped original questions, with three option-specific explanations per item. Four new questions cover lung/skin excretion and economic plant products.
 - **Files changed in code batch:** `TopicScenarioActivities.kt`; `BiologyCellProject.kt`; `LearningCatalog.kt`; `TopicScenarioActivitiesTest.kt`; `BiologyCellProjectTest.kt`; `BiologyQuestionBank.kt`; `BiologyQuestionBankTest.kt`.
 - **Documentation added/updated in this handover batch:** this file; master development register; lesson development registry; session log; JAMB Biology crosswalk; B4 Respiration registry; new B5 Excretion registry.
-- **Known scope limitation:** The five B5 IDs are MeritPrep traceability keys, not numbering printed by JAMB. The current official WAEC Biology syllabus has not been verified from a WAEC-issued primary PDF. No independent Biology teacher review or device acceptance is claimed.
+- **Syllabus-source check:** The five B5 IDs are MeritPrep traceability keys, not JAMB numbering; they map one-to-one to the five official JAMB B5 outcomes. The official IBASS Biology PDF, Section B Topic 5, printed page 31, was checked directly on 13 December 2026. The current official WAEC Biology syllabus has not been verified from a WAEC-issued primary PDF. No independent Biology teacher review or device acceptance is claimed.
 - **No duplicate content:** Existing nephron model and existing 15 concept checks remain. The new Project is a field-evidence and economic-use investigation, not a duplicate nephron simulation.
 
 ## Completed work and verification
@@ -44,13 +44,13 @@
 - **Project verification:** Five specific checks cover source quality, product safety, percentage calculation, non-destructive observation and sampling limits.
 - **Quiz:** Fourteen original MeritPrep B5 questions now map to all five internal B5 IDs. The ten existing questions were retained and mapped; four new questions cover lung/skin excretion and plant-product uses. All 14 have three option-specific distractor explanations. The complete Biology bank is now 392 questions with 98 correct answers at each option position.
 - **Virtual Lab:** Existing nephron filtration model retained; its pressure scale is illustrative and must not be treated as a calibrated physiological model.
-- **Outstanding:** Exact-head CI; review the new 14-item objective-mapped B5 question set; independent Biology review; primary-source statement verification; phone/tablet/offline/device acceptance; WAEC source mapping.
+- **Outstanding:** Exact-head CI; review the new 14-item objective-mapped B5 question set; independent Biology review; phone/tablet/offline/device acceptance; WAEC source mapping.
 
 ## Exact next action
 
 1. Verify the current branch head and inspect the Android CI run triggered by the B5 code commit or the subsequent documentation commit.
 2. If CI fails, inspect the failing test/log and make only the demonstrated repair.
-3. If CI passes, audit the B5 teaching source against each of its five internal statement groups, inspect the 15 concept checks and verify the five Context cases and Project scientifically.
+3. If CI passes, audit the B5 teaching source and 15 concept checks against the five directly verified JAMB B5 outcomes, then review the 14 mapped Quiz questions, five Context cases and Project scientifically.
 4. Review the 14 mapped B5 Quiz questions and their 42 distractor explanations for scientific accuracy, option quality and coverage of all five requirement groups; the bank mapping is now implemented.
 5. Update this file, the B5 registry, master register and session log before continuing.
 

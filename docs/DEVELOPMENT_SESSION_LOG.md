@@ -1499,3 +1499,12 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Updated question-bank tests to assert the exact 14-item B5 mapping, all five IDs, complete distractor feedback and evidence for the four new questions. Updated aggregate expectations from 388 to 392 Biology questions and correct-option distribution from 97 each to 98 each. Four new correct answers were distributed one per option index, preserving global balance.
 - Code/test commit: `4b833012c6e01e99579c72d8d98d0e7b2253e9b5`. Exact-head CI is pending for this implementation and the following documentation update. No technical pass is claimed yet.
 - Next: inspect Android CI on the final documentation head. If it passes, complete the internal academic review of B5 source teaching, all 15 concept checks, 14 Quiz items, five Context cases, nephron Virtual Lab and plant-product Project. Keep WAEC mapping provisional pending a current WAEC-issued primary syllabus.
+
+
+## 2026-12-13 — Direct official JAMB B5 syllabus verification
+
+- Opened the official JAMB IBASS Biology PDF at `https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf` and reviewed Section B, Topic 5, Excretion, printed page 31.
+- Confirmed the official content list: contractile vacuole, flame cell, nephridium, Malpighian tubule, kidney, stoma and lenticel; excretory mechanisms involving kidneys, lungs and skin; and excretory products of plants.
+- Confirmed the five published candidate outcomes: define/significance of excretion; structure-function relationships for excretory structures; kidney structure in relation to excretion/osmoregulation; lung and skin functions/products; economic importance of plant excretory products, including carbon(IV) oxide, oxygen, tannins, resins, gums, mucilage and alkaloids.
+- Verified that MeritPrep internal IDs `jamb-bio-b5-o1`–`o5` map one-to-one to those five outcomes. These are internal IDs, not JAMB's printed numbering. The source check does not substitute for independent Biology review or WAEC verification.
+- Updated the official syllabus source register, B5 registry, Biology crosswalk, central lesson development inventory, live work state, master register and session log.

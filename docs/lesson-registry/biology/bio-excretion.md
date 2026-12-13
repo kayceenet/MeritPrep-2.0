@@ -5,7 +5,7 @@
 **Task ID:** `BIO-B5-CONTEXT-PROJECT-001`  
 **Status:** IMPLEMENTED IN SOURCE / EXACT-HEAD CI PENDING / ACADEMIC REVIEW OPEN  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Primary syllabus reference:** JAMB IBASS Biology syllabus, Section B, Topic 5: Excretion. The crosswalk below records MeritPrep's five local requirement groups; their IDs are internal traceability keys, not numbering printed by JAMB. Reconfirm exact source wording and page during the next primary-source review before claiming VERIFIED status.
+**Primary syllabus reference:** Official JAMB IBASS Biology syllabus PDF, Section B, Topic 5: Excretion, printed page 31. Direct source checked 13 December 2026. The five MeritPrep internal IDs map one-to-one to the five published candidate outcomes; they are internal traceability keys, not numbering printed by JAMB. This confirms source wording and mapping, not independent academic review.
 
 ## 1. Existing lesson preserved
 
@@ -24,11 +24,11 @@ No existing objective, point, check, ID, catalogue content or nephron model was 
 
 | Internal ID | Requirement group | Existing teaching coverage |
 |---|---|---|
-| `jamb-bio-b5-o1` | Define excretion, explain its significance, distinguish excretion from egestion and secretion, and relate nitrogenous waste forms to organisms/habitats. | Objective group 1: meaning, homeostasis, egestion/secretion distinctions, ammonia, urea and uric acid. |
-| `jamb-bio-b5-o2` | Identify contractile vacuoles, flame cells, nephridia, Malpighian tubules, kidneys, stomata and lenticels; relate structures to functions. | Objective group 2: invertebrate excretory structures and plant gas-exchange structures. |
-| `jamb-bio-b5-o3` | Explain kidney/nephron structure, ultrafiltration, selective reabsorption and osmoregulation. | Objective group 3: kidney, nephron, filtration, reabsorption and hormonal regulation. |
-| `jamb-bio-b5-o4` | Identify the excretory products and functions of lungs and skin. | Objective group 4: carbon dioxide, water vapour, sweat, water and salts. |
-| `jamb-bio-b5-o5` | Explain the biological and economic importance of plant excretory products. | Objective group 5: gaseous products, storage/handling, tannins, resins, gums, mucilage, alkaloids and useful compounds. |
+| `jamb-bio-b5-o1` | Official outcome i: define excretion and state its significance. | Objective group 1: definition, homeostasis and significance. Distinguishing egestion/secretion and nitrogenous waste forms are supporting teaching extensions, not separate JAMB outcome numbers. |
+| `jamb-bio-b5-o2` | Official outcome ii: relate the characteristics of each listed excretory structure to its function. | Objective group 2: contractile vacuoles, flame cells, nephridia, Malpighian tubules, kidneys, stomata and lenticels, including structure-function relationships. |
+| `jamb-bio-b5-o3` | Official outcome iii: relate kidney structure to excretory and osmoregulatory functions. | Objective group 3: kidney, nephron, filtration, reabsorption and hormonal regulation. |
+| `jamb-bio-b5-o4` | Official outcome iv: identify the functions and excretory products of the lungs and skin. | Objective group 4: carbon dioxide, water vapour, sweat, water and salts. |
+| `jamb-bio-b5-o5` | Official outcome v: deduce the economic importance of plant excretory products, including carbon(IV) oxide, oxygen, tannins, resins, gums, mucilage and alkaloids. | Objective group 5: gaseous products, storage/handling, tannins, resins, gums, mucilage, alkaloids and useful compounds. |
 
 These are MeritPrep's five grouped learning outcomes. They are not asserted to be a one-to-one reproduction of JAMB's printed objective numbering.
 
@@ -99,7 +99,7 @@ The existing 15 concept checks remain in the Concepts mastery sequence. The sepa
 Remaining work:
 
 1. Verify the current exact-head Android CI; repair only demonstrated failures.
-2. Recheck all five local requirement groups against the exact current official JAMB PDF wording and page references.
+2. The official JAMB wording and five-outcome mapping were directly checked against the IBASS PDF, Section B Topic 5, printed page 31, on 13 December 2026. Independent subject review of the mapped teaching remains outstanding.
 3. Audit the 15 existing concept checks for scientific accuracy and statement-level assessment coverage.
 4. Review the 14 mapped B5 Quiz questions and 42 distractor explanations for scientific accuracy, option quality and coverage of all five requirement groups.
 5. Obtain independent Biology teacher review of kidney physiology, excretory structures and plant-product classification.
