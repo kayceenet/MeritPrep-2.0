@@ -33,7 +33,7 @@ fun BiologySupplementalLessonActivity(topicId: String) {
         "bio-adaptation" -> AdaptationExplorer()
         "bio-interactions" -> FoodWebExplorer()
         "bio-plant-anatomy" -> TranspirationExplorer()
-        "bio-respiration" -> RespirationExplorer()
+        "bio-respiration" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { RespirationExplorer(); YeastFermentationInvestigation() }
         "bio-excretion" -> NephronExplorer()
         "bio-support" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             HydrostaticSkeletonExplorer()
