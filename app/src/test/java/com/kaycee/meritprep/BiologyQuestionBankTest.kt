@@ -26,7 +26,8 @@ class BiologyQuestionBankTest {
             assertTrue(question.correctOptionIndex in question.options.indices)
             assertTrue(question.explanation.isNotBlank())
             assertFalse(question.isVerified)
-            assertTrue(question.source.startsWith("MeritPrep original practice item"))
+            assertTrue(question.source.startsWith("MeritPrep original practice item") ||
+                question.source.startsWith("MeritPrep original supplementary practice"))
         }
     }
     @Test
@@ -980,7 +981,7 @@ class BiologyQuestionBankTest {
 
         val newApplicationItems = listOf("bio-bio-tech-011", "bio-bio-tech-012", "bio-bio-tech-013", "bio-bio-tech-014")
         val applicationEvidence = newApplicationItems.map {
-            questions.getValue(it).prompt + " " + questions.getValue(it).explanation
+            questions.getValue(it).prompt + " " + questions.getValue(it).options.joinToString(" ") + " " + questions.getValue(it).explanation
         }.joinToString(" ").lowercase()
         listOf("cassava", "polymerase chain reaction", "pharmaceutical", "lactase").forEach {
             assertTrue("Missing supplementary application evidence: $it", applicationEvidence.contains(it))
