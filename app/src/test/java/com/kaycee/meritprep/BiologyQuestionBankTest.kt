@@ -955,39 +955,38 @@ class BiologyQuestionBankTest {
     }
 
     @Test
-    fun biotechnologyPracticeMapsOnlyDirectJambD3StatementsAndExplainsEveryDistractor() {
+    fun biotechnologyQuestionsRemainSupplementaryAndDoNotClaimAnAbsentJambD3Topic() {
         val questions = BiologyQuestionBank.biotechnology.associateBy { it.id }
-        val expected = mapOf(
-            "bio-bio-tech-001" to "jamb-bio-d3-o1",
-            "bio-bio-tech-002" to "jamb-bio-d3-o2",
-            "bio-bio-tech-003" to "jamb-bio-d3-o2",
-            "bio-bio-tech-005" to "jamb-bio-d3-o2",
-            "bio-bio-tech-006" to "jamb-bio-d3-o2",
-            "bio-bio-tech-011" to "jamb-bio-d3-o2",
-            "bio-bio-tech-012" to "jamb-bio-d3-o2",
-            "bio-bio-tech-013" to "jamb-bio-d3-o2",
-            "bio-bio-tech-014" to "jamb-bio-d3-o2"
-        )
+        assertEquals(14, questions.size)
+        assertTrue(questions.values.all { it.syllabusObjectiveIds.isEmpty() })
 
-        assertEquals(expected.keys, questions.filterValues { it.syllabusObjectiveIds.isNotEmpty() }.keys)
-        expected.forEach { (id, objectiveId) ->
+        val feedbackIds = setOf(
+            "bio-bio-tech-001", "bio-bio-tech-002", "bio-bio-tech-003",
+            "bio-bio-tech-005", "bio-bio-tech-006", "bio-bio-tech-011",
+            "bio-bio-tech-012", "bio-bio-tech-013", "bio-bio-tech-014"
+        )
+        feedbackIds.forEach { id ->
             val question = questions.getValue(id)
-            assertEquals(listOf(objectiveId), question.syllabusObjectiveIds)
-            assertEquals((question.options.indices.filter { it != question.correctOptionIndex }).toSet(),
-                question.distractorExplanations.keys)
+            assertEquals(
+                question.options.indices.filter { it != question.correctOptionIndex }.toSet(),
+                question.distractorExplanations.keys
+            )
             assertTrue(question.explanation.length >= 70)
             assertTrue(question.distractorExplanations.values.all { it.length >= 60 })
             assertFalse(question.isVerified)
-            assertTrue(question.source.startsWith("MeritPrep original practice item"))
+            assertTrue(question.source.startsWith("MeritPrep original practice item") ||
+                question.source.startsWith("MeritPrep original supplementary practice"))
         }
 
-        val applicationItems = expected.keys - "bio-bio-tech-001"
-        assertEquals(8, applicationItems.size)
-        val applicationEvidence = applicationItems.map { questions.getValue(it).prompt + " " + questions.getValue(it).explanation }
-            .joinToString(" ").lowercase()
+        val newApplicationItems = listOf("bio-bio-tech-011", "bio-bio-tech-012", "bio-bio-tech-013", "bio-bio-tech-014")
+        val applicationEvidence = newApplicationItems.map {
+            questions.getValue(it).prompt + " " + questions.getValue(it).explanation
+        }.joinToString(" ").lowercase()
         listOf("cassava", "polymerase chain reaction", "pharmaceutical", "lactase").forEach {
-            assertTrue("Missing direct D3 application evidence: $it", applicationEvidence.contains(it))
+            assertTrue("Missing supplementary application evidence: $it", applicationEvidence.contains(it))
         }
+        assertTrue(newApplicationItems.all {
+            questions.getValue(it).source.contains("supplementary", ignoreCase = true)
+        })
     }
-
 }
