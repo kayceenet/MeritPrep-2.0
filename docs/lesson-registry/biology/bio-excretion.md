@@ -94,7 +94,7 @@ The existing 15 concept checks remain in the Concepts mastery sequence. The sepa
 
 **Automated tests added in this batch** assert five unique Context cases, coverage of all five internal IDs, three distinct options, valid answer indices, complete two-option distractor feedback, evidence terms for each group, a complete Project brief, 26-mark rubric, non-destructive method, percentage calculation, traceable references, safety limitations and five valid Project reasoning questions. Question-bank tests assert 14 unique B5 Quiz items, exact mapping of each item to one of the five internal IDs, coverage of all five IDs, all three distractor explanations per item (42 total), and the new lung/skin and plant-product coverage. Aggregate tests assert 392 total Biology questions with a balanced distribution of 98 correct answers at each option index.
 
-**Exact-head CI:** Pending for the B5 implementation commit `4b833012c6e01e99579c72d8d98d0e7b2253e9b5` and the final documentation head. Do not claim tests/build/upload passed until the exact final head is confirmed.
+**Exact-head CI:** Run [49110211748](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49110211748) failed at Kotlin compilation due to a missing closing parenthesis after `bio-exc-010`; the targeted correction is committed as `92a0e0483fdbaff162438b9fdd4f1999693606b1`. CI for this corrected commit and final documentation head is pending. Do not claim tests/build/upload passed until the exact final head is confirmed.
 
 Remaining work:
 

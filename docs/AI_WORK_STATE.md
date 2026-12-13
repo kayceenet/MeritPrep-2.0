@@ -4,10 +4,10 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest code/test commit before this handover update:** `4b833012c6e01e99579c72d8d98d0e7b2253e9b5`  
+**Latest code/test commit before this handover update:** `92a0e0483fdbaff162438b9fdd4f1999693606b1`  
 **Last fully CI-verified code/content head:** `a3135f65054728fe24869beac5bcf40cbde96d54`  
 **Last exact-head CI:** [Android CI run 49106725151](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49106725151), success on `a3135f65054728fe24869beac5bcf40cbde96d54`. Unit tests, debug APK build and upload all passed. Artifact `MeritPrep-debug-apk`, ID `16673043466`, 21,068,161 bytes, SHA-256 `026bb9e8691312b09e78b3356d980459ec3ee70e61ed5a44d2197f1c48e3f4ad`.
-**Current B5 implementation commit:** `4b833012c6e01e99579c72d8d98d0e7b2253e9b5`. Exact-head CI is pending; do not claim this batch passes until the run for this commit or a later documentation head completes successfully.
+**Current B5 implementation commit:** `92a0e0483fdbaff162438b9fdd4f1999693606b1`. Exact-head CI is pending after a targeted Kotlin syntax repair; do not claim this batch passes until the run for this commit or a later documentation head completes successfully.
 
 ## Current development task
 

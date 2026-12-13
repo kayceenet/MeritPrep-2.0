@@ -1508,3 +1508,11 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - Confirmed the five published candidate outcomes: define/significance of excretion; structure-function relationships for excretory structures; kidney structure in relation to excretion/osmoregulation; lung and skin functions/products; economic importance of plant excretory products, including carbon(IV) oxide, oxygen, tannins, resins, gums, mucilage and alkaloids.
 - Verified that MeritPrep internal IDs `jamb-bio-b5-o1`–`o5` map one-to-one to those five outcomes. These are internal IDs, not JAMB's printed numbering. The source check does not substitute for independent Biology review or WAEC verification.
 - Updated the official syllabus source register, B5 registry, Biology crosswalk, central lesson development inventory, live work state, master register and session log.
+
+
+## 2026-12-13 — B5 Quiz compile failure and targeted correction
+
+- Exact-head Android CI [49110211748](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49110211748) reached Kotlin compilation but failed before unit tests because the appended B5 question list was missing one closing parenthesis after `bio-exc-010`. The debug APK build and upload were skipped; this run is not a passing verification.
+- Inspected the exact failing source lines and corrected only the missing delimiter in `BiologyQuestionBank.kt`. The correction is committed as `92a0e0483fdbaff162438b9fdd4f1999693606b1`.
+- No question text, answer key, objective mapping, distractor feedback or question count was changed by this repair.
+- Exact-head CI for the corrected implementation and following handover update is pending. Do not mark B5 TESTED or CI VERIFIED until the rerun completes all required steps.
