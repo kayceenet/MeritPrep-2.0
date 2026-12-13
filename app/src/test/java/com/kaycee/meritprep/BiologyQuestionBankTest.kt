@@ -9,9 +9,9 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(388, questions.size)
+        assertEquals(392, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 97, 1 to 97, 2 to 97, 3 to 97), distribution)
+        assertEquals(mapOf(0 to 98, 1 to 98, 2 to 98, 3 to 98), distribution)
     }
 
     @Test
@@ -150,6 +150,39 @@ class BiologyQuestionBankTest {
             assertTrue(question.source.startsWith("MeritPrep original practice item"))
         }
     }
+    @Test
+    fun excretionBankMapsAllFiveB5RequirementGroupsAndExplainsEveryDistractor() {
+        val questions = BiologyQuestionBank.excretion
+        assertEquals(14, questions.size)
+        assertEquals(questions.size, questions.map { it.id }.toSet().size)
+        val expectedObjectives = mapOf(
+            "bio-exc-001" to "jamb-bio-b5-o1",
+            "bio-exc-002" to "jamb-bio-b5-o1",
+            "bio-exc-003" to "jamb-bio-b5-o1",
+            "bio-exc-004" to "jamb-bio-b5-o2",
+            "bio-exc-005" to "jamb-bio-b5-o2",
+            "bio-exc-006" to "jamb-bio-b5-o3",
+            "bio-exc-007" to "jamb-bio-b5-o3",
+            "bio-exc-008" to "jamb-bio-b5-o3",
+            "bio-exc-009" to "jamb-bio-b5-o3",
+            "bio-exc-010" to "jamb-bio-b5-o1",
+            "bio-exc-011" to "jamb-bio-b5-o4",
+            "bio-exc-012" to "jamb-bio-b5-o4",
+            "bio-exc-013" to "jamb-bio-b5-o5",
+            "bio-exc-014" to "jamb-bio-b5-o5"
+        )
+        assertEquals(expectedObjectives, questions.associate { it.id to it.syllabusObjectiveIds.single() })
+        assertEquals((1..5).map { "jamb-bio-b5-o$it" }.toSet(), questions.flatMap { it.syllabusObjectiveIds }.toSet())
+        questions.forEach { question ->
+            assertEquals(question.options.indices.filter { it != question.correctOptionIndex }.toSet(), question.distractorExplanations.keys)
+            assertTrue("Short feedback in ${question.id}", question.distractorExplanations.values.all { it.length >= 70 })
+        }
+        assertTrue(questions.any { it.id == "bio-exc-011" && it.prompt.contains("lungs", ignoreCase = true) })
+        assertTrue(questions.any { it.id == "bio-exc-012" && it.prompt.contains("Sweat", ignoreCase = true) })
+        assertTrue(questions.any { it.id == "bio-exc-013" && it.prompt.contains("Tannins", ignoreCase = true) })
+        assertTrue(questions.any { it.id == "bio-exc-014" && it.prompt.contains("rubber", ignoreCase = true) })
+    }
+
     @Test
     fun supportBankHasUniqueIdsAndValidKeys() {
         val questions = BiologyQuestionBank.support
@@ -831,7 +864,7 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBankHasNoDuplicatePromptsOrRepeatedOptionsWithinAnItem() {
         val questions = BiologyQuestionBank.all
-        assertEquals(388, questions.size)
+        assertEquals(392, questions.size)
         assertEquals(questions.size, questions.map { it.prompt.trim().lowercase() }.toSet().size)
         questions.forEach { question ->
             assertTrue(question.options.all { it.isNotBlank() })
