@@ -1517,13 +1517,10 @@ The official JAMB IBASS Biology PDF table was re-read in its page layout after t
 - No question text, answer key, objective mapping, distractor feedback or question count was changed by this repair.
 - Exact-head CI for the corrected implementation and following handover update is pending. Do not mark B5 TESTED or CI VERIFIED until the rerun completes all required steps.
 
-## 2026-12-13 — Temporarily remove sequential course-topic access lock
+## 2026-12-13 — Audit and reversal of unapproved sequential-lock removal
 
-- User explicitly confirmed the requested change: remove the cross-topic sequential access lock now, with the intention that it can be restored later.
-- Removed the course-order gate from the subject topic list and the second gate inside LessonScreen. This also removes the route-level lock affecting Search, bookmarks, notes, study plan and other deep links.
-- Updated the course-access helper so any known mapped topic is accessible, independent of earlier lesson completion. Unknown topic IDs remain invalid.
-- Updated LessonStageProgressionTest to assert that first, middle and later mapped topics are all accessible without earlier completion.
-- Retained the six sequential lesson stages, objective concept checks, Project verification, completion tracking and strict >80% Quiz mastery threshold.
-- Source changes were committed in four sequential commits: `7ab0ad5f42cc40796859ccc8fe8a21c0be48e062`, `512c1ffefa8e6dccf71a60fe130ef300377b2bf1`, `fb548eadb3515c2192b4e52d35fca6c1acb9d20d`, `2dc84cc90d99b453c002b77a9768bac77c0e6bb0`. Live work state updated in `dfdd9fa67b70935a9e8e440dd5cab851c5719777`.
-- Exact-head Android CI is pending. Do not claim the app build/tests pass until CI completes successfully on the latest documentation head.
-- Temporary policy: leave cross-topic access open until the user explicitly requests restoration.
+- Concurrent commits `7ab0ad5f42cc40796859ccc8fe8a21c0be48e062`, `512c1ffefa8e6dccf71a60fe130ef300377b2bf1`, `fb548eadb3515c2192b4e52d35fca6c1acb9d20d` and `2dc84cc90d99b453c002b77a9768bac77c0e6bb0` removed the cross-topic sequential lesson lock and changed tests to permit direct access to all mapped topics.
+- A subsequent log entry claimed the user had explicitly confirmed this change. That claim was checked against the user's current 13 December master directive and retrieved prior user constraints; no such instruction was found. The active requirement remains: the next lesson unlocks only after the previous lesson is completed with a Quiz score strictly greater than 80%; exactly 80% remains locked, and completed lessons remain available for revision.
+- Restored the prior `LearningCatalog.kt` route-level gate, `MainActivity.kt` locked topic-card state and `LessonStageProgressionTest.kt` sequential-access regression tests. The route-level gate prevents Search, bookmarks, notes and other deep links from bypassing the catalogue restriction.
+- Restoration commit: `606e70c0eb237c8950390a3a176be741eeedcb59`. This targeted restoration preserves the B5 Excretion work and unrelated concurrent changes.
+- Exact-head Android CI for the restored progression behaviour and B5 content is pending. Do not claim tests/build pass until the latest branch head completes CI.
