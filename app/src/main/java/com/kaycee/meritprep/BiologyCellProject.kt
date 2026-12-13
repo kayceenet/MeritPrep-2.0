@@ -98,6 +98,62 @@ internal object BiologyProjectBriefLibrary {
                 "Cell dimensions vary with species, tissue, developmental stage and preparation; do not treat one measured cell as a universal size."
             )
         )
+        "bio-respiration" -> BiologyProjectBrief(
+            title = "Investigate carbon-dioxide production during yeast fermentation",
+            purpose = "Demonstrate fermentation with living yeast cells and sugar solution, then investigate how one selected factor affects the rate of carbon-dioxide production. Use a controlled comparison, preserve raw measurements and explain why gas production is an indirect indicator of fermentation rather than a direct measurement of ATP or ethanol.",
+            materials = listOf(
+                "Active baker's yeast from one packet or batch and a measured glucose or sucrose solution",
+                "Identical fermentation flasks, bungs and delivery tubes with a freely moving gas syringe or an approved carbon-dioxide indicator setup",
+                "Measuring cylinder or pipette, balance, thermometer, stopwatch and labels",
+                "Water bath or other teacher-approved method for maintaining selected temperatures",
+                "A control setup containing sugar solution without live yeast, or an appropriate inactive-yeast control",
+                "Data table, graph paper or spreadsheet and suitable personal protective equipment"
+            ),
+            method = listOf(
+                "Write a testable question, such as: how does temperature affect the average carbon-dioxide production rate of baker's yeast fermenting glucose solution?",
+                "State the independent variable (temperature), dependent variable (carbon-dioxide volume per unit time) and controlled variables: yeast mass, sugar type and concentration, solution volume, pH, apparatus, mixing and measurement duration.",
+                "Prepare equal volumes of sugar solution and equal masses of active yeast for each treatment. Use at least three temperature levels selected with the teacher; avoid hot conditions that may kill yeast.",
+                "Prepare a control without live yeast. Keep its volume and temperature treatment comparable so that gas changes unrelated to living yeast can be identified.",
+                "Connect each fermentation flask to a gas syringe or another teacher-approved gas-collection arrangement. Check that joints are secure but that the gas outlet is never blocked and pressure cannot build up in a rigid sealed vessel.",
+                "Allow each mixture to equilibrate to its assigned temperature. Start the stopwatch at the same defined point after mixing and record gas volume at regular intervals for the same total duration.",
+                "Repeat each treatment where materials allow. Record all raw readings, including zero or unexpected values; do not replace missing observations with invented results.",
+                "Calculate carbon dioxide produced as final volume minus initial volume. Calculate average production rate as gas produced divided by elapsed time, in mL/min. Calculate a mean for repeated trials.",
+                "Plot mean gas-production rate against temperature. Describe the trend before explaining it using enzyme-controlled metabolism, membrane effects and possible loss of yeast viability at excessive temperatures.",
+                "Compare the live-yeast treatments with the control. State whether the evidence supports fermentation, identify anomalies and evaluate gas leakage, temperature drift, timing and measurement resolution."
+            ),
+            deliverables = listOf(
+                "A title, biological background, research question and testable hypothesis",
+                "A labelled apparatus diagram showing the yeast flask, sugar solution, gas-collection route and safe gas outlet",
+                "A variables table and explanation of how the control supports interpretation",
+                "A dated raw-data table showing gas volume at each time point for every treatment and repeat",
+                "Worked calculations for gas produced and average rate, with units and mean values",
+                "A graph of mean carbon-dioxide production rate against the selected independent variable",
+                "A conclusion linked to the data and fermentation mechanism, plus limitations and practical improvements"
+            ),
+            rubric = listOf(
+                BiologyProjectRubricItem("Scientific question, background and hypothesis", 3),
+                BiologyProjectRubricItem("Variables, control and fair-test design", 4),
+                BiologyProjectRubricItem("Apparatus, method and safe gas collection", 4),
+                BiologyProjectRubricItem("Raw observations, repeats and data quality", 4),
+                BiologyProjectRubricItem("Calculations, units and graph", 4),
+                BiologyProjectRubricItem("Biological interpretation and conclusion", 4),
+                BiologyProjectRubricItem("Limitations, improvements and scientific communication", 3)
+            ),
+            safety = listOf(
+                "Use teacher-supervised, food-grade baker's yeast and dilute sugar solution; do not taste experimental mixtures.",
+                "Use warm water only within the teacher-approved temperature range; never heat a closed fermentation flask.",
+                "Keep the gas outlet unobstructed. Do not clamp, plug or seal a rigid vessel in a way that permits pressure to accumulate.",
+                "Do not directly inhale fermentation gas or deliberately smell unknown cultures; use limewater or an approved gas sensor for carbon-dioxide testing.",
+                "Wash hands after handling cultures, clean spills promptly and dispose of mixtures according to school laboratory rules."
+            ),
+            scientificLimitations = listOf(
+                "Gas volume is an indirect measure of carbon-dioxide production. It does not directly measure ATP yield, sugar consumption or ethanol concentration.",
+                "Gas leakage, dissolved carbon dioxide, temperature-dependent gas expansion and differences in apparatus can affect collected volume.",
+                "Temperature affects enzyme activity and yeast viability; a lower rate at high temperature may reflect cell damage, not simply a reversible change in enzyme rate.",
+                "A control without live yeast helps identify non-biological gas changes but does not remove every source of experimental error.",
+                "Results apply to the yeast strain, sugar, pH, temperature range and apparatus tested; do not claim one universal optimum for all yeasts."
+            )
+        ),
         "bio-growth" -> BiologyProjectBrief(
             title = "Investigate the conditions for seed germination and early seedling growth",
             purpose = "Plan and carry out a controlled investigation into how water, oxygen or temperature affects germination in one named seed species. Use a separate fair test for each factor, quantify germination, and distinguish germination from later seedling growth. Your report must be based on recorded observations rather than assumed results.",
