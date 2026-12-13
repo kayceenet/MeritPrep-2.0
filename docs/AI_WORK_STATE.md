@@ -1,47 +1,66 @@
 # MeritPrep 2.0 — Live AI Work State
 
-> First-read handover pointer. Verify the branch tip and CI on GitHub before continuing. This file does not replace the source, official syllabuses, tests or lesson registry.
+> First-read handover. Verify the branch tip and exact-head CI before continuing. This file is the live pointer; historical detail remains in the session log and lesson registries.
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest code/test head before this handover update:** `ad4c7eb7622682eacb45f414b8fcf5e7c4f60782`  
-**Last CI result:** Android CI run [49086056716](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49086056716) failed on parent code commit `ef939350532ce552e4bb6d4d2c6d6f0d2f8175b3`: 745 tests ran, five assertions failed, and APK build/upload were skipped. Five demonstrated causes have been repaired in code/tests through `ad4c7eb7622682eacb45f414b8fcf5e7c4f60782`. The documentation commits that follow this state update should trigger a fresh CI run; verify the exact final head before claiming success.
+**Latest code/test commit before this handover update:** `bec26390cd4f3a0f516e4c82edc13cb655a238c7`  
+**Last fully CI-verified code/content head:** `a3135f65054728fe24869beac5bcf40cbde96d54`  
+**Last exact-head CI:** [Android CI run 49106725151](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49106725151), success on `a3135f65054728fe24869beac5bcf40cbde96d54`. Unit tests, debug APK build and upload all passed. Artifact `MeritPrep-debug-apk`, ID `16673043466`, 21,068,161 bytes, SHA-256 `026bb9e8691312b09e78b3356d980459ec3ee70e61ed5a44d2197f1c48e3f4ad`.
+**Current B5 implementation commit:** `bec26390cd4f3a0f516e4c82edc13cb655a238c7`. Exact-head CI is pending; do not claim this batch passes until the run for this commit or a later documentation head completes successfully.
 
-**Previously verified application/content baseline:** B8 Growth feedback and objective-order corrections passed exact-head Android CI [48776267670](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/48776267670) on `e74ce8daf58b36709dc1cfeb9a63c3ff977d5f7f`: unit tests, debug APK build and artifact upload. Artifact ID `16518042689`, 21,049,289 bytes, SHA-256 `a50bbd98b7dadc489938123799fa8c0dc09cd4d14e97a2e379db22f24901b8de`. This does not verify later Biotechnology or Respiration changes.
+## Current development task
 
-## Current active work item
-
-- **Task ID:** `BIO-B4-RESPIRATION-OBJECTIVE-DEPTH-001`
+- **Task ID:** `BIO-B5-CONTEXT-PROJECT-001`
 - **Classification:** IMPLEMENTED IN SOURCE / EXACT-HEAD CI PENDING / ACADEMIC REVIEW OPEN.
-- **Subject / lesson:** Biology / `bio-respiration`, learner-facing title **Respiration and gaseous exchange**.
-- **Official source:** Current JAMB IBASS Biology PDF, Section B, Topic 4: Respiration. Directly checked 13 December 2026. The source defines ten candidate outcomes; see `docs/lesson-registry/biology/bio-respiration.md`.
-- **Deep lesson inventory:** Nine objective groups, 18 teaching points and 27 concept checks. Each point has a worked example/exam-focus entry; each check has a correct-answer explanation and a separate explanation for every wrong option.
-- **Syllabus traceability:** Ten internal statement IDs, `jamb-bio-b4-o1` through `jamb-bio-b4-o10`, map the official requirements for respiration significance; glycolysis/Krebs and ATP; experimental deduction of gas exchange/products/heat; respiratory organs/surfaces; stomatal opening/closing; plant/animal respiratory mechanisms; oxygen role; insufficient oxygen to muscle; yeast fermentation demonstration; and economic importance of yeasts.
-- **Context:** Six selectable case scenarios cover all ten B4 statement IDs. Cases address a Nigerian bakery's yeast fermentation, seed respirometry, stomatal closure during crop water stress, oxygen limitation during a sprint, ATP production in aerobic respiration and heat release by germinating seeds. Each case has three options, a worked explanation and specific wrong-option feedback.
-- **Virtual Lab:** Existing respiration pathway explorer retained with its illustrative-model limitation. The measured-data yeast gas-volume/rate calculator is routed to the Respiration Virtual Lab stage as `YeastFermentationInvestigation()`. The placement guard keeps it out of Examples, avoiding duplicate rendering. The separate Biotechnology `FermentationExplorer()` remains a conceptual supplementary model.
-- **Project:** Added a controlled yeast-fermentation investigation with aim, rationale, materials, variables, control, method, safe gas collection, raw data, calculations, graph, analysis, evaluation and a 26-mark rubric. `LearningCatalog.kt` routes `BiologyTopicProjectBrief("bio-respiration")` into the learner-facing Project stage.
-- **Quiz:** 19 original Respiration bank questions, all mapped to one or more of the ten B4 statement IDs. All 19 now have three option-specific distractor explanations. The eight new questions add two correct answers at each answer index.
-- **Global Biology question bank:** 388 items, expected correct-answer distribution A/B/C/D = 97 each. Exact-head tests enforce the count and balance.
-- **Previous CI failure and repair:** Run [49083670008](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49083670008) failed four tests: old source-provenance assumptions, PCR evidence search omitting answer options, and outdated question-bank counts. Those assertions were corrected. Subsequent runs were cancelled by rapid pushes; run [49085818613](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49085818613) is the current verification gate for the combined code/test batch.
-- **Biotechnology boundary preserved:** `bio-biotechnology` is explicitly supplementary, not a direct JAMB D3 topic. Its 14 original questions have no JAMB objective IDs. The B4 yeast demonstration is owned by `bio-respiration`; the supplementary Biotechnology pathway explorer remains separate.
-- **Files changed for B4:** `JambBiologyRespirationContent.kt`; `LearningCatalog.kt`; `BiologyQuestionBank.kt`; `BiotechnologyLearningActivity.kt`; `BiologySupplementalActivities.kt`; `BiologyInteractiveLessonActivities.kt`; `BiologyCellProject.kt`; `TopicScenarioActivities.kt`; tests `JambBiologyDeepContentTest.kt`, `BiologyQuestionBankTest.kt`, `LearningCatalogTest.kt`, `BiologyCellProjectTest.kt`, `TopicScenarioActivitiesTest.kt`, `BiologySupplementalActivityPlacementTest.kt`.
-- **Documentation changed:** `docs/lesson-registry/biology/bio-respiration.md`; `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`; `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`; `docs/OFFICIAL_SYLLABUS_SOURCE_REGISTER.md`; `docs/DEVELOPMENT_SESSION_LOG.md`.
-- **Key implementation commits:** deep teaching `92f60c5ca112f9eca6a6d7c58e0be925207fc317`; Project `be9c993695f0a2ace2df3940d094a4dc16bcd17e`; mapped Quiz additions `389f3db1cf8eca7c8124d28fa00e0d8dce509272`; complete Quiz feedback `9a75303949dd8883e702332fb4be7243164d0538`; Context cases `85f3731399c955d827db813cce3f532e7c122d65`, heat case `659467670068709c1d2e331e5179da84ccac0375`; Context regression `63174f05ca60d703a54598526f9c73d955b42b15`; Project stage route `3670948c618e4a52ff0203aa15ce3a68b7a2ef3c`. Activity routing and stage separation commits are recorded in the session log.
+- **Subject / lesson:** Biology / `bio-excretion`, learner-facing title **Excretion and osmoregulation**.
+- **Current position:** B5 Excretion, following the B4 Respiration batch. The existing B5 lesson was not rebuilt.
+- **Existing content preserved:** Five objective groups, 15 teaching points, 15 concept checks, point-linked assessment feedback, learner-facing catalogue and interactive nephron-filtration model.
+- **Verified gaps before this batch:** No B5 scenario was returned by `TopicScenarioLibrary.findAll("bio-excretion")`; `BiologyProjectBriefLibrary.find("bio-excretion")` returned no project; no dedicated `docs/lesson-registry/biology/bio-excretion.md` existed.
+- **New implementation:** Added five selectable Context cases mapped to internal B5 traceability IDs `jamb-bio-b5-o1`–`o5`; added a 26-mark non-destructive plant-product survey Project with evidence, calculations, graph, safety and limitations; added five topic-specific Project verification questions.
+- **Files changed in code batch:** `TopicScenarioActivities.kt`; `BiologyCellProject.kt`; `LearningCatalog.kt`; `TopicScenarioActivitiesTest.kt`; `BiologyCellProjectTest.kt`.
+- **Documentation added/updated in this handover batch:** this file; master development register; session log; JAMB Biology crosswalk; B4 Respiration registry; new B5 Excretion registry.
+- **Known scope limitation:** The five B5 IDs are MeritPrep traceability keys, not numbering printed by JAMB. The current official WAEC Biology syllabus has not been verified from a WAEC-issued primary PDF. No independent Biology teacher review or device acceptance is claimed.
+- **No duplicate content:** Existing nephron model and existing 15 concept checks remain. The new Project is a field-evidence and economic-use investigation, not a duplicate nephron simulation.
 
-## Remaining release gates
+## Completed work and verification
 
-1. Confirm run [49085818613](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49085818613) completes all unit tests, debug APK build and artifact upload. If it fails, inspect the actual failure and repair only the demonstrated defect.
-2. Independent Biology review of all ten B4 statements, nine deep objective groups, 27 checks, 19 Quiz items, six Context cases, Virtual Lab and Project.
-3. Teacher validation of the yeast practical apparatus, temperature range, control, gas measurement, pressure relief and safe disposal.
-4. Revalidate SciSim and Harvard LabXchange resource availability, suitability, licensing and attribution.
-5. Verify the current WAEC-issued Biology syllabus before assigning WAEC IDs or claiming WAEC practical/theory completeness. WAEC mapping remains provisional.
-6. Complete responsive phone/tablet, offline and physical-device acceptance.
+### B4 Respiration
+
+- **Task:** `BIO-B4-RESPIRATION-OBJECTIVE-DEPTH-001`.
+- **Status:** IMPLEMENTED / EXACT-HEAD CI VERIFIED / INDEPENDENT ACADEMIC REVIEW OPEN.
+- **Inventory:** Nine deep objective groups, 18 teaching points, 27 concept checks, 19 mapped Quiz questions, six Context cases, Respiration Virtual Lab with the measured-data yeast gas-volume/rate activity, and a controlled yeast-fermentation Project with a 26-mark rubric.
+- **Exact verification:** CI run [49106725151](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49106725151) passed on exact head `a3135f65054728fe24869beac5bcf40cbde96d54`. Unit tests, debug APK build and upload passed.
+- **Outstanding:** Independent Biology review; teacher validation of fermentation apparatus and method; current WAEC primary-source mapping; external-resource availability/licensing revalidation; phone/tablet/offline/physical-device acceptance.
+- **Registry:** `docs/lesson-registry/biology/bio-respiration.md`.
+
+### B5 Excretion
+
+- **Task:** `BIO-B5-CONTEXT-PROJECT-001`.
+- **Status:** IMPLEMENTED IN SOURCE / EXACT-HEAD CI PENDING.
+- **Existing concepts:** Five objective groups, 15 teaching points and 15 concept checks.
+- **Context:** Five selectable cases collectively cover the five internal B5 traceability groups: excretion versus egestion/secretion; invertebrate excretory structures; nephron selective reabsorption; lung and skin excretory products; plant-product economic uses.
+- **Project:** Local plant excretory-product survey. Students identify and document products such as latex, tannins, resins and gums using non-destructive observation and traceable references; classify evidence; calculate sample percentages; graph categories; and evaluate limits. The 26-mark rubric includes scientific reasoning, evidence, safe method, calculations and communication.
+- **Project verification:** Five specific checks cover source quality, product safety, percentage calculation, non-destructive observation and sampling limits.
+- **Virtual Lab:** Existing nephron filtration model retained; its pressure scale is illustrative and must not be treated as a calibrated physiological model.
+- **Outstanding:** Exact-head CI; inspect whether B5 has a separate objective-mapped JAMB question-bank set; independent Biology review; primary-source statement verification; phone/tablet/offline/device acceptance; WAEC source mapping.
+
+## Exact next action
+
+1. Verify the current branch head and inspect the Android CI run triggered by the B5 code commit or the subsequent documentation commit.
+2. If CI fails, inspect the failing test/log and make only the demonstrated repair.
+3. If CI passes, audit the B5 teaching source against each of its five internal statement groups, inspect the 15 concept checks and verify the five Context cases and Project scientifically.
+4. Record whether a separate B5 objective-mapped JAMB question bank exists; do not mistake concept checks for a separate Quiz bank.
+5. Update this file, the B5 registry, master register and session log before continuing.
 
 ## Governing records
 
-- Master queue: `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`.
-- Respiration registry: `docs/lesson-registry/biology/bio-respiration.md`.
-- Biotechnology registry: `docs/lesson-registry/biology/bio-biotechnology.md`.
-- Biology crosswalk: `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`.
-- Official syllabus source register: `docs/OFFICIAL_SYLLABUS_SOURCE_REGISTER.md`.
-- Session history: `docs/DEVELOPMENT_SESSION_LOG.md`.
+- `docs/MASTER_DEVELOPMENT_AND_COMPLETION_REGISTER.md`
+- `docs/LESSON_DEVELOPMENT_REGISTRY.md`
+- `docs/ACADEMIC_LESSON_MASTERY_STANDARD.md`
+- `docs/LESSON_RELEASE_CHECKLIST.md`
+- `docs/OFFICIAL_SYLLABUS_SOURCE_REGISTER.md`
+- `docs/JAMB_BIOLOGY_STATEMENT_CROSSWALK.md`
+- `docs/lesson-registry/biology/bio-respiration.md`
+- `docs/lesson-registry/biology/bio-excretion.md`
+- `docs/DEVELOPMENT_SESSION_LOG.md`

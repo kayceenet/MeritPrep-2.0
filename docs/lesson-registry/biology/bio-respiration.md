@@ -3,7 +3,7 @@
 **Lesson ID:** `bio-respiration`  
 **Learner-facing title:** Respiration and gaseous exchange  
 **Task ID:** `BIO-B4-RESPIRATION-OBJECTIVE-DEPTH-001`  
-**Status:** IN DEVELOPMENT — source implementation expanded; five exact-head test failures were diagnosed and corrected in the latest source/test commits; fresh exact-head CI is required. Independent academic review and WAEC mapping remain open.  
+**Status:** IMPLEMENTED / EXACT-HEAD CI VERIFIED on `a3135f65054728fe24869beac5bcf40cbde96d54` (Android CI run [49106725151](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49106725151)); independent Biology review, teacher practical validation, WAEC primary-source mapping and device acceptance remain open.  
 **Primary JAMB source:** [JAMB IBASS Biology syllabus](https://ibass.jamb.gov.ng/assets/uploads/Biology.pdf), Section B, Topic 4: Respiration. Checked 13 December 2026.  
 **Current code branch:** `content/jamb-syllabus-depth-phase-1`
 
@@ -29,7 +29,7 @@ The current official JAMB IBASS Biology syllabus specifies four content areas fo
 - **Nine deep objective groups**, 18 teaching points and 27 independent concept checks. Every point has an example/exam-focus entry; each check has a correct-answer explanation and a separate explanation for every wrong option.
 - **Learner-facing catalogue:** nine stated learning outcomes and additional sections on stomatal control, experimental interpretation and yeast fermentation.
 - **Question bank:** 19 original MeritPrep practice items, `bio-resp-001`–`bio-resp-019`. All 19 carry one or more of the ten internal B4 objective IDs. All 19 now have three option-specific distractor explanations. The items are not official past questions and are not marked independently verified.
-- **Answer-position balance:** eight new items were added with two correct answers at each option index. The complete Biology bank is now expected to contain 388 items with 97 correct answers at each option index; exact-head tests must confirm this.
+- **Answer-position balance:** eight new items were added with two correct answers at each option index. The complete Biology bank contains 388 items with 97 correct answers at each option index; exact-head CI run [49106725151](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49106725151) passed on the stated SHA.
 - **Examples:** deep teaching points include organism-specific examples, experimental interpretation and a Nigerian bakery context for yeast.
 - **Context:** six selectable case scenarios now cover all ten internal B4 objective IDs. Cases address yeast fermentation in a Nigerian bakery, seed respirometry, stomatal closure during crop water stress, oxygen limitation during a sprint, ATP production in aerobic respiration and heat release by germinating seeds. Each case has three options, a worked explanation and a specific explanation for each incorrect option.
 - **Virtual Lab:** the existing respiration pathway explorer remains an illustrative model with an explicit limitation statement. The measured-data yeast activity is now routed into the Respiration Virtual Lab stage as `YeastFermentationInvestigation()` and excluded from Examples by the placement guard; the separate pathway explorer remains in supplementary Biotechnology. The project brief is routed into the learner-facing Project stage; it accepts measured initial/final gas volumes and elapsed time, calculates gas production and average rate, and does not invent experimental readings.
@@ -59,7 +59,7 @@ The practical activity requires learners to use real measured values. It include
 
 ## 5. Outstanding quality gates
 
-1. Run exact-head Android CI and verify all unit tests, debug APK build and artifact upload. Do not report success until all three steps pass on the resulting commit.
+1. Exact-head Android CI run [49106725151](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49106725151) passed on `a3135f65054728fe24869beac5bcf40cbde96d54`, including unit tests, debug APK build and artifact upload. This closes the technical verification gate for the current B4 source/test batch, not the academic or release gates.
 2. Independently review all nine teaching groups for Biology accuracy, syllabus depth, terminology and examination relevance.
 3. Review the yeast apparatus and gas collection method with a Biology teacher before presenting it as a classroom-ready practical.
 4. Independently review the six Context cases for scientific accuracy, interpretation quality and local relevance; their automated mapping test is not an academic sign-off.
@@ -67,8 +67,8 @@ The practical activity requires learners to use real measured values. It include
 6. Revalidate external links and licensing, then complete phone/tablet, offline and physical-device acceptance.
 7. Do not mark the lesson complete until every B4 statement is verified through source-to-teaching-to-assessment traceability and the release checklist.
 
-## 6. Latest CI triage and next development step
+## 6. Exact-head CI result and next development step
 
-Run `49086056716` on `ef939350532ce552e4bb6d4d2c6d6f0d2f8175b3` executed 745 unit tests and failed five assertions. Those causes were repaired: a stale Biotechnology provenance assertion; stale Nutrition expected check count; missing `pointIndex` link for `bio-resp-27`; short soda-lime distractor feedback; and missing explicit bread wording. A later run `49087767145` on `98eb04be9d5f0717400a33b1236235f1be9d20bb` compiled Kotlin and executed 745 tests, with two further failures: the Biotechnology provenance assertion still rejected the supplementary source label, and the yeast-economics Context assertion required explicit brewing evidence. The assertion now accepts the two correctly labelled original-practice classes, and the bakery explanation now explicitly states yeast fermentation is used in brewing to produce ethanol and carbon dioxide. Repair commits: `a4142b872fe7719480b0929d69232aa0cb0a8da7` and `5a63b5c3a7cbbf7e2882aeb4ec8dac2b6c66e6db`. A fresh exact-head CI run is required; do not claim APK or test success until it passes.
+The earlier failures on runs `49086056716` and `49087767145` were repaired with targeted changes: stale Biology question-bank provenance assertions, a stale Nutrition check count, the missing `pointIndex` link for `bio-resp-27`, short soda-lime distractor feedback, and the bakery Context wording. Exact-head Android CI [49106725151](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49106725151) subsequently passed on `a3135f65054728fe24869beac5bcf40cbde96d54`. The job completed unit tests, debug APK build and artifact upload; artifact ID `16673043466`, 21,068,161 bytes, SHA-256 `026bb9e8691312b09e78b3356d980459ec3ee70e61ed5a44d2197f1c48e3f4ad`.
 
-After exact-head CI passes, independently review the full B4 crosswalk, six Context cases, virtual activities, Project and Quiz feedback. Preserve the nine objective groups, 27 concept checks, 19 mapped quiz items, six Context cases, respiration explorer and fermentation practical. Do not duplicate the Biotechnology fermentation-rate activity or invent WAEC requirements.
+Next work has moved to B5 Excretion. The existing five-objective, 15-point, 15-check lesson and nephron model are preserved. The current B5 batch adds five Context cases and a 26-mark plant-product survey Project. See `docs/lesson-registry/biology/bio-excretion.md`; exact-head CI for the B5 extension is pending. Do not reopen or rewrite B4 unless independent review identifies a specific defect.
