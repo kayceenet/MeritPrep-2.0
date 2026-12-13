@@ -4,11 +4,21 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest code/test commit before this handover update:** `92a0e0483fdbaff162438b9fdd4f1999693606b1`  
+**Latest code/test commit before this handover update:** `2dc84cc90d99b453c002b77a9768bac77c0e6bb0`  
 **Last fully CI-verified code/content head:** `a3135f65054728fe24869beac5bcf40cbde96d54`  
 **Last exact-head CI:** [Android CI run 49106725151](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49106725151), success on `a3135f65054728fe24869beac5bcf40cbde96d54`. Unit tests, debug APK build and upload all passed. Artifact `MeritPrep-debug-apk`, ID `16673043466`, 21,068,161 bytes, SHA-256 `026bb9e8691312b09e78b3356d980459ec3ee70e61ed5a44d2197f1c48e3f4ad`.
 **Current B5 implementation commit:** `92a0e0483fdbaff162438b9fdd4f1999693606b1`. Exact-head CI is pending after a targeted Kotlin syntax repair; do not claim this batch passes until the run for this commit or a later documentation head completes successfully.
 
+## App access behaviour update — 13 December 2026
+
+- **Task:** Temporarily remove the sequential course-topic access lock at the user's request.
+- **Status:** IMPLEMENTED IN SOURCE / EXACT-HEAD CI PENDING.
+- **Behaviour changed:** Every mapped topic in a subject can now be opened directly from the subject topic list, regardless of completion status of earlier topics. The same course-order gate was removed from LessonScreen, so routes opened through Search, bookmarks, notes, study plan and other shortcuts no longer encounter the lock screen.
+- **Behaviour deliberately retained:** The six within-lesson stages remain sequential; objective concept checks remain required; the Project verification requirement remains; the Quiz mastery rule remains strictly greater than 80% before a lesson can be marked complete. Completion tracking and progress indicators remain intact.
+- **Implementation:** Removed the cross-topic completion gate from LearningCatalog.kt; changed SubjectScreen to display and navigate to all mapped topics; removed obsolete course-gate helper and updated LessonStageProgressionTest.kt to assert direct access for all mapped topics while rejecting unknown IDs.
+- **Commits:** 7ab0ad5f42cc40796859ccc8fe8a21c0be48e062, 512c1ffefa8e6dccf71a60fe130ef300377b2bf1, fb548eadb3515c2192b4e52d35fca6c1acb9d20d, 2dc84cc90d99b453c002b77a9768bac77c0e6bb0.
+- **Verification:** Source was re-fetched after changes and the route gate/locked screen references were confirmed absent. Automated Android CI for the exact current head has not yet been confirmed.
+- **Temporary policy:** Keep cross-topic access open until the user explicitly asks to restore sequential lesson locking.
 ## Current development task
 
 - **Task ID:** `BIO-B5-CONTEXT-PROJECT-001`
