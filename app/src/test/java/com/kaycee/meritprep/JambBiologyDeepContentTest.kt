@@ -253,7 +253,7 @@ class JambBiologyDeepContentTest {
             it.heading.isNotBlank() && it.teaching.length >= 250 &&
                 it.example.isNotBlank() && it.examFocus.isNotBlank()
         })
-        assertEquals(18, objectives.sumOf { it.checks.size })
+        assertEquals(27, objectives.sumOf { it.checks.size })
         assertTrue(objectives.flatMap { it.checks }.all {
             it.options.size == 4 && it.answer in it.options.indices && it.explanation.isNotBlank() &&
                 it.pointIndex != null &&
@@ -331,10 +331,10 @@ class JambBiologyDeepContentTest {
     }
 
     @Test
-    fun respirationUnitCoversSixObjectivesAndIndependentConceptChecks() {
+    fun respirationUnitCoversNineObjectiveGroupsAndIndependentConceptChecks() {
         val objectives = JambBiologyDeepContent.forTopic("bio-respiration")
 
-        assertEquals(6, objectives.size)
+        assertEquals(9, objectives.size)
         assertTrue(objectives.all { it.points.isNotEmpty() && it.checks.size >= 3 })
         assertTrue(objectives.all { it.traps.isNotEmpty() })
         assertTrue(objectives.flatMap { it.points }.all {
@@ -354,6 +354,12 @@ class JambBiologyDeepContentTest {
         assertTrue(objectives.all { objective ->
             objective.points.indices.all { point -> objective.checks.any { it.pointIndex == point } }
         })
+        val ids = objectives.flatMap { it.checks }.map { it.id }.toSet()
+        assertTrue((19..27).all { "bio-resp-${it.toString().padStart(2, '0')}" in ids })
+        val teaching = objectives.flatMap { it.points }.joinToString(" ") { it.teaching }.lowercase()
+        listOf("guard cells", "abscisic acid", "soda lime", "limewater", "heat", "yeast", "sugar solution", "ethanol", "carbon dioxide").forEach {
+            assertTrue("Missing respiration teaching evidence: $it", teaching.contains(it))
+        }
     }
 
     @Test
