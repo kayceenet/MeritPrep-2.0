@@ -67,7 +67,7 @@ internal object TopicScenarioLibrary {
                 "Boiled yeast produces starch that traps air between flour particles."
             ),
             0,
-            "Active yeast cells metabolise fermentable sugar. Under fermentation conditions, pyruvate is converted to ethanol and carbon dioxide, regenerating NAD so glycolysis can continue. Carbon dioxide bubbles expand the dough; ethanol is also produced and much of it evaporates during baking. Boiling inactivates the yeast, so the control shows little biological fermentation. The same principle is used in bakeries and beverage production.",
+            "Active yeast cells metabolise fermentable sugar. Under fermentation conditions, pyruvate is converted to ethanol and carbon dioxide, regenerating NAD so glycolysis can continue. Carbon dioxide bubbles expand the dough; ethanol is also produced and much of it evaporates during baking. Boiling inactivates the yeast, so the control shows little biological fermentation. The same principle is used in bakeries and in brewing, where yeast fermentation produces ethanol and carbon dioxide.",
             title = "Yeast fermentation in a Nigerian bakery",
             syllabusObjectiveIds = listOf("jamb-bio-b4-o9", "jamb-bio-b4-o10"),
             distractorExplanations = mapOf(
