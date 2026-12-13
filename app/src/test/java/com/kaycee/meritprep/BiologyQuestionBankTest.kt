@@ -9,9 +9,9 @@ class BiologyQuestionBankTest {
     @Test
     fun completeBiologyBankMaintainsBalancedCorrectOptionPositions() {
         val questions = BiologyQuestionBank.all
-        assertEquals(380, questions.size)
+        assertEquals(388, questions.size)
         val distribution = questions.groupingBy { it.correctOptionIndex }.eachCount()
-        assertEquals(mapOf(0 to 95, 1 to 95, 2 to 95, 3 to 95), distribution)
+        assertEquals(mapOf(0 to 97, 1 to 97, 2 to 97, 3 to 97), distribution)
     }
 
     @Test
@@ -118,6 +118,16 @@ class BiologyQuestionBankTest {
             assertTrue(question.explanation.isNotBlank())
             assertFalse(question.isVerified)
             assertTrue(question.source.startsWith("MeritPrep original practice item"))
+            assertTrue("Every B4 practice item must map to an official objective: ${question.id}", question.syllabusObjectiveIds.isNotEmpty())
+        }
+        assertEquals(19, questions.size)
+        val requiredIds = (12..19).map { "bio-resp-${it.toString().padStart(3, '0')}" }
+        val byId = questions.associateBy { it.id }
+        assertTrue(requiredIds.all { it in byId })
+        requiredIds.forEach { id ->
+            val question = byId.getValue(id)
+            assertEquals(question.options.indices.filter { it != question.correctOptionIndex }.toSet(), question.distractorExplanations.keys)
+            assertTrue(question.distractorExplanations.values.all { it.length >= 50 })
         }
     }
     @Test
