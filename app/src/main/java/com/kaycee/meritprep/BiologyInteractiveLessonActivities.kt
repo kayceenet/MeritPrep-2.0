@@ -51,7 +51,6 @@ fun BiologyInteractiveLessonActivity(topicId: String) {
             if ("secondary-growth-tissue-inquiry" in GrowthLessonActivityPlacement.virtualLabActivityIds) SecondaryGrowthTissueInquiry()
         }
         "bio-heredity" -> HeredityInheritanceLab()
-        "bio-biotechnology" -> BiotechnologyFermentationInvestigation()
         "bio-evolution-theory" -> NaturalSelectionInquiryActivity()
         "bio-populations" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if ("population-estimator" in populationEcologyInteractiveActivityIds) BiologyPopulationSamplingCard()
