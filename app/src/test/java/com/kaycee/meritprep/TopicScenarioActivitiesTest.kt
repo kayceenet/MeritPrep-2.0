@@ -253,4 +253,53 @@ class TopicScenarioActivitiesTest {
         }
     }
 
+    @Test
+    fun respirationContextCoversAllTenJambB4ObjectivesWithSpecificFeedback() {
+        val scenarios = TopicScenarioLibrary.findAll("bio-respiration")
+        assertEquals(6, scenarios.size)
+        assertEquals(scenarios.size, scenarios.map { it.title }.toSet().size)
+        assertEquals(scenarios.size, scenarios.map { it.question }.toSet().size)
+        assertEquals((1..10).map { "jamb-bio-b4-o$it" }.toSet(), scenarios.flatMap { it.syllabusObjectiveIds }.toSet())
+
+        scenarios.forEach { scenario ->
+            assertTrue(scenario.setting.isNotBlank())
+            assertEquals(3, scenario.options.size)
+            assertEquals(3, scenario.options.toSet().size)
+            assertTrue(scenario.answer in scenario.options.indices)
+            assertTrue(scenario.explanation.length >= 150)
+            assertEquals(
+                scenario.options.indices.filter { it != scenario.answer }.toSet(),
+                scenario.distractorExplanations.keys
+            )
+            assertEquals(2, scenario.distractorExplanations.values.toSet().size)
+            assertTrue(scenario.distractorExplanations.values.all { it.length >= 70 })
+        }
+
+        val byObjective = scenarios.flatMap { scenario ->
+            scenario.syllabusObjectiveIds.map { it to scenario }
+        }.groupBy({ it.first }, { it.second })
+        val requiredEvidence = mapOf(
+            "jamb-bio-b4-o1" to listOf("ATP", "respiration"),
+            "jamb-bio-b4-o2" to listOf("glycolysis", "Krebs cycle"),
+            "jamb-bio-b4-o3" to listOf("respirometer", "heat"),
+            "jamb-bio-b4-o4" to listOf("stomatal", "guard cells"),
+            "jamb-bio-b4-o5" to listOf("abscisic acid", "potassium"),
+            "jamb-bio-b4-o6" to listOf("germinating seeds", "oxygen"),
+            "jamb-bio-b4-o7" to listOf("final electron acceptor", "oxygen"),
+            "jamb-bio-b4-o8" to listOf("lactate", "sprint"),
+            "jamb-bio-b4-o9" to listOf("fermentation", "yeast"),
+            "jamb-bio-b4-o10" to listOf("bread", "brewing")
+        )
+        requiredEvidence.forEach { (objectiveId, terms) ->
+            assertTrue("No Context case for $objectiveId", byObjective.containsKey(objectiveId))
+            assertTrue(
+                "Context evidence for $objectiveId is incomplete",
+                byObjective.getValue(objectiveId).any { scenario ->
+                    val evidence = scenario.setting + " " + scenario.question + " " + scenario.explanation
+                    terms.all { evidence.contains(it, ignoreCase = true) }
+                }
+            )
+        }
+    }
+
 }
