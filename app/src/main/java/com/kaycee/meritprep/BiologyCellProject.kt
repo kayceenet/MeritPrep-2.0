@@ -154,7 +154,60 @@ internal object BiologyProjectBriefLibrary {
                 "Results apply to the yeast strain, sugar, pH, temperature range and apparatus tested; do not claim one universal optimum for all yeasts."
             )
         )
-        "bio-growth" -> BiologyProjectBrief(
+        "bio-excretion" -> BiologyProjectBrief(
+            title = "Survey local plant excretory products and evaluate their economic uses",
+            purpose = "Carry out a safe, evidence-based survey of selected plants and document examples of products that are stored or released, such as latex, tannins, resins, gums and selected alkaloids. Explain how each product is handled by the plant, identify a verified human use and distinguish a useful plant product from a claim that every plant waste is harmless.",
+            materials = listOf(
+                "Field notebook, pencil and a structured observation/data sheet",
+                "Teacher-approved plant identification guide or verified botanical reference",
+                "Permission to observe plants in the school compound, garden or community site",
+                "Photographs or teacher-provided images of latex, resin, bark, gum and other plant products",
+                "A phone or computer for checking reliable agricultural, botanical or industrial references",
+                "Gloves and handwashing facilities for supervised field observation"
+            ),
+            method = listOf(
+                "Choose a defined survey area and obtain permission before entering or photographing plants. Do not cut, peel, damage or collect material from living plants.",
+                "Select at least five identifiable plant species or teacher-approved plant examples. Record the common name, scientific name where verified, location and source used for identification.",
+                "Observe only visible, naturally occurring evidence such as dried latex, resin deposits, gum exudates, fallen leaves or teacher-provided photographs. Do not squeeze unknown plants or deliberately expose yourself to sap.",
+                "Use reliable references to identify the plant product. Classify it as latex, tannin, resin, gum, mucilage, alkaloid or another clearly supported category; record uncertainty where evidence is incomplete.",
+                "For each product, describe its occurrence or storage in the plant and verify at least one human use, such as rubber manufacture, leather tanning, varnishes, adhesives, food processing or medicine.",
+                "Record the evidence and reference for every claimed use. Distinguish established industrial use from a traditional claim that has not been independently verified.",
+                "Group verified records by product category and economic use. Count the examples in each group and calculate each category's percentage of the verified sample.",
+                "Compare the categories, explain which products appear most frequently in the sample and discuss why a small local survey cannot establish national production or market value.",
+                "Present a labelled evidence table, a suitable bar chart and a conclusion that distinguishes biological function, storage or release from human economic value."
+            ),
+            deliverables = listOf(
+                "A defined survey question, study-area description and list of selected plant species",
+                "A table containing plant identity, product category, observed evidence, plant location and a traceable reference",
+                "An explanation of how plants may store or release metabolic products, including the distinction between useful products and toxic compounds",
+                "A verified account of at least one economic use for each selected product category",
+                "Worked category counts and percentage calculations, with a labelled bar chart",
+                "A conclusion supported by recorded evidence and a discussion of sampling and identification limitations"
+            ),
+            rubric = listOf(
+                BiologyProjectRubricItem("Survey question, scope and plant identification", 3),
+                BiologyProjectRubricItem("Observation method and non-destructive field practice", 4),
+                BiologyProjectRubricItem("Scientific classification of plant products", 4),
+                BiologyProjectRubricItem("Quality and traceability of evidence and references", 4),
+                BiologyProjectRubricItem("Economic-use explanations and biological reasoning", 4),
+                BiologyProjectRubricItem("Counts, percentage calculations and graph", 4),
+                BiologyProjectRubricItem("Conclusion, limitations and communication", 3)
+            ),
+            safety = listOf(
+                "Do not taste, chew, inhale closely, burn or apply unknown plant products to the skin.",
+                "Do not cut bark, break stems, puncture fruits or deliberately collect latex, sap, resin or alkaloid-containing material.",
+                "Avoid unknown plants and report skin irritation or accidental contact to the supervising teacher; wash hands after fieldwork.",
+                "Use photographs or teacher-prepared specimens for products that are irritating, allergenic, toxic or difficult to identify.",
+                "Do not claim that a plant product is safe as food or medicine merely because it has a traditional or commercial use."
+            ),
+            scientificLimitations = listOf(
+                "A visible exudate or a photograph may not be enough to identify a compound; confirm product identity from a reliable botanical or industrial reference.",
+                "Plant products can have ecological or defensive functions as well as being stored or released metabolic products; not every substance commonly called a waste is biologically useless.",
+                "A small survey describes only the selected plants and site. It cannot establish national abundance, commercial yield or market value.",
+                "Some plant products, especially certain alkaloids and latexes, can be toxic or irritating. Economic importance does not establish safety for direct handling or consumption."
+            )
+        )
+        $a
             title = "Investigate the conditions for seed germination and early seedling growth",
             purpose = "Plan and carry out a controlled investigation into how water, oxygen or temperature affects germination in one named seed species. Use a separate fair test for each factor, quantify germination, and distinguish germination from later seedling growth. Your report must be based on recorded observations rather than assumed results.",
             materials = listOf(

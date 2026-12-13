@@ -1515,7 +1515,36 @@ internal fun environmentHealthProjectVerificationQuestions(): List<Triple<String
 
 
 
-internal fun cellAtlasProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+internal fun excretionProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
+    Triple(
+        "Why should a plant-product survey distinguish a verified product from an unverified claim about its use?",
+        listOf("An economic claim should be supported by traceable evidence, not assumed from appearance or tradition alone.", "Every plant product has the same industrial use.", "A photograph automatically proves chemical identity.", "Plant products cannot have commercial value."),
+        0
+    ),
+    Triple(
+        "Which statement about latex, tannins, resins and gums is most accurate?",
+        listOf("They are all animal excretory products.", "Some have useful industrial applications, but their presence does not prove that they are safe to handle or consume.", "They are all produced only during photosynthesis.", "They are all stored exclusively in roots."),
+        1
+    ),
+    Triple(
+        "A student records six verified plant examples: three latex products, two resins and one tannin source. What percentage of the sample is latex?",
+        listOf("25%", "33.3%", "50%", "60%"),
+        2
+    ),
+    Triple(
+        "Which field method is most appropriate when surveying unknown plant exudates?",
+        listOf("Taste each sample to identify its use.", "Cut stems and collect sap from every plant.", "Smell each sample closely and rub it on the skin.", "Use non-destructive observation and teacher-approved photographs or references."),
+        3
+    ),
+    Triple(
+        "Which limitation should be included when interpreting a small school-ground survey?",
+        listOf("The sample cannot establish national production or market value.", "The results prove that all plants in the country contain the same products.", "A single survey identifies every chemical in each plant.", "The most frequently observed product must be the most profitable."),
+        0
+    )
+)
+
+
+$helper
     Triple(
         "Why must a cell atlas distinguish direct microscope observations from information taken from supplied reference images?",
         listOf(
@@ -1828,7 +1857,8 @@ internal fun populationEcologyProjectFeedback(questionIndex: Int, selectedOption
 fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Unit) {
     val questions = remember(topicId) {
         when (topicId) {
-            "bio-support" -> supportMovementProjectVerificationQuestions()
+            "bio-excretion" -> excretionProjectVerificationQuestions()
+            $a
             "bio-reproduction" -> reproductionProjectVerificationQuestions()
             "bio-heredity" -> heredityBreedingProjectVerificationQuestions()
             "bio-cell" -> cellAtlasProjectVerificationQuestions()

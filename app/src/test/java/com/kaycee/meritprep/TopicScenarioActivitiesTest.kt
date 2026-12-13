@@ -42,7 +42,40 @@ class TopicScenarioActivitiesTest {
         assertTrue(scenario.explanation.contains("actual cells do not shrink", ignoreCase = true))
     }
     @Test
-    fun reproductionContextTestsControlledCrossPollinationAndSeparatesItFromFertilisation() {
+    fun excretionContextCoversFiveB5LearningRequirementsWithSpecificFeedback() {
+        val scenarios = TopicScenarioLibrary.findAll("bio-excretion")
+        assertEquals(5, scenarios.size)
+        assertEquals(5, scenarios.map { it.title }.toSet().size)
+        assertEquals((1..5).map { "jamb-bio-b5-o$it" }.toSet(), scenarios.flatMap { it.syllabusObjectiveIds }.toSet())
+        scenarios.forEach { scenario ->
+            assertTrue(scenario.setting.isNotBlank())
+            assertTrue(scenario.question.isNotBlank())
+            assertEquals(3, scenario.options.size)
+            assertEquals(3, scenario.options.toSet().size)
+            assertTrue(scenario.answer in scenario.options.indices)
+            assertTrue(scenario.explanation.length >= 150)
+            assertEquals(scenario.options.indices.filter { it != scenario.answer }.toSet(), scenario.distractorExplanations.keys)
+            assertTrue(scenario.distractorExplanations.values.all { it.length >= 70 })
+        }
+        val byObjective = scenarios.flatMap { scenario -> scenario.syllabusObjectiveIds.map { it to scenario } }
+            .groupBy({ it.first }, { it.second })
+        val evidence = mapOf(
+            "jamb-bio-b5-o1" to listOf("urea", "egestion"),
+            "jamb-bio-b5-o2" to listOf("Malpighian tubules", "hindgut", "uric acid"),
+            "jamb-bio-b5-o3" to listOf("proximal convoluted tubule", "glucose", "reabsorption"),
+            "jamb-bio-b5-o4" to listOf("carbon dioxide", "water vapour", "sweat"),
+            "jamb-bio-b5-o5" to listOf("latex", "tannins", "economic")
+        )
+        evidence.forEach { (objectiveId, terms) ->
+            assertTrue("Missing Context coverage for $objectiveId", byObjective.containsKey(objectiveId))
+            assertTrue("Insufficient Context evidence for $objectiveId", byObjective.getValue(objectiveId).any { scenario ->
+                val evidenceText = scenario.setting + " " + scenario.question + " " + scenario.explanation
+                terms.all { evidenceText.contains(it, ignoreCase = true) }
+            })
+        }
+    }
+
+$a {
         val scenario = TopicScenarioLibrary.find("bio-reproduction")
         requireNotNull(scenario)
         assertEquals(3, scenario.options.size)

@@ -75,7 +75,24 @@ internal object TopicScenarioLibrary {
                 2 to "Boiling inactivates yeast cells, and starch is not produced as the gas that raises dough. Living yeast ferments sugar to ethanol and carbon dioxide."
             )
         )
-        "bio-populations" -> TopicScenario(
+        "bio-excretion" -> TopicScenario(
+            "After a protein-rich meal, a learner compares urea in urine with undigested fibre in faeces.",
+            "Which observation is evidence of excretion rather than egestion or secretion?",
+            listOf(
+                "Urea formed from amino-acid metabolism is removed in urine.",
+                "Undigested fibre leaves the alimentary canal in faeces.",
+                "A gland releases a digestive enzyme into the small intestine."
+            ),
+            0,
+            "Urea is a nitrogenous metabolic waste. In mammals, the liver converts ammonia produced during amino-acid deamination into urea; the kidneys remove urea from blood in urine. Undigested fibre is eliminated by egestion, while a digestive enzyme is a useful product released by secretion.",
+            title = "Separating excretion from egestion",
+            syllabusObjectiveIds = listOf("jamb-bio-b5-o1"),
+            distractorExplanations = mapOf(
+                1 to "Undigested fibre is material that was not digested or absorbed. Its removal from the alimentary canal is egestion, not the removal of a metabolic waste.",
+                2 to "A digestive enzyme is made and released for a useful function in digestion. Its release is secretion, not the removal of metabolic waste."
+            )
+        )
+        $a
             "A class estimates the abundance of a grass species in a large field using quadrats.",
             "Which sampling approach best reduces deliberate placement bias?",
             listOf("Place every quadrat where the grass looks densest", "Use random coordinates within the defined sampling area", "Choose only sites beside the footpath"),
@@ -278,6 +295,61 @@ internal object TopicScenarioLibrary {
 
     fun findAll(id: String): List<TopicScenario> {
         val first = find(id) ?: return emptyList()
+        if (id == "bio-excretion") return listOf(
+            first,
+            TopicScenario(
+                "A biology class compares a freshwater Paramecium, an earthworm and a grasshopper. The grasshopper's excretory tubules collect nitrogenous wastes from the haemolymph and empty them into the gut.",
+                "Which structure performs this function in the grasshopper?",
+                listOf("Flame cells", "Malpighian tubules", "Contractile vacuoles"),
+                1,
+                "Malpighian tubules remove nitrogenous wastes and ions from insect haemolymph. Water and useful salts can be reabsorbed in the hindgut, and nitrogen is commonly eliminated as uric acid. Flame cells occur in flatworms, while contractile vacuoles in many freshwater protists mainly expel excess water.",
+                title = "Excretory structures across organisms",
+                syllabusObjectiveIds = listOf("jamb-bio-b5-o2"),
+                distractorExplanations = mapOf(
+                    0 to "Flame cells are components of protonephridia in flatworms. They are not the excretory tubules of insects.",
+                    2 to "Contractile vacuoles expel excess water from many freshwater protists. The grasshopper uses Malpighian tubules to remove wastes from haemolymph."
+                )
+            ),
+            TopicScenario(
+                "A laboratory tests fluid entering and leaving a healthy nephron. Glucose is present in the initial filtrate but is normally absent from final urine when blood glucose is within the normal range.",
+                "Which process best explains the disappearance of filtered glucose from the tubule fluid?",
+                listOf("Selective reabsorption, mainly in the proximal convoluted tubule", "Ultrafiltration of glucose back into glomerular capillaries", "Storage of glucose in the urinary bladder"),
+                0,
+                "Small glucose molecules pass into glomerular filtrate during ultrafiltration. In a healthy kidney, nearly all filtered glucose is normally reabsorbed in the proximal convoluted tubule by carrier-mediated transport, including sodium-glucose cotransport. Reabsorption returns glucose to the blood; it is not filtration in the reverse direction or storage in the bladder.",
+                title = "Selective reabsorption in the nephron",
+                syllabusObjectiveIds = listOf("jamb-bio-b5-o3"),
+                distractorExplanations = mapOf(
+                    1 to "Ultrafiltration moves water and small solutes from glomerular blood into Bowman's capsule. The return of useful glucose from the tubule to the blood is selective reabsorption.",
+                    2 to "The urinary bladder stores urine after it leaves the kidneys. It does not recover glucose from the nephron; reabsorption occurs along renal tubules, especially the proximal convoluted tubule."
+                )
+            ),
+            TopicScenario(
+                "During a practical, a learner compares the gases and water vapour leaving a person's lungs with the fluid released by sweat glands during exercise.",
+                "Which statement correctly identifies excretory products removed by the lungs and skin?",
+                listOf("The lungs remove carbon dioxide and water vapour; the skin removes water, salts and small amounts of urea in sweat.", "The lungs remove urea while the skin removes carbon dioxide from blood.", "Both organs remove only undigested food residues."),
+                0,
+                "Carbon dioxide is produced by cellular respiration and transported to the lungs for excretion; water vapour also leaves in exhaled air. Sweat contains mainly water and salts, with small quantities of urea. The kidneys remain the main route for removing urea in mammals.",
+                title = "Lungs and skin as excretory organs",
+                syllabusObjectiveIds = listOf("jamb-bio-b5-o4"),
+                distractorExplanations = mapOf(
+                    1 to "The lungs excrete carbon dioxide and water vapour, not urea as their principal nitrogenous waste. Sweat contains water and salts and may contain a small amount of urea.",
+                    2 to "Undigested food is removed by egestion through the alimentary canal. The lungs and skin remove metabolic products or excess substances."
+                )
+            ),
+            TopicScenario(
+                "A local materials study records latex from rubber trees, tannins from some bark and resins from certain plants. The students compare their uses in manufacturing and processing.",
+                "Which conclusion best explains the economic importance of these plant products?",
+                listOf("Some plant waste or stored products are useful raw materials, such as latex for rubber and tannins for leather processing.", "All plant excretory products are poisonous and have no commercial use.", "Plant products become economically useful only after conversion into animal wastes."),
+                0,
+                "Plants may store or release metabolic products such as latex, tannins, resins and gums. People use some of these materials in rubber manufacture, leather tanning, varnishes, adhesives, foods and other industries. Their usefulness does not mean that every plant excretory product is harmless; some compounds, including certain alkaloids, are biologically active or toxic.",
+                title = "Economic uses of plant products",
+                syllabusObjectiveIds = listOf("jamb-bio-b5-o5"),
+                distractorExplanations = mapOf(
+                    1 to "Some plant products are toxic, but others have established commercial uses. Latex, tannins, resins and gums are examples of useful plant-derived materials.",
+                    2 to "Plant products are obtained from plant tissues or secretions; they do not need to pass through animals to become useful."
+                )
+            )
+        )
         if (id == "bio-reproduction") return listOf(
             first,
             TopicScenario(

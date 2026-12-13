@@ -7,7 +7,38 @@ import org.junit.Test
 
 class BiologyCellProjectTest {
     @Test
-    fun cellAtlasProjectHasACompletePracticalBriefAndTwentyMarkRubric() {
+    fun excretionPlantProductProjectHasTraceableEvidenceSafeMethodAndTwentySixMarkRubric() {
+        val brief = BiologyProjectBriefLibrary.find("bio-excretion")
+        assertNotNull(brief)
+        requireNotNull(brief)
+        assertEquals("Survey local plant excretory products and evaluate their economic uses", brief.title)
+        assertTrue(brief.materials.size >= 5)
+        assertTrue(brief.method.size >= 8)
+        assertTrue(brief.deliverables.size >= 5)
+        assertTrue(brief.safety.size >= 5)
+        assertTrue(brief.scientificLimitations.size >= 4)
+        assertEquals(26, brief.totalMarks)
+        assertTrue(brief.method.any { it.contains("non-destructive", ignoreCase = true) })
+        assertTrue(brief.method.any { it.contains("percentage", ignoreCase = true) })
+        assertTrue(brief.method.any { it.contains("reference", ignoreCase = true) })
+        assertTrue(brief.safety.any { it.contains("Do not taste", ignoreCase = true) })
+        assertTrue(brief.scientificLimitations.any { it.contains("national", ignoreCase = true) })
+    }
+
+    @Test
+    fun excretionProjectVerificationChecksScientificEvidenceAndFieldSafety() {
+        val questions = excretionProjectVerificationQuestions()
+        assertEquals(5, questions.size)
+        questions.forEach { question ->
+            assertEquals(4, question.second.size)
+            assertEquals(4, question.second.toSet().size)
+            assertTrue(question.third in question.second.indices)
+        }
+        assertTrue(questions[2].second[questions[2].third].contains("50"))
+        assertTrue(questions[3].second[questions[3].third].contains("non-destructive"))
+    }
+
+$a {
         val brief = BiologyProjectBriefLibrary.find("bio-cell")
         assertNotNull(brief)
         requireNotNull(brief)
