@@ -59,7 +59,7 @@ internal object TopicScenarioLibrary {
             "A rate requires a change per unit time. Oxygen volume per unit time can be used as an indicator, although bubble counts alone are imprecise because bubble sizes vary."
         )
         "bio-respiration" -> TopicScenario(
-            "A small bakery in Owerri prepares two dough mixtures with the same flour, sugar, water and temperature. One contains active baker’s yeast; the other contains boiled yeast. The active-yeast dough rises and releases gas, while the control shows little change.",
+            "A small bakery in Owerri prepares two bread-dough mixtures with the same flour, sugar, water and temperature. One contains active baker’s yeast; the other contains boiled yeast. The active-yeast dough rises and releases gas, while the control shows little change.",
             "Which explanation best accounts for the difference?",
             listOf(
                 "Living yeast ferments sugar, releasing carbon dioxide that expands the dough; ethanol is also formed.",
