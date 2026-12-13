@@ -31,6 +31,7 @@ The current official JAMB IBASS Biology syllabus specifies four content areas fo
 - **Question bank:** 19 original MeritPrep practice items, `bio-resp-001`–`bio-resp-019`. All 19 carry one or more of the ten internal B4 objective IDs. All 19 now have three option-specific distractor explanations. The items are not official past questions and are not marked independently verified.
 - **Answer-position balance:** eight new items were added with two correct answers at each option index. The complete Biology bank is now expected to contain 388 items with 97 correct answers at each option index; exact-head tests must confirm this.
 - **Examples:** deep teaching points include organism-specific examples, experimental interpretation and a Nigerian bakery context for yeast.
+- **Context:** six selectable case scenarios now cover all ten internal B4 objective IDs. Cases address yeast fermentation in a Nigerian bakery, seed respirometry, stomatal closure during crop water stress, oxygen limitation during a sprint, ATP production in aerobic respiration and heat release by germinating seeds. Each case has three options, a worked explanation and a specific explanation for each incorrect option.
 - **Virtual Lab:** the existing respiration pathway explorer remains an illustrative model with an explicit limitation statement. The measured-data yeast activity is now routed into the Respiration Virtual Lab stage as `YeastFermentationInvestigation()`; it accepts measured initial/final gas volumes and elapsed time, calculates gas production and average rate, and does not invent experimental readings.
 - **External resources:** the current code lists SciSim and Harvard LabXchange respiration resources. Their present availability, licensing and exact learning-objective fit have not yet been revalidated in this task.
 - **Project:** `BiologyProjectBriefLibrary.find("bio-respiration")` now provides a controlled yeast-fermentation investigation with aim, background, materials, variables, method, control, raw data, calculations, graph, analysis, safety, limitations and a 26-mark rubric.
@@ -61,11 +62,11 @@ The practical activity requires learners to use real measured values. It include
 1. Run exact-head Android CI and verify all unit tests, debug APK build and artifact upload. Do not report success until all three steps pass on the resulting commit.
 2. Independently review all nine teaching groups for Biology accuracy, syllabus depth, terminology and examination relevance.
 3. Review the yeast apparatus and gas collection method with a Biology teacher before presenting it as a classroom-ready practical.
-4. Build a dedicated Context case for respiration with local applications and interpretation questions; current examples alone do not certify a complete Context stage.
+4. Independently review the six Context cases for scientific accuracy, interpretation quality and local relevance; their automated mapping test is not an academic sign-off.
 5. Verify the current WAEC-issued Biology syllabus before assigning WAEC objective IDs or claiming WAEC practical/theory coverage. WAEC mapping remains provisional.
 6. Revalidate external links and licensing, then complete phone/tablet, offline and physical-device acceptance.
 7. Do not mark the lesson complete until every B4 statement is verified through source-to-teaching-to-assessment traceability and the release checklist.
 
 ## 6. Next development step
 
-After exact-head CI passes, complete the dedicated Context case and then independently review the full B4 crosswalk. Preserve the nine objective groups, 27 concept checks, 19 mapped quiz items, existing respiration explorer and new fermentation practical. Do not duplicate the Biotechnology fermentation-rate activity or invent WAEC requirements.
+After exact-head CI passes, independently review the full B4 crosswalk, six Context cases, virtual activities, Project and Quiz feedback. Preserve the nine objective groups, 27 concept checks, 19 mapped quiz items, six Context cases, respiration explorer and fermentation practical. Do not duplicate the Biotechnology fermentation-rate activity or invent WAEC requirements.
