@@ -559,8 +559,8 @@ object LearningCatalog {
             "Each parent produces T and t gametes. The four equally likely combinations are TT, Tt, Tt and tt, giving a 1:2:1 genotype ratio."
         ),
         LearningTopic(
-            "bio-biotechnology", "Biotechnology", "BIO",
-            "People have used living organisms to make useful products for thousands of years, from fermented foods to improved crop varieties. Modern biotechnology can work with cells, enzymes and DNA to produce medicines, improve crops and investigate biological problems. This lesson compares traditional and modern methods and explains why safety and responsible use matter.",
+            "bio-biotechnology", "Biotechnology (Supplementary)", "BIO",
+            "Supplementary Biology lesson — biotechnology is not listed as a separate topic in the current JAMB IBASS Biology syllabus. The unit extends learning about useful biological processes, microorganisms, cells and enzymes through applications in food, agriculture, medicine and industry. The directly examinable JAMB yeast-fermentation requirement remains covered in the separate Respiration lesson. This supplementary lesson compares traditional and modern methods and explains why safety and responsible use matter.",
             listOf(
                 "Define biotechnology and distinguish traditional from modern methods",
                 "Explain the use of microorganisms in fermentation",
