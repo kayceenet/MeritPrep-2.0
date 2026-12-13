@@ -153,7 +153,7 @@ internal object BiologyProjectBriefLibrary {
                 "A control without live yeast helps identify non-biological gas changes but does not remove every source of experimental error.",
                 "Results apply to the yeast strain, sugar, pH, temperature range and apparatus tested; do not claim one universal optimum for all yeasts."
             )
-        ),
+        )
         "bio-growth" -> BiologyProjectBrief(
             title = "Investigate the conditions for seed germination and early seedling growth",
             purpose = "Plan and carry out a controlled investigation into how water, oxygen or temperature affects germination in one named seed species. Use a separate fair test for each factor, quantify germination, and distinguish germination from later seedling growth. Your report must be based on recorded observations rather than assumed results.",
