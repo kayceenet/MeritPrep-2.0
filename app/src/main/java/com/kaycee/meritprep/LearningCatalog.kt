@@ -1544,7 +1544,7 @@ internal fun excretionProjectVerificationQuestions(): List<Triple<String, List<S
 )
 
 
-$helper
+internal fun cellAtlasProjectVerificationQuestions(): List<Triple<String, List<String>, Int>> = listOf(
     Triple(
         "Why must a cell atlas distinguish direct microscope observations from information taken from supplied reference images?",
         listOf(
@@ -1858,7 +1858,7 @@ fun TopicMasteryProjectVerification(topicId: String, onVerified: (Boolean) -> Un
     val questions = remember(topicId) {
         when (topicId) {
             "bio-excretion" -> excretionProjectVerificationQuestions()
-            $a
+            "bio-support" -> supportMovementProjectVerificationQuestions()
             "bio-reproduction" -> reproductionProjectVerificationQuestions()
             "bio-heredity" -> heredityBreedingProjectVerificationQuestions()
             "bio-cell" -> cellAtlasProjectVerificationQuestions()

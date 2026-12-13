@@ -75,7 +75,8 @@ class TopicScenarioActivitiesTest {
         }
     }
 
-$a {
+    @Test
+    fun reproductionContextTestsControlledCrossPollinationAndSeparatesItFromFertilisation() {
         val scenario = TopicScenarioLibrary.find("bio-reproduction")
         requireNotNull(scenario)
         assertEquals(3, scenario.options.size)

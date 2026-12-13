@@ -92,7 +92,7 @@ internal object TopicScenarioLibrary {
                 2 to "A digestive enzyme is made and released for a useful function in digestion. Its release is secretion, not the removal of metabolic waste."
             )
         )
-        $a
+        "bio-populations" -> TopicScenario(
             "A class estimates the abundance of a grass species in a large field using quadrats.",
             "Which sampling approach best reduces deliberate placement bias?",
             listOf("Place every quadrat where the grass looks densest", "Use random coordinates within the defined sampling area", "Choose only sites beside the footpath"),

@@ -38,7 +38,8 @@ class BiologyCellProjectTest {
         assertTrue(questions[3].second[questions[3].third].contains("non-destructive"))
     }
 
-$a {
+    @Test
+    fun cellAtlasProjectHasACompletePracticalBriefAndTwentyMarkRubric() {
         val brief = BiologyProjectBriefLibrary.find("bio-cell")
         assertNotNull(brief)
         requireNotNull(brief)

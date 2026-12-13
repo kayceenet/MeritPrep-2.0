@@ -207,7 +207,7 @@ internal object BiologyProjectBriefLibrary {
                 "Some plant products, especially certain alkaloids and latexes, can be toxic or irritating. Economic importance does not establish safety for direct handling or consumption."
             )
         )
-        $a
+        "bio-growth" -> BiologyProjectBrief(
             title = "Investigate the conditions for seed germination and early seedling growth",
             purpose = "Plan and carry out a controlled investigation into how water, oxygen or temperature affects germination in one named seed species. Use a separate fair test for each factor, quantify germination, and distinguish germination from later seedling growth. Your report must be based on recorded observations rather than assumed results.",
             materials = listOf(
