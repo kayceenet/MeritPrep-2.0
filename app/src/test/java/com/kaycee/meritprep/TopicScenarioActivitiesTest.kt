@@ -292,13 +292,14 @@ class TopicScenarioActivitiesTest {
         )
         requiredEvidence.forEach { (objectiveId, terms) ->
             assertTrue("No Context case for $objectiveId", byObjective.containsKey(objectiveId))
-            assertTrue(
-                "Context evidence for $objectiveId is incomplete",
-                byObjective.getValue(objectiveId).any { scenario ->
-                    val evidence = scenario.setting + " " + scenario.question + " " + scenario.explanation
-                    terms.all { evidence.contains(it, ignoreCase = true) }
-                }
-            )
+            terms.forEach { term ->
+                assertTrue(
+                    "Context evidence for $objectiveId is missing: $term",
+                    byObjective.getValue(objectiveId).any { scenario ->
+                        (scenario.setting + " " + scenario.question + " " + scenario.explanation).contains(term, ignoreCase = true)
+                    }
+                )
+            }
         }
     }
 
