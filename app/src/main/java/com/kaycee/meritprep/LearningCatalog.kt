@@ -720,12 +720,9 @@ internal fun isLessonStageUnlocked(target: LessonStage, completed: Set<LessonSta
     return LessonStage.entries.take(targetIndex).all { it in completed }
 }
 internal fun hasPassedLessonMastery(scorePercent: Int): Boolean = scorePercent > 80
-internal fun arePreviousCourseLessonsComplete(index: Int, completedTopicIds: Set<String>, orderedTopicIds: List<String>): Boolean =
-    index in orderedTopicIds.indices && orderedTopicIds.take(index).all { it in completedTopicIds }
-internal fun isCourseTopicUnlocked(topicId: String, completedTopicIds: Set<String>, orderedTopicIds: List<String>): Boolean {
-    val index = orderedTopicIds.indexOf(topicId)
-    return index >= 0 && (topicId in completedTopicIds || arePreviousCourseLessonsComplete(index, completedTopicIds, orderedTopicIds))
-}
+/** Every mapped course topic is directly accessible; completion is tracked independently. */
+internal fun isCourseTopicUnlocked(topicId: String, orderedTopicIds: List<String>): Boolean =
+    topicId in orderedTopicIds
 internal fun isDeepObjectiveComplete(checkIds: List<String>, completedCheckIds: Set<String>): Boolean =
     checkIds.isNotEmpty() && checkIds.all { it in completedCheckIds }
 
@@ -812,30 +809,6 @@ fun LessonScreen(topicId: String, onBack: () -> Unit = {}, onOpenCalculators: ()
             LearningCatalog.forSubject(topic.subjectCode).filterNot { it.isSyllabusOutline }.map { it.id }
         }
     }
-    val completedCourseTopicIds = remember(topic.subjectCode, topicId) {
-        orderedCourseTopicIds.filter { id -> runCatching { database.isLessonCompleted(id) }.getOrDefault(false) }.toSet()
-    }
-    val courseTopicUnlocked = isCourseTopicUnlocked(topicId, completedCourseTopicIds, orderedCourseTopicIds)
-    if (!courseTopicUnlocked) {
-        val nextRequiredTopic = orderedCourseTopicIds.firstOrNull { it !in completedCourseTopicIds }
-        Column(
-            Modifier.fillMaxSize().padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            horizontalAlignment = androidx.compose.ui.Alignment.Start
-        ) {
-            Text("LOCKED", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-            Text("Lesson locked", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            Text("Complete the earlier lessons in this subject before opening this lesson. This keeps the course sequence intact, including when a lesson is opened from Search, bookmarks, notes or another shortcut.")
-            nextRequiredTopic?.let { requiredId ->
-                LearningCatalog.find(requiredId)?.let { required ->
-                    Text("Next lesson to complete: ${required.title}", fontWeight = FontWeight.SemiBold)
-                }
-            }
-            Button(onClick = onBack) { Text("Return to course") }
-        }
-        return
-    }
-
     val stages = LessonStage.entries
     val stageIndex = stages.indexOf(stage)
     val progressNoteId = "lesson-pillar-progress-" + topicId
