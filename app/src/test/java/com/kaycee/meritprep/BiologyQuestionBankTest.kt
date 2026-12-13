@@ -119,8 +119,13 @@ class BiologyQuestionBankTest {
             assertFalse(question.isVerified)
             assertTrue(question.source.startsWith("MeritPrep original practice item"))
             assertTrue("Every B4 practice item must map to an official objective: ${question.id}", question.syllabusObjectiveIds.isNotEmpty())
+            assertEquals(
+                question.options.indices.filter { it != question.correctOptionIndex }.toSet(),
+                question.distractorExplanations.keys
+            )
         }
         assertEquals(19, questions.size)
+        assertEquals((1..10).map { "jamb-bio-b4-o$it" }.toSet(), questions.flatMap { it.syllabusObjectiveIds }.toSet())
         val requiredIds = (12..19).map { "bio-resp-${it.toString().padStart(3, '0')}" }
         val byId = questions.associateBy { it.id }
         assertTrue(requiredIds.all { it in byId })
