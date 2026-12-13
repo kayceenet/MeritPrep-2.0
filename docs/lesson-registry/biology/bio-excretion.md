@@ -72,7 +72,7 @@ Five Project verification questions test evidence quality, plant-product safety,
 
 ### Quiz
 
-The existing 15 concept checks remain in the Concepts mastery sequence. A separate objective-mapped JAMB question-bank set for B5 has not yet been confirmed in this registry and must be audited; do not describe the 15 concept checks as a separate past-question bank. The new Context and Project verification questions are learning-stage checks, not official past questions.
+The existing 15 concept checks remain in the Concepts mastery sequence. The separate B5 Quiz bank contains 14 original MeritPrep questions, `bio-exc-001`–`bio-exc-014`, mapped across all five internal B5 IDs. The ten existing items were retained and mapped; four new questions cover lung/skin excretion and economic plant products. All 14 have three option-specific distractor explanations (42 total). These are original MeritPrep questions, not official past questions. The 15 concept checks remain formative concept-level checks, distinct from the Quiz bank.
 
 ## 4. Code and test locations
 
@@ -92,14 +92,14 @@ The existing 15 concept checks remain in the Concepts mastery sequence. A separa
 
 **Automated tests added in this batch** assert five unique Context cases, coverage of all five internal IDs, three distinct options, valid answer indices, complete two-option distractor feedback, evidence terms for each group, a complete Project brief, 26-mark rubric, non-destructive method, percentage calculation, traceable references, safety limitations and five valid Project reasoning questions.
 
-**Exact-head CI:** Pending for the B5 implementation commit `bec26390cd4f3a0f516e4c82edc13cb655a238c7` and the final documentation head. Do not claim tests/build/upload passed until the exact final head is confirmed.
+**Exact-head CI:** Pending for the B5 implementation commit `4b833012c6e01e99579c72d8d98d0e7b2253e9b5` and the final documentation head. Do not claim tests/build/upload passed until the exact final head is confirmed.
 
 Remaining work:
 
 1. Verify the current exact-head Android CI; repair only demonstrated failures.
 2. Recheck all five local requirement groups against the exact current official JAMB PDF wording and page references.
 3. Audit the 15 existing concept checks for scientific accuracy and statement-level assessment coverage.
-4. Confirm whether a separate objective-mapped JAMB B5 question bank exists; add only if a demonstrated assessment gap remains.
+4. Review the 14 mapped B5 Quiz questions and 42 distractor explanations for scientific accuracy, option quality and coverage of all five requirement groups.
 5. Obtain independent Biology teacher review of kidney physiology, excretory structures and plant-product classification.
 6. Verify current WAEC-issued Biology syllabus before assigning WAEC IDs or claiming WAEC practical/theory coverage.
 7. Revalidate external resources and licensing; complete responsive phone/tablet, offline and physical-device acceptance.

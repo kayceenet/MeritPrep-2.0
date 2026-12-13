@@ -4,10 +4,10 @@
 
 **Repository:** `kayceenet/MeritPrep-2.0`  
 **Working branch:** `content/jamb-syllabus-depth-phase-1`  
-**Latest code/test commit before this handover update:** `bec26390cd4f3a0f516e4c82edc13cb655a238c7`  
+**Latest code/test commit before this handover update:** `4b833012c6e01e99579c72d8d98d0e7b2253e9b5`  
 **Last fully CI-verified code/content head:** `a3135f65054728fe24869beac5bcf40cbde96d54`  
 **Last exact-head CI:** [Android CI run 49106725151](https://github.com/kayceenet/MeritPrep-2.0/actions/runs/49106725151), success on `a3135f65054728fe24869beac5bcf40cbde96d54`. Unit tests, debug APK build and upload all passed. Artifact `MeritPrep-debug-apk`, ID `16673043466`, 21,068,161 bytes, SHA-256 `026bb9e8691312b09e78b3356d980459ec3ee70e61ed5a44d2197f1c48e3f4ad`.
-**Current B5 implementation commit:** `bec26390cd4f3a0f516e4c82edc13cb655a238c7`. Exact-head CI is pending; do not claim this batch passes until the run for this commit or a later documentation head completes successfully.
+**Current B5 implementation commit:** `4b833012c6e01e99579c72d8d98d0e7b2253e9b5`. Exact-head CI is pending; do not claim this batch passes until the run for this commit or a later documentation head completes successfully.
 
 ## Current development task
 
@@ -17,8 +17,8 @@
 - **Current position:** B5 Excretion, following the B4 Respiration batch. The existing B5 lesson was not rebuilt.
 - **Existing content preserved:** Five objective groups, 15 teaching points, 15 concept checks, point-linked assessment feedback, learner-facing catalogue and interactive nephron-filtration model.
 - **Verified gaps before this batch:** No B5 scenario was returned by `TopicScenarioLibrary.findAll("bio-excretion")`; `BiologyProjectBriefLibrary.find("bio-excretion")` returned no project; no dedicated `docs/lesson-registry/biology/bio-excretion.md` existed.
-- **New implementation:** Added five selectable Context cases mapped to internal B5 traceability IDs `jamb-bio-b5-o1`–`o5`; added a 26-mark non-destructive plant-product survey Project with evidence, calculations, graph, safety and limitations; added five topic-specific Project verification questions.
-- **Files changed in code batch:** `TopicScenarioActivities.kt`; `BiologyCellProject.kt`; `LearningCatalog.kt`; `TopicScenarioActivitiesTest.kt`; `BiologyCellProjectTest.kt`.
+- **New implementation:** Added five selectable Context cases mapped to internal B5 traceability IDs `jamb-bio-b5-o1`–`o5`; added a 26-mark non-destructive plant-product survey Project with evidence, calculations, graph, safety and limitations; added five topic-specific Project verification questions. Expanded the existing Excretion Quiz bank from ten unmapped items to 14 mapped original questions, with three option-specific explanations per item. Four new questions cover lung/skin excretion and economic plant products.
+- **Files changed in code batch:** `TopicScenarioActivities.kt`; `BiologyCellProject.kt`; `LearningCatalog.kt`; `TopicScenarioActivitiesTest.kt`; `BiologyCellProjectTest.kt`; `BiologyQuestionBank.kt`; `BiologyQuestionBankTest.kt`.
 - **Documentation added/updated in this handover batch:** this file; master development register; session log; JAMB Biology crosswalk; B4 Respiration registry; new B5 Excretion registry.
 - **Known scope limitation:** The five B5 IDs are MeritPrep traceability keys, not numbering printed by JAMB. The current official WAEC Biology syllabus has not been verified from a WAEC-issued primary PDF. No independent Biology teacher review or device acceptance is claimed.
 - **No duplicate content:** Existing nephron model and existing 15 concept checks remain. The new Project is a field-evidence and economic-use investigation, not a duplicate nephron simulation.
@@ -42,8 +42,9 @@
 - **Context:** Five selectable cases collectively cover the five internal B5 traceability groups: excretion versus egestion/secretion; invertebrate excretory structures; nephron selective reabsorption; lung and skin excretory products; plant-product economic uses.
 - **Project:** Local plant excretory-product survey. Students identify and document products such as latex, tannins, resins and gums using non-destructive observation and traceable references; classify evidence; calculate sample percentages; graph categories; and evaluate limits. The 26-mark rubric includes scientific reasoning, evidence, safe method, calculations and communication.
 - **Project verification:** Five specific checks cover source quality, product safety, percentage calculation, non-destructive observation and sampling limits.
+- **Quiz:** Fourteen original MeritPrep B5 questions now map to all five internal B5 IDs. The ten existing questions were retained and mapped; four new questions cover lung/skin excretion and plant-product uses. All 14 have three option-specific distractor explanations. The complete Biology bank is now 392 questions with 98 correct answers at each option position.
 - **Virtual Lab:** Existing nephron filtration model retained; its pressure scale is illustrative and must not be treated as a calibrated physiological model.
-- **Outstanding:** Exact-head CI; inspect whether B5 has a separate objective-mapped JAMB question-bank set; independent Biology review; primary-source statement verification; phone/tablet/offline/device acceptance; WAEC source mapping.
+- **Outstanding:** Exact-head CI; review the new 14-item objective-mapped B5 question set; independent Biology review; primary-source statement verification; phone/tablet/offline/device acceptance; WAEC source mapping.
 
 ## Exact next action
 
