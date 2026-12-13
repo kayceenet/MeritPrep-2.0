@@ -20,6 +20,12 @@ class BiologySupplementalActivityPlacementTest {
     }
 
     @Test
+    fun respirationFermentationInvestigationIsReservedForTheVirtualLab() {
+        assertFalse(BiologySupplementalActivityPlacement.showInExamples("bio-respiration"))
+        assertTrue(biologySupplementalActivityTopicIds.contains("bio-respiration"))
+    }
+
+    @Test
     fun otherSupplementalActivitiesRemainAvailableInExamples() {
         assertTrue(BiologySupplementalActivityPlacement.showInExamples("bio-nutrition"))
         assertTrue(BiologySupplementalActivityPlacement.showInExamples("bio-growth"))
