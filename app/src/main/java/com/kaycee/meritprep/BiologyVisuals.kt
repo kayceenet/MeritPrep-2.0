@@ -322,13 +322,24 @@ fun BiologyPopulationSamplingCard() {
     var countsText by remember { mutableStateOf("4, 6, 5, 7, 3") }
     var quadratAreaText by remember { mutableStateOf("1") }
     var habitatAreaText by remember { mutableStateOf("100") }
+    var occupiedCoverCellsText by remember { mutableStateOf("28") }
+    var totalCoverCellsText by remember { mutableStateOf("100") }
 
     val counts = countsText.split(",").map { it.trim().toIntOrNull() }
     val quadratArea = quadratAreaText.toDoubleOrNull()
     val habitatArea = habitatAreaText.toDoubleOrNull()
-    val estimate = if (counts.isNotEmpty() && counts.all { it != null } &&
-        quadratArea != null && habitatArea != null
-    ) {
+    val occupiedCoverCells = occupiedCoverCellsText.toIntOrNull()
+    val totalCoverCells = totalCoverCellsText.toIntOrNull()
+    val percentageCover = if (occupiedCoverCells != null && totalCoverCells != null) {
+        estimatePercentageCover(occupiedCoverCells, totalCoverCells)
+    } else null
+    val validCounts = counts.isNotEmpty() && counts.all { it != null && it >= 0 }
+    val samplingSummary = if (validCounts && quadratArea != null) {
+        runCatching {
+            QuadratSamplingAnalysis.summarise(counts.filterNotNull(), quadratArea)
+        }.getOrNull()
+    } else null
+    val estimate = if (validCounts && quadratArea != null && habitatArea != null) {
         estimatePopulationFromQuadrats(counts.filterNotNull(), quadratArea, habitatArea)
     } else null
 
@@ -358,6 +369,30 @@ fun BiologyPopulationSamplingCard() {
                 label = { Text("Total habitat area (m²)") },
                 singleLine = true
             )
+            Text("Estimate percentage cover with a grid", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("Use the same rule for every grid cell. For example, count a cell when the vertical projection of the plant covers the centre of that cell.")
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = occupiedCoverCellsText,
+                    onValueChange = { occupiedCoverCellsText = it },
+                    modifier = Modifier.weight(1f),
+                    label = { Text("Occupied cells") },
+                    singleLine = true
+                )
+                OutlinedTextField(
+                    value = totalCoverCellsText,
+                    onValueChange = { totalCoverCellsText = it },
+                    modifier = Modifier.weight(1f),
+                    label = { Text("Total grid cells") },
+                    singleLine = true
+                )
+            }
+            if (percentageCover != null) {
+                Text("Estimated percentage cover: ${"%.1f".format(java.util.Locale.UK, percentageCover)}%")
+                Text("Percentage cover = (occupied cells ÷ total grid cells) × 100.", style = MaterialTheme.typography.bodySmall)
+            } else {
+                Text("Enter whole-number cells, with total cells greater than zero and occupied cells between zero and the total.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+            }
             if (estimate != null) {
                 Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = MaterialTheme.shapes.medium) {
                     Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -367,6 +402,9 @@ fun BiologyPopulationSamplingCard() {
                         Text("Mean per quadrat: ${"%.2f".format(java.util.Locale.UK, estimate.meanPerQuadrat)}")
                         Text("Estimated density: ${"%.2f".format(java.util.Locale.UK, estimate.densityPerM2)} organisms/m²")
                         Text("Sampled area: ${"%.2f".format(java.util.Locale.UK, estimate.sampledAreaM2)} m²")
+                        if (samplingSummary != null) {
+                            Text("Frequency: ${"%.1f".format(java.util.Locale.UK, samplingSummary.frequencyPercent)}% (${samplingSummary.occupiedQuadrats} of ${samplingSummary.quadratsSampled} quadrats occupied)")
+                        }
                     }
                 }
                 Text("Follow the calculation", fontWeight = FontWeight.Bold)
@@ -375,6 +413,7 @@ fun BiologyPopulationSamplingCard() {
                 Text("3. Find the mean density: ${estimate.totalCount} ÷ ${"%.2f".format(java.util.Locale.UK, estimate.sampledAreaM2)} = ${"%.2f".format(java.util.Locale.UK, estimate.densityPerM2)} organisms/m².")
                 Text("4. Estimate the habitat population: ${"%.2f".format(java.util.Locale.UK, estimate.densityPerM2)} × ${"%.2f".format(java.util.Locale.UK, estimate.habitatAreaM2)} = ${"%.1f".format(java.util.Locale.UK, estimate.estimatedPopulation)} organisms.")
                 Text("Formula: estimated population = (total organisms counted ÷ total sampled area) × habitat area.", fontWeight = FontWeight.SemiBold)
+                Text("Frequency = (number of quadrats containing the species ÷ total quadrats sampled) × 100. Density measures individuals per unit area; frequency measures how widely the species occurs among samples. A quadrat with zero individuals remains in the frequency denominator and sampled-area total.", style = MaterialTheme.typography.bodySmall)
             } else {
                 Text("Enter whole-number counts of zero or more, and positive area values. Separate each quadrat count with a comma. The combined quadrat area must not exceed the habitat area.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }
@@ -384,41 +423,157 @@ fun BiologyPopulationSamplingCard() {
 }
 
 
+internal data class EcologicalSuccessionStage(
+    val name: String,
+    val description: String,
+    val ecologicalChange: String
+)
+
+internal val primarySuccessionStages = listOf(
+    EcologicalSuccessionStage(
+        "Bare substrate",
+        "Newly exposed rock, lava or another surface with no developed soil.",
+        "There is little or no soil, so most larger plants cannot establish immediately."
+    ),
+    EcologicalSuccessionStage(
+        "Pioneer colonisation",
+        "Hardy pioneer organisms such as lichens, algae and microbes colonise suitable surfaces.",
+        "Organisms weather the substrate; dead organic material begins to accumulate."
+    ),
+    EcologicalSuccessionStage(
+        "Early soil formation",
+        "Weathered mineral particles mix with organic matter; thin soil pockets develop.",
+        "Water and nutrients become more available, allowing mosses and small plants to establish."
+    ),
+    EcologicalSuccessionStage(
+        "Herb and grass community",
+        "Grasses and herbs establish where soil depth and moisture permit.",
+        "Roots add organic matter and help stabilise the developing soil."
+    ),
+    EcologicalSuccessionStage(
+        "Shrub community",
+        "Shrubs and young woody plants become established.",
+        "Shade, litter and competition alter light, moisture and habitat conditions."
+    ),
+    EcologicalSuccessionStage(
+        "Developed woodland or local mature community",
+        "Trees and other long-lived species may become prominent where the climate and substrate support them.",
+        "The community may approach a locally characteristic, relatively stable composition, but it remains subject to change."
+    )
+)
+
+internal val secondarySuccessionStages = listOf(
+    EcologicalSuccessionStage(
+        "Disturbed habitat with soil remaining",
+        "Fire, cultivation, flooding or another disturbance removes much vegetation while soil remains.",
+        "Stored nutrients, soil organisms, seeds, roots or nearby seed sources may survive."
+    ),
+    EcologicalSuccessionStage(
+        "Rapid colonisation",
+        "Annual herbs, grasses and other fast-colonising plants establish.",
+        "Existing soil and surviving propagules often allow recovery to begin sooner than on bare rock."
+    ),
+    EcologicalSuccessionStage(
+        "Perennial grass and herb community",
+        "Longer-lived grasses and herbs increase where conditions permit.",
+        "Vegetation cover and root systems increase; competition changes as plants grow."
+    ),
+    EcologicalSuccessionStage(
+        "Shrub community",
+        "Shrubs and young woody plants become established.",
+        "Shade and litter modify the microclimate and soil surface."
+    ),
+    EcologicalSuccessionStage(
+        "Young woodland or later community",
+        "Trees and other later colonisers may increase.",
+        "Species composition changes as competition, disturbance and environmental conditions act."
+    ),
+    EcologicalSuccessionStage(
+        "Developed local community",
+        "The habitat may approach a locally characteristic mature community.",
+        "This is not a guaranteed permanent endpoint; fire, grazing, climate and human activity can redirect succession."
+    )
+)
+
 @Composable
 fun EcologicalSuccessionCard() {
+    var primarySelected by remember { mutableStateOf(true) }
+    var primaryIndex by remember { mutableStateOf(0) }
+    var secondaryIndex by remember { mutableStateOf(0) }
+    val stages = if (primarySelected) primarySuccessionStages else secondarySuccessionStages
+    val index = if (primarySelected) primaryIndex else secondaryIndex
+    val stage = stages[index]
+
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Ecological succession: how communities change", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text("Succession is a gradual change in the species composition and structure of an ecological community over time.")
-
+            Text("Explore ecological succession", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Advance through the stages to see how a plant community changes. The sequence is a teaching model: real communities may skip, repeat or follow different pathways depending on climate, soil, disturbance and available species.")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    selected = primarySelected,
+                    onClick = { primarySelected = true },
+                    label = { Text("Primary") }
+                )
+                FilterChip(
+                    selected = !primarySelected,
+                    onClick = { primarySelected = false },
+                    label = { Text("Secondary") }
+                )
+            }
+            Text(
+                if (primarySelected) "PRIMARY SUCCESSION • begins without developed soil"
+                else "SECONDARY SUCCESSION • soil remains after disturbance",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                stages.forEachIndexed { stageIndex, _ ->
+                    Surface(
+                        modifier = Modifier.weight(1f).height(9.dp),
+                        color = if (stageIndex <= index) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
+                        shape = MaterialTheme.shapes.small
+                    ) {}
+                }
+            }
+            Text("Stage ${index + 1} of ${stages.size}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = MaterialTheme.shapes.medium) {
-                Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    Text("PRIMARY SUCCESSION", fontWeight = FontWeight.Bold)
-                    Text("Bare rock or a newly exposed surface")
-                    Text("↓ Pioneer organisms such as lichens and mosses")
-                    Text("↓ Weathering and organic matter help soil develop")
-                    Text("↓ Grasses, herbs, shrubs and later trees may establish")
-                    Text("It begins where developed soil is absent, so soil formation is a major early process.")
+                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(stage.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(stage.description)
+                    Text("What changes:", fontWeight = FontWeight.SemiBold)
+                    Text(stage.ecologicalChange)
                 }
             }
-
-            Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.medium) {
-                Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    Text("SECONDARY SUCCESSION", fontWeight = FontWeight.Bold)
-                    Text("A disturbed area where soil remains")
-                    Text("↓ Grasses and other fast-colonising plants")
-                    Text("↓ Shrubs and young trees may establish")
-                    Text("↓ A more complex community may develop")
-                    Text("It often proceeds faster because soil, nutrients, seeds or roots may remain after the disturbance.")
-                }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(
+                    onClick = {
+                        if (primarySelected) primaryIndex = (primaryIndex - 1).coerceAtLeast(0)
+                        else secondaryIndex = (secondaryIndex - 1).coerceAtLeast(0)
+                    },
+                    enabled = index > 0,
+                    modifier = Modifier.weight(1f)
+                ) { Text("Previous") }
+                Button(
+                    onClick = {
+                        if (primarySelected) primaryIndex = (primaryIndex + 1).coerceAtMost(stages.lastIndex)
+                        else secondaryIndex = (secondaryIndex + 1).coerceAtMost(stages.lastIndex)
+                    },
+                    enabled = index < stages.lastIndex,
+                    modifier = Modifier.weight(1f)
+                ) { Text(if (index == stages.lastIndex) "End of model" else "Next stage") }
             }
-
-            Text("Key comparison", fontWeight = FontWeight.Bold)
-            Text("The presence or absence of developed soil is the main distinction. The sequence and final community depend on climate, soil, disturbance, seed sources and other local conditions; succession does not always follow one fixed path.")
+            OutlinedButton(
+                onClick = {
+                    if (primarySelected) primaryIndex = 0 else secondaryIndex = 0
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Restart this sequence") }
+            Text("Compare the starting conditions", fontWeight = FontWeight.Bold)
+            Text("Primary succession starts where developed soil is absent, so soil formation is an early limiting process. Secondary succession starts after disturbance where soil remains; surviving seeds, roots, nutrients and soil organisms can speed recolonisation.")
+            Text("A climax community is a traditional term for a relatively stable community under prevailing conditions. It does not mean that succession stops forever or that every habitat must end in forest.")
         }
     }
 }
-
 
 @Composable
 fun AdaptationTypesCard() {

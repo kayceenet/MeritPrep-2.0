@@ -7,7 +7,7 @@ MeritPrep currently uses an offline-first SQLite database named `meritprep_local
 - `topic_progress`: lesson counts, question attempts, correct answers, last study time and a separate demonstrated-mastery flag.
 - `question_attempts`: per-question attempt history used to calculate evidence-based topic mastery.
 - `completed_lessons`: idempotent lesson-completion records.
-- `study_notes`: learner notes linked to syllabus topic IDs.
+- `study_notes`: learner notes linked to syllabus topic IDs. WAEC specimen practical records are stored here under the `waec-specimen-evidence-` note-ID prefix; their versioned body contains the selected photo URI, learner observation and inference, optional feedback notes, self-checked rubric criteria, and save state.
 - `revision_cards`: offline flashcards with due time, interval, repetition count, ease factor and lapse count.
 - `bookmarks`: saved content references.
 - `cbt_sessions`: timed mock metadata, deadline, status and final score.
@@ -18,7 +18,7 @@ MeritPrep currently uses an offline-first SQLite database named `meritprep_local
 - `study_plan_items`: ordered lesson, practice and flashcard tasks with completion state.
 
 ## Schema version
-Current database version: 9.
+Current database version: 10.
 
 Migration history:
 - v2: add completed-lesson tracking.
@@ -29,6 +29,7 @@ Migration history:
 - v7: add demonstrated-mastery state to topic progress. The migration checks the table schema before adding the column so installations that already contain it do not fail.
 - v8: add question-level attempt history to support distinct-question and multi-day mastery evidence.
 - v9: add the current question index to active CBT session metadata.
+- v10: add nullable remaining-time seconds to active CBT session metadata so timed CBT sessions can restore their countdown.
 
 ## Data integrity rules
 - Lesson completion is stored separately from demonstrated mastery.
@@ -38,6 +39,7 @@ Migration history:
 - Practice attempts are recorded against each question's actual syllabus topic ID.
 - A study-plan checkbox records a learner action, not evidence of mastery.
 - Mistake entries remain local and can be marked reviewed without deleting the learning record.
+- WAEC specimen practical records are local-only learner evidence. The Notebook can display saved photos, observations, inferences and self-assessment; feedback text is not authenticated as teacher input, and the app does not upload records or automatically grade drawings.
 
 ## Operational notes
 - Do not put API keys, passwords or other secrets in the APK or local content database.

@@ -68,4 +68,28 @@ class NaturalSelectionSimulationTest {
             assertTrue("Expected invalid conditions to be rejected: $conditions", rejected)
         }
     }
+    @Test
+    fun absentVariantDoesNotAppearAndFixedVariantRemainsFixed() {
+        val noLight = NaturalSelectionSimulation.evaluate(
+            NaturalSelectionConditions(0, 100, 90.0, 20.0, 5)
+        )
+        noLight.generations.forEach { row ->
+            assertEquals(0.0, row.lightTraitFrequencyPercent, 0.000001)
+            assertEquals(100.0, row.darkTraitFrequencyPercent, 0.000001)
+        }
+
+        val noDark = NaturalSelectionSimulation.evaluate(
+            NaturalSelectionConditions(100, 0, 20.0, 90.0, 5)
+        )
+        noDark.generations.forEach { row ->
+            assertEquals(100.0, row.lightTraitFrequencyPercent, 0.000001)
+            assertEquals(0.0, row.darkTraitFrequencyPercent, 0.000001)
+        }
+    }
+
+    @Test
+    fun evolutionTheoryLessonIsConnectedToItsNaturalSelectionVirtualLab() {
+        assertTrue("Evolution theory must expose its natural-selection lab", "bio-evolution-theory" in biologySupplementalActivityTopicIds)
+    }
+
 }

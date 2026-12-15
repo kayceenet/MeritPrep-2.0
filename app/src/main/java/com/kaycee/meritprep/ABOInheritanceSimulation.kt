@@ -34,6 +34,18 @@ data class ABOInheritanceResult(
  * Simplified ABO blood-group inheritance. IA and IB are codominant;
  * both are dominant over i. Rh factor and rare blood-group variants are excluded.
  */
+/**
+ * Lists the genotypes represented by an observed ABO phenotype.
+ * Phenotype A or B alone cannot distinguish homozygous from heterozygous genotype.
+ */
+fun possibleABOGenotypesForPhenotype(phenotype: String): List<String> = when (phenotype.uppercase()) {
+    "A" -> listOf(ABOGenotype.A_HOMOZYGOUS.notation, ABOGenotype.A_HETEROZYGOUS.notation)
+    "B" -> listOf(ABOGenotype.B_HOMOZYGOUS.notation, ABOGenotype.B_HETEROZYGOUS.notation)
+    "AB" -> listOf(ABOGenotype.AB.notation)
+    "O" -> listOf(ABOGenotype.O.notation)
+    else -> emptyList()
+}
+
 object ABOInheritanceSimulation {
     fun evaluate(parentOne: ABOGenotype, parentTwo: ABOGenotype): ABOInheritanceResult {
         val pairs = parentOne.gametes.flatMap { first ->

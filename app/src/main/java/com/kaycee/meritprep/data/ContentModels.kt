@@ -44,11 +44,20 @@ data class AssessmentQuestion(
     val correctOptionIndex: Int,
     val explanation: String,
     val source: String,
-    val isVerified: Boolean
+    val isVerified: Boolean,
+    val syllabusObjectiveIds: List<String> = emptyList(),
+    val distractorExplanations: Map<Int, String> = emptyMap()
 ) {
     init {
         require(options.size >= 2) { "A question must have at least two options." }
         require(correctOptionIndex in options.indices) { "Correct option index is outside the options list." }
+        require(syllabusObjectiveIds.all { it.isNotBlank() }) { "Syllabus objective IDs must not be blank." }
+        require(distractorExplanations.keys.all { it in options.indices && it != correctOptionIndex }) {
+            "Distractor explanations must reference incorrect option indices only."
+        }
+        require(distractorExplanations.values.all { it.isNotBlank() }) {
+            "Distractor explanations must not be blank."
+        }
     }
 }
 
@@ -98,6 +107,7 @@ data class CbtSessionSnapshot(
     val status: String = "IN_PROGRESS",
     val score: Int? = null,
     val submittedAt: Long? = null,
+    val remainingSeconds: Int? = null,
     val questions: List<CbtQuestionSnapshot>
 )
 

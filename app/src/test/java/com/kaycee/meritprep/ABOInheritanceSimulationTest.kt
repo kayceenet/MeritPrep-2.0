@@ -48,4 +48,14 @@ class ABOInheritanceSimulationTest {
             }
         }
     }
+
+    @Test
+    fun observedABOPhenotypeMapsToAllCompatibleGenotypes() {
+        assertEquals(listOf("IᴬIᴬ", "Iᴬi"), possibleABOGenotypesForPhenotype("A"))
+        assertEquals(listOf("IᴮIᴮ", "Iᴮi"), possibleABOGenotypesForPhenotype("B"))
+        assertEquals(listOf("IᴬIᴮ"), possibleABOGenotypesForPhenotype("AB"))
+        assertEquals(listOf("ii"), possibleABOGenotypesForPhenotype("O"))
+        assertTrue(possibleABOGenotypesForPhenotype("unknown").isEmpty())
+    }
+
 }

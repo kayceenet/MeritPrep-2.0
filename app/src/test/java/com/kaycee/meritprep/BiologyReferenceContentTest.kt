@@ -18,7 +18,8 @@ class BiologyReferenceContentTest {
             assertTrue("${question.id}: at least four options are expected for this objective bank", question.options.size >= 4)
             assertTrue("${question.id}: correct answer index must be valid", question.correctOptionIndex in question.options.indices)
             assertTrue("${question.id}: answer explanation is required", question.explanation.isNotBlank())
-            assertTrue("${question.id}: source provenance must be explicit", question.source.startsWith("MeritPrep original practice item"))
+            assertTrue("${question.id}: source provenance must be explicit", (question.source.startsWith("MeritPrep original practice item") ||
+                question.source.startsWith("MeritPrep original supplementary practice")))
             assertTrue("${question.id}: topic must map to the Biology syllabus", question.topicId in lessonIds)
             assertTrue("${question.id}: original items must not be labelled as independently verified", !question.isVerified)
         }

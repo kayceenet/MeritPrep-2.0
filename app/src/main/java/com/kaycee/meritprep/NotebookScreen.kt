@@ -8,6 +8,8 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Search
+import coil3.compose.AsyncImage
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -31,7 +33,8 @@ fun NotebookScreen(onOpenLesson: (String) -> Unit) {
     var createNoteOpen by remember { mutableStateOf(false) }
     var draftTitle by remember { mutableStateOf("") }
     var draftBody by remember { mutableStateOf("") }
-    val notes = remember(refreshKey, search) { database.getStudyNotes(search) }
+    val notes = remember(refreshKey, search) { database.getStudyNotes(search).filterNot { it.noteId.startsWith("waec-specimen-evidence-") } }
+    val specimenEvidence = remember(refreshKey) { database.getStudyNotes().filter { it.noteId.startsWith("waec-specimen-evidence-") } }
     val bookmarks = remember(refreshKey) { database.getBookmarkedItemIds("lesson") }
     val mistakes = remember(refreshKey) { database.getMistakes() }
 
@@ -44,9 +47,12 @@ fun NotebookScreen(onOpenLesson: (String) -> Unit) {
             }
             Text("Keep your explanations, bookmarked lessons and corrections together.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        TabRow(selectedTabIndex = selectedTab) {
-            listOf("Notes", "Saved lessons", "Mistakes").forEachIndexed { index, label ->
-                Tab(selected = selectedTab == index, onClick = { selectedTab = index }, text = { Text(label) })
+        ScrollableTabRow(
+            selectedTabIndex = selectedTab,
+            edgePadding = 16.dp
+        ) {
+            listOf("Notes", "Saved lessons", "Mistakes", "Practicals").forEachIndexed { index, label ->
+                Tab(selected = selectedTab == index, onClick = { selectedTab = index }, text = { Text(label, maxLines = 1) })
             }
         }
         when (selectedTab) {
@@ -101,13 +107,65 @@ fun NotebookScreen(onOpenLesson: (String) -> Unit) {
                     }
                 }
             }
-            else -> {
+            2 -> {
                 if (mistakes.isEmpty()) {
                     NotebookEmptyState("No outstanding mistakes", "Incorrect and unanswered practice questions will appear here when they are recorded.")
                 } else {
                     LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
                         items(mistakes, key = { it.mistakeId }) { note ->
                             NotebookMistakeCard(note, database) { refreshKey++ }
+                        }
+                    }
+                }
+            }
+            else -> {
+                if (specimenEvidence.isEmpty()) {
+                    NotebookEmptyState("No practical evidence saved", "Photographs and observation records from the WAEC Biology specimen-drawing stations will appear here.")
+                } else {
+                    LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        item {
+                            Text(
+                                "Your saved practical records stay on this device. They are not automatically sent to a teacher or marked by the app.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        items(specimenEvidence, key = { it.noteId }) { evidenceNote ->
+                            val evidence = remember(evidenceNote.noteId, evidenceNote.body) {
+                                runCatching { WaecSpecimenEvidenceSubmission.fromStorageString(evidenceNote.body) }.getOrNull()
+                            }
+                            Card(Modifier.fillMaxWidth()) {
+                                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Text(evidenceNote.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                    if (evidence == null) {
+                                        Text("This practical record could not be read. It has been kept unchanged.", color = MaterialTheme.colorScheme.error)
+                                    } else {
+                                        if (evidence.photoUri.isNotBlank()) {
+                                            AsyncImage(
+                                                model = evidence.photoUri,
+                                                contentDescription = "Saved specimen drawing",
+                                                modifier = Modifier.fillMaxWidth().heightIn(max = 280.dp),
+                                                contentScale = ContentScale.Fit
+                                            )
+                                        }
+                                        Text("Self-assessment: " + WaecBiologySpecimenAssessment.score(evidence.checkedCriteria.toSet()) + "/10", fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                                        Text("Observation", fontWeight = FontWeight.SemiBold)
+                                        Text(evidence.observation)
+                                        Text("Biological inference", fontWeight = FontWeight.SemiBold)
+                                        Text(evidence.inference)
+                                        if (evidence.feedback.isNotBlank()) {
+                                            Text("Feedback notes", fontWeight = FontWeight.SemiBold)
+                                            Text(evidence.feedback)
+                                        }
+                                        Text(if (evidence.submitted) "Saved on this device" else "Draft record", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                                        IconButton(onClick = { pendingDelete = evidenceNote }) {
+                                            Icon(Icons.Default.Delete, contentDescription = "Delete practical evidence", tint = MaterialTheme.colorScheme.error)
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 }

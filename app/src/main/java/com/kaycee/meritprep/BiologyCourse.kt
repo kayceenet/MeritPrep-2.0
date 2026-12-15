@@ -4,11 +4,13 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
+import com.kaycee.meritprep.data.MeritDatabase
 
 data class BiologySyllabusUnit(
     val id: String, val section: String, val title: String,
@@ -32,10 +34,10 @@ object BiologyCurriculum {
         BiologySyllabusUnit("bio-excretion","B · Form and functions","Excretion and osmoregulation","Waste products; contractile vacuoles, flame cells, nephridia, Malpighian tubules and kidneys; excretion by lungs, skin and plants.","Distinguish excretion from egestion; relate excretory structures to function; explain kidney roles.",listOf("Excretion","Homeostasis"),"bio-excretion"),
         BiologySyllabusUnit("bio-support","B · Form and functions","Support and movement","Plant supporting tissues and tropisms; skeletons; bones, cartilage and chitin; joints; muscles and locomotion.","Explain support and movement; identify skeleton types and joints; relate plant responses to stimuli.",listOf("Supporting systems","Movement"),"bio-support"),
         BiologySyllabusUnit("bio-reproduction","B · Form and functions","Reproduction in plants and animals","Asexual and sexual reproduction; vegetative propagation; flowers; pollination; fertilisation; mammalian reproduction and development.","Compare reproductive strategies; trace fertilisation and development; relate structures to functions.",listOf("Reproduction","Human reproduction"),"bio-reproduction"),
-        BiologySyllabusUnit("bio-growth","B · Form and functions","Growth and development","Growth measurements; seed structure and germination; epigeal and hypogeal germination; plant growth regions and regulators.","Explain growth; identify germination conditions; distinguish germination types.",listOf("Growth","Development"),"bio-growth"),
+        BiologySyllabusUnit("bio-growth","B · Form and functions","Growth and development","Cell cycle; mitosis and meiosis; growth measurements; seed structure and germination; epigeal and hypogeal germination; plant growth regions and phytohormones.","Explain the cell cycle and cell division; relate growth measurements to development; identify germination conditions; distinguish germination types; explain the effects of phytohormones on growth and tropic responses.",listOf("Growth","Development","Phytohormones"),"bio-growth"),
         BiologySyllabusUnit("bio-coordination","B · Form and functions","Coordination, control and homeostasis","Nervous system; impulses; reflexes; sense organs; endocrine glands; hormones; temperature and water balance.","Relate nervous and hormonal structures to function; explain reflexes and homeostasis.",listOf("Coordination","Sense organs","Hormonal control"),"bio-coordination"),
         BiologySyllabusUnit("bio-ecology-factors","C · Ecology","Factors affecting distribution of organisms","Abiotic and biotic factors; temperature, rainfall, humidity, light, pH, salinity, soil and human activities; field measurement.","Explain environmental effects on distribution and describe field measurement instruments.",listOf("Ecological factors","Fieldwork"),"bio-ecology-factors"),
-        BiologySyllabusUnit("bio-interactions","C · Ecology","Ecological relationships and energy flow","Food chains and webs; trophic levels; symbiosis, parasitism, predation, competition; carbon, water and nitrogen cycles.","Interpret food chains and webs; classify relationships; explain nutrient cycles.",listOf("Interdependence","Energy flow","Nutrient cycles"),"bio-interactions"),
+        BiologySyllabusUnit("bio-interactions","C · Ecology","Symbiotic interactions, energy flow and nutrient cycling","Food chains and food webs in habitats; trophic levels; energy transfer; symbiosis, parasitism, saprophytism, commensalism, mutualism, amensalism, competition, predation and cooperation; carbon, water and nitrogen cycles.","Determine examples of ecological interactions; explain food chains and food webs in habitats; describe carbon, water and nitrogen cycles; relate bacteria and leguminous plants to nitrogen cycling; assess links between the water cycle and other nutrient cycles.",listOf("Symbiotic interactions","Energy flow","Nutrient cycles"),"bio-interactions"),
         BiologySyllabusUnit("bio-habitats","C · Ecology","Habitats and ecological niches","Aquatic, terrestrial and arboreal habitats; microhabitats; habitat structure; ecological niches and habitat conservation.","Associate organisms with habitats; explain ecological niches and describe field observations.",listOf("Habitats","Habitat adaptation"),"bio-habitats"),
         BiologySyllabusUnit("bio-biomes","C · Ecology","Local Nigerian biomes","Tropical rainforest; freshwater swamp and mangrove; Guinea and Sudan savanna; Sahel semi-arid transition; montane forests and grasslands of the Obudu, Jos and Mambilla highlands.","Locate major Nigerian ecological zones and relate rainfall, vegetation, temperature and altitude to their characteristic organisms.",listOf("Nigerian biomes","Habitat adaptation"),"bio-biomes"),
         BiologySyllabusUnit("bio-populations","C · Ecology","Population ecology and succession","Population size and density; overcrowding; competition; limiting factors; primary and secondary succession.","Calculate population density; explain population change and ecological succession.",listOf("Population ecology","Competition","Succession"),"bio-populations"),
@@ -62,6 +64,13 @@ object BiologyCurriculum {
 
 @Composable
 fun BiologyCourseScreen(onOpenLesson: (String) -> Unit, onOpenGlossary: () -> Unit = {}) {
+    val context = LocalContext.current
+    val database = remember(context) { MeritDatabase(context) }
+    val lessonUnits = BiologyCurriculum.units.filter { it.lessonId != null }
+    val orderedLessonIds = lessonUnits.mapNotNull { it.lessonId }
+    val completedLessonIds = orderedLessonIds.filter { id ->
+        runCatching { database.isLessonCompleted(id) }.getOrDefault(false)
+    }.toSet()
     LazyColumn(Modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Text("Biology", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
@@ -79,12 +88,14 @@ fun BiologyCourseScreen(onOpenLesson: (String) -> Unit, onOpenGlossary: () -> Un
             item { Text(section, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold) }
             items(BiologyCurriculum.units.filter { it.section == section }, key = { it.id }) { unit ->
                 val ready = unit.lessonId != null
-                Card(onClick = { unit.lessonId?.let(onOpenLesson) }, enabled = ready, modifier = Modifier.fillMaxWidth()) {
+                val sequenceIndex = lessonUnits.indexOfFirst { it.id == unit.id }
+                val unlocked = ready && arePreviousCourseLessonsComplete(sequenceIndex, completedLessonIds, orderedLessonIds)
+                Card(onClick = { if (unlocked) unit.lessonId?.let(onOpenLesson) }, enabled = unlocked, modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(unit.title, modifier = Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
-                            AssistChip(onClick = { unit.lessonId?.let(onOpenLesson) }, enabled = ready,
-                                label = { Text(if (ready) "Open lesson" else "In development") })
+                            AssistChip(onClick = { if (unlocked) unit.lessonId?.let(onOpenLesson) }, enabled = unlocked,
+                                label = { Text(if (!ready) "In development" else if (unlocked) "Open lesson" else "Locked · complete previous lesson") })
                         }
                         Text(unit.scope, style = MaterialTheme.typography.bodyMedium)
                         Text("JAMB outcome: ${unit.outcomes}", style = MaterialTheme.typography.bodySmall)

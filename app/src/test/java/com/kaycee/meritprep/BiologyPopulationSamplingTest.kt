@@ -7,6 +7,17 @@ import org.junit.Test
 
 class BiologyPopulationSamplingTest {
     @Test
+    fun estimatesPercentageCoverAndRejectsInvalidGridCounts() {
+        assertEquals(28.0, estimatePercentageCover(28, 100)!!, 0.0001)
+        assertEquals(0.0, estimatePercentageCover(0, 100)!!, 0.0001)
+        assertEquals(100.0, estimatePercentageCover(100, 100)!!, 0.0001)
+        assertNull(estimatePercentageCover(-1, 100))
+        assertNull(estimatePercentageCover(101, 100))
+        assertNull(estimatePercentageCover(0, 0))
+        assertNull(estimatePercentageCover(1, -10))
+    }
+
+    @Test
     fun estimatesDensityAndPopulationFromEqualAreaQuadrats() {
         val result = estimatePopulationFromQuadrats(
             counts = listOf(4, 6, 5, 7, 3),

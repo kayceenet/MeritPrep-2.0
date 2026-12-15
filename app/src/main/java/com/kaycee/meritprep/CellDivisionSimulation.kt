@@ -91,7 +91,7 @@ object CellDivisionSimulation {
             if (type == CellDivisionType.MITOSIS)
                 "One division produces two daughter cells. The chromosome number is maintained."
             else
-                "Two divisions follow one round of DNA replication, producing four haploid cells. Crossing over and independent assortment generate variation."
+                "Two divisions follow one round of DNA replication, producing four haploid products. Crossing over and independent assortment generate variation. This equal-product model is a simplification: animal oogenesis uses unequal cytokinesis to produce one large functional female gamete and polar bodies, while flowering-plant meiosis produces haploid spores rather than gametes directly."
         )
     }
 

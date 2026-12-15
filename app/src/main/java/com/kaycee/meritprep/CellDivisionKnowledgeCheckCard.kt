@@ -88,6 +88,16 @@ fun CellDivisionKnowledgeCheckCard() {
                         color = if (correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
                     )
                     Text(question.explanation, style = MaterialTheme.typography.bodyMedium)
+                    Text("Why the other options are incorrect", style = MaterialTheme.typography.titleSmall)
+                    question.options.forEachIndexed { optionIndex, option ->
+                        if (optionIndex != question.correctOptionIndex) {
+                            Text(
+                                "• $option — ${CellDivisionQuestionFeedback.explanation(question.id, optionIndex)}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
                     Button(
                         onClick = {
                             if (correct) score += 1
